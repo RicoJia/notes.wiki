@@ -28,6 +28,7 @@ def search_wiki(file_obj, cur_folder, pre='-'):
             file_obj.write('\n')
 
 with open('Home.md', 'w', encoding='utf-8') as home:
+    home.write("Bienvenidos a mis notas")
     for item in sorted(os.scandir(), key=lambda e:e.name):
         if not item.name.startswith('.') and item.is_dir():
             home.write('## %s\n\n' % item.name)

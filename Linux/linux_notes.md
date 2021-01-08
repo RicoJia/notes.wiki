@@ -1,0 +1,286 @@
+# Linux
+## Philosophy
+1. small programs, each prgram is very good at tis job.
+2. (input -> process -> output)
+
+Good ways to learn
+1. customization is a good way to learn
+2. sometimes documentation is bad. you need to read the source code. 
+
+## Basics 
+ 1. Operating System: designed in 1956
+    - MS is poppular because **it's pre-installed before coming out of factory**. Also, the eco-system is big: 1. most repair shops deal with Windows 2. So many software developed on Windows 3
+    - **Linux is small and software is installed in pre-designated places, so during reboot, /temp will be cleaned. Windows is huge and software is installed anywhere.**   
+    - Linux has strict access control, root is not freqeuntly used. That's why it's hard to make Linux Virus.
+ 2. HIstory: invented in 1991, there are 60%+ server, Android phones, IBM cloud, tablet, Apache webserver. 
+     - **Unix** Clone. Unix: multi-user multitasking operating system developed by Bell Lab.  Written in C. 
+       - Multi-user: multiple users can run programs at the same time. 
+       - System portability: moving from one brand of computer to another, with minimum change of code. Also, when upgrading the system, the user do not need to input data again. 
+       - Program -> Kernel (System calls) -> Hardware
+       - Proprietary: Expensive, hard to fix. 
+
+ 3. Kernel: flour dough of a cake. **Kernel** can be customized for different flavours. Ubuntu is the biggest (since it's like MacOS), then Debian. Cloud server (Redhat). **Linux commands are all the same!! the kernel is the same as well**. Like DOS in windows. 
+  
+    - What is Linux: small programs that do one thing well. 
+        - A program being executed is a processes
+        - Can be created and destroyed
+        - Created with an environment: 
+    - User ID and Group ID. What is a group ID? 
+    - Working Directory
+    - Open Files
+        - Variables, 
+        - Resource limits: max file size, max amount of memory
+        - Signal Action Setting? 
+        - Can create other processes
+        - Can communicate with other processes. 
+  
+ 4. linux has terminal, tty, console. tty is teletypewriter that emulates a teletype writer 
+    - Each virtual console (tty)can be switched using: ctrl + alt + f1, f2, f3, f4. and you can switch by alt + left or right. 
+    - terminal (teletypewriter) takes keyboarw inpuq -> shell -> terminal output.
+        tty (is terminal emulator). terminal emulates physical devices. ctrl + alt +f1 to login page
+        counsel?, ctrl+ alt+f2 is your current interface. ctrl+alt+f3 is tty3, ctralt+f4 is tty4. (two different virtual counsels)
+        on a tty, you alt <-,  
+    - Search in terminal:
+        -  ctrl + r.  searches command line through history in reverse order. 
+        -  You type part of the command, and up and down like Matlab to auto complete. but you need to 
+        Restart bash to apply the changes, or **bind -f ~/.inputrc**. Equivalently, it's like loading these rules using **bind "\e[B":history-search-forward**
+      
+    - C-r is cumbersome and prefer to use the arrow keys to search through history based on what I've started typing. in ~/.inputrc add the following lines:
+    ```
+      "\e[A":history-search-backward
+      "\e[B":history-search-forward
+      Restart bash to apply the changes.
+    ```
+    - Assignment. backing up your work .inputrc tells shell how to interpret inputs, such as key strokes.  
+    - Tmux Specific
+        1. ctrl +b +%(horizontal), "(vertical), arrow (navigation), x (kill) 
+ 
+ 5. environment variables 
+     - when a shell session starts, a process will gather these variables. 
+        1. environment variables will be inherited from child processes and shell sessions, shell variables do not.
+     - env, printenv. they can be accessed by processes. ```printenv PATH```
+     - go 
+         ``` shell script
+            export nombre="Rico" # so this sets an environment variable (export marks this line for this process and the sub processes, then you can see the variable in printenv VAR).
+               # with spaces inside: KEY="value with spaces"
+               # multiple values: KEY=value1:value2:...
+            printenv nombre. #or you go echo $home ($HOME is global environment variable)
+       ```
+
+### Linux Distro
+- Linux Structure 
+ 1. Application User Interface (AUI)
+  - Word processors, compilers
+  - Shell: Bash, TCsh, Zsh
+ 2. API: Language libraries, System Call Interface (But this is still Application Space)
+ 3. Kernel Space: Memory Management (RAM, Disk), Process Management, File Management (these are core utilities from the GNU project). 
+  - Device Driver  
+  - BIOS (Basic Input/Output System): **First software to run, it does booting: detecting hardware, confugure it and test it. Then, other parts the OS will start.**. 
+ However, a new firmware interface is UEFI (Unified Extensible Firmware Interface), which might replace BIOS with
+   1. has a GUI, WIFI network connection
+   2. Can boot on a disk larger than 2 TB
+   3. Backward, forward compatible. 
+ 4. Hardware
+
+- **A distribution is how linux installs and updates its softwares. But as a result, each distro has different sets of softwares**: 
+ 1. Before 1993, users usually needed to compile an application source code into binary levels, then install them into Linux. We want to just pull them down. 
+ 2. Then we had **Slackware**, which still requires compilation, but versioning and location searching was made easier. (Source based distributions)
+ 3. Then, we have **Debian** as an alternative, which installs pre-compiled software from the internet. (Debian Distributions)
+  - dpkg (.deb) focuses on **Stable packges**, even if older 
+  - Ubuntu makes money from Ubuntu Server Support. 
+  - Kubuntu, Lubuntu uses the same Ubuntu software stack. But they have different interfaces. 
+ 4. 除了Debian, 还有Red Hat 系？？ (RPM, Red Hat Package Manager). 
+  - RedHat -> Fedora, CentOS. Redhat diverted from Desktop to Servers, Fedora becomes testbed for Red Hat Software. After Quality Assurance, software will go to Fedora Linux. RedHat sells "subscription" so ppl can get access to the Red Hat community. 
+  - CentOS: RedHat only owns the logo of the software **on Red Hat public servers**. CentOS installs all software on Red Hat Public Servers. Binary Compatible. This is community support, so organizations might wanna pay RedHat instead. 
+  - Suse
+  
+- Other Distros
+ 1. redhat: you can run multiple virtual servers on top of the red hat server (virtualization, means runs one computer as a software on another computer). It has "openstack"
+ 2. Ubuntu: developed in 2003, has Ubuntu desktop and ubuntu server. 
+ 3. Fedora: NASA: fedora servers. GUI is fast. Also has desktop and server
+ 4. Kali Linux: for Hacker. Hacking tools. Accessing to system. 
+ 5. Suse: 1994. IBM Watson OS. IBM is a huge fan of it. 
+
+
+### File System
+1. Basic structure of **UBUNTU**: This is called the tree program. 
+ - home file systems, private for each user
+ - root file system
+ - /usr file system, sharable read-only programs and data
+  - /usr/bin: files to execute
+  - /usr/lib: shared libraries for programs
+ - /var: "variable data files", logs. 
+ - /dev: hardware devices
+ - /etc: Important files for system config, like IP address
+ - /opt: add on software 
+ - /sbin: system binary files, used only by root
+ - /bin: binary files for commands
+ - /lib: shared libraries, kernel modules
+ - /mnt: mount points
+ - /media: removable media devices
+ - /run: run time temporary data, used to be stored in var
+ - /proc: enables processes and kernels to interact
+ - /snap: Ubuntu snap: packages programs and all their dependencies together
+ 
+2. File types
+ - Ordinary Disk files
+ - Directory files (files that contain other files)
+ - Special Files, for extra devices.  
+
+3. File names
+ - Special characters, such as *, &, /, should be avoided. 
+ - * is wild card, ? is one whatever char.    
+
+
+4. Permission
+ - ls -l is to see file permissions
+ - drwxr-xrwx   d means directory, else it will be _. r is read, w is write,x is to execute. user|group|other (other ppl on the computer can read the file. ). **For a group, r means to see what's in the folder, w means to move files around. x means entering that directory** 
+ - 2 ways to change file permission: 
+  - chomd u+x, or # - is to remove, u g o are user, group, others.  
+    Or **chmod u=x, o=wx**
+  - chmod 755 (each number is binary representation of rwx combination.), is common to set python script. chmod 664 is to set python script back to its original permissions. 
+
+5. Play around users and groups
+  - Add/delete users
+    sudo useradd USERNAME
+     - if you see $ when you login, that's dash shell. Check the default shell interface.  
+  - change password: 
+    ```
+        su
+        password USER
+    ```
+  - Switch between users: 
+      ```
+        getent passwd #to see all users
+        getent groups   #see all groups
+        su #switch user
+        su USER
+      ```
+  - Add a group 
+    ```
+        sudo addgroup lol
+    ```
+  - make a user in sudo group: 
+    ```
+        su 
+        usermod -aG sudo USER
+    #**restart the User**
+    #verify it's in sudo group: 
+        groups USER
+        sudo ls /root  
+    ```
+ - change owner if you get readonly issues: 
+     ```
+         sudo su    # 1. chown needs sudo priviledge, so User needs to be in sudo admin group.   
+         chown (-R for folder) $USER:$USER folder_or_file 
+         chgrp (-R for folder) $USER:$USER folder_or_file 
+     ```   
+
+6. package management
+ - everything inside ubuntu repo is very well tested. eveyrthing else is not. 
+Debian uses APT, and APT has too many commands. 
+
+ - apt-get: apt is one level above apt-get.Repositories are servers for software downloads. 
+   -  /etc/apt/sources.list.d lists servers to search from.   
+   - /etc is configuration file
+   - apt-get remove keeps the configuration files. If you don't want them, do apt-get purge.
+ - apt-cache
+  - apt-cache search something: lists all softwares installed.
+    you can also use aptitude to see status of those related files as well.
+    ```
+        aptitude search vlc
+        #c means config files, p means not existing on system, i means installed.  
+    ```     
+ - install Deb
+ sudo apt install path_to_deb_file      
+
+### Key files
+ - bashrc
+    1. Alias is your own shortcut
+    ```shell script        
+        vim ~/.bashrc
+        alias foxit='/home/luigi/Foxit/FoxitReader'
+   ```
+   
+         
+## Hardware & Communication
+### USB
+1. check if something has been mounted
+ 
+#### udev rules
+1. Turn on the udevadm monitor 
+```
+$ su
+# udevadm monitor
+```
+
+- Udev rule? TODO
+```
+SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="06c2", ATTRS{idProduct}=="00[3-a][0-f]", MODE ="666"
+```
+once you copy the udev rules to /etc/udev/rules.d, your usb device will be recognized. 
+
+- reload rules
+```sudo udevadm control --reload-rules``` 
+
+### SSH
+1. ```rsync -av --delete arm_install/ student@turtlebotX:/home/student/install``` delete will delete the original content in the folder. Con mucho cuidado! 
+2. How to become a root user
+3. see last login ip address: ${SSH_CLIENT}
+    - check port: grep -i port /etc/ssh/sshd_config
+    - specify port: rsync -e 'ssh -p PORT_NUM' -av...
+```
+sudo -i
+passwd
+```
+ - check existing users on this system ```cut –d: –f1 /etc/passwd```
+ - add an existing user as sudo: $ usermod -aG sudo User_name (you still need password once!)
+ - if you do not want to put in password for anything (but you still need the sudo keyword)
+    1. edit /etc/sudoer: you have to use ```sudo visudo```
+    2. edit ```%sudo ALL=(ALL:ALL) NOPASSWD:ALL```
+4. sshfs
+ - log on to the remote machine thru ssh. You are going to mount a directory on the remote machine to your local machine's directory. So these two folders can be in sync. 
+ - Mount the remote machine onto your own computer's directory
+sshfs -p 1337 ricojia@10.120.224.176:/ABSOLUTE_DIRECTORY_PATH_ON_YOUR_COMPUTER /ABSOLUTE_PATH_ON-REMOTE-MACHINE
+  1. 1137 is the ssh port number of our computer, this is essential. Also, check your computer's IP address in 3 above.  
+  2. your IP address might be able to change? 
+ - Unmount sshfs
+     ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
+  
+### Misc
+1. Binary Compatible: you can swap it out with another binary without noticing any changes. 
+    - I use rip for safe deletion. 
+2. regular expression
+    - grep, vim can use regex. **when you search in vim, DO NOT enter space, if there's no spacing.**. When using grep, do grep -E, so we're making sure to use extended regex.  
+    - commands
+        - ^a means line begin with a.  
+        - a\{3} means 3 consecutive a.
+3. username must be less than 8 char, because a lot of commands like ps displays"<"8 char and '+'. This is historical
+4. head -c32: the first 32 bytes of data,basically the first 32 char of a Hex
+5. help
+    ```shell script
+      man ls:    
+             #/someword is to search, 
+             j,k is down and up. 
+             man cd doesn't exist because cd is not a program. but you can try help. 
+             man was invented before www. so there's no manual pages that have no hyperlink
+             man 2 mkdir vs man mkdir are the same. 
+         info: emac style keys. 
+             info for the "new tools"? it's better than man
+    
+   ```
+6. do .bak to back up your stuff
+  
+### GPU
+1. See Process: nvidia-smi
+If multiple GPUs are not available, use another one. 
+        
+        
+        
+
+ 
+
+    
+	
+
+
