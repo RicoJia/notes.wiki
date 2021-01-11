@@ -3,72 +3,69 @@
   
 ## Bash Commands
  1. Shell: an interface, Common ones are sh (Bourne Shell, created by Steve Bourne), Bash(Bourne Again Shell) less common ones are Tcsh (TC shell), Zsh (Z Shell, bash compatible, with extra oh-my-zsh commands). They run on the same kernel. **All these shell languages run on different shell interpreters, so they are interpreted languages**  
-  - bash commands are small programs that resides in /usr/local/bin, etc.
-   1. Bash commands are searched in folders specified in $PATH   
-   2. you can write small bash scripts, and execute them. 
-       ```
-           export PATH=$PATH:/place/with/the/file
-       ```
-  - bash is the default for Mac. Use echo $SHELL to check whether you're using bash.   
-   1. dash - basic, POSIX compliant shell, invoked with /bin/sh. Used for maximum portability. Not a good shell to use interactively.
-   2. GUI is running on shell. 
-   3. Each Linux distro may have different shell, different functionality but similar. 
-  - Terminal: A program that runs on shell. An interface between humans and the machine. The commands we put in are called **Command-Line-Interface** (CMI). Another one is GUI
-  - interactive(execute a command u put in) vs non-interactive(execute a script)
-  - Login(SSh) vs Non Log-In (terminal you'd have to open manually)
-  - configuration files: non-login needs ~/.bashrc, login needs ~/.bash_profile. Mac users uses zsh: ~/.zshrc
-  - For ROS, most supported shells are dash, bash and zsh
- 
- - Network
-    wget, nslookup, telnet, ping, ssh, scp
- - Shell: Bash, TCSH, alias, watch, clear, history, chsh, echo, set, xargs, setenv, 
+    - bash commands are small programs that resides in /usr/local/bin, etc.
+       1. Bash commands are searched in folders specified in $PATH   
+       2. you can write small bash scripts, and execute them. 
+           ```
+               export PATH=$PATH:/place/with/the/file
+           ```
+    - bash is the default for Mac. Use echo $SHELL to check whether you're using bash.   
+       1. dash - basic, POSIX compliant shell, invoked with /bin/sh. Used for maximum portability. Not a good shell to use interactively.
+       2. GUI is running on shell. 
+       3. Each Linux distro may have different shell, different functionalities but similar. 
+    - Terminal: A program that runs on shell. An interface between humans and the machine. The commands we put in are called **Command-Line-Interface** (CMI). Another one is GUI
+    - interactive(execute a command u put in) vs non-interactive(execute a script)
+    - Login(SSh) vs Non Log-In (terminal you'd have to open manually)
+    - configuration files: non-login needs ~/.bashrc, login needs ~/.bash_profile. Mac users uses zsh: ~/.zshrc
+    - For ROS, most supported shells are dash, bash and zsh 
+    - Network: wget, nslookup, telnet, ping, ssh, scp
+    - Shell: Bash, TCSH, alias, watch, clear, history, chsh, echo, set, xargs, setenv, 
     
- 
  2. Basic command
-  - whereis show the binary file of a command
-  - which : locates a command 
-  - less: see what's in a file without text editor. 
-  - whoami
-  - groups: see all groups of user on your computer. 
-  - id: UID, current groups, other groups. 
-  - su USER_NAME: switch to a different user? How to create a different user on Linux? 
-  - echo THINGS_YOU_WANT_TO_WRITE >> file
+    - whereis show the binary file of a command
+    - which : locates a command 
+    - less: see what's in a file without text editor. 
+    - whoami: prints user ID
+    - groups: see all groups of user on your computer. 
+    - id: UID, current groups, other groups. 
+    - su USER_NAME: switch to a different user? How to create a different user on Linux? 
+    - echo THINGS_YOU_WANT_TO_WRITE >> file
  
  3. System commands: **many of these can be found in man bash**
-  - hostname: name of the machine. like username @ hostname 
-  - date: date and time
-   - date %F%N # date %F%N to get the current date
-  - basename: strips off the last portion of a string; dirname: strips off the directory portion of a string. 
-   - $(dirname ${0})
-   - # expands to the number of arguments. 
+    - hostname: name of the machine. like username @ hostname 
+    - date: date and time
+    - date %F%N # date %F%N to get the current date
+    - basename: strips off the last portion of a string; dirname: strips off the directory portion of a string. 
+        - $(dirname ${0})
+        - \# expands to the number of arguments. 
    
  4. Interesting tools
-  - !v is the most recent command starting with a v. Called "event designator"
+    - !v is the most recent command starting with a v. Called "event designator"
     
  5. Process
-   - ctrl + z: put process in sleep, and it's still in memory. **ctrl + c kills foreground processes** 	ctrl+c, to kill a processes, quit. it sends a signal to kernel. 
-   - foreground, background:  1. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 2. fg %PID - foreground a job 3. bg % 
-   - kill a process
-        1. check a list of processes that contain a specific name:
+    - ctrl + z: put process in sleep, and it's still in memory. **ctrl + c kills foreground processes** 	ctrl+c, to kill a processes, quit. it sends a signal to kernel. 
+    - foreground, background:  1. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 2. fg %PID - foreground a job 3. bg % 
+    - kill a process
+       1. check a list of processes that contain a specific name:
             ps aux | grep something
-        2. do either 
+       2. do either 
             kill pid
             killall process_name
             
-  6. Misc Commands            
-   - unzip
+ 6. Misc Commands            
+    - unzip
         - tar.gz: tar -xf archive.tar.gz
-   - Reloading a bash file
+    - Reloading a bash file
         -  . ~/.bashrc
-   - **tree command**: generates a tree!
-   - sudo apt install tree
-   - tree -a directory
-   - rsync: copy files to ssh computer's folders root folder and above, you don't have access to other folders.
+    - **tree command**: generates a tree!
+        - sudo apt install tree
+        - tree -a directory
+        - rsync: copy files to ssh computer's folders root folder and above, you don't have access to other folders.
 
 ##  Scripting
 ### Basics
 1. Example 
-    - chmod +x file.sh   #**add execution to all: owner, other group users, all other users.** without this, you will have permission error. 
+    - chmod +x file.sh   **add execution to all: owner, other group users, all other users.** without this, you will have permission error. 
     - example
         ```shell script
          #!/bin/bash #1. # #is sharp in music, ! is "bang". **Shebang determines which program to run this file.Important because other ppl may not have the same login shell!**. 2. In other cases 
@@ -80,7 +77,6 @@
          echo "I want to live in ${COUNTRY}"  
          #1. variable is just a key-value pair, with name and memory allocated to it           #2. **No space around =** 3. when referencing a variable, use ${}, or just $if nothing before/after the variable name.  
          #3  **old style is to use `` as $**
-
         ```     
 2. Naming rules
     1. **only letters, numbers, _** 
@@ -101,7 +97,7 @@
    else     #**/newline is a command separate, same as ;**
     echo "You're not root"
    fi        #remember to close   
-      - read -p VARNAME1 VARNAME2 #assigning variables. 
+      - read -p VARNAME1 VARNAME2 #reading variables from stdin. 
       - $? is a special operator, returns the execute status of the most recent command. it may return > 1. 
 
 ### Misc     
@@ -133,6 +129,7 @@
 2. Positional arguments
     - ${0} is the path to the script (first thing in the commandline)
     - ${1} is the first argument. 
+
 3. $PATH: lists for searching for commands. Not the same for every computer.
     - The way to check which file is executed for a command is: ```which COMMAND``` , this is the first file on $PATH
     - You can add a custom command by adding to /usr/local/bin. This will have a higher priviledge than /usr/bin. 
@@ -142,7 +139,7 @@
         - $@ vs $*: **With double quotation marks**, first gives you a list of inputs (starting from the first argument), the latter gives you the all inputs as one input. **Without "" they are the same**
     - shift: shift all positional arguments down by 1, and takes out the first positional argument.
 4. Redirection, works with STDIN, STDOUT, files: 
-   - **> works with all commands, overwrites the file**,  like echo SOMETHING > FILE. A pipe redirects output from&to a command, not to a file. 
+   - **> works with all commands and overwrites the file**,  like echo SOMETHING > FILE. A pipe redirects output from&to a command, not to a file. 
         - \>> is to append to the new file
    - **read LINE < File or ${VAR}** # new line will stop it, so reads only one line  
    - 2>&1: makes STDERR become STDOUT (see file descriptors). 2> means the STDERR in the output, & describes a file descriptor. 2>&1 forces 2 to become 1
@@ -151,7 +148,7 @@
         - STDOUT, STDERR 分流: COMMAND 2>>FILE1 1>>FILE2
    - redirect to the "blackhole": /dev/null. This will only return a new line char. 
    - **getopts**
-        ```
+        ``` shell script
         while getopts 'vl:s' OPTION 
                 #1. getopts are used more often, '' is optional, h: means argument is following. OPTION will store the current option, a built-in OPTARG will store the argument. 
                 #2. Also, use a while loop to parse all arguments.  
@@ -189,6 +186,7 @@
     ```
 ### Control Flow 
 - case
+    ```shell script
   case ${1} in
     start)  #this is the pattern "start". We try to find **an exact match** here. so you want *. 
       echo "hehe"
@@ -196,9 +194,11 @@
     *)  #all other cases
       echo "HEE"
   esac
-- functions:
     ```
-      function log(){
+
+- functions
+    ``` shell script
+          function log(){   #keyword function is optional 
         if [[ "${GLOBAL_VERBOSE}" ]]
         then
             echo "${GLOBAL_VERBOSE}"
