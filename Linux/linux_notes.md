@@ -66,12 +66,29 @@ Good ways to learn
                # multiple values: KEY=value1:value2:...
             printenv nombre. #or you go echo $home ($HOME is global environment variable)
        ```
+       
+6. Shell: an interface, Common ones are sh (Bourne Shell, created by Steve Bourne), Bash(Bourne Again Shell) less common ones are Tcsh (TC shell), Zsh (Z Shell, bash compatible, with extra oh-my-zsh commands). They run on the same kernel. **All these shell languages run on different shell interpreters, so they are interpreted languages**  
+   - bash commands are small programs that resides in /usr/local/bin, etc.
+      1. Bash commands are searched in folders specified in $PATH   
+      2. you can write small bash scripts, and execute them. 
+          ```
+              export PATH=$PATH:/place/with/the/file
+          ```
+   - bash is the default for Mac. Use echo $SHELL to check whether you're using bash.   
+      1. dash - basic, POSIX compliant shell, invoked with /bin/sh. Used for maximum portability. Not a good shell to use interactively.
+      2. GUI is running on shell. 
+      3. Each Linux distro may have different shell, different functionalities but similar. 
+   - Terminal: A program that runs on shell. An interface between humans and the machine. The commands we put in are called **Command-Line-Interface** (CMI). Another one is GUI
+   - interactive(execute a command u put in) vs non-interactive(execute a script)
+   - Login(SSh) vs Non Log-In (terminal you'd have to open manually)
+   - configuration files: non-login needs ~/.bashrc, login needs ~/.bash_profile. Mac users uses zsh: ~/.zshrc
+   - For ROS, most supported shells are dash, bash and zsh 
 
 ### Linux Distro
 - Linux Structure 
  1. Application User Interface (AUI)
   - Word processors, compilers
-  - Shell: Bash, TCsh, Zsh
+  - Shell: Bash, TCsh, Zsh. check ```cat /etc/shells```
  2. API: Language libraries, System Call Interface (But this is still Application Space)
  3. Kernel Space: Memory Management (RAM, Disk), Process Management, File Management (these are core utilities from the GNU project). 
   - Device Driver  
@@ -107,14 +124,15 @@ Good ways to learn
  - home file systems, private for each user
  - root file system
  - /usr file system, sharable read-only programs and data
-  - /usr/bin: files to execute
-  - /usr/lib: shared libraries for programs
+    - /usr/bin: files to execute, **stores standalone utilites, not shell built-in**, and comes with man page. 
+    - /usr/lib: shared libraries for programs
  - /var: "variable data files", logs. 
  - /dev: hardware devices
  - /etc: Important files for system config, like IP address
  - /opt: add on software 
- - /sbin: system binary files, used only by root
- - /bin: binary files for commands
+ - /sbin: system administrator's binary files, used only by root. 
+    - **like userdel, so you can have a guess where things are already** 
+ - /bin: non-system administrator's binary files for commands, **like ls**
  - /lib: shared libraries, kernel modules
  - /mnt: mount points
  - /media: removable media devices
@@ -175,6 +193,19 @@ Good ways to learn
          chown (-R for folder) $USER:$USER folder_or_file 
          chgrp (-R for folder) $USER:$USER folder_or_file 
      ```   
+ - make an account expired or recover it 
+     ```shell script
+        sudo chage -E 0 ACCOUNT  #make the account expired
+        sudo chage -E -1 ACCOUNT #recover the account
+     
+        #passwd method does not lock an account for non-interactive shells like SSH
+        sudo passwd -l ACCOUNT
+        sudo passwd -u ACCOUNT    
+        
+        #change interactive shell to a "fake one", but this only works for interactive shells. Non-interactive shells 
+        # (even SSH has it), still works. 
+        sudo usermod -s FAKESHELL ACCOUNT
+     ```
 
 6. package management
  - everything inside ubuntu repo is very well tested. eveyrthing else is not. 
@@ -224,15 +255,28 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
 ```sudo udevadm control --reload-rules``` 
 
 ### SSH
+1. Configure SSH 
+    1. ```ssh-keygen``` generate ssh keypair, you can choose where to store it, and if a password is required on your loacl machine
+    2. ```ssh-copy-id SERVER_NAME```    copy the keypair over to the remote machine
+    3. You can execute any bash command over ssh: 
+   ``` ssh SERVER_NAME COMMAND``` 
+        - Execute two commands together
+            ```ssh SERVER_NAME `COMMAND1; COMMAND2'```  You need '' and ; 
+        - if you don't have '', then you exeucte the second command on the local machine
+        ```ssh SERVER_NAME COMMAND1; COMMAND2```     
+        - sudo
+        ``` ssh SERVER_NAME sudo COMMAND1```. And you need sudo password for that. 
+    4. ping the SSH 
+        if you don't get anything back from ping, it might be the firewall blocking you.         
 1. ```rsync -av --delete arm_install/ student@turtlebotX:/home/student/install``` delete will delete the original content in the folder. Con mucho cuidado! 
 2. How to become a root user
 3. see last login ip address: ${SSH_CLIENT}
     - check port: grep -i port /etc/ssh/sshd_config
     - specify port: rsync -e 'ssh -p PORT_NUM' -av...
-```
-sudo -i
-passwd
-```
+    ```
+    sudo -i
+    passwd
+    ```
  - check existing users on this system ```cut –d: –f1 /etc/passwd```
  - add an existing user as sudo: $ usermod -aG sudo User_name (you still need password once!)
  - if you do not want to put in password for anything (but you still need the sudo keyword)
@@ -250,11 +294,7 @@ sshfs -p 1337 ricojia@10.120.224.176:/ABSOLUTE_DIRECTORY_PATH_ON_YOUR_COMPUTER /
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 
     - I use rip for safe deletion. 
-2. regular expression
-    - grep, vim can use regex. **when you search in vim, DO NOT enter space, if there's no spacing.**. When using grep, do grep -E, so we're making sure to use extended regex.  
-    - commands
-        - ^a means line begin with a.  
-        - a\{3} means 3 consecutive a.
+        
 3. username must be less than 8 char, because a lot of commands like ps displays"<"8 char and '+'. This is historical
 4. head -c32: the first 32 bytes of data,basically the first 32 char of a Hex
 5. help
@@ -267,10 +307,9 @@ sshfs -p 1337 ricojia@10.120.224.176:/ABSOLUTE_DIRECTORY_PATH_ON_YOUR_COMPUTER /
              man 2 mkdir vs man mkdir are the same. 
          info: emac style keys. 
              info for the "new tools"? it's better than man
-    
    ```
-6. do .bak to back up your stuff
-  
+6. make .bak to back up your stuff
+
 ### GPU
 1. See Process: nvidia-smi
 If multiple GPUs are not available, use another one. 

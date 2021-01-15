@@ -6,8 +6,14 @@
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[Hardware & Communication|linux_notes#hardware--communication]]
 - [[vcs]]
 - Bash_Proj
-  - [[parsing]]
+  - [[add_user_2]]
+  - [[log_backup]]
+  - [[simple_parsing]]
+  - [[test.]]
+  - [[delete_local_user]]
   - [[add-local-user]]
   - [[outputs]]
+  - [[bac]]
   - [[loop]]
+  - [[password_gen]]
 
