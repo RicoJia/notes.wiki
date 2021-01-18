@@ -11,6 +11,20 @@
        - comapre and make pull request, so in the pull request tab, you can see it. # the owner can merge 
   #the pull request 
     ```
+- Matt's hybrid model.
+    ```shell script
+      - Have an upstream as the public git repo.  
+      - git fork the upstream as your origin. 
+      - When your code is ready, git fetch . (will not show the differences b/w your code and origin/master)
+          1. ```$ git diff master origin/master``` to see the difference 
+          2. ```$ git fetch upstream```, with other ppl's updates.  
+      3. git merge or git rebase
+      4. solve conflicts
+          - delete head,tail, then git add and commit. 
+      5. ```$ git push origin master```
+      5. make pull request in master, as it was forked from upstream
+      6. When everyone agrees, push to master 
+    ```  
 - Fix Bugs
     ```shell script
       - git diff BRANCH1 BRANCH2
@@ -21,6 +35,14 @@
       - git branch -d devel 
       - git log --one line to simplify the output, see what commits there are
     ```
+- Undo undesired changes:		
+    ```shell script
+  	  # Before staging
+  	  git stash							#temporarily store all changes somewhere else.
+      or 
+      git reset -- hard				    #Discard all local changes permanently
+    ```
+
 ## Commands 
 ### Set up a Repo
 - ```git remote add [name_of_your_remote] [name_of_your_new_branch]```
@@ -31,22 +53,30 @@
     - Delete a branch remotely
 - ```git ls-tree -r master --name-only```
     - list all files
+- git config: 
+    - ```git config --global user.name "name"``` 
+    - ```git config --global user.email "email"```           
 
 ### Update Repo
-- ```git fetch```
-    - Get update from remote to local branch, including all commits, but this doesn't update anything
+- ```git fetch``` + ```git merge``` allows you to choose which branch of local repo you want to update.  
+    - conflict: two person changing the same lines.
 
-- ```git merge```
-    - ```git merge```  will merge try to merge the newest local commit, and the newest remote commit, 
-    and you gotta solve merging conflicts. Then, a new commit is created
-    ![](git_merge.svg)
-    -  Merge two remote branches: 
-       ```shell script
-          git clone repo.git                         #you can download only one branch?? Well, check git branch -a to see all your options!! 
-          git checkout destination_branch            #(could be a remote one, like origin/something, but just type the name after origin)
-          git pull --allow_unrelated_histories repo.git branch_name
-          commit all changes and push 
-        ```
+    - ```git fetch```
+        - Get update from remote to local branch, including all commits, but this doesn't update anything
+
+    - ```git merge```
+        - git mergetool is a good tool to see merge conflicts. 
+        - ```git merge``` 
+            - will merge try to merge the newest local commit, and the newest remote commit, and you gotta solve merging conflicts. Then, a new commit is created
+            - **go to the main branch, then merge feature branch into it** ```$git checkout develop``` ```$ git merge feature```
+        ![](git_merge.svg)
+        -  Merge two remote branches: 
+           ```shell script
+              git clone repo.git                         #you can download only one branch?? Well, check git branch -a to see all your options!! 
+              git checkout destination_branch            #(could be a remote one, like origin/something, but just type the name after origin)
+              git pull --allow_unrelated_histories repo.git branch_name
+              commit all changes and push 
+            ```
 - ```git stash``` Should there be a merging conflict, 
     ```shell script
         git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
@@ -62,7 +92,9 @@
         **rebase is good for keeping a linear history** ![](git_pull_rebase.png)
 - ```git add filename```
     - Stage the new file. nothing being added right now but it's telling git that it's going to add something for commit
-    - ```git add -A```: **stage all files/deleted files, better than git add .**	
+    - ```git add -A```: **stage all files/deleted files, better than git add.**	
+- ```git commit -m "message"```
+    - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
 
 
 ### Status & Diff
@@ -81,29 +113,22 @@
 -  ```git branch -d branch_name``` 
     - deletes a local branch
 
+## Misc
+- How to write .gitignore? 
+    - just file names, or *
+    - if you want to exclude a file in the current directory: /CMakeLists.txt
+    - or a directory: /dist . / means directory, and is relative to where .gitignore resides. 
+    
+- Continuous Integration and Continuous Delivery
+    -  Continuous Integration
+        - When you have a conflict, you want to find it quickly, even if they're in the feature branches. 
+        - CI will continuously build their versions(?), test the build (the tests are stored in a different locations) (What test?), and and Inform them (?) 
+
 ## References
 - [render latex](https://www.codecogs.com/latex/eqneditor.php):
     - Render it, and copy the url from a drop down menu
 
-## Old Stuff
 
-b. commit the branch (saves)
-		
-            4. git config --global user.name "name"             git needs your info
-            git config --global user.email "email"           
-            5. git commit -m "message"                          commit with a message. BE SURE IT's IN YOUR BRANCH!!
-            IMPORTANT: git commit -a -m "message" saves all the hassle to git add and git commit!!
-            5(Optional). git config --global core.editor "editor name"      edit the commit message 
-        
-
-h. Undo undesired changes:		https://docs.gitlab.com/ee/topics/git/numerous_undo_possibilities_in_git/
-	1.Before staging
-	    git stash							temporarily store all changes somewhere else.
-	    git checkout -- <file>		   			permanently discard local changes
-	    git reset -- hard						Discard all local changes permanently
-	2.After staging before commiting
-	    git reset HEAD <file>					unstage a file
-	    git reset							unstage everything
  	 
        
             
