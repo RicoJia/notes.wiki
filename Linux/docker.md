@@ -1,12 +1,12 @@
 # Docker
 ## Basics
-1. Motivation: so many operating systems to update. docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
- - Technology: emulates CPU usage, RAM of an operating system, by taking slices of the existing operating system. Then, you install software in designated places. The area of the docker is called **"sandbox"**. 
- - Docker vs Virtualization: 
-  1.Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
-
- 2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   
-
+1. Motivation:
+    - so many operating systems to update. docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
+    - Technology: emulates CPU usage, RAM of an operating system, by taking slices of the existing operating system. Then, you install software in designated places. The area of the docker is called **"sandbox"**. 
+    - Docker vs Virtualization: 
+      1. Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
+      2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   
+    - Versions
 2. Concepts
  - Image: bundle up all the dependencies. They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
  - container: an instance of an image? you can execute that container, but not that image.  

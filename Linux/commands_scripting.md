@@ -7,7 +7,7 @@
     "". 
     - Motivation: if there's a list of tasks that you need to do in the future but rarely do, put them in a script, 
     like Matt's dockint. 
-    - It's fast to develop, despite a bit slower than C++ project. 
+    - It's fast to develop, despite a bit slower than C++ project. __
  2. Basic command
     - whereis show the binary file of a command
     - less: see what's in a file without text editor. 
@@ -52,6 +52,7 @@
             3. It removes absolute path and keeps only the relative parts within the archive. So you can extract the file  without
             overwriting the original file. 
             4. Old syntax: ```tar xvzf .... ```instead of ```tar -xvzf```, but this old style is rigid. with hyphen, you can do ``` tar -f FILE_NAME -c```
+            5. flags
             - f means file name (so it's a must)
             - c is to create an archive
             - t means to list, v means verbose, 
@@ -59,7 +60,8 @@
             - z is to work with gz, **including viewing and creating compressed files in tar** 
             - gz means to compress it. you can do ```gzip TAR_FILE``` 
             - gunzip means to uncompress it. Or some ppl name it .tgz
-                    
+            - -P means allows absolute path in file name. 
+            
     - Reloading a bash file
         -  . ~/.bashrc
     - **tree command**: generates a tree!
@@ -91,7 +93,12 @@
 
 ### Misc     
 - \ is the to switch lines
-- strings are enclosed in "" (expand variables), or '' (print exactly what's in the '')   
+- "" "" vs ' '
+    - strings are enclosed in "" (expand variables), or '' (print exactly what's in the '', everything inside '' will be treated as one)
+    - bash will just find proximate ' ' and " "   
+    - **'' keeps whole strings intact, whereas " " will let bash evaluate them first. So if you do "{print $2}", then bash will evaluate
+    $2 before the string gets passed into awk!**
+    
 - Read Manpage: 
     - ... means you can have multiple of these
     - [] is optional, no [] means not optional. 
@@ -174,7 +181,7 @@
         esac
     done
     ```    
-     - ${OPTIND}: index of the next argument to be read, starting at 1.
+     - ${OPTIND}: index of the **next argument to be read, starting at 1**.
       
 6. **sed** (Stream Editor)
     - Stream could be: text from one process to another thru pipe; one file to another thru redirect; one device to another. 
@@ -219,6 +226,7 @@
      
 ### Math 
  - integer math $(())
+    ```$((VAR + 1))```
  - floating point: python -c "print 4.0/5.0"
     ```
         function float_eval(){
@@ -246,6 +254,10 @@
         ```grep -E 'SOMETHING|Or_Anotherthing'```
         
 ### Word Processing
+ - **Basic concept**: cut, awk both separates a file line by line, according to delimiters
+    ```shell script
+     #"one,two,three" becomes field_1 field_2 field_3 ... 
+    ```
  - cut: gets a range of char of each line
     ```shell script
        printf "12345\n67890" | cut -c 2  #prints 2,7 on two lines
@@ -264,8 +276,6 @@
       
       cut -d ',' -f 1 --output-delimiter='' test.csv
       cut -d ',' -f 1- --output-delimiter=' ' test.csv
-
-      
     - **One Drawback is that you can only have a single-char delimiter!! which leads you to awk** 
     - csv is separated by commas
         ``` shell script
@@ -274,10 +284,13 @@
            cut -d ',' -f 1,2 test.csv #prints 1,2; 4,5, note that the original delimiter is still there. 
            cut -d ',' -f 1,2 --output-delimiter='*'     #prints 1*2;4*5
         ```
-  - awk
-    - basic usage: ```$awk '{print $1}'```  print the first "field", or "column" 
-    - ```echo "1,2,3" | awk -F ',' '{print $2"  ,"$3'}'```    #',' is the delimiter, {} is actions, "   ," is what to print
-    instead of the input delimiter. 
+ - awk
+    - Motivation: cut cannot handle delimiters with multiple chars
+    - basic usage: 
+        - ```$awk '{print $1}'```  print the first "column" of the whole sentence, before space
+        - ```echo "1,2,3" | awk -F ',' '{print $2"  ,"$3'}' # field_1, field_2, field_3```    
+        - ',' is the delimiter, {} is actions, "   ," is what to print instead of the input delimiter. 
+        - Natively, cut keeps the delimiters, but awk prints spacing.  
     - ```echo "1,2,3" | awk -F ',' '{print $NF}'```   # NF gives the last column
     - ```echo "1,2,3" | awk -F ',' '{print $NF}'```   # NF gives the last column
     - ```echo "1,2,3" | awk -F ',' '{print $(NF-1)}'```   # you can do simple math here as well
@@ -290,10 +303,9 @@
       1 2 3
       ``` 
 
-    - **'' keeps whole strings intact, whereas " " will let bash evaluate them first. So if you do "{print $2}", then bash will evaluate
-    $2 before the string gets passed into awk!**
+ 
  - Sort
-    - -n for numbers
+    - -n for numbers, by default, it's by the first number before space 
     - -r for reverse
     - -h for sorting human readable inputs, i.e, reads K, M,G ...
         ```shell script
@@ -338,12 +350,13 @@
     - Variables don't have to be local, a lot of ppl do that. Global Variables might cause issues when functions try to modify them.  
     - return: -echo: to actually "return something"; -return only works with int exit codes
       
-- if  
+- Conditional, if  
     ```shell script
        if [[ "${UID}" -eq 0 ]]
                1. **you need spacing after if, before [[. ]]**. 
                2. **"" is used whenever the variable might contain space or is empty. This way, the entire thing is treated as a single argument** Else, the string might be broken into many. 
                3. -eq for equal, = for comparing strings, == is for bash only. -ne is not equal. 
+                  -le is less than or equal to
                4. **You also need space for -eq, so it is a separate word.**
                5. UID is 0 if you execute the script as root, UID is a **shell built-in variable, not an environment variable**.  
                6. [[ is a **bash-only keyword. old way is [**
@@ -353,12 +366,36 @@
         echo "You're not root"
        fi        #remember to close   
    ```
+  - **[[ ]] is an alias for test, a shell built-in command. So it's equivalent to having 3 arguments ```test ${VAR} == 'B', ```test ${VAR}=='B'``` is not**
   - read -p VARNAME1 VARNAME2 #reading variables from stdin. 
+    - read values into variables
+        ```
+            echo "1 2" | while read VAR_A VAR_B
+            do 
+                ...
+            done 
+        ```
   - $? is a special operator, returns the execute status of the most recent command. it may return > 1. 
-  - if [[ -f FILENAME ]]   #check if file exits (regular type)
-    - -e means if a file exists, regardless of type (socket, node, directory, etc.)
-
-  
+  - **This is  in help test**
+      - if [[ -f FILENAME ]]   #check if file exits (regular type), 
+      - if[[ -e "/home/ricojia"]], -e means if a file exists, regardless of type (socket, node, directory, etc.)
+      - -d means if a directory exists. 
+- if [[ A ]] || [B] is or, && 
+    
+- for loop
+    ```shell script
+      for VARIABLE IN 1,2,3   #or for VARIABLE in {a..b}
+      do 
+        COMMAND
+      done 
+    ```
+- while loop
+    ```shell script
+      while CONTROL_COMMAND   #CONTROL_COMMAND can be anything that returns true/false, 
+      do 
+        do_something
+      done 
+    ```
   
 ### help 
 - every shell command has help on it. like ```help COMMAND```. 
