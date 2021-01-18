@@ -217,11 +217,17 @@
                   echo "/^$/d" >> commands.sed
                   sed -f commands.sed
                 ```
-         - Address range
+        - Address range
             ```shell script
                sed 'START,END s/dwight/rico' FILE  #START, END can be a line number, or regex that the start line contains
             ```
-     
+    - Pipes
+        - Programs after pipes are run in their own shell, so changes to variables will be local to the sub-shell. 
+            e.g, ```echo "1 2" | read A B; echo "${A} ${B}" ``` , after ; , pipe ends. So A, B do not get returned to the parent shell. 
+            ```echo "1  2" | {read A B; echo "${A} {B}"} ```
+    - {} vs ()
+        - These are keywords
+        - {} will make code blocks run in the current shell (the shell you're using), while () will run in a sub-shell     
 ### Math 
  - integer math $(())
     ```$((VAR + 1))```
@@ -290,7 +296,6 @@
         - ',' is the delimiter, {} is actions, "   ," is what to print instead of the input delimiter. 
         - Natively, cut keeps the delimiters, but awk prints spacing.  
     - ```echo "1,2,3" | awk -F ',' '{print $NF}'```   # NF gives the last column
-    - ```echo "1,2,3" | awk -F ',' '{print $NF}'```   # NF gives the last column
     - ```echo "1,2,3" | awk -F ',' '{print $(NF-1)}'```   # you can do simple math here as well
     - awk is really good at different white spacing, and it thinks spacing is just one space, like
         ```shell script
@@ -300,7 +305,6 @@
       1 2 3
       1 2 3
       ``` 
-
  
  - Sort
     - -n for numbers, by default, it's by the first number before space 
@@ -364,7 +368,7 @@
         echo "You're not root"
        fi        #remember to close   
    ```
-  - **[[ ]] is an alias for test, a shell built-in command. So it's equivalent to having 3 arguments ```test ${VAR} == 'B', ```test ${VAR}=='B'``` is not**
+  - **\[[ \]] is an alias for test, a shell built-in command. So it's equivalent to having 3 arguments ```test ${VAR} == 'B', ```test ${VAR}=='B'``` is not**
   - read -p VARNAME1 VARNAME2 #reading variables from stdin. 
     - read values into variables
         ```

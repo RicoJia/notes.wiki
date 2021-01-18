@@ -19,7 +19,6 @@ Good ways to learn
        - Proprietary: Expensive, hard to fix. 
 
  3. Kernel: flour dough of a cake. **Kernel** can be customized for different flavours. Ubuntu is the biggest (since it's like MacOS), then Debian. Cloud server (Redhat). **Linux commands are all the same!! the kernel is the same as well**. Like DOS in windows. 
-  
     - What is Linux: small programs that do one thing well. 
         - A program being executed is a processes
         - Can be created and destroyed

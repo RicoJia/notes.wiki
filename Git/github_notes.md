@@ -9,24 +9,10 @@
        - comapre and make pull request, so in the pull request tab, you can see it. # the owner can merge 
   #the pull request 
     ```
-- Matt's hybrid model.
-    ```shell script
-      - Have an upstream as the public git repo.  
-      - git fork the upstream as your origin. 
-      - When your code is ready, git fetch . (will not show the differences b/w your code and origin/master)
-          1. ```$ git diff master origin/master``` to see the difference 
-          2. ```$ git fetch upstream```, with other ppl's updates.  
-      3. git merge or git rebase
-      4. solve conflicts
-          - delete head,tail, then git add and commit. 
-      5. ```$ git push origin master```
-      5. make pull request in master, as it was forked from upstream
-      6. When everyone agrees, push to master 
-    ```  
 - Fix Bugs
     ```shell script
       - git diff BRANCH1 BRANCH2
-      - Then go to your branch, check out the <<<<< ==== >>>> marked lines, Edit them
+      - Then go to your branch, check out the <<<<< ==== >>>> marked lines, Edit them?
       - Add and commit
       - git checkout master
       - git merge some_branch --no-ff           #if no --no-ff, there will be no commits for pure addition. 
@@ -40,13 +26,11 @@
       or 
       git reset -- hard				    #Discard all local changes permanently
     ```
-
 ## Commands 
 ### Set up a Repo
-- ```git remote add [name_of_your_remote] [name_of_your_new_branch]```
+- ```git remote add NAME URL```
     - E.g, ```git remote add origin git@github.com:ME495-EmbeddedSystems/homework-2-RicoJia.git```
     - Use SSH instead of HTTPs so you always automatically push
-- ```git push [name_of_your_new_remote] [url]```
 -  ```git push origin --delete BRANCH_NAME```
     - Delete a branch remotely
 - ```git ls-tree -r master --name-only```
@@ -58,10 +42,8 @@
 ### Update Repo
 - ```git fetch``` + ```git merge``` allows you to choose which branch of local repo you want to update.  
     - conflict: two person changing the same lines.
-
     - ```git fetch```
         - Get update from remote to local branch, including all commits, but this doesn't update anything
-
     - ```git merge```
         - git mergetool is a good tool to see merge conflicts. 
         - ```git merge``` 
@@ -93,7 +75,6 @@
     - ```git add -A```: **stage all files/deleted files, better than git add.**	
 - ```git commit -m "message"```
     - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
-
 
 ### Status & Diff
 - ```git status```
