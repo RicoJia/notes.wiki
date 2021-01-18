@@ -1,4 +1,3 @@
-# Linux
 ## Philosophy
 1. small programs, each prgram is very good at tis job.
 2. (input -> process -> output)

@@ -1,5 +1,3 @@
-# C_Basics
-
 ## Compilation and Linking
 - Basic workflow
     ```shell script

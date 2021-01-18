@@ -1,5 +1,3 @@
-# Vim 
-
 ## Intro
 - Learn a bit of vim every week! It does take a long time to command. Practice lots. 
 - Vim introduces mode, cuz a key can only function in a certain way: normal, insert, visual (highlight). 

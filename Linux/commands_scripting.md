@@ -1,6 +1,4 @@
 
-# Commands and Scripting
-  
 ## Bash Commands
  1. Intro
     - text editors are not word processors, like word, because word will introduce additional formatting, e.g, "" turned into curly

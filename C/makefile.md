@@ -1,5 +1,3 @@
-# Makefile 
-
 ## Basics
 1. Motivations: 
  - Linked List, stacks, are customized and stored in each companie's code base. 

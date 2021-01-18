@@ -1,4 +1,3 @@
-# Docker
 ## Basics
 1. Motivation:
     - so many operating systems to update. docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
