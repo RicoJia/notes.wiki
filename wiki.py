@@ -22,7 +22,7 @@ def search_wiki(file_obj, cur_folder, pre='-'):
         if entry.is_dir():
             file_obj.write('%s %s\n' % (pre, entry.name))
             search_wiki(file_obj, entry.path, ' '*2 + pre)
-        if entry.is_file():
+        if entry.is_file() and  "md" in entry.path:
             file_obj.write('%s [[%s]]' % (pre, entry.name[:-3]))
             get_md_h2(file_obj, entry)
             file_obj.write('\n')
