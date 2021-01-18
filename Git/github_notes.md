@@ -60,6 +60,10 @@
     - git push is equivalent to ```git fetch REMOTE``` + ```git merge```
         - You can also ```git pull --rebase```, which shoves the local commits right after the remote commits. 
         **rebase is good for keeping a linear history** ![](git_pull_rebase.png)
+- ```git add filename```
+    - Stage the new file. nothing being added right now but it's telling git that it's going to add something for commit
+    - ```git add -A```: **stage all files/deleted files, better than git add .**	
+
 
 ### Status & Diff
 - ```git status```
@@ -67,11 +71,8 @@
 - ```git diff ```
     - See differences you have made.
         - ```git diff BRANCH1 BRANCH2``` Compare two branches            
-- ```git log``` 
-            0. git show file_name                               show the file content    
-            0.5. git log                                        show all commit history
-
-- ```git show```                       
+- ```git log``` : show commit history
+- ```git show FILE_NAME```: show the file content
    
 ### Branching
 - ```git branch -a ```
@@ -87,8 +88,6 @@
 ## Old Stuff
 
 b. commit the branch (saves)
-            3. git add filename                                 stage the new file. nothing being added right now but it's telling git that it's going to add something for commit]
-	    3.5 git add -A 					stage all files/deleted files, better than git add .	
 		
             4. git config --global user.name "name"             git needs your info
             git config --global user.email "email"           
