@@ -1,7 +1,7 @@
 ## C
 
-- [[c_basics]] | [[Compilation and Linking|c_basics#compilation-and-linking]] | [[Pointers|c_basics#pointers]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
-- [[makefile]] | [[Basics|makefile#basics]]
+- [[c_basics]] | [[Pointers|c_basics#pointers]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
+- [[makefile]] | [[Basics|makefile#basics]] | [[Compilation and Linking|makefile#compilation-and-linking]]
 - Makefile_Proj
   - LibraryDesigning
     - IterativeMacros
@@ -35,7 +35,7 @@
       - search_callbacks
       - Assignment
     - LibFileOrganization
-  - ricoDLL
+  - my_work
 
 ## Git
 
