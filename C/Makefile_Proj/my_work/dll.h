@@ -1,7 +1,10 @@
+#ifndef __DLL__
+#define __DLL__
 /*Header file for Doubly Linked List*/
+// data structure: 
+// head-> node1 (right) -> node2 (left) (right) -> ...
 
 typedef struct dll_node_{
-
     void *data;
     struct dll_node_ *left;
     struct dll_node_ *right;
@@ -22,3 +25,4 @@ get_new_dll();
 /* return 0 on success, -1 on failure*/
 int
 add_data_to_dll (dll_t *dll, void *app_data);
+#endif

@@ -109,8 +109,10 @@
     - say you have defined S="asdfaqwer": 
        - echo "$S" | fold -w1 | shuf | head -C1 : fold is to squeeze an input string into 1 byte, shuf is to "shuffle them", head-C1 is to output the string. 
     - system log: log hardware events. you can add to it by ```logger -t tag_name "msg"```. 
- - Networking
+- Networking
     - netstat: shows ports, like TCP, UDP ports . Use netstat -nutl | grep -Ev "FIRST LINE"
+- run a string as a command: 
+    ```eval $STRING```
     
 ### Inputs, outputs
 1. stdin and stdout: keyboard and pipeline are stdin. Standard output is the screen. if there's an error, the error comes out as stderror

@@ -1,5 +1,4 @@
 /// \file
-
 #include "dll.h"
 #include <stdlib.h>
 
@@ -16,10 +15,10 @@ int add_data_to_dll(dll_t*dll, void* app_data){
 	// make a new node 
 	dll_node_t* new_node = (dll_node_t*) malloc(sizeof(dll_node_t));
 	new_node ->data = app_data;
-	new_node->left = NULL;	
+	new_node->right= NULL;	
 	// add to head of dll, if there's no head yet. 
 	if (dll->head == NULL){
-		new_node->right = NULL; 
+		new_node->left= NULL; 
 		dll->head = new_node; 
 		return 0;
 	}

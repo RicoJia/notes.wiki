@@ -1,12 +1,3 @@
-## Compilation and Linking
-- Basic workflow
-    ```shell script
-      gcc -c lib.c -o lib.o   #-c means compile. -o means output. object files contain machine instructions, not human readable. 
-      gcc -g -c app.c -o app.o  #-g means gdb flags
-      gcc -g app.o lib.o -o exe   #linking all object files and creating an executable 
-    ```
-    - we use gcc to compile
-    - only .cpp or .c are compilation units. 
 ## Pointers
 - Void Pointers
     - Motivation: **void pointer can hold address of any type of pointer.** However, they must be used after type-casting
@@ -51,3 +42,8 @@
     - Similarities: 
         - Both return void*/NULL 
         - Need Free()
+- Free
+    - used on malloc, calloc. 
+    - Good practice is to use it in the same function as malloc, calloc. In C++, RAII is a great standard to follow
+    - You can't see if a pointer has been freed, but ppl usually do ```ptr=NULL```
+    
