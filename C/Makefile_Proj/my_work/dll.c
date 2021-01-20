@@ -2,6 +2,27 @@
 #include "dll.h"
 #include <stdlib.h>
 
+void register_key_match_callback(dll_t* dll, int (*func)(void*, void*)){
+	dll->search_by_key_ptr = func; 
+}
+void register_comparison_callback(dll_t* dll, int (*func)(void*, void*)){
+	dll -> compare = func; 
+}
+
+void* dll_search_by_key(dll_t* dll, void* key){
+	// work flow
+	// iterate thru the whole dll, 
+	// if compare is 0, return data
+	if (dll == NULL || dll -> head ==NULL) return;
+	dll_node_t* ptr = dll -> head; 
+	while (ptr != NULL){
+		if (dll->compare(ptr->data, key) == 0)
+			return (void*)ptr -> data;
+		ptr = ptr -> right; 
+	}
+	return NULL; 
+}
+
 dll_t* get_new_dll(){
 	dll_t* dll_ptr = (dll_t*) malloc(sizeof(dll_t)); 
 	dll_ptr -> head = NULL; 

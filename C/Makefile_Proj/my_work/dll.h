@@ -12,8 +12,18 @@ typedef struct dll_node_{
 
 typedef struct dll_{
     dll_node_t *head;
+	int (*search_by_key_ptr)(void*, void*);
+	int (*compare)(void*, void*);
 } dll_t;
 
+
+/* Public function declaration for registering search by key function*/
+void register_key_match_callback(dll_t* dll, int (*search_by_key_ptr)(void*, void*));
+/* Public function declaration for registering comparison function*/
+void register_comparison_callback(dll_t* dll, int (*compare)(void*, void*));
+
+/* Public function declaration for searching by a key */
+void* dll_search_by_key(dll_t* dll, void* key); 
 
 /* Public Function declaration to create and return
  * a new empty doubly linked list*/

@@ -1,21 +1,27 @@
 ## C
 
-- [[c_basics]] | [[Pointers|c_basics#pointers]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
-- [[makefile]] | [[Basics|makefile#basics]] | [[Compilation and Linking|makefile#compilation-and-linking]]
+- [[c_basics]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
+- [[makefile]] | [[Basics|makefile#basics]] | [[The "Compilation" Process|makefile#the-compilation-process]] | [[Components      |makefile#components------]] | [[Makefile|makefile#makefile]]
 - Makefile_Proj
   - LibraryDesigning
     - IterativeMacros
     - [[README]]
     - Morefunctions
     - MakefileAssignment
-      - trig_math
-      - common_math
-      - complex_math
+      - assignment
+        - trig_math
+        - common_math
+        - complex_math
     - .git
       - branches
       - objects
+        - 08
         - pack
+        - 73
+        - f6
         - info
+        - 19
+        - 65
       - info
       - logs
         - refs
@@ -36,6 +42,15 @@
       - Assignment
     - LibFileOrganization
   - my_work
+    - makefile_demo
+      - trig_math
+      - common_math
+      - complex_math
+    - code_assignment
+
+## Career
+
+- [[milestones]] | [[System programming Technical interviews up to 8-9 yrs of experience.|milestones#system-programming-technical-interviews-up-to-8-9-yrs-of-experience]]
 
 ## Git
 

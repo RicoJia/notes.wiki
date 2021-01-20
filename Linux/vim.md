@@ -17,7 +17,7 @@
     - **d$: delete everything from the cursor till the end, $ is regex**  
     - **de: delete will the end of word, not including space**
     - db: delete until the beginning of the word
-    - **3dx: delete 3 chars, 3 dw, delete 3 words**
+    - **3dx: delete 3 chars, 3 dw, delete 3 words**w
 - undo
     - u is to undo a single thing
     - **U is to undo everything on that line**
@@ -43,7 +43,7 @@
         - Save a block in visual mode: 
             ```shell script
             - select using v
-            - enter :w FiLENAME #u will see <,>, that just means "block"
+            - enter :w FiLENAME #u will see <,>yank, that just means "block"
             ```
         - v, then do 3j to select 3 lines down
     - "Read/Retrieve": -r
@@ -89,9 +89,9 @@
 - Auto-complete 
 	- rn we have installed [clang auto-complete](https://github.com/xavierd/clang_complete)
     	ctrl-p / ctrl-n	
-	2. file path completion
+	- file path completion
 	    you should do ctrl+x + ctrl+f, however we have configured in ~/.vimrc, so you can ctrl-p
-    3. you complete me.
+    - you complete me.
         a. you need to copy .vimrc to every root directory of a project
         b. I downloaded youcompleteme at ~/.vim/bundle
         c. I modified ~/.vimrc for you complete me.

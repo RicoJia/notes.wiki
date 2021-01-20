@@ -3,12 +3,22 @@
  - Linked List, stacks, are customized and stored in each companie's code base. 
  - A library contain: 1. reusable functions, 2. expandable macros 3. constants. E.g, Djikstra needs heap library and graph.     
     
-## Compilation and Linking
+## The "Compilation" Process
+### Summary
+- General "Compilation" consists of 4 stages: preprocessing -> compilation -> assembling -> linking
+- As a summary, 
+    - Preprocessing takes in your code, then does text substitution **only** on header files    
+    - Compilation takes in the pre-processed code, and transforms it to assembly code
+    - Assembler takes in the assembly code, and produces machine code (compiled code) in **object files**, which 
+    can be used in libraries
+    - Linking takes in the assembled code and produces a binary executable. **You need one and only one main function!** 
 ### Basic Compilation workflow
     ```shell script
       gcc -c lib.c -o lib.o   #-c means compile. -o means output. object files contain machine instructions, not human readable. 
       gcc -g -c app.c -o app.o  #-g means gdb flags
       gcc -g app.o lib.o -o exe   #linking all object files and creating an executable 
+      #gcc -c -I common_math common_math/common_math.c -o common_math/common_math.o 
+      #-I followed by the root directory of header files. 
     ```
 - We use gcc to compile
 - Only .cpp or .c are compilation units. 
@@ -22,7 +32,8 @@
         - Used for macros, like ```#define square(x)(x*x)```
 - Pre-processing is just text substitution, happens in source file (not in header file) 
     - **copy header files to src -> copy macros -> expand all macros -> final compilation unit (ready for compilation)**   
-    - You can manually perform manual pre-processing and get the final compilation unit by ```gcc -E SRC -o OUT.i```  
+    - You can manually perform manual pre-processing and get the final compilation unit by 
+    ```gcc -E SRC -o OUT.i```  
 - The purpose of pre-processing directives is to help us avoid duplicate header inclusions
     - Duplicate header inclusion: header_A includes header_B, in src you include header_A and header_B at the same time. 
 - Types of pre-processing directives: 
@@ -75,7 +86,26 @@
               cmp hee; 
         };
         ```
-            
+### Compilation 
+- Manually create an assembly code
+    ```shell script
+    gcc -S src.c -o src.s 
+    ```
+
+### Assembling 
+- Manually create object files
+```shell script
+gcc -c src.s src.o
+```
+- To see the assembly code inside an object file
+```shell script
+objdump -D src.o 
+```
+- The object files, and the executables are in the ELF(Executable and Linking) format
+
+### Linking 
+- Linking is to provide access to global variables, functions defined in other files
+## Components      
 ### Header files: 
 - Header files are non-compilation units, do not compile header files!
 - **Header files Contain anything that need to be exposed to source files. Each source file has a definition
@@ -102,6 +132,7 @@ of header. Also, it tells developers what is there, not how its done** :
     
 ### Library
 - A library is just **one compilation unit, with a bunch of object files**
+- A library must be **application agnostic** - library doesn't know what applications will do. 
 - Two types of libraries: static and dynamic. 
     - static: lib<>.a
         - Create a static library: 
@@ -111,8 +142,8 @@ of header. Also, it tells developers what is there, not how its done** :
         ar rs libsrc.a src1.o src2.o  #ar means "archive" You need to bundle the object files together
         #Linking 
         gcc -c application.c -o application.o
-        gcc application.o -o output -L -lsrc  #1. This line is to link application.o to the library. 
-        #-L means linking, and -l is short for "lib" or you can do /home/vm/...
+        gcc application.o -o output -L . -lsrc  #1. This line is to link application.o to the library. 
+        #-L means linking, . means current directory, or you can put or you can do /home/vm/... and -l is short for "lib ... .a" 
         ```
     - dynamic: .so (shared object)
         ```shell script
@@ -124,7 +155,40 @@ of header. Also, it tells developers what is there, not how its done** :
         gcc -c application.c -o application.o
         sudo cp libsrc.so /usr/lib/
         sudo ldconfig
-        gcc application.o -o out -ldll (linking)  # this doesn't have -L, 
+        gcc application.o -o out -ldll   # this doesn't have -L, (linking) 
       # because the dynamic lib is already in the shared location, so gcc will automatically search there.
         #you may also cp to /usr/local/lib
         ```
+## Makefile
+- Motivation: Tool runs on Linux and Unix, to help build software programs that are dependent on other programs. 
+    - you may have so many object files, how do you build static/dynamic libraries??
+    - You can use make files to do 
+        - FULL Compilation process 
+        - Install Libraries,
+        - Update Dependencies
+- Structure: this is a tree. 
+    - You need "rules" to define what to do
+        - ```shell script
+             <FINAL_PRODUCT>:<RAW_MATERIALS>
+                <ACTION>    
+            ```
+            - <FINAL_PRODUCT> is just a variable, not a keyword
+            - Use tab, not spaces, for <Action>
+        - E.g, 
+        ```shell script
+        TARGET:EXECUTABLE_NAME
+        common_math.o:common_math/common_math.c
+            gcc -c -I common_math common_math/common_math.c -o common_math/common_math.o
+        rico_app: main.o libcalc.a
+            gcc main.o -o rico_app -L . libcalc.a -lm
+        clean: 
+            rm common_math/common_math.o
+        ```
+        - You need to specify executable
+    - **you can have only one Makefile in the root directory by running make**
+    - sequence inside makefile: Highest level is always **on top**?? No, this is a tree, that does DFS 
+    based on the variable names. 
+    - You need to provide a clean rule. To run that, 
+    ```make clean```
+- Tricks
+    - ```make common_math.o``` You can make one intermediate file    

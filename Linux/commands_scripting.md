@@ -55,7 +55,7 @@
             - c is to create an archive
             - t means to list, v means verbose, 
             - x means extract an archive. **BE CAREFUL, THIS OVERWRITES FILES WITHOUT ASKING FOR PERMISSION**
-            - z is to work with gz, **including viewing and creating compressed files in tar** 
+            - z is to work with gz, **including compressing or uncompressing files in tar** 
             - gz means to compress it. you can do ```gzip TAR_FILE``` 
             - gunzip means to uncompress it. Or some ppl name it .tgz
             - -P means allows absolute path in file name. 

@@ -17,6 +17,24 @@ print_person_details(person_t *person){
     printf("weight = %d\n", person->weight);
 }
 
+/*Return 0 if a match is found, else return a non zero number*/
+int compare_name(void* data, void* key){
+	person_t* p = (person_t*)data;
+	return  strcmp(p -> name, (char*)key);
+} 
+
+void find_person(dll_t* dll, char* name){
+	register_comparison_callback(dll, compare_name); 
+	person_t* p = (person_t*)(dll_search_by_key(dll, name));
+	if (p != NULL){
+		printf("Person found! \n"); 
+		print_person_details(p); 
+	}
+	else{
+		printf("Person not found under name %s \n", name); 
+	}
+}
+
 static void
 print_person_db(dll_t *person_db) {
 
@@ -57,6 +75,9 @@ main(int argc, char **argv){
 
     print_person_db(person_db);
    
+	// test search
+	find_person(person_db, "Joseph"); 
+
 	//test utils
 	drain_dll(person_db); 
 	printf("Database successfully deleted? %d \n", 1+is_dll_empty(person_db)); 
