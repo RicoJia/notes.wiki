@@ -1,0 +1,55 @@
+- Founded in 2017
+- Office Organization
+    - Brandon Maseda (networking), Martin cseh (Business), Marius Buibas (CTO, always ibn office)
+    - Jean: 5 ppl rn, in store website 
+    - Marius: hardware, product, software; Ron (day to day) is with Marius (Big Pic). 
+    - Finance: Contracted, Greg and Lindsay
+    - Patents: Samir 
+- AR Benefits
+    - Medical
+        Insurance card: slow 3 weeks. 
+    - Group life insurance: 50000, paid by company
+    - 401k, get this plan. You're automically signed up. create sign up, 3-5%. Change it whenever you want to
+    - Pet Insurance
+    - Flexible Schedule, we didn't have office hours. 
+    - Paid Unlimited time off??   
+        - 3 vacations/ yr, no more than 3 weeks
+    - Free snacks and drinks
+        - AR bingo, talent show
+        - Bowling night
+        - Happy hour
+        - Escape rooms
+    - Lunch and Learns: accel events, great slack tips, bubbles, hop in anytime
+- Culture
+    - Open door policy, [suggestion box](freesuggestionbox.com/pub/ywdqjby)
+        
+- In Office
+    - add sd-in-office-request, post time and area you're
+    
+- Payroll & relocation (Helen)  
+
+## Holidays 
+- New Year's Day
+- Jan 1
+- Martin Luther King, Jr. Day
+- Jan 18
+- Presidents' Day
+- Feb 15
+- Memorial Day
+- May 31
+- Independence Day
+- Jul 5
+- Labor Day
+- Sep 6
+- Veterans Day
+- Nov 11
+- Thanksgiving
+- Nov 25
+- Day After Thanksgiving
+- Nov 26
+- Christmas
+- Dec 24
+- Christmas Eve/Christmas Day Observed
+- Dec 27
+
+    
