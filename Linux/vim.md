@@ -83,12 +83,14 @@
     2. with local .vimrc: move cursor to a file name, then type gf. 
     3. **if you want to switch window, ```C-W W```; quit the window is just ```:q```** 
        
-- **vimrc:**  
-    - ```help usr_05.txt    #useful user manual for vimrc```
     
 - Auto-complete 
 	- rn we have installed [clang auto-complete](https://github.com/xavierd/clang_complete)
     	ctrl-p / ctrl-n	
+    - Problems
+        - You need C++17, [see here](https://stackoverflow.com/questions/65284572/your-c-compiler-does-not-fully-support-c17)
+        - if ymcd server is down, [try this](https://vi.stackexchange.com/questions/26435/the-ycmd-server-shut-down-with-vim-8-1)
+        - But you may need vim 8.1+, [see here](https://ubuntuhandbook.org/index.php/2019/12/install-vim-8-2-ubuntu-18-04-16-04-19-10/) 
 	- file path completion
 	    you should do ctrl+x + ctrl+f, however we have configured in ~/.vimrc, so you can ctrl-p
     - you complete me.
@@ -97,3 +99,22 @@
         c. I modified ~/.vimrc for you complete me.
         d. I added .ycm_extra_conf.py in  ~/.vim/bundle/YouCompleteMe  
 
+## vimrc  
+- Example 
+    ```shell script
+     get vundle: plugin manager. Get that!  
+    ```
+- Basics
+    - source it: ```:so % #so means source, % means this file``` 
+    - ```help usr_05.txt    #useful user manual for vimrc```
+- settings 
+    - non-compatible: not the original vi settings
+    - file type: 
+        - ```shell script  
+          :filetype plugin indent on    #turn on file type detector, plugin (go detector, etc. )
+          :filetype detect  #set to python
+          set filetype?
+          ```
+    - syntax highlighting  
+- Caveats
+    - vim has default .vimrc, even if it's deleted

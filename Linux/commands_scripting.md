@@ -65,6 +65,7 @@
     - **tree command**: generates a tree!
         - sudo apt install tree
         - tree -a directory
+        - ```tree -I ".pyc"``` #ignore pyc    
         - rsync: copy files to ssh computer's folders root folder and above, you don't have access to other folders.
     - du FILE: estimate file memory size
     

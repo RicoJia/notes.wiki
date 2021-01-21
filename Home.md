@@ -57,15 +57,25 @@
 - [[github_notes]] | [[Sample Workflows|github_notes#sample-workflows]] | [[Commands |github_notes#commands-]] | [[Misc|github_notes#misc]] | [[References|github_notes#references]]
 - [[github_notes_new]]
 
+## Life
+
+- [[career]] | [[First 90 days by Michael Watkins|career#first-90-days-by-michael-watkins]] | [[Career Thoughts|career#career-thoughts]]
+
 ## Linux
 
 - [[docker]] | [[Basics|docker#basics]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
 - [[commands_scripting]] | [[Bash Commands|commands_scripting#bash-commands]] | [[ Scripting|commands_scripting#-scripting]]
-- [[vim]] | [[Intro|vim#intro]] | [[Advanced |vim#advanced-]]
+- [[vim]] | [[Intro|vim#intro]] | [[Advanced |vim#advanced-]] | [[vimrc  |vim#vimrc--]]
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[Hardware & Communication|linux_notes#hardware--communication]]
 - [[vcs]]
 - Bash_Proj
   - exercises
   - my_work
   - demos
+
+## Work
+
+- [[key_downloads]]
+- [[HR]] | [[Holidays |HR#holidays-]]
+- [[IT]]
 
