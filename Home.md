@@ -73,9 +73,14 @@
   - my_work
   - demos
 
+## Networking
+
+- [[networking]] | [[Basics|networking#basics]]
+
 ## Work
 
 - [[key_downloads]]
 - [[HR]] | [[Holidays |HR#holidays-]]
 - [[IT]]
+- [[system]] | [[Overview|system#overview]]
 
