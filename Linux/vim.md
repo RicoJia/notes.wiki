@@ -5,7 +5,8 @@
 - Use hjkl first
 - **Motion and operator: in dw, d is operator, w is motion.**
 - There's also count: Count+operator+motion, or operator + count+ motion, **READ THE COMMANDS OUT LOUD WILL HELP typing!**
- 
+- You will see a lot of e vs E, b vs B, the key difference is **caps think a word is surrounded by whitespace, while small letters can be surrounded by chars**
+
 # Basic Operations
 [Good cheatsheet](https://vim.rtorr.com/): try to practice!!
 - x for cutting char
@@ -27,7 +28,7 @@
         - you can do y2w to yank two lines
     - P is put
     - -e means edit, that's the edit mode. 
-
+    - ge, previous word
 - replace
     - **r: replace a single character**, R is to replace multiple char 
 - **change, delete and get into the insertion mode, c**
@@ -62,6 +63,9 @@
     - going down the end of a line:    ```$, j```
     - parenthese matching, once u r on a parenthese, hit %, you find the other matching parenthese.
     - gg is ceiling, G is ground (bottom of file)
+    - **File Scroll down: ```C-F, C_B```  for full pages, ```C-D, C-U``` for half page up and down**      
+    - **H is head, M is the middle part, L is the lower part of the page.**
+    
 
 - **Substitute:**
     - ```:s/old/new/g```    replace in the same line, globally, else, only the first occurence will be subed 
@@ -77,12 +81,24 @@
     - set 
         - ```:set hls is   #high light search, incremental search```
         - ```:set nohls nois    #cancel high light search, incremental search```
-        
+    - f,t, (search for a char in the same line); F,T (searchf for previous char)
+        - ; go to the next char  
+    - * is to find all occurences of the word the current cursor points to. Then you can hit h.
 - File navigation
     1. go back to previous file: ctrl ^
     2. with local .vimrc: move cursor to a file name, then type gf. 
     3. **if you want to switch window, ```C-W W```; quit the window is just ```:q```** 
-       
+        - ```:vs   #vertical split. :vsplit```
+        - ```C-W-P``` previous window
+        - ```C-W-Direction```   hjkl, arrows, switch windows
+        - ```C-W-O``` is to close all other windows? 
+    4. Basic flow for buffer and windows
+    ```shell script
+      vim * 
+      :ls   # see files
+      :b ANOTHER_FILE 
+      :wa   #save all files
+    ```
     
 - Auto-complete 
 	- rn we have installed [clang auto-complete](https://github.com/xavierd/clang_complete)
@@ -100,13 +116,10 @@
         d. I added .ycm_extra_conf.py in  ~/.vim/bundle/YouCompleteMe  
 
 ## vimrc  
-- Example 
-    ```shell script
-     get vundle: plugin manager. Get that!  
-    ```
 - Basics
     - source it: ```:so % #so means source, % means this file``` 
     - ```help usr_05.txt    #useful user manual for vimrc```
+    - 
 - settings 
     - non-compatible: not the original vi settings
     - file type: 
@@ -116,5 +129,19 @@
           set filetype?
           ```
     - syntax highlighting  
-- Caveats
-    - vim has default .vimrc, even if it's deleted
+    - :wa to write all files, save images
+
+    
+### Plugins
+- Basic Example 
+    ```shell script
+     get vundle: plugin manager. Get that!  
+    ```
+
+- vim has default .vimrc, even if it's deleted
+- Plugins 
+    - ag: - you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
+    - nerdtree
+        - - is enter
+        - o is to open and close
+       

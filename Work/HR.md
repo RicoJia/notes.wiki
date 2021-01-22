@@ -5,6 +5,16 @@
     - Marius: hardware, product, software; Ron (day to day) is with Marius (Big Pic). 
     - Finance: Contracted, Greg and Lindsay
     - Patents: Samir 
+    - Team
+        - Mark Wildie
+            - AI team lead, store software, data acquisition; 
+                - PST (payment)
+                - QR code
+            - Arizona model stores, service station, vending machines,  
+    - Big project
+        - We have a store! 912 B ST SUITE D, Vantage Pointe Apartment
+        - Couche Tard 
+
 - AR Benefits
     - Medical
         Insurance card: slow 3 weeks. 
