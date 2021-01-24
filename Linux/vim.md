@@ -1,12 +1,19 @@
 ## Intro
 - Learn a bit of vim every week! It does take a long time to command. Practice lots. 
+    - Vi is for "visual", vim = Vi + improved. Tailored for Unix systems, and actually vim starts when we start vi. 
+    - Even more ubiquitous than emacs or nano
 - Vim introduces mode, cuz a key can only function in a certain way: normal, insert, visual (highlight). 
 - vimtutor
-- Use hjkl first
-- **Motion and operator: in dw, d is operator, w is motion.**
-- There's also count: Count+operator+motion, or operator + count+ motion, **READ THE COMMANDS OUT LOUD WILL HELP typing!**
-- You will see a lot of e vs E, b vs B, the key difference is **caps think a word is surrounded by whitespace, while small letters can be surrounded by chars**
-
+- Think in vim
+    - Use hjkl first
+    - **Motion and operator: in dw, d is operator, w is motion.**
+    - There's also count: Count+operator+motion, or operator + count+ motion, like 3D means delete from current cursor 3 times
+    - **READ THE COMMANDS OUT LOUD WILL HELP typing!**
+    - use . for repeated action
+    - You will see a lot of e vs E, b vs B, the key difference is **caps think a word is surrounded by whitespace, while small letters can be surrounded by chars**
+- Terminology
+    - ^f means C-f
+    
 # Basic Operations
 [Good cheatsheet](https://vim.rtorr.com/): try to practice!!
 - x for cutting char
@@ -18,7 +25,11 @@
     - **d$: delete everything from the cursor till the end, $ is regex**  
     - **de: delete will the end of word, not including space**
     - db: delete until the beginning of the word
-    - **3dx: delete 3 chars, 3 dw, delete 3 words**w
+    - **3dx: delete 3 chars, 3 dw, delete 3 words**
+        - 3dd is to delete 3 lines. 3D is to delete 3 lines from the current cursor. it means **do dd 3 times**
+        - ** Hold down x will delete like backspace!!**
+    - **di"** delete inside quotes. 
+    - **D delete from the cursor to the end of the line**
 - undo
     - u is to undo a single thing
     - **U is to undo everything on that line**
@@ -26,11 +37,13 @@
     - y (copy) is yank
         - "word." is actually two words, . is a separate word.
         - you can do y2w to yank two lines
+        - cut is saved onto a "register", like a clipboard.  
     - P is put
     - -e means edit, that's the edit mode. 
     - ge, previous word
 - replace
     - **r: replace a single character**, R is to replace multiple char 
+    - **s: delete the current char and insert**
 - **change, delete and get into the insertion mode, c**
     - ce: change everthing from this char, to the end of the word    
     - c$, c3w ...
@@ -47,11 +60,27 @@
             - enter :w FiLENAME #u will see <,>yank, that just means "block"
             ```
         - v, then do 3j to select 3 lines down
+        - Execute normal mode command : 
+            ```shell script
+            : <,>,norm i# #Best way to insert comment #, Better than insert block, since it's faster
+          ```
     - "Read/Retrieve": -r
         - ```shell script
             1. -r FILE_NAME #paste everything in FILE_NAME to the cursor position
             2. -r !ls       # pase everything from the external command over here, GREAT FOR REPORT!!
           ```  
+- Indent and unindent: 
+    ```shell script
+    shift . # do this twice
+    shift , # do this twice  
+    get into visual mode, select lines, #indent a block of code
+    shift . 
+    
+    gg
+    =G  # proper indentation. BUT THERE MIGHT BE THINGS IT LEAVES OUT!!
+  ```    
+- Appearance
+    - set ruler/noruler: you can see the line numbers.     
 ## Advanced 
 - Cursor navigation: 
     - **use ctrl-g, u can see the current line number** if you don't see it
@@ -65,7 +94,7 @@
     - gg is ceiling, G is ground (bottom of file)
     - **File Scroll down: ```C-F, C_B```  for full pages, ```C-D, C-U``` for half page up and down**      
     - **H is head, M is the middle part, L is the lower part of the page.**
-    
+    - ^ means jumping to the first char of the line. 
 
 - **Substitute:**
     - ```:s/old/new/g```    replace in the same line, globally, else, only the first occurence will be subed 
@@ -90,16 +119,26 @@
     3. **if you want to switch window, ```C-W W```; quit the window is just ```:q```** 
         - ```:vs   #vertical split. :vsplit```
         - ```C-W-P``` previous window
+        - ```C-W-C```   Close the window
         - ```C-W-Direction```   hjkl, arrows, switch windows
         - ```C-W-O``` is to close all other windows? 
     4. Basic flow for buffer and windows
-    ```shell script
-      vim * 
-      :ls   # see files
-      :b ANOTHER_FILE 
-      :wa   #save all files
-    ```
-    
+        ```shell script
+          vim * 
+          :ls   # see files in the current buffer
+          :b ANOTHER_FILE 
+          :wa   #save all files
+          :b# # you are go to the last open file
+          :b1 # the 1st item on the buffer. 
+          :ls! #you can see hidden files as well
+        ```
+        - Windows
+            ```shell script
+            :vs.  #see all files in the split window   
+            C-W-V #in normal command, create a vertically split window
+            C_W-C - close the open window 
+          ```    
+        - By default, files created in buffer is not saved onto the disk yet. You have to save it.  
 - Auto-complete 
 	- rn we have installed [clang auto-complete](https://github.com/xavierd/clang_complete)
     	ctrl-p / ctrl-n	
@@ -119,7 +158,6 @@
 - Basics
     - source it: ```:so % #so means source, % means this file``` 
     - ```help usr_05.txt    #useful user manual for vimrc```
-    - 
 - settings 
     - non-compatible: not the original vi settings
     - file type: 
@@ -141,7 +179,38 @@
 - vim has default .vimrc, even if it's deleted
 - Plugins 
     - ag: - you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
-    - nerdtree
-        - - is enter
-        - o is to open and close
+    - File Explorers (generate a new buffer for u)
+        - netrw
+            - Stores in buffer as a hidden buffer file
+            - ```shell script
+                :e .  #to see all files 
+              d DIR_NAME  # make a new direcotry
+              ```
+        - nerdtree
+            - Great references
+                - [repo](https://github.com/preservim/nerdtree)
+            - Nerd Tree List
+                - - is enter nerd tree
+                - **I've set up [auto start](https://github.com/preservim/nerdtree)**
+                - m is to show list. You can create, delete files easily
+                - **I've remapped ```F2``` as the quick way of opening/hiding nerd tree**
+                - I is to see the hidden directories
+                - q is to close the nerd tree window
+            - File Nav
+                - o is to open and close
+                - x is to close the current node. 
+            - Within a directory
+                - P is root (current cwd)
+                - p is the the parent directory
+                - K is to jump to the top of the current list
+                - J is the last node
+                - U, u is to move tree root up a dir.
+                - C is to select the current dir  
+                - To move down a dir, do we need to s 
+                - F toggle whether files are used. (you need to hit F again to re-enable it)
+            - Help 
+                - :help NERDTree-TOPIC
+                
+               
+            
        

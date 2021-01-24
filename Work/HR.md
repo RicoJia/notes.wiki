@@ -11,6 +11,21 @@
                 - PST (payment)
                 - QR code
             - Arizona model stores, service station, vending machines,  
+		- Maureen, Systems Team Lead
+			- SOheyil: test infrastructure, for quarterly software releases. Not exactly software QA. 
+			- Everybody has a support role, every team. 
+			- Run the whole system, Rommel and Soheyil. 
+				- COMPANY TOP PRIORITY: STABLIZE DEPLOYMENTS. 
+			- Tech Writer is with systems, documentations on how things are set up
+			- Data analysis and reporting: 
+				- accuracy reporting - Rommel 
+					- SLS (Spring loaded shelves) Shelf, etc. 
+					- 2 ggp (gas stores), couchtard store. Miramar base Dukin donoughts, Peak (production store, always clean and operational), dev store(you do experiments.), vantage store is kinda a display store; Shadow store: cashier.  
+				- think about System-wide features. 
+				- Zac is integration engineer. 
+	
+		
+
     - Big project
         - We have a store! 912 B ST SUITE D, Vantage Pointe Apartment
         - Couche Tard 
