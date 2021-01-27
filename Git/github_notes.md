@@ -28,6 +28,9 @@
     ```
 ## Commands 
 ### Set up a Repo
+- Start a new account: 
+	- Follow the github page steps closely, add your [personal ssh](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+	
 - ```git remote add NAME URL```
     - E.g, ```git remote add origin git@github.com:ME495-EmbeddedSystems/homework-2-RicoJia.git```
     - Use SSH instead of HTTPs so you always automatically push

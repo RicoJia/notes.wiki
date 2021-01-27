@@ -42,15 +42,13 @@
       - Assignment
     - LibFileOrganization
   - my_work
+    - IterativeMacros
     - makefile_demo
       - trig_math
       - common_math
       - complex_math
     - code_assignment
-
-## Career
-
-- [[milestones]] | [[System programming Technical interviews up to 8-9 yrs of experience.|milestones#system-programming-technical-interviews-up-to-8-9-yrs-of-experience]]
+- [[design_patterns]] | [[Simple Design Patterns|design_patterns#simple-design-patterns]]
 
 ## Git
 
@@ -65,7 +63,8 @@
 
 - [[docker]] | [[Basics|docker#basics]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
 - [[commands_scripting]] | [[Bash Commands|commands_scripting#bash-commands]] | [[ Scripting|commands_scripting#-scripting]]
-- [[vim]] | [[Intro|vim#intro]] | [[Advanced |vim#advanced-]] | [[vimrc  |vim#vimrc--]]
+- [[small_applications]] | [[Terminator|small_applications#terminator]]
+- [[vim]] | [[Intro|vim#intro]] | [[Basic Concepts|vim#basic-concepts]] | [[Basic Operations|vim#basic-operations]] | [[Advanced |vim#advanced-]] | [[vimrc  |vim#vimrc--]]
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[Hardware & Communication|linux_notes#hardware--communication]]
 - [[vcs]]
 - Bash_Proj

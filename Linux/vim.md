@@ -13,8 +13,19 @@
     - You will see a lot of e vs E, b vs B, the key difference is **caps think a word is surrounded by whitespace, while small letters can be surrounded by chars**
 - Terminology
     - ^f means C-f
-    
-# Basic Operations
+
+## Basic Concepts
+- Registers: storage locations for yanking
+	- use ```:reg```, you can see what's in the register
+		- ```:reg z``` is to see the z register
+	- There are numbered registers 1,2,3.. and registers with chars. 
+		- ```"add``` means to store the line into reg a
+		- ```"Add``` means to append to a register
+		- black hole register: _
+		- "" stores the most recently deleted regs
+		- ```"0p``` means to put from the 0 register, which is the most recent. 
+
+## Basic Operations
 [Good cheatsheet](https://vim.rtorr.com/): try to practice!!
 - x for cutting char
 - Insert
@@ -41,16 +52,29 @@
     - P is put
     - -e means edit, that's the edit mode. 
     - ge, previous word
-- replace
-    - **r: replace a single character**, R is to replace multiple char 
+- replace (mode)
+    - **r: replace a single character**, R is to replace multiple char, (also the replace mode)
     - **s: delete the current char and insert**
 - **change, delete and get into the insertion mode, c**
     - ce: change everthing from this char, to the end of the word    
     - c$, c3w ...
     ```
 - **Cool tricks**
+	- ```bcw```: delete the current word and insert
+		- cc, deletes a whole line of text
+		- C, deletes the second half of the line
+	- ~ switches cases!
+		- g~w, g~$ ... g means group, so you can switch cases here. 
+		- GUW ... IS TO USE UPPER CASE
+		- GUU is to make the entire line uppercase
+		- guu is to make everything lowercase
+	- J means join lines.  
+
     - execute external bash commands in vim**
         - ```:!COMMANDS``` : means type in a command, ! means an external command. 
+	- exchange chars: ```xc```
+	- Insert 80 * in a row: ```80I *```
+		- 80* in a column: ```80O *```
     - save as
         - :w FILENAME     
     - Visual Mode
@@ -83,7 +107,7 @@
     - set ruler/noruler: you can see the line numbers.     
 ## Advanced 
 - Cursor navigation: 
-    - **use ctrl-g, u can see the current line number** if you don't see it
+    - **use ctrl-g can see the current line number** if you don't see it
     ```shell script
       edit /etc/vimrc
       Changed set nocompatible ---> set compatible
@@ -112,7 +136,7 @@
         - ```:set nohls nois    #cancel high light search, incremental search```
     - f,t, (search for a char in the same line); F,T (searchf for previous char)
         - ; go to the next char  
-    - * is to find all occurences of the word the current cursor points to. Then you can hit h.
+    - ** * (shift 8) is to find all occurences of the word the current cursor points to. Then you can hit h.**
 - File navigation
     1. go back to previous file: ctrl ^
     2. with local .vimrc: move cursor to a file name, then type gf. 
@@ -167,15 +191,53 @@
           set filetype?
           ```
     - syntax highlighting  
+        - leader key
+            ```
+             https://medium.com/usevim/vim-101-what-is-the-leader-key-f2f5c1fa610f
+            ```
     - :wa to write all files, save images
-
     
+- **Syntax (refer to this when necessary)**
+    - plug is for vimplug, similar to vundle
+    - nmap <C-f> :NERDTreeToggle<CR>: so you can run C-f directly on vim. 
+    - <C-S-v> and <C-v> are really the same. 
+    - let is used to set variables
+        - let VAR='<Enter>'
+        - let VAR='<c-t>' #this is for mapping certain keys
+    - <Leader> means backslash
+    - :verbose nmap <binding>... this helps debug keybindings!!
+    - <Left> determine the default position of cursor, from the end of line  ```nnoremap <Leader>r :%s///g<Left><Left><Left>```
+
+- call a function on an event
+	- autocmd QuitPre * exec 'FloatermKill!' 
+		- exec means to call the plugin command
+		- QuitPre is quite useful
+	- autocmd QuitPre * call VIM_COMMAND
+
+
+- References
+    - [Remapping tutorial](https://vim.fandom.com/wiki/Alternative_tab_navigation)
+    - good [youtube](https://www.youtube.com/watch?v=fP_ckZ30gbs)
+        
 ### Plugins
-- Basic Example 
+- Vundle & vim-plug
     ```shell script
      get vundle: plugin manager. Get that!  
+    vim plugin: curl -fLo ~/.vim/autoload/plug.vim --create-dirs   https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
     ```
-
+    - Use vim-plug: 
+        ```
+        - add plug line, 
+      
+        - restart vim
+        - PlugInstall
+        - Remove the pluglin
+      
+        - restart vim
+        - PlugClean
+      
+        - PlugUpdate    #update all plugins
+        ```   
 - vim has default .vimrc, even if it's deleted
 - Plugins 
     - ag: - you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
@@ -186,7 +248,10 @@
                 :e .  #to see all files 
               d DIR_NAME  # make a new direcotry
               ```
-        - nerdtree
+        - I use nerdtree + ctrlp
+            - ctrl+p is to search for a file, if there are so many of them. 
+            - ctrl+t is to open file in ctrl + p
+        - nerdtree 
             - Great references
                 - [repo](https://github.com/preservim/nerdtree)
             - Nerd Tree List

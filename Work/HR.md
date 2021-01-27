@@ -24,7 +24,15 @@
 				- think about System-wide features. 
 				- Zac is integration engineer. 
 	
-		
+		- Yohei
+			- So you're working on Supply chain. Wow this is super important. Would you like to share something about that? 
+				supply, logistics, manufactuingo
+					group of technicians; supporting us. developing testing infrastructure; Hub store (vantage store)
+					- software, electrical, mechanical technicians. (needs)
+					- test
+				- projects: assurance of supply; quickly turning around prototypes; development of infrastures, suppplyier development, warantees 
+					- Successful: different from computer science, experience based. 
+						- require preior knowledge, connect to store. trail and error 
 
     - Big project
         - We have a store! 912 B ST SUITE D, Vantage Pointe Apartment

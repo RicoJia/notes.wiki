@@ -73,6 +73,8 @@ printf("%s", string);
     - return 0 if 2 strings are identical, else, return > 0 or < 0 for the first different chars chars 
 - ```strncmp(char*, char*, size_t)```
     - pretty much the same as strcmp, but we just look at a portion of the string. 
+### int
+- printf("%u") is to print unsigned int
     
 ## Struct 
 - Basics

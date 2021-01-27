@@ -12,9 +12,13 @@
 - High Level goals: Smart Shelf, for LunaStore(3 coolers, high end vending machine). Humpstore (startbucks)
 	- Monday 
 	
+- System Level thingking
+	- Real time is a big issue. Every node might be a single point of failure (SPOF), and the entire cart will be lost. More servers do not solve this problem. 
+	- A Bagtum is a batch of 10s of all sensor data that flows from one node to another. If one node is down, the bagtum will be queued on a hard disk. Else, it will end up in the hard disk
+	- Comments: better than losing the entire cart. We still needto increase each node's reliability 
 
 ### Networking Project
-- Fsrst task: sending alerts. Once the server goes down, send alert. 
+- First task: sending alerts. Once the server goes down, send alert. 
 	- microclient: microcontroller 
 
 - This is replacing multi-cast(?) UDP FastRTPS using TCP socket

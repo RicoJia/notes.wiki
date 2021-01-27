@@ -7,8 +7,9 @@ import os
 import re
 from string import punctuation
 
+
 def get_md_h2(origin, md_entry):
-        md = open(md_entry.path, 'r', encoding='utf-8')
+    md = open(md_entry.path, 'r', encoding='utf-8')
     h2 = re.compile(r'^## (.+)', re.M)
     for header in h2.findall(md.read()):
         link = header.lower().replace(' ', '-')
