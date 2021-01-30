@@ -57,6 +57,7 @@
 
 ## Life
 
+- [[recipes]] | [[Vegeterian|recipes#vegeterian]] | [[Non-Vegeterian|recipes#non-vegeterian]]
 - [[career]] | [[First 90 days by Michael Watkins|career#first-90-days-by-michael-watkins]] | [[Career Thoughts|career#career-thoughts]]
 
 ## Linux
@@ -64,7 +65,8 @@
 - [[docker]] | [[Basics|docker#basics]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
 - [[commands_scripting]] | [[Bash Commands|commands_scripting#bash-commands]] | [[ Scripting|commands_scripting#-scripting]]
 - [[small_applications]] | [[Terminator|small_applications#terminator]]
-- [[vim]] | [[Intro|vim#intro]] | [[Basic Concepts|vim#basic-concepts]] | [[Basic Operations|vim#basic-operations]] | [[Advanced |vim#advanced-]] | [[vimrc  |vim#vimrc--]]
+- [[vim]] | [[Intro|vim#intro]] | [[Basic Concepts|vim#basic-concepts]] | [[Basic Operations|vim#basic-operations]] | [[Advanced |vim#advanced-]]
+- [[vimrc]]
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[Hardware & Communication|linux_notes#hardware--communication]]
 - [[vcs]]
 - Bash_Proj
@@ -75,11 +77,4 @@
 ## Networking
 
 - [[networking]] | [[Basics|networking#basics]]
-
-## Work
-
-- [[key_downloads]]
-- [[HR]] | [[Holidays |HR#holidays-]]
-- [[IT]]
-- [[system]] | [[Overview|system#overview]]
 

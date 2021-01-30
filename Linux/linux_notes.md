@@ -266,8 +266,11 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
         ``` ssh SERVER_NAME sudo COMMAND1```. And you need sudo password for that. 
     4. ping the SSH 
         if you don't get anything back from ping, it might be the firewall blocking you.         
-1. ```rsync -av --delete arm_install/ student@turtlebotX:/home/student/install``` delete will delete the original content in the folder. Con mucho cuidado! 
-2. How to become a root user
+- rsync
+ 	- you don't need ssh
+	- pay attention to the dir you write to. use ls -l | grep home to see permission
+	```rsync -av --delete arm_install/ student@turtlebotX:/home/student/instal```
+
 3. see last login ip address: ${SSH_CLIENT}
     - check port: grep -i port /etc/ssh/sshd_config
     - specify port: rsync -e 'ssh -p PORT_NUM' -av...
@@ -280,14 +283,27 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
  - if you do not want to put in password for anything (but you still need the sudo keyword)
     1. edit /etc/sudoer: you have to use ```sudo visudo```
     2. edit ```%sudo ALL=(ALL:ALL) NOPASSWD:ALL```
-4. sshfs
- - log on to the remote machine thru ssh. You are going to mount a directory on the remote machine to your local machine's directory. So these two folders can be in sync. 
- - Mount the remote machine onto your own computer's directory
-sshfs -p 1337 ricojia@10.120.224.176:/ABSOLUTE_DIRECTORY_PATH_ON_YOUR_COMPUTER /ABSOLUTE_PATH_ON-REMOTE-MACHINE
-  1. 1137 is the ssh port number of our computer, this is essential. Also, check your computer's IP address in 3 above.  
-  2. your IP address might be able to change? 
- - Unmount sshfs
-     ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
+- SSH
+	- Find server IP address: ```hostname -I```
+	- Start SSH on server
+		```
+		sudo systemctl enable ssh
+		sudo systemctl start ssh		
+		# if not restarting, do
+		sudo systemctl restart ssh					
+		```
+	- Check server port 
+		```sudo grep Port /etc/ssh/sshd_config```
+	- Connect local machine to server port
+		```ssh NAME@IP -p PORT```
+
+	- share ssh keypair (optional)
+		- share key pair, credentials
+- sshfs
+	- mount the system
+		- ```sshfs -p 1337 ricojia@10.120.224.176:/REMOTE_DIR /LOCAL_MOUNT_POINT```
+		- Note: the mount point on your system is **to be temporarily "overwritten"** by the remote dir, after unmounting, the mount point will go back to where it was. 
+	- unmount: ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
   
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 

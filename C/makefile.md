@@ -12,18 +12,7 @@
     - Assembler takes in the assembly code, and produces machine code (compiled code) in **object files**, which 
     can be used in libraries
     - Linking takes in the assembled code and produces a binary executable. **You need one and only one main function!** 
-### Basic Compilation workflow
-    ```shell script
-      gcc -c lib.c -o lib.o   #-c means compile. -o means output. object files contain machine instructions, not human readable. 
-      gcc -g -c app.c -o app.o  #-g means gdb flags
-      gcc -g app.o lib.o -o exe   #linking all object files and creating an executable 
-      #gcc -c -I common_math common_math/common_math.c -o common_math/common_math.o 
-      #-I followed by the root directory of header files. 
-    ```
-- We use gcc to compile
-- Only .cpp or .c are compilation units. 
-- Compilation is to create object files. Creation of executable is called linking 
-    
+
 ### Pre-processing Directives (everything before compilation)
 - ```# ``` means preprocessing directives: 
     - ```#include```
@@ -104,7 +93,92 @@ objdump -D src.o
 - The object files, and the executables are in the ELF(Executable and Linking) format
 
 ### Linking 
-- Linking is to provide access to global variables, functions defined in other files
+- A program will first be loaded into virtual address space, then it needs to find system libraries. 
+- Linking provides
+	- access to global variables, functions defined in other files
+	- Make library functions available, such as printf, scanf. 
+		- **static linking: copy library code Overview**
+		- **dynamic linking: dynamic linker of Operating system loads shared libs to executables during runtime,**
+		from disk to RAM, and filling jump tables and relocating pointers. So that the lib code is available during runtime
+			- A dynamically linked process has a small statically linked function. 
+				- The function is called when the program starts
+				- The function only maps the address of the program into memory
+				- Link library will determine which dynamic libs need to be called. Then, it will resolve refs to these
+				dynamic libs (shared libs). This is why we need **position Independent Code**
+#### Regular compilation
+- Only .cpp or .c are compilation units. 
+- Compilation is to create object files. Creation of executable is called linking 
+-  Basic Compilation workflow
+    ```shell script
+      gcc -c lib.c -o lib.o   #-c means compile. -o means output. object files contain machine instructions, not human readable. 
+      gcc -g -c app.c -o app.o  #-g means gdb flags
+      gcc -g app.o lib.o -o exe   #linking all object files and creating an executable 
+    ```
+- C++ workflow
+	```shell script
+	# Compilation
+		g++ -c john.cpp -o john.o
+		g++ -c sam.cpp -o sam.o
+	#Linking
+		ar ru libfamily.a john.o sam.o	
+		ranlib libfamily.a
+	```
+	- ar is archiver, we need archive for ranlib. 
+	- randlib will build the symbol index table for each object file. 
+		- This is not necceary many mahchines.
+	- Notes
+		- -pthread should be added to compiler if you see anything related to it
+		- -lboost_system should be added too. 
+
+#### Static Library vs dynamic Library
+- A library is just **one compilation unit, with a bunch of object files**
+- A library must be **application agnostic** - library doesn't know what applications will do. 
+- Differences
+	- static Linking happens in compilation, dynamic linking happens during runtime
+	- a copy static libraries is owned by a process, dyanmic is shared by processes
+
+- Static Library
+	- definition: A collection of portable linked object file with functions. 	
+	- Pros: 
+		- since lib has been linked internally during compilation, no additional run-time costs. 
+		- No runtime querying for symbols, so faster. 
+	- Cons:
+		- larger binary files
+		- Need to be recompiled everytime the lib is updated
+    - basic workflow: lib<>.a
+        ```shell script
+        gcc -c src1.c -o src1.o
+        gcc -c src2.c -o src2.o
+        ar rs libsrc.a src1.o src2.o  #ar means "archive" You need to bundle the object files together
+        #Linking 
+        gcc -c application.c -o application.o
+        gcc application.o -o output -L . -lsrc  #1. This line is to link application.o to the library. 
+        #-L means linking, . means it loads the current directory, or you can put or you can do /home/vm/... and -l is short for "lib ... .a" 
+        ```
+#- Dynamic Lib: 
+	- Pros: 
+		- Small executable
+		- No need for recompilation, as long as binary compatible??
+	- Cons: 
+		- Slower in run time
+		- Potential compatiblity issue if lib is changed.
+	- Basic workflow
+	    - dynamic: .so (shared object)
+        ```shell script
+        gcc -c -fPIC src1.c -o src1.o #PIC means Position-Independent-Code
+        gcc -c -fPIC src2.c -o src2.o #PIC means Position-Independent-Code
+        gcc src1.o src2.o -shared -o libsrc.so
+        
+        # Linking to Dynamic Library
+        gcc -c application.c -o application.o
+        sudo cp libsrc.so /usr/lib/
+        sudo ldconfig
+        gcc application.o -o out -ldll   
+			# this doesn't have -L, (linking) 
+			# because the dynamic lib is already in the shared location, so gcc will automatically search there.
+			#you may also cp to /usr/local/lib
+			#Else, specify the path: export LD_LIBRARY_PATH=/opt/lib:$LD_LIBRARY_PATH 
+        ```
 ## Components      
 ### Header files: 
 - Header files are non-compilation units, do not compile header files!
@@ -130,35 +204,6 @@ of header. Also, it tells developers what is there, not how its done** :
     - **But a header file can only have one definition, (source file), otherwise.** This is why you need ***linking*** 
     to reuse source files.      
     
-### Library
-- A library is just **one compilation unit, with a bunch of object files**
-- A library must be **application agnostic** - library doesn't know what applications will do. 
-- Two types of libraries: static and dynamic. 
-    - static: lib<>.a
-        - Create a static library: 
-        ```shell script
-        gcc -c src1.c -o src1.o
-        gcc -c src2.c -o src2.o
-        ar rs libsrc.a src1.o src2.o  #ar means "archive" You need to bundle the object files together
-        #Linking 
-        gcc -c application.c -o application.o
-        gcc application.o -o output -L . -lsrc  #1. This line is to link application.o to the library. 
-        #-L means linking, . means current directory, or you can put or you can do /home/vm/... and -l is short for "lib ... .a" 
-        ```
-    - dynamic: .so (shared object)
-        ```shell script
-        gcc -c -fPIC src1.c -o src1.o #PIC means Position-Independent-Code
-        gcc -c -fPIC src2.c -o src2.o #PIC means Position-Independent-Code
-        gcc src1.o src2.o -shared -o libsrc.so
-        
-        # Linking to Dynamic Library
-        gcc -c application.c -o application.o
-        sudo cp libsrc.so /usr/lib/
-        sudo ldconfig
-        gcc application.o -o out -ldll   # this doesn't have -L, (linking) 
-      # because the dynamic lib is already in the shared location, so gcc will automatically search there.
-        #you may also cp to /usr/local/lib
-        ```
 ## Makefile
 - Motivation: Tool runs on Linux and Unix, to help build software programs that are dependent on other programs. 
     - you may have so many object files, how do you build static/dynamic libraries??

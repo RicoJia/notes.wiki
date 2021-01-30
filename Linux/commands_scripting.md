@@ -23,6 +23,7 @@
     - basename: strips off the last portion of a string; dirname: strips off the directory portion of a string. 
         - $(dirname ${0}), $() is also called command substitution
         - \# expands to the number of arguments. 
+	- $(pwd): pwd is a command. 
    
  4. Interesting tools & tricks
     - !v is the most recent command starting with a v. Called "event designator"

@@ -74,3 +74,6 @@ make running programs in the docker container be as close to the host user exper
 1. If your previous docker image is not successfully built, there's a cache if it's the same name
 2. Docker files are not meant to do rosdep, etc. they are only meant for setting up the environment. 
 
+
+
+

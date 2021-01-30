@@ -52,6 +52,7 @@
     - P is put
     - -e means edit, that's the edit mode. 
     - ge, previous word
+	- **Note that . cannot repeat previous navigation motions**
 - replace (mode)
     - **r: replace a single character**, R is to replace multiple char, (also the replace mode)
     - **s: delete the current char and insert**
@@ -60,7 +61,7 @@
     - c$, c3w ...
     ```
 - **Cool tricks**
-	- ```bcw```: delete the current word and insert
+	- ```cw```: In insert mode, delete the current word and insert
 		- cc, deletes a whole line of text
 		- C, deletes the second half of the line
 	- ~ switches cases!
@@ -68,7 +69,7 @@
 		- GUW ... IS TO USE UPPER CASE
 		- GUU is to make the entire line uppercase
 		- guu is to make everything lowercase
-	- J means join lines.  
+	- **J means join lines.**
 
     - execute external bash commands in vim**
         - ```:!COMMANDS``` : means type in a command, ! means an external command. 
@@ -112,8 +113,8 @@
       edit /etc/vimrc
       Changed set nocompatible ---> set compatible
     ```
-    - jumps ctrl-o, ctrl-I (??)
-    - going down the end of a line:    ```$, j```
+    - jumps ctrl-o, ctrl-I
+    - **going down the end of a line:    ```$, j```**
     - parenthese matching, once u r on a parenthese, hit %, you find the other matching parenthese.
     - gg is ceiling, G is ground (bottom of file)
     - **File Scroll down: ```C-F, C_B```  for full pages, ```C-D, C-U``` for half page up and down**      
@@ -146,24 +147,64 @@
         - ```C-W-C```   Close the window
         - ```C-W-Direction```   hjkl, arrows, switch windows
         - ```C-W-O``` is to close all other windows? 
-    4. Basic flow for buffer and windows
-        ```shell script
-          vim * 
-          :ls   # see files in the current buffer
-          :b ANOTHER_FILE 
-          :wa   #save all files
-          :b# # you are go to the last open file
-          :b1 # the 1st item on the buffer. 
-          :ls! #you can see hidden files as well
-        ```
-        - Windows
-            ```shell script
-            :vs.  #see all files in the split window   
-            C-W-V #in normal command, create a vertically split window
-            C_W-C - close the open window 
-          ```    
-        - By default, files created in buffer is not saved onto the disk yet. You have to save it.  
-- Auto-complete 
+
+
+### Buffer
+- Basic flow for buffer and windows
+	```shell script
+	  vim * 
+	  :ls   # see files in the current buffer
+	  :b ANOTHER_FILE 
+	  :wa   #save all files, short for :wall
+	  :qa!	" quit everthing
+	  :b# # you are go to the last open file
+	  :b1 # the 1st item on the buffer. 
+	  :ls! #you can see hidden files as well
+	  :bufdo set nu "bufdo is to execute a command on every buffer
+	```
+- By default, files created in buffer is not saved onto the disk yet. You have to save it.  
+	- 3 states: active, and loaded into memory; loaded into memory, not loaded into memory nor being active
+		- hidden buffer is fully loaded into the memory, marked with**h**, it's just not in view. 
+		- ```#``` means previously accessed buffer
+		- with ```set hidden```, When you switch away from a buffer and leave, you will be asked to save. 
+		- :ls! will list ones marked with **u**, those are unlisted 
+
+	- + means modified, but not saved. 
+	- Basic switching
+		```
+		```:bn	"``` next buffer
+		```:-``` Windows
+		```:bf```  " b first
+		```:bl```	 "b last 
+		```:b``` tab will cycle thru the buffers
+	```shell script
+	:vs.  #see all files in the split window   
+	C-W-V #in normal command, create a vertically split window
+	C_W-C - close the open window 
+  ```    
+```:bp```	"previous Buffer
+		:buffer 
+		```
+	- Basic Deletions
+		```
+		```:1,3bd "``` delete 1,3 buffers
+		```:%bd	"``` delete all buffers
+		```
+	- Explore
+		- ```:E``` is to Explore
+		- ```:bd``` is to delete the explore buffer and go back
+
+### Windows
+- Basic movements
+```shell script
+	:vs.  #see all files in the split window   
+	C-W-V #in normal command, create a vertically split window
+	C_W-C - close the open window 
+  ```    
+- clipboard
+	- make sure you have vim-gtk and vim-gnome
+	
+### Auto-complete 
 	- rn we have installed [clang auto-complete](https://github.com/xavierd/clang_complete)
     	ctrl-p / ctrl-n	
     - Problems
@@ -178,104 +219,4 @@
         c. I modified ~/.vimrc for you complete me.
         d. I added .ycm_extra_conf.py in  ~/.vim/bundle/YouCompleteMe  
 
-## vimrc  
-- Basics
-    - source it: ```:so % #so means source, % means this file``` 
-    - ```help usr_05.txt    #useful user manual for vimrc```
-- settings 
-    - non-compatible: not the original vi settings
-    - file type: 
-        - ```shell script  
-          :filetype plugin indent on    #turn on file type detector, plugin (go detector, etc. )
-          :filetype detect  #set to python
-          set filetype?
-          ```
-    - syntax highlighting  
-        - leader key
-            ```
-             https://medium.com/usevim/vim-101-what-is-the-leader-key-f2f5c1fa610f
-            ```
-    - :wa to write all files, save images
-    
-- **Syntax (refer to this when necessary)**
-    - plug is for vimplug, similar to vundle
-    - nmap <C-f> :NERDTreeToggle<CR>: so you can run C-f directly on vim. 
-    - <C-S-v> and <C-v> are really the same. 
-    - let is used to set variables
-        - let VAR='<Enter>'
-        - let VAR='<c-t>' #this is for mapping certain keys
-    - <Leader> means backslash
-    - :verbose nmap <binding>... this helps debug keybindings!!
-    - <Left> determine the default position of cursor, from the end of line  ```nnoremap <Leader>r :%s///g<Left><Left><Left>```
 
-- call a function on an event
-	- autocmd QuitPre * exec 'FloatermKill!' 
-		- exec means to call the plugin command
-		- QuitPre is quite useful
-	- autocmd QuitPre * call VIM_COMMAND
-
-
-- References
-    - [Remapping tutorial](https://vim.fandom.com/wiki/Alternative_tab_navigation)
-    - good [youtube](https://www.youtube.com/watch?v=fP_ckZ30gbs)
-        
-### Plugins
-- Vundle & vim-plug
-    ```shell script
-     get vundle: plugin manager. Get that!  
-    vim plugin: curl -fLo ~/.vim/autoload/plug.vim --create-dirs   https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-    ```
-    - Use vim-plug: 
-        ```
-        - add plug line, 
-      
-        - restart vim
-        - PlugInstall
-        - Remove the pluglin
-      
-        - restart vim
-        - PlugClean
-      
-        - PlugUpdate    #update all plugins
-        ```   
-- vim has default .vimrc, even if it's deleted
-- Plugins 
-    - ag: - you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
-    - File Explorers (generate a new buffer for u)
-        - netrw
-            - Stores in buffer as a hidden buffer file
-            - ```shell script
-                :e .  #to see all files 
-              d DIR_NAME  # make a new direcotry
-              ```
-        - I use nerdtree + ctrlp
-            - ctrl+p is to search for a file, if there are so many of them. 
-            - ctrl+t is to open file in ctrl + p
-        - nerdtree 
-            - Great references
-                - [repo](https://github.com/preservim/nerdtree)
-            - Nerd Tree List
-                - - is enter nerd tree
-                - **I've set up [auto start](https://github.com/preservim/nerdtree)**
-                - m is to show list. You can create, delete files easily
-                - **I've remapped ```F2``` as the quick way of opening/hiding nerd tree**
-                - I is to see the hidden directories
-                - q is to close the nerd tree window
-            - File Nav
-                - o is to open and close
-                - x is to close the current node. 
-            - Within a directory
-                - P is root (current cwd)
-                - p is the the parent directory
-                - K is to jump to the top of the current list
-                - J is the last node
-                - U, u is to move tree root up a dir.
-                - C is to select the current dir  
-                - To move down a dir, do we need to s 
-                - F toggle whether files are used. (you need to hit F again to re-enable it)
-            - Help 
-                - :help NERDTree-TOPIC
-                
-               
-            
-       
