@@ -254,7 +254,13 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
 
 ### SSH
 1. Configure SSH 
-    1. ```ssh-keygen``` generate ssh keypair, you can choose where to store it, and if a password is required on your loacl machine
+    - 
+	```
+	ssh-keygen -t rsa #generate ssh keypair, you can choose where to store it, and if a password is required on your loacl machine. called rsa
+	ssh sheena@192.168.0.11 mkdir -p .ssh
+	cat .ssh/id_rsa.pub | ssh sheena@192.168.0.11 'cat >> .ssh/authorized_keys'	#copy things over
+	ssh sheena@192.168.0.11 "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"
+	```	
     2. ```ssh-copy-id SERVER_NAME```    copy the keypair over to the remote machine
     3. You can execute any bash command over ssh: 
    ``` ssh SERVER_NAME COMMAND``` 

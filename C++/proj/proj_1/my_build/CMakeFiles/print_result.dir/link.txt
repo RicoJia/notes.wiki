@@ -1,0 +1,2 @@
+/usr/bin/ar qc libprint_result.a  CMakeFiles/print_result.dir/print_result.cpp.o
+/usr/bin/ranlib libprint_result.a

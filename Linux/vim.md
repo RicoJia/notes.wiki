@@ -18,12 +18,40 @@
 - Registers: storage locations for yanking
 	- use ```:reg```, you can see what's in the register
 		- ```:reg z``` is to see the z register
+	- ```"vy``` is to yank a line into register v
 	- There are numbered registers 1,2,3.. and registers with chars. 
 		- ```"add``` means to store the line into reg a
 		- ```"Add``` means to append to a register
 		- black hole register: _
 		- "" stores the most recently deleted regs
 		- ```"0p``` means to put from the 0 register, which is the most recent. 
+	- **eol stands for end of line**
+### Visual Mode
+	- . means current line
+	- Save a block in visual mode: 
+		```shell script
+		- select using v
+		- enter :w FiLENAME #u will see <,>yank, that just means "block"
+		```
+	- v, then do 3j to select 3 lines down
+	- Execute normal mode command : 
+		```shell script
+		: <,>,norm i# #Best way to insert comment #, Better than insert block, since it's faster
+	  ```
+	- **you can do these operations on the visual mode!**
+		- U is for uppercase, u is for lower case, ~ switch cases
+		- **c for change, like select and delete!**
+		- **J** for join: join all selected text into one  
+		- **gv is to reselect the last selection!!** 
+	- Tricks
+		- **o to go to the other end of the selection, so you can add stuff to the selection**
+			- In visual block mode, O is to go to the same end of the line
+		- a is to select the whole paragraph. 
+	- Stuff you can do with block visual mode
+		- ```I + <Esc>```  inserts at the beginning of line
+		- ```A+<Esc>``` inserts at the end of selection
+		- ```$ + A + <Esc>``` inserts at the end of every line 
+		- ```c+<Esc>```	change selection to. 
 
 ## Basic Operations
 [Good cheatsheet](https://vim.rtorr.com/): try to practice!!
@@ -41,6 +69,7 @@
         - ** Hold down x will delete like backspace!!**
     - **di"** delete inside quotes. 
     - **D delete from the cursor to the end of the line**
+	- **df\<space>** is to delete the whole word
 - undo
     - u is to undo a single thing
     - **U is to undo everything on that line**
@@ -60,6 +89,13 @@
     - ce: change everthing from this char, to the end of the word    
     - c$, c3w ...
     ```
+	- **"in", super cool**
+		```
+		yis # yank in sentence, here sentence from one . or new line, to the next
+		vip	# visual select in paragraph
+		vis
+		```
+
 - **Cool tricks**
 	- ```cw```: In insert mode, delete the current word and insert
 		- cc, deletes a whole line of text
@@ -78,18 +114,7 @@
 		- 80* in a column: ```80O *```
     - save as
         - :w FILENAME     
-    - Visual Mode
-        - Save a block in visual mode: 
-            ```shell script
-            - select using v
-            - enter :w FiLENAME #u will see <,>yank, that just means "block"
-            ```
-        - v, then do 3j to select 3 lines down
-        - Execute normal mode command : 
-            ```shell script
-            : <,>,norm i# #Best way to insert comment #, Better than insert block, since it's faster
-          ```
-    - "Read/Retrieve": -r
+	- "Read/Retrieve": -r
         - ```shell script
             1. -r FILE_NAME #paste everything in FILE_NAME to the cursor position
             2. -r !ls       # pase everything from the external command over here, GREAT FOR REPORT!!
@@ -103,9 +128,23 @@
     
     gg
     =G  # proper indentation. BUT THERE MIGHT BE THINGS IT LEAVES OUT!!
-  ```    
+  ```
+  - indent
+	- ```i + delim + >```	pushes everything within the delim >
+	- Alignment
+		-```left [WIDTH]``` this align your selected lines to the left, and indent [Width] chars. Default is 80 chars
+		-```center [Width]``` 
+		-```right[WIDTH]``` 
+
 - Appearance
     - set ruler/noruler: you can see the line numbers.     
+	- **z after search is to change pos**	 
+
+### Low Level 
+- ```<C-W>x = <C_W><C-x>```
+- ```<C-W><C-V> = :vs; <C_W><C-S> = :s```
+- file ending with rc means "run command"
+
 ## Advanced 
 - Cursor navigation: 
     - **use ctrl-g can see the current line number** if you don't see it
@@ -129,6 +168,13 @@
 
 - **Search:**
     - / for forward search, / for backward search
+	- Vanilla version
+	```:START_LINE, END_LINE s///gci...```
+		- % means all lines
+		- . means the current line, $ last line
+		- You can also do pattern searching, from line the START_WORD, to line with END_WORD
+		```:/START_WORD/./END_WORD/s///gcl```
+
     - case insensive: 
         - ```/\c something```	
         - ```set ic #ic means ignore case```
@@ -137,6 +183,7 @@
         - ```:set nohls nois    #cancel high light search, incremental search```
     - f,t, (search for a char in the same line); F,T (searchf for previous char)
         - ; go to the next char  
+		- **t is to stop at the char before**
     - ** * (shift 8) is to find all occurences of the word the current cursor points to. Then you can hit h.**
 - File navigation
     1. go back to previous file: ctrl ^
@@ -147,6 +194,9 @@
         - ```C-W-C```   Close the window
         - ```C-W-Direction```   hjkl, arrows, switch windows
         - ```C-W-O``` is to close all other windows? 
+	4. Adjust window size: 
+		- ```C-W-=``` All windows with same size
+		- ```C-W-o``` To maximize a window
 
 
 ### Buffer

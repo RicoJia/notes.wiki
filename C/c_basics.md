@@ -1,7 +1,32 @@
+## Comp Sci Basics
+- Endianess
+	- Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits or low bits in a register: 
+	```c
+	int 123 -> 1-2-3 or 3-2-1? 
+	```
 ## Pointers
 - Misc
     - pointers are also called callbacks
-    
+- sizeof
+	- sizeof(ptr) gives the size (number of elements) of the Pointer
+	- pointer arithmatics
+	```c
+	int *p = arr + 2; //second element of the array
+	p - 2		//returns 2. 
+	
+	```	
+- Null pointer (C and C++)
+    - (int*)0 is a **constant expression whose value is a null pointer**
+    - 0 or (void*)0 in C are **null pointer constant.**
+    - Null pointer constant can be assigned to any data type lvalue, but the constant expression with a null pointer can only be assigined to compatible types. 
+    ```C
+    long *a = 0;           // ok, 0 is a null pointer constant
+    long *b = (long *)0;   // ok, (long *)0 is a null pointer with appropriate type
+    long *c = (void *)0;   // ok in C, invalid conversion in C++
+    long *d = (int *)0;    // invalid conversion in both C and C++, long and int, different types!!
+    ```
+	- NULL is a macro
+       
 - Void Pointers
     - Motivation: **void pointer can hold address of any type of pointer.** However, they must be used after type-casting
         ```c
@@ -83,6 +108,7 @@ printf("%s", string);
           struct node* prev_;     // You need struct, struct is not fully declared until it gets defined.     
       }node;
     ```
+ 
 ## Memory Management
 - Malloc vs Calloc
     - Difference: 
@@ -98,8 +124,18 @@ printf("%s", string);
     - Similarities: 
         - Both return void*/NULL 
         - Need Free()
+
+- Object created by malloc are in consecutive memory
+	```c
+	typedef struct Obj{
+		char name[80]
+		unsigned int salary
+		}Obj; 
+	```	
+
 - Free
     - used on malloc, calloc. 
     - Good practice is to use it in the same function as malloc, calloc. In C++, RAII is a great standard to follow
     - You can't see if a pointer has been freed, but ppl usually do ```ptr=NULL```
-    
+   
+

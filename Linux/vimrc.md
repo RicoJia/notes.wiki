@@ -1,5 +1,6 @@
 ### Basic Operations
 - source it: ```:so % #so means source, % means this file``` 
+	- or reload it by opening and reopening the file
 - ```help usr_05.txt    #useful user manual for vimrc```
 - settings 
 - clipboard: if 
@@ -21,6 +22,48 @@
 - I/O
 	- set VAR? to get the status of the variable. 
 
+### Rationale
+- set ruler = :set ruler , this is called a setting
+	- On and off: 
+		- :set SETTING
+		- :set noSETTING
+		- :set SETTING! THis is to toggle a setting 
+	- values
+		- help SETTING: See choices of a setting: 
+		- set SETTING&: to set the default values
+	- :set SETTING? to check the settings
+		- :set will only display settings with non-default vals
+		- :h option-list will display the options 
+
+- color scheme
+	- placed at ~/.vim/colors
+- mapping 
+	```
+	Enter: <CR>, <Enter>, <Return>
+	Escape: <BS>
+	<Up>, <Down>, <Left>, <Right>
+	<Insert>, <Del>, 
+	<Home> <End>
+	<PageUp> <PageDown>
+	<Tab>
+	<Bar>	'|'
+	<C-X>	
+	```
+	```
+	- You can put in common patterns into vimrc as well!
+	- ```let mapleader=","```
+	- ```:map``` :see mappings
+- replacing
+	- Once you replace a file with something new, You might not be able to see the change
+		- ```:e``` is how you reload it. 
+		- ```mkvimrc``` allows you to overwrite .vimrc with the current settings. 
+
+	- key syntaxes
+		whitespace, even if you just do ` `, it still counts!! 
+	- Additional
+		- Modeline: You may want a specific type of file to have specific settings. So at the top/end of the file, do ```/* vim: set ts=8 sw=4 tw=0 noet : */```, notice that spacing and colons are important here.  
+
+
 ### Syntax (refer to this when necessary)
 - nmap <C-f> :NERDTreeToggle<CR>: so you can run C-f directly on vim. 
 - \<C-S-v> and \<C-v> are really the same. 
@@ -41,6 +84,11 @@
     - [Remapping tutorial](https://vim.fandom.com/wiki/Alternative_tab_navigation)
     - good [youtube](https://www.youtube.com/watch?v=fP_ckZ30gbs)
         
+#### Low Level Details
+- CTRL - <char> generates keycode of char - 64 (All ASCII)
+	- So CTRL-I = TAB 
+	- < has ASCII code 60, so CTRL-< is impossible
+- <lt> is for <, > is fine 
 ### Plugins
 - Vundle & vim-plug
     ```shell script

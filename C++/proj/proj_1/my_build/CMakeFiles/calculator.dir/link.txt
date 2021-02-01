@@ -1,0 +1,1 @@
+/usr/bin/c++    -rdynamic CMakeFiles/calculator.dir/main.cpp.o  -o calculator libmath.a libprint_result.a 

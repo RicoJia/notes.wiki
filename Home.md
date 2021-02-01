@@ -1,6 +1,6 @@
 ## C
 
-- [[c_basics]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
+- [[c_basics]] | [[Comp Sci Basics|c_basics#comp-sci-basics]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
 - [[makefile]] | [[Basics|makefile#basics]] | [[The "Compilation" Process|makefile#the-compilation-process]] | [[Components      |makefile#components------]] | [[Makefile|makefile#makefile]]
 - Makefile_Proj
   - LibraryDesigning
@@ -43,12 +43,141 @@
     - LibFileOrganization
   - my_work
     - IterativeMacros
+    - glue
     - makefile_demo
       - trig_math
       - common_math
       - complex_math
     - code_assignment
 - [[design_patterns]] | [[Simple Design Patterns|design_patterns#simple-design-patterns]]
+
+## C++
+
+- proj
+  - Master_CMake_for_Cross-Platform_C++_Project_Building_update_06Dec2020
+    - m4l1_Normal_Variables
+    - m5l2_Looping_Commands
+    - m5l4_Optional_Arguments_of_Functions
+    - m6l2_Modification_of_Cache_Variables
+      - my_print
+        - include
+          - my_print
+        - src
+      - build
+      - my_math
+        - include
+          - my_math
+        - src
+    - m7l2_Installation_Process_of_Packages
+      - my_print
+        - include
+          - my_print
+        - src
+      - build
+      - my_math
+        - include
+          - my_math
+        - src
+    - m4l3_Manipulating_Variables
+    - m9l3_App_OpenCV
+      - build
+    - m5l6_Macros
+    - m1l1_Building_a_C++_Project_using_G++
+      - v1
+      - v2
+    - m1l3_Need_of_Meta_Build_System
+    - m9l6_GTK_FindModule
+      - cmake
+        - modules
+      - build
+    - m2l3_Generating_the_First_Executable_using_CMake
+      - my_build_dir
+    - m9l7_FindGTK3
+    - m2l6_FAQ_on_Targets
+      - my_build_dir
+    - m2l2_Build_Files_Generation_Process
+      - my_build_dir
+    - m6l1_Setting_a_Cache_Variable
+      - my_print
+        - include
+          - my_print
+        - src
+      - build
+      - my_math
+        - include
+          - my_math
+        - src
+    - m5l3_Functions
+    - m4l4_Lists_and_Strings
+    - m5l5_Scopes
+      - v1_function_scope
+      - v2_directory_scope
+        - demo_subdirectory_scope
+        - build
+    - m2l4_Generating_the_First_Library
+      - my_build_dir
+    - m9l4_GTK_PC
+      - build
+    - m3l1_Sub_directories
+      - my_math_dir
+      - build
+      - my_print_dir
+    - m7l4_Using_a_3rd_party_Package_in_our_Project
+      - test
+        - build
+    - m3l5_Propagation_of_Target_Properties
+      - my_print
+        - include
+          - my_print
+        - src
+      - build
+      - my_math
+        - include
+          - my_math
+        - src
+    - m4l2_Quoted_and_Unquoted_Arguments
+    - m5l7_Listfiles_and_Modules
+      - build
+    - m7l3_Exporting_a_Package
+      - my_print
+        - include
+          - my_print
+        - src
+      - build
+      - my_math
+        - include
+          - my_math
+        - src
+    - m3l2_Managing_Header_Files
+      - my_math_dir
+        - include
+        - src
+      - build
+      - my_print_dir
+        - include
+        - src
+    - m5l1_If_Else_Command
+    - m3l3_CMake_way_of_Including_the_Header_Files
+      - my_math_dir
+        - include
+        - src
+      - build
+      - my_print_dir
+        - include
+        - src
+  - proj_1
+    - my_build
+      - CMakeFiles
+        - 3.10.2
+          - CompilerIdC
+            - tmp
+          - CompilerIdCXX
+            - tmp
+        - print_result.dir
+        - math.dir
+        - calculator.dir
+        - CMakeTmp
+- [[Cmake]] | [[Basics|Cmake#basics]] | [[Operations|Cmake#operations]] | [[Errors|Cmake#errors]]
 
 ## Git
 
