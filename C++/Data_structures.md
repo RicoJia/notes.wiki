@@ -1,0 +1,551 @@
+## Simple Data Strucutures ------------------------------------------
+
+0. find: in set, map, you can do set.find(key). However, for vector and list, you need to do #include <algorithm>, std::find(vec.begin(). vec.end(), something), which returns end() if nothing is found. 
+1. iniliaze using iterator. Many containers (vector, map) can be initialized by another container's iterator. 
+    do vector<int> b(a.begin(), a.end());       // 【注意】： 不要做 auto b(a.begin(), a.end()); 
+    or use a map's iterator to initialize vector: vector<std::pair<int, Vertex> > a(map.begin(), map.end())
+
+3. std::sort. predicate is asceding order (return a\<\b). 
+【注意】： 1. it only works with sequential containers. 2.如果你用map， 用vector 来表示。 
+          2. 可以用 predicate 和 reference wrap 来达到简化memory use 和code length：
+                #include <functional>
+                std::vector<std::reference_wrapper<type>> vec(type_vec.begin(), type_vec.end()); 
+                vec.front().get().data_member       //when you use member accessor on a reference wrapper, it s operating on the wrapper, not the object being wrapped. So you need get(). 
+          3. 之后，你可以直接用& 来代表一个reference wrapper variable 
+    
+4. std::pair:
+    **Before you use pair: can you use a 2d vector or 2d array?** 
+    1. c++ 11 beyond can use std::pair{a,b} to initialize
+    2. pair.first, second
+    
+5. std::reference_wrapper
+    makes a struct copyable, assignable references
+    a. since c++ 17, the iterator is the same as S&. otherwise, you have to manually unwrap the reference wrapper
+    b. you can directly use it as a reference. 
+
+6. std::tuple
+  - Basics: 
+    - ```std::make_tuple``` can have multiple elements
+      ```cpp
+      tuple <char, int, float> geek;
+      auto t= std::make_tuple(1, "Foo", 3.14); 
+      ```
+  - Tools: 
+    - std::get<>, either index based, or type based. **Returns a lvalue& or rvalue&&**
+      ```cpp
+      std::get<0>(t);       //returns 1, the 0th filed in t. 
+      std::get<int>(t);     // returns 1;
+      ```
+      
+
+### String
+0. Intro
+	- std::string is a typedef alias to ```std::basic_string<char>```
+1. regular expressions - replace something
+        std::regex e("\\."); 
+        string result;
+        std::regex_replace (std::back_inserter(result), address.begin(), address.end() ,e,"[.]$2");
+        
+2. string Basic Operations
+	- insert and replace
+		```C++
+		strng.replace(pos, num_char, "content");        //use ptr. 
+		```
+	- concatenate int to string
+		```cpp
+		#include <string>     // std::string, std::to_string
+		str+std::to_string(int); //post c++11. 
+		```
+		cpp is very stringen on this 
+
+	- Compare 2 strings
+		```c++
+		std::string::compare("another_string") = **0 
+		str1.compare(str_1_start_pos, size, str2, str2_start_pos, size); 
+		// when two strings are equal!!**. You can also use this to see which string is shorter. 
+
+		//Or
+		 s1!=s2 
+		```
+	- find in string 
+		```c++
+		string::find(substr) - returns size_t, position of the first char, or string::npos if nothing is found. 
+		```
+- Misc
+	- std::to_string: to_string(123.56) = "123.56"; 
+	- \May stay only in header file. is treated as escape char by default, (\t, \n, etc.) so you need ```\\```
+  - Small Value Optimization (SSO)
+    - String allocates dynamic memory, which is expensive heap action
+    - SSO reserves a fix number of stack space to avoid that. 
+    - The compiler does this for you
+
+### char*
+- Basic char\* opertations 
+	```C++
+	 #include<cstring> funcs
+	```
+	- Initialize a char array ```char arr[]```
+	- memcpy (**you need memory allocated, like char[40], or str_ptr = new char[]**)
+	- strlen; best way to get length of string. **Not counting Null**
+	- char* c = "lol" is deprecated, use const char* c = "lol" instead. 
+	- can you pass char arr into char*? 
+		- char arr <--> char*, allowed
+- Advanced 
+	
+### Common Mistakes For String 
+1. string::substr(pos, length)!! not string::substr(start, end)
+	- return a newly constructed string. 
+	- if string is shorter, as many as used
+### Stringstream
+1. stringstream.c_str() returns a **copy of** char*, stringstream.str() returns string. 
+    -. Therefore they are temp objects, rvalue. 
+    
+## Unordered_Map & map-----------------------------------------------
+- Common Basics
+  - **Internally, unordered_map and unordered_set are both using hash-table; map and set are using red-black tree. Search, insert, delete are all o(log(N))**
+    ```cpp
+    #include<unordered_map> // using Hash table under the hood. o(1)
+    using std::unordered_map        
+    ```
+  - An associative container (a key and item), exposes the pair as ```std::```
+  - For sets and maps, **if you have a custom data type, (or something like std::tuple), you need to provide a custom hash function.**
+    ```cpp
+      #include <unordered_set>
+      #include <unordered_map>
+      #include <tuple>
+      #include <functional>
+
+      typedef std::tuple<int, char> nkey_t;
+
+      // Implement a hash functor
+      class CustomHash {
+      public:
+      // Implement a hash function
+      std::size_t operator()(const nkey_t& k) const {
+          // This could be a bad hash function anyway
+          std::size_t h1 = std::hash<int>{}(std::get<0>(k));
+          std::size_t h2 = std::hash<char>{}(std::get<1>(k));
+          return h1 ^ h2;
+      }
+      };
+
+      int main() {
+          std::unordered_map<nkey_t, std::string, CustomHash> umap;
+          std::unordered_set<nkey_t, CustomHash> set;
+
+          nkey_t key{1, 'a'};
+          umap[key] = "AAA";
+          set.insert(key);
+      }
+    ```
+
+### std::unordered_map 
+- Basics
+  - iteration 
+  ```cpp
+  std::unordered_map<double, double>::const_iterator it= mymap.find(key);
+  if (it==mymap.end())    //map::find(key) will return an iterator to the value, or unordered_map::end.
+  ```
+  - Random access: 
+    - at() is safe
+    - [] will insert the key with default value, if it's not there yet. 
+    ```cpp
+    const unordered_map<int, int> z; 
+    int val = z.at(5);  //Success!
+    int val = z[5];     // Bad, because const doesn't work here!
+    ```
+
+### std::map
+- Basics
+  - map 的基础是pair
+    - map = {{key1,val1},{key2,val2}}; 所以你可以用Map.begin, map.end 来做哦
+    - in map, if key doesn't exist, key and item will be initialized using the default initializer. So you can simply do mymap[key]++; even if key is not there!
+  - Random Access
+    - 【注意】cout 一个map，或是一个pair， 你要cout<<map[i].first<<map[2].second<<endl; //first is key, second is value.
+    - same as unordered_map, const map can only work with .at, not []
+      ```cpp
+      auto current_vertex = this->obstacle_map.vertex_list.at(0);         //必须用at， 因为[]没有const-qualified overloading （即[]会改变map里边的值）。
+      ```
+  - Iterators
+    - access ith value in the map. beg -> second
+    - iterate thru all subsequent elements in the map, update max_sub_len if its val is greater too
+    - need to use std::advance on map iterators? can't do ```< as in it < map.end() and must do it != map.end() instead?```  TODO
+      ```cpp
+          #include <iterator>
+          std::advance(iterator, distance); 
+      ```
+- Operations
+  - **Find**
+    - if you want to find a key, pre C++20 is: map.find(key) != map.end()
+  -  Insertion
+    - ```map.insert()```: **if key already exists, the element won't be inserted.** Return iterator to an iterator. 
+      ```cpp
+      a. myrecipe.insert (mypantry.begin(), mypantry.end());  // range insertion
+      b. myrecipe.insert ( {{"sugar",0.8},{"salt",0.1}} );    // initializer list insertion
+      c. myrecipe.emplace("sugar", 0.8);       // construct the object in place, and no copy is involved like in insert. "emplace" means "creating at the back". Effectively it's the same as insert. 
+      d. myrecipe["sugar"] = 0.8;     // **this is going to replace the value of the key anyways, different than insert**
+      ```
+  - **Erase**  to get rid of a pair. map.erase(iterator) or map.erase(it1, it2), or map.erase(key); returns size that has been erased if erase by key
+    - map erase a non-exisitent key? A: that's perfectly fine. You will get zero as output
+  - map::size() vs map::count(): 
+    - **Size** how many keys in the map: map.size(); 
+    - **count**- map::erase() returns size_type. If element not found, returns 0. Else, returns 1. 
+    - No two element has equivalent keys. When you type in the keys, they can be equivalent thru comparators. 
+  - Thread safe for reading and modifying
+
+
+- Theory
+  - map was implemented only based on red-black tree, unordered map & set is hash-table
+access a map element in const member function:
+  - map is implemented using self-balancing tree. It is red-black tree, where **self-balancing** will take O(1)! Insertion and deletion will be O(logn). 
+
+- self-balancing tree: 
+  1. there're only black and red
+  2. root needs to be black 
+  3. the "black depth" is the same on each branch (black depth: number of blacks from root to leaf)
+  4. new insertion is always red
+  5. null leaf nodes always black. 
+  6. No 2 consecutive red nodes, but 2 consecutive black nodes are legit. 
+                            
+### Set 
+### multiset
+- like ordered set, but you can insert multiple same elements.
+- emplace is kinda interesting
+
+#### unordered_set
+0. #include <unordered_set>     //using hash table  
+1. operations: 
+    a. insert 
+        std::unordered_set<double>::const_iterator it = myset.insert(element);
+            //return an iterator to the element. (newly added or already existent)
+        or 
+        myset.insert(beg, end); 
+    b. find 
+        myset.find(something)
+        
+### Vector
+
+#### Before you use vector
+Do you need push_back, erase, etc? If not, you can use an array array?
+```
+#include <cstring>
+int arr[100]; 
+memset(arr, 0, sizeof(arr));            //I tripped here before: it must be sizeof(arr), as this is the number of bytes you need!!
+``` 
+#### Iterators
+    a. vector.front() vs vector.begin():
+        vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
+    b. vector::back()给你最后一个element， 但是access empty vector will cause trouble!!
+
+#### Simple Operations
+1. Push_back 同样的push_back， vector 要比list 复制的次数多，因为vector 的push_back 需要不停dynamically allocate memory. 但是list 比vector 加的要慢？？？ 是的，因为vector 更compact。
+    - **push_back needs an assignment cosntructor.** and if you have a reference data member, then you need to define your own assignment operator.  
+2. **std::remove vs vector::erase** In many applications, remove is faster than erase, since remove will do logical delete valid elements in a specified range, then move other elements up. Erase will physically deallocate those elements' memory. 
+    - erase an element during iteration: 因为erase（）会invalidate最后一个element 之后的iterator，不过，同时erase(item)会return一个item之后的iterator。 如果你真的想在vector 里边用erase， 因为erase() 一个element 后这个element被提前了， 你可以： 
+	```cpp
+	for (auto it = vector.begin(); it!= vector.end();){
+	    if(...){
+	        vector.erase(it);
+	    }
+	    else{
+	        ++it; 
+	    }
+	}
+	```
+	- remove-erase idiom
+	v.erase(std::remove(v.begin(), v.end(), item), v.end()); 
+3. Construct
+    - array to vector: vector<double> v(arr,arr+size) 从第一个到One past last element。 因为这实际上是copy. 
+    ```cpp
+    int a[] = {0,1,2,3};
+    vector<int> b (a, a+4);     // a+4 is like .end() in a[]
+    ```
+    - Initializing a double vector: 
+        1. ```vector<vector<double> > y_list = {{0,0,1,1,0}, {0, 0, 1,0}};```
+        2. ```vector<vector<double> > y_list(1,2) might not work? Answer: (this will be one 2 in the array!)```
+    - efficient way to reserve spots for n elements, without initialization ```vec.reserve(n)```
+    - Initialize a 2d vector. You need the full vector<bool>() signature because you're directly calling the constructor. 
+```cpp
+        vector<vector<bool>> visited_table(1, vector<bool>(2, false));
+
+```
+    - Initialize using ternary  
+        1. an array
+        You cannot initialize an array using ternary itself. Use a proper if else statement. 
+        Below is wrong:n 
+        ```cpp
+        int c_inc[] = (r_inc == 0)? (int[2]){-1, 1}: (int[1]){0};
+        ```
+       This is wrong because ternary needs an expression (6+7 is an expression, a= 6+7 can be executed, hence it's a statement)
+       but initializer list is neither a statement nor a statement. 
+       **Instead, you can use a compound literal, which is just for initializing a temprorary struct using initializer list**
+       eg., (const char []){"abc"}
+       
+        ```cpp
+        int c_inc[] = (r_inc == 0)? (int[2]){-1, 1}: (int[1]){0};
+        ```
+        Because ternary will return the address of a temprorary arrayerase
+       
+    - How to construct vector from map
+       ```cpp
+        std::vector<std::string> routes; 
+        routes.reserve(callback_query_map_.size()); 
+        std::for_each(callback_query_map_.begin(), callback_query_map_.end(), 
+            [&routes](const auto& pair){routes.emplace_back(pair.first)}); 
+        web_server_ptr_ = std::move(std::make_unique<util::Webserver>( "Server", port_, routes, callback));
+       ``` 
+4. <> operator: map<string vector<int> > 这个> 中间要隔开，不然他是>>!
+5. emplace_back vs push_back:
+  - for rvalue references, push_back constructs a temporary object first, then move the object into vector. Or, you can do push_back(single_argument). But for emplace_back(arguments), you can just pass in arguments. 
+  - emplace_back does not create temporary object, instead it will construct the object right in the vector. Hence it's better. Therefore, you should always use emplace_back. 
+    ```cpp
+    std::vector<T> emplace_back(Arg&& ...) this is a **universal reference** 
+    std::vector<T> push_back(T&& ) this looks like a universal reference, but actually a rvalue reference (no type deduction).  
+    ```
+  - Another difference is emplace_back can work with more than 1 args, while vector can work with only one. 
+    ```cpp
+      vec.push_back( 901 , “Doer” ) ; //Error!!
+      vec.emplace_back( 41 , “Shanks” ) ; //work fine
+    ```
+  - emplace is well supported by STL containers
+    - push_back = emplace_back
+    - push_front = emplace_front
+    - insert = emplace (this is used by node-based containers (except std::forward_list), which comrise the majority of the STL containers)
+      - non-node-based containers are: vector, deque, string 
+      - ```std::vector``` also has this
+
+    - emplace_after(std::forward_list)
+    - emplace_hint (associative containers such as map and set)
+      - unordered_associative containers are not associative containers (which must have order)
+  - emplace_back theory: 
+    - Main mnotivation is to **avoid creating and destroying temp obj**
+    - Its ability to take in args only means you don't have to contruct a temp obj yourself (like push_back)
+    - **It can do everything insertion can**
+  - In a few cases, you're sure that emplace_back is better than push_back: 
+    1. Args will be used to construct, not for assignment
+      - if args are used for construction, then the obj is constructed right on the spot
+      - If used for assignment, the compiler creates a temp obj, then move it to the already existing place
+        ```cpp
+        std::vector<int>vs = {1,2,3}; 
+        vs.emplace(vs.begin(), 1);    // that place already exists. 
+        ```
+  - In a few cases, emplace_back might be worse than push_back
+    1. Container going to reject the new value as a duplicate (e.g, ```std::unorderede_map```)
+      ```cpp
+      std::unordered_set<std::string> s {"haha"}; 
+      s.emplace("haha");     //a temp will be created for duplicate comparison. 
+      ```
+    2. You have to create a ptr and allocate the memory as part of contructing the obj
+      ```cpp
+      std::list<std::shared_ptr<Widget>> ptrs; 
+      void customDeleter(Widget*) dl;
+      ptrs.emplace_back(new Widget, dl);    // new Widget's ptr will be perfect-forwarded to the ptrs, allocate memory for itself. If exception occurs, there'd be memory leak!
+      ptrs.push_back(std::shared_ptr<Widget>(new Widget, dl));  //no memory leak, because you're creating shared_ptr first, which will take care of it. 
+      ptrs.push_back({new Widget, dl}); 
+      ```
+    3. There're edge cases in an object's "direct initialization"
+      - direct initialziation uses () or {} ```obj(args); or obj{args}```
+      - copy initialization uses = for contruction. 
+      - direct initialization works with explicit, but copy initialization doesn't 
+      ```cpp
+      regex{
+          explicit regex(char*);  // direct initialization permits this
+      }
+      std::regex rx = nullptr;    //won't compile, as = is copy initialization
+      regexes.push_back(nullptr);     // won't compile, because vector::push_back uses copy initialization
+      regexes.emplace_back(nullptr)   //compiles, since vector::emplace_back() uses direct initialization
+      // But we might get undefined behavior
+      ```
+    
+6. std::copy on vector - reserve space because back_inserter calls push_back and resize the vector
+```c++
+ std::back_inserter(v.begin(), v.end(), std::back_inserter(new_v)); 
+
+```
+7. clear: vector.clear(); 
+
+8. insert: vec.insert(iterator_pos, val); 
+
+9. [] does not check bounds, since **You don't pay for what you don't use**
+
+### Stack -----------------------------------------------
+std::stack <int> stack
+stack.push_back()
+stack.pop_back()
+
+
+#### An idiom for passing a huge vector as pointer
+```cpp
+std::vector< boost::shared_ptr< Layer > > * getPlugins();   // in ROS::costmap2d
+std:;vector< boost::shared_ptr<Layer> >::const_iterator i = costmap_ros -> getLayeredCostmap()->getPlugins()->begin();      //note here you use **->begin()**   	 
+```
+
+### std::queue
+    empty    Test whether container is empty (public member function )
+    size    Return size (public member function )
+    front    Access next element (public member function )
+    back    Access last element (public member function )
+    push    Insert element (public member function )
+    emplace    Construct and insert element (public member function )
+    pop    Remove next element (public member function )
+    swap    Swap contents (public member function )
+
+ - notice: priority_q.front(); priority_q.pop();
+
+### std::queue
+this is implemented on top of another STL container, hence called "container adaptor". 
+the functionalities are very basic: 
+1. size()
+2. emplace(), push(c), pop()
+3. front(), back()
+4. queue.empty()
+5. queue.swap(another_queue)    //swap their contents. 
+ 
+### std::dequeue
+Pros: 
+ - deque provides efficient push_back, push_front, pop_back(), and pop_front(). 
+ - deque has all basic functionalities as vector. 
+cons: 
+ - .at() indexing is not as efficient, as deque does not have a contiguous memory. 
+ - if you do not have the pros, use std::vector.  
+ 
+#### Characteristics
+This is double ended queue, where 
+    1. Elements can be added/deleted at the front and the back
+    2. **You can have random access like a vector**
+    3. Contiguous memory may not available.
+#### Implementation
+This is a linked list of array, where new elements are stored in these arrays. when arrays are full, you allocate more memory and insert them in the linked list. 
+![](deque.png)
+
+#### Usage
+1. you can do deque.insert(iterator, value). iterator can be dq.end(), since insert will put the element right at that spot and shift everything behind. 
+
+
+### List
+
+1. push_back()
+2. erase(iterator)  or erase(it1, it2) to delete a range of iterators
+    return: iterator points to the next item.    
+3. **list::remove(val), this is different than vector::remove()**. this removes an element by value. 
+ 
+
+## Function & functors ------------------------------------------
+1. std::transform needs a unary function. You're fine with 
+```cpp
+int increment(int a){return ++a}; 
+std::transform(arr, arr+n, arr, increment);     //go thru all elements in arr, increment them, and store them back to arr. 
+```
+
+2. A functor is an object that acts like a function, using the overloaded operator(). 
+``` cpp
+struct greaters{
+    greaters(){}
+    operator()(int a, int b){return a > b;}
+}
+
+struct increment{
+private: 
+int a
+public:    
+    increment(int a){a = a;}
+    operator()(int b){return b+a}
+}
+
+std::transform(arr, arr+n, arr, increment(a));      //equivalent to calling increment(a) first. 
+std::make_heap(arr, arr+n, greaters());         //calls constructor first, then inside the function, it will call the overloaded(). 
+```
+
+## Advanced Data Structures ------------------------------------------
+1. Represent a graph: use an adjacency matrix, implemented by sparcematrices in armadillo
+    Armadillo: ease of use, beats eigen. 
+    
+    
+2. key to prerformace: 1. closeness in memory  2. lack of conditional statements  
+hash table spreads
+
+   
+3. copying is not a huge deal until you're super concerned 
+
+4. sometimes, when you have complicated referencing issues, you can store data in lists and let objects find a way to index them. 
+
+5. queues, locks for multi-threading 
+Don't start with multi-threading.  
+
+
+
+### Trees
+### Binary Search Tree
+
+1. Implementation summary 
+///\brief: This is a basic binary tree. Time complexity for traversing and insertion: log(n): 2^0+ 2^1 + 2^2 + 2^n
+/// Summary: 1. basic structure: the simple way is to just use a node and externally keep track of it, instead of having a node class and tree class.
+///         【经验】2. Question: when a function goes out of scope, new pointer is still valid?? Answer: this is a huge trait of new: memory allocated by new will only deallocated by programmer or when the program terminates!!
+///         【经验】 **3. for Insert's recursion, it is easier to pass in the pointer externally than managing the child's pointer in the current function.
+///             So, when doing recursion, we want to only worry about the current node's status
+///         【注意】4. print- becareful with printing sequence. You print left, then middle, then right
+
+
+
+### Binary Heap
+Heap
+1. every node has two nodes, perfect shape. If the root is the max of all numbers, it's called a max heap. 
+2. because the heap has this beautiful structure, you can use an array to store all its elements. 
+3. When you insert, you put an element at the end of the array, compare with its parents, then move up based on the sorting criteria
+4. After you take out the root, you: 
+    a. put the last leaf to the root
+    b. "heapify" the heap: 
+        i. compare the last leaf with the two child leaves
+        ii. move the leaf node down the tree
+5. time complexity: o(1)to find max, o(lg n) for deleting a node, insertion
+6. in python, you do heapq.heappop(H), which will pop the first element, then move the last element down the tree, and this takes o(logn) time. This is equivalent to the priority_queue::pop. Therefore, the c++ and python implementations for popping the first element are the same. 
+7. However, the main challenge is when we update the cost of a heap element, we cannot efficiently move the modified heap element up or down. std::priority_queue does not support that, std::make_heap will take O(n) no matter what your queue is like 
+8. otherwise, find min of the vector every time, which is o(n) every time. 
+9. C++ sample code with std::make_heap for minimum heap, so you have more flexibility to modify nodes!
+```cpp
+
+            #include <algorithm>
+            struct node{
+                double cost; 
+                int id; 
+                node (double cost, int id):cost(cost), id(id){}
+              };
+
+            // min heap
+            struct greaters{        //【注意】： std::greaters 重名
+                bool operator()(const node& a,const node& b) const{ 
+                return a.cost > b.cost; }
+            };
+
+            int main()
+            {
+                node n1(30, 1);    
+                node n2(40, 2);    
+                node n3(50, 3);    
+                node n4(60, 4);    
+                node n5(70, 5);    
+
+                vector<node> vec{n1, n2, n3, n4, n5}; 
+                make_heap(vec.begin(), vec.end(), greaters()); 
+                while (vec.size()>0){
+                    cout<<vec.front().id<<" "; 
+                    pop_heap(vec.begin(), vec.end(), greaters());       // pop_heap()之后， 这还是个heap！，所以你就不用make heap 了。 
+                    vec.pop_back();         //  【注意】你需要pop_back， 因为pop_heap 不会自动把最后一个给弄出去！
+
+               // 注意， 只要当前的是heap，那么你可以push_heap 来接着构建heap
+               a.push_back(1);
+               push_heap(a.begin(), a.end()); 
+                    
+                }
+                return 0;
+            }
+
+ ```
+
+## Common Mistakes
+
+#### vector
+-  max of vector: std::max_element(vec.begin(), vec.end())
+
+
+

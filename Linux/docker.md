@@ -1,16 +1,25 @@
 ## Basics
-1. Motivation:
-    - so many operating systems to update. docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
-    - Technology: emulates CPU usage, RAM of an operating system, by taking slices of the existing operating system. Then, you install software in designated places. The area of the docker is called **"sandbox"**. 
-    - Docker vs Virtualization: 
-      1. Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
-      2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   
-    - Versions
-2. Concepts
- - Image: bundle up all the dependencies. They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
- - container: an instance of an image? you can execute that container, but not that image.  
- - Ephemeral: means short-lived things, like an application, server
- - How Dockerfile works: docker engine reads Dockerfile to build the image 
+### Motivation:
+- so many operating systems to update. 
+  - docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
+- Container has been around since 2010, but docker is the most popular one
+  - Kubernetes is a ochestrator of docker, i.e, managing multiple containers at a time
+- Technology: emulates CPU usage, RAM of an operating system, by taking slices of the existing operating system. Then, you install software in designated places. 
+  - The area of the docker is called **"sandbox"**. 
+- Docker vs Virtualization: 
+  1. Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
+  2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   
+- Versions: Docker EE: (enterprise) and CE (Community Edition)
+  - EE: verify if an image is legit
+- Update Channel: Stable (gives you the latest releases), Test(Pre-releases for testing), Nightly(latest builds of work)
+- Docker Enterprise: not related to Docker at all. It's a container platform that scans container vulnerabilities
+
+### Concepts
+- **Image**: bundle up all the dependencies. 
+  - They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
+- **Container**: an instance of an image? you can execute that container, but not that image.  
+- Ephemeral: means short-lived things, like an application, server
+- How Dockerfile works: docker engine reads Dockerfile to build the image 
   ```
   FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
   WORKDIR   /code   #make a new directory for all subsequent commands
@@ -22,44 +31,72 @@
   ```
   - there's also a docker_ignore file to ignore what not to go into docker
   - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
-  
 
-3. Basic Operations:
- - find help: 
- ```docker run --help```
- - build an image from Dockerfile
- ```docker build --tag you_can_name_the_image_here path_to_Dockerfile``` it looks for Dockerfile
-  1. Where do docker containters exist? 
-   - in /var/lib/docker
-  
- - see images on your system 
- ```docker image```
- - `docker run IMAGE_ID` create a container from an image, and run it. You can create n copies of the container. 
-  1. create a container named "omnid_rico" `docker run --name omnid_rico rico`
-  2. You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
-  3. `docker run -d Image_name` is how to run docker in detached mode (i.e, background)
-  **A good reason for doing so is to open multiple terminal sessions for the same container. Then, do**
-  `docker run -itd IMAGE_NAME --name CONTAINER_NAME`
-  **and in every new terminal session:**
-  `docker exec -ti CONTAINER_NAME bash`  
-  4. run an interactive container (where you can execute commands in it) `docker run -it`
-  5. Run to set a home directory
+### Some Interesting facts
+- Images are stored in "Docker hub"
+  - You should have your private image registry. 
+  - Base_image is a tiny but functional OS
+  - An image is built on a layered model
+    - A layered system means: you can add to the base system. Every time you add something to the system, you're adding a layer. 
+    - a difference is also called "delta"
+  - Dockerfile is required
+- **"Container escape" is a successful attack on a container**. Since containers share the host operating system, that could be a security loophole
+- Isolation Techniques
+  - cgroups: operating system to make sure resources are not consumed by specific groups only
+  - namespace: on kernel level, docker uses namespace for access. 
+
+### Basic Operations:
+- **Find help, their help is very well-written!!**: ```docker run --help```
+  - For sub commands do ```docker image prune --help```
+- Download an image: ```docker pull Image```
+  - no building
+  - ```docker history Image_NAME``` Shows how IMAGE_NAME was built. 
+    - shows the commands for building each layer.
+    - missing means somthing not available locally_
+- see images on your system ```docker images```
+  - tag shows either the **version, or latest**
+  - ```docker images --no-trunc``` shows sha256, the internal name for the image.
+- tag an image for future use: ```docker tag IMAGE_NAME:tag TARGET_IMAGE_NAME:tag```
+  - You will see the old tag and the new tag. Feel free to delete the old one
+- build an image from Dockerfile
+```docker build --tag you_can_name_the_image_here path_to_Dockerfile``` it looks for Dockerfile
+  1. Where do docker containters exist? In /var/lib/docker. **IMPORTANT TO MAKE A BACKUP here!**
+  2. Remove the existing Docker: ```apt remove docker docker-engine docker.io containerd runc```
+   
+- So you can do ```docker run -dit debian``` create a container from an image, and run it. You can create n copies of the container. 
+  - If you do not have ```Image_name```, docker will pull it from docker_hub
+  - Then you can see container ID 
+    - d is how to run docker in detached mode (i.e, background)
+    - i means "you can type commands into it."
+    - t means "you get a sudo tty terminal.", without this one your docker wouldn't have access to terminal
+  - **A good reason for doing so is to open multiple terminal sessions for the same container.** 
+    ```bash
+    docker run -itd IMAGE_NAME --name CONTAINER_NAME
+    #and in every new terminal session:
+    docker exec -ti CONTAINER_NAME bash 
+    ```
+- create a container named "omnid_rico" `docker run --name omnid_rico rico`
+  - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
+  - run an interactive container (where you can execute commands in it) `docker run -it`
+  - Run to set a home directory
   `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
   
- - `docker start CONTAINER_ID` launch a container previously created, stopped by `docker stop CONTAINER_ID`. all settings are the same.   
- - `docker stop NAME` is to stop a docker
+- `docker start CONTAINER_ID` launch a container previously created, stopped by `docker stop CONTAINER_ID`. all settings are the same.   
+- `docker stop NAME` is to stop a docker
+  - you can use tab for this
+  - or ```docker stop PART_OF_CONTAINER_ID``` to stop the container.
 
-4. See Processes    
- - `docker ps`: (ps from processes) to see what's running on your docker.
+- See Processes    
+  - **common:** `docker ps`: (ps from processes) to see what's running on your docker.
     ```docker ps -a``` gives you what has exited too. 
- - `docker rm CONTAINTER_ID` is what removes a container.
+  - `docker rm CONTAINTER_ID` is what removes a container.
  
-5. push to and pull from dockerhub
- - `docker pull image_name` 
+- push to and pull from dockerhub
+  - `docker pull image_name` 
  
-6. Delete container, images
- - =docker container rm CONTAINER_NAME=
- - =docker image rm IMAGE_NAME=     #this has to come after removing the container
+- Delete container, images
+  - ```docker container rm CONTAINER_NAME```
+  - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
 
 ## More advanced operations
 1. Run a command in this running container. ```docker exec -ti my_container sh -c "echo a && echo b"```

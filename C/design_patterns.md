@@ -22,7 +22,7 @@
 			_node_ptr = node_ptr->right;
 	#define ITERATE_LIST_END  }}
 	```
-	Use case
+	Use case: macro's are powerful, since they're just copy-paste!
 	```c
 	ITERATIVE_LIST_BEGIN(stu_ptr, node_ptr){
 		data = ...

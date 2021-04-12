@@ -1,5 +1,0 @@
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_build/CMakeFiles/rebuild_cache.dir
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_build/CMakeFiles/edit_cache.dir
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_build/CMakeFiles/calculator.dir
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_build/CMakeFiles/math.dir
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_build/CMakeFiles/print_result.dir

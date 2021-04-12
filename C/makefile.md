@@ -62,6 +62,14 @@
           #include "A.h"
           #include "B.h"  // preprocessing will expand this, and because of the include guards, no duplication
         ```
+      - A neat way to comment stuff out:**because /*, */ won't work with comments inside** 
+        - the code wouldn't even get compiled
+        ```c
+          #if 0
+            ....
+          #endif    
+        ```
+        
 - Recursive Dependency
     - Compiler needs to know the size of a struct before compiling it. 
     - But now you have two structures dependent on each other 

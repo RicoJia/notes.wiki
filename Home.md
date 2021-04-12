@@ -1,6 +1,6 @@
 ## C
 
-- [[c_basics]] | [[Comp Sci Basics|c_basics#comp-sci-basics]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Struct |c_basics#struct-]] | [[Memory Management|c_basics#memory-management]]
+- [[c_basics]] | [[Comp Sci Basics|c_basics#comp-sci-basics]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Memory Management|c_basics#memory-management]] | [[Functions|c_basics#functions]] | [[Common Errors|c_basics#common-errors]]
 - [[makefile]] | [[Basics|makefile#basics]] | [[The "Compilation" Process|makefile#the-compilation-process]] | [[Components      |makefile#components------]] | [[Makefile|makefile#makefile]]
 - Makefile_Proj
   - LibraryDesigning
@@ -53,6 +53,18 @@
 
 ## C++
 
+- [[gtest_gdb]] | [[Basics|gtest_gdb#basics]] | [[GDB|gtest_gdb#gdb]]
+- [[coding_style]] | [[Cosing Style|coding_style#cosing-style]]
+- error_pics
+- test_build
+  - CMakeFiles
+    - 3.10.2
+      - CompilerIdC
+        - tmp
+      - CompilerIdCXX
+        - tmp
+    - CMakeTmp
+  - [[Data_types]]
 - proj
   - Master_CMake_for_Cross-Platform_C++_Project_Building_update_06Dec2020
     - m4l1_Normal_Variables
@@ -166,23 +178,43 @@
         - include
         - src
   - proj_1
-    - my_build
+    - my_lib
+      - include
+        - my_lib
+      - src
+    - build
       - CMakeFiles
         - 3.10.2
           - CompilerIdC
             - tmp
           - CompilerIdCXX
             - tmp
-        - print_result.dir
-        - math.dir
         - calculator.dir
         - CMakeTmp
-- [[Cmake]] | [[Basics|Cmake#basics]] | [[Operations|Cmake#operations]] | [[Errors|Cmake#errors]]
+      - my_lib
+        - CMakeFiles
+          - my_lib.dir
+            - src
+- [[Data_structures]] | [[Simple Data Strucutures ------------------------------------------|Data_structures#simple-data-strucutures-------------------------------------------]] | [[Unordered_Map & map-----------------------------------------------|Data_structures#unordered_map--map-----------------------------------------------]] | [[Function & functors ------------------------------------------|Data_structures#function--functors-------------------------------------------]] | [[Advanced Data Structures ------------------------------------------|Data_structures#advanced-data-structures-------------------------------------------]] | [[Common Mistakes|Data_structures#common-mistakes]]
+- [[Multithreading]] | [[Concurrency|Multithreading#concurrency]] | [[Std::future, Std::Promise makes a "task"|Multithreading#stdfuture-stdpromise-makes-a-task]] | [[Concurrent Object|Multithreading#concurrent-object]] | [[Make const function thread-safe |Multithreading#make-const-function-thread-safe-]]
+- [[type_auto]] | [[Types-----------------------------------------------|type_auto#types-----------------------------------------------]]
+- [[Move_Reference]] | [[Move_semantics & Reference |Move_Reference#move_semantics--reference-]]
+- [[Cmake]] | [[Basics|Cmake#basics]] | [[Examples|Cmake#examples]] | [[Commands|Cmake#commands]] | [[Strings and Texts, Variables|Cmake#strings-and-texts-variables]] | [[Conditionals|Cmake#conditionals]] | [[loops|Cmake#loops]] | [[Functions |Cmake#functions-]] | [[Modules|Cmake#modules]] | [[Using a package|Cmake#using-a-package]] | [[Linking to External Libs|Cmake#linking-to-external-libs]] | [[Misc |Cmake#misc-]] | [[Errors|Cmake#errors]]
+- [[C++_design]] | [[Idioms ------------------------------------------|C++_design#idioms-------------------------------------------]] | [[Multi-threading ------------------------------------------|C++_design#multi-threading-------------------------------------------]] | [[Pointers ------------------------------------------|C++_design#pointers-------------------------------------------]]
+- [[struct_oop_temp]] | [[OOP -----------------------------------------------|struct_oop_temp#oop------------------------------------------------]] | [[Template -----------------------------------------------|struct_oop_temp#template------------------------------------------------]] | [[Typedef and Struct-----------------------------------------------|struct_oop_temp#typedef-and-struct-----------------------------------------------]]
+- [[C++_application]] | [[Basic Utils|C++_application#basic-utils]] | [[Operating System|C++_application#operating-system]] | [[Third party libs|C++_application#third-party-libs]]
+- [[C++_basics]] | [[Namespace|C++_basics#namespace]] | [[Operators|C++_basics#operators]] | [[iostream|C++_basics#iostream]] | [[Functions -----------------------------------------------|C++_basics#functions------------------------------------------------]] | [[iterator -----------------------------------------------|C++_basics#iterator------------------------------------------------]] | [[Lambda Expression -----------------------------------------------|C++_basics#lambda-expression------------------------------------------------]] | [[Keywords-----------------------------------------------|C++_basics#keywords-----------------------------------------------]] | [[non-STL Tool functions -----------------------------------------------|C++_basics#non-stl-tool-functions------------------------------------------------]] | [[STL functions -----------------------------------------------|C++_basics#stl-functions------------------------------------------------]] | [[System commands-----------------------------------------------|C++_basics#system-commands-----------------------------------------------]] | [[C++20 Features -----------------------------------------------|C++_basics#c20-features------------------------------------------------]] | [[Common Error Messages -----------------------------------------------|C++_basics#common-error-messages------------------------------------------------]]
+
+## Electronics
+
+- imgs
+- [[Communication_Protocols]] | [[I2C|Communication_Protocols#i2c]]
+- [[Circuits]]
+- [[Components]] | [[Rectifiers|Components#rectifiers]] | [[Diodes|Components#diodes]] | [[Regulators|Components#regulators]] | [[Small Components|Components#small-components]] | [[Micro-Controllers|Components#micro-controllers]]
 
 ## Git
 
-- [[github_notes]] | [[Sample Workflows|github_notes#sample-workflows]] | [[Commands |github_notes#commands-]] | [[Misc|github_notes#misc]] | [[References|github_notes#references]]
-- [[github_notes_new]]
+- [[github_notes]] | [[Basic concepts|github_notes#basic-concepts]] | [[Sample Workflows|github_notes#sample-workflows]] | [[Commands |github_notes#commands-]] | [[Misc|github_notes#misc]] | [[References|github_notes#references]]
 
 ## Life
 
@@ -194,6 +226,7 @@
 - [[docker]] | [[Basics|docker#basics]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
 - [[commands_scripting]] | [[Bash Commands|commands_scripting#bash-commands]] | [[ Scripting|commands_scripting#-scripting]]
 - [[small_applications]] | [[Terminator|small_applications#terminator]]
+- Docker_Proj
 - [[vim]] | [[Intro|vim#intro]] | [[Basic Concepts|vim#basic-concepts]] | [[Basic Operations|vim#basic-operations]] | [[Advanced |vim#advanced-]]
 - [[vimrc]]
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[Hardware & Communication|linux_notes#hardware--communication]]
@@ -205,5 +238,11 @@
 
 ## Networking
 
-- [[networking]] | [[Basics|networking#basics]]
+- [[protobuf]] | [[Proto Basics----------------------------------------------------------------------|protobuf#proto-basics----------------------------------------------------------------------]] | [[Installation and compilation ----------------------------------------------------------------------|protobuf#installation-and-compilation-----------------------------------------------------------------------]] | [[Encoding, Decoding ----------------------------------------------------------------------|protobuf#encoding-decoding-----------------------------------------------------------------------]] | [[Sample Msgs ----------------------------------------------------------------------|protobuf#sample-msgs-----------------------------------------------------------------------]] | [[Protobuf CPP ----------------------------------------------------------------------|protobuf#protobuf-cpp-----------------------------------------------------------------------]] | [[Nanopb ----------------------------------------------------------------------|protobuf#nanopb-----------------------------------------------------------------------]] | [[Protocol Buffer Services and gRPC ----------------------------------------------------------------------|protobuf#protocol-buffer-services-and-grpc-----------------------------------------------------------------------]] | [[Theory|protobuf#theory]]
+- img
+- [[Networking]] | [[Basics|Networking#basics]] | [[OSI model (Open System Interconnect)|Networking#osi-model-open-system-interconnect]] | [[Server|Networking#server]] | [[Socket |Networking#socket-]] | [[Multi-Client Server model|Networking#multi-client-server-model]] | [[Custom Lib - [crow](https://github.com/CrowCpp/crow/blob/master/docs/getting_started/your_first_application.md)|Networking#custom-lib---crowhttpsgithubcomcrowcppcrowblobmasterdocsgetting_startedyour_first_applicationmd]] | [[Commandline tools|Networking#commandline-tools]]
+
+## Python
+
+- [[Python_notes]] | [[Types |Python_notes#types-]]
 

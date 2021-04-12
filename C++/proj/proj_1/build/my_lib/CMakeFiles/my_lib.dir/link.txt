@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmy_lib.a  CMakeFiles/my_lib.dir/src/addition_lol.cpp.o CMakeFiles/my_lib.dir/src/division.cpp.o CMakeFiles/my_lib.dir/src/print_result.cpp.o
+/usr/bin/ranlib libmy_lib.a

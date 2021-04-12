@@ -1,8 +1,8 @@
 #include <iostream>
 
-#include "addition.h"
-#include "division.h"
-#include "print_result.h"
+#include "my_lib/addition.h"
+#include "my_lib/division.h"
+#include "my_lib/print_result.h"
 
 main(){
 

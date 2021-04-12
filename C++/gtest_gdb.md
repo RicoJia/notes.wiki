@@ -1,0 +1,91 @@
+## Basics
+- Basic Features: 
+	- Run_all_tests is simple, in CppUnit, you have to define test classes? 
+	- assertions are built in, and can be deployed in softwares where exceptions are disabled. 
+- Basic Usage
+	- workflow
+	```c++
+	#include "gtest/gtest.h"
+	TEST (SquareRootTest, PositiveNos) {  //squareRootTest is test suite, PositiveNos is the unit test name
+		EXPECT_EQ (18.0, square‑root (324.0));		//EXPECT_EQ will continue even the test has failed
+		EXPECT_EQ (25.4, square‑root (645.16));
+		EXPECT_EQ (50.3321, square‑root (2533.310224));
+	}
+
+	TEST (SquareRootTest, ZeroAndNegativeNos) {		// this is a macro. 
+		ASSERT_EQ (0.0, square‑root (0.0));		//ASSERT_EQ will stop right here, also a macro
+		ASSERT_EQ (‑1, square‑root (‑22.0));
+	}
+	 int main (int argc, char **argv){
+		 	::testing::InitGoogleTest (&argc, &argv); 
+			return RUN_ALL_TESTS();		// MAKE SURE TO RUN this only once, else it might conflict with other advanced features. 
+		 }
+	```
+		- Test Fixure: object that holds funcs/ stuff that will be used multiple times. 
+			- For code sharing, not data sharing. Each test is given a fresh copy, so data doesn't get passed from test to test. 
+			- So if two tests need to share data together, they should be one big test. 
+			- Also, macros like ```EXPECT_TRUE``` invokes functions of the Test class, so you cannot use these macros in a global function. 
+			- 
+		```cpp
+		class UtilWebserverTests : public testing::Test {
+		  protected: // make objects protected so they can only be accessed by outside objects.
+			util::Webserver ws_;
+			// setup() will be called after each run.
+			void SetUp() override {
+
+				ws_ = util::Webserver("test_ip", 10086, {"test_route1", "test_route2"},
+								std::bind(&UtilWebserverTests::callback1, this, std::placeholders::_1));
+			}
+			void TearDown() {
+			}
+			std::string callback1(const std::string& query) {
+				return query;
+			}
+		};
+
+		```
+		- how to compare
+			- ```ASSERT_NE(val1, val2)```
+			- ```ASSERT_TRUE(condition)```
+			- Compare floating points
+				- ```ASSERT_NEAR(a, b, range)```
+				- ```EXPECT_NEAR(a, b, range)```
+			- Death tests: test if your exit values and msgs are correct for exceptions
+				- ```ASSERT_DEATH(statement, expected_msg)```
+				- ```ASSERT_EXIT(statement, predicate, expected_msg)```
+		- How to run
+			- make sure you have installed gtest
+			- CMAKELIST
+			```cmake
+			cmake_minimum_required(VERSION 2.6)
+			 
+			# Locate GTest
+			find_package(GTest REQUIRED)
+			include_directories(${GTEST_INCLUDE_DIRS})
+			 
+			# Link runTests with what we want to test and the GTest and pthread library
+			add_executable(runTests tests.cpp)
+			target_link_libraries(runTests ${GTEST_LIBRARIES} pthread)
+			```
+			- run tests
+			```
+			cmake CMakeLists.txt
+			make
+			./runTests
+			```
+	- Options
+		- ```gtest_break_on_failure```
+		- ```gtest_repeat=1000```, good for detecting failures that happen only occassionally. 
+		- ```gtest_filter=*```runs all tests
+			- ```gtest_filter=SquareRoot*``` runs all tests under this name
+			- ```gtest_filter=SquareRoot*-SquareRootTest.Zero*```
+		- disabling tests
+		```
+		TEST(DISABLED_SquareRootTest, PositiveNos)
+		TEST(SquareRootTest, DISABLED_PositiveNos) // these will disable the tests
+		```
+			- ```gtest_also_run_disabled_tests```
+
+## GDB
+### Basic Operations
+- Backtrace (top is the last function) bt full? 

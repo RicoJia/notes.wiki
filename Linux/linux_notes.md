@@ -1,10 +1,9 @@
 ## Philosophy
 1. small programs, each prgram is very good at tis job.
 2. (input -> process -> output)
-
-Good ways to learn
-1. customization is a good way to learn
-2. sometimes documentation is bad. you need to read the source code. 
+3. Good ways to learn
+    - customization is a good way to learn
+    - sometimes documentation is bad. you need to read the source code. 
 
 ## Basics 
  1. Operating System: designed in 1956
@@ -31,6 +30,11 @@ Good ways to learn
         - Signal Action Setting? 
         - Can create other processes
         - Can communicate with other processes. 
+	- kill process: ```kill -9 {PID}``` will always kill process
+		- process can ignore some signals, send SIGKILL you might not be able to kill it. 
+		- This is how you kill a known node: kill -9 $(pidof discovery_server)
+  - repeat a command every N seconds: 
+    ```watch -n N command```
   
  4. linux has terminal, tty, console. tty is teletypewriter that emulates a teletype writer 
     - Each virtual console (tty)can be switched using: ctrl + alt + f1, f2, f3, f4. and you can switch by alt + left or right. 
@@ -64,6 +68,9 @@ Good ways to learn
                # multiple values: KEY=value1:value2:...
             printenv nombre. #or you go echo $home ($HOME is global environment variable)
        ```
+	- export VAR=something
+	- unset env variable: clear an environment variable
+
        
 6. Shell: an interface, Common ones are sh (Bourne Shell, created by Steve Bourne), Bash(Bourne Again Shell) less common ones are Tcsh (TC shell), Zsh (Z Shell, bash compatible, with extra oh-my-zsh commands). They run on the same kernel. **All these shell languages run on different shell interpreters, so they are interpreted languages**  
    - bash commands are small programs that resides in /usr/local/bin, etc.
@@ -85,143 +92,149 @@ Good ways to learn
 ### Linux Distro
 - Linux Structure 
  1. Application User Interface (AUI)
-  - Word processors, compilers
-  - Shell: Bash, TCsh, Zsh. check ```cat /etc/shells```
+    - Word processors, compilers
+    - Shell: Bash, TCsh, Zsh. check ```cat /etc/shells```
  2. API: Language libraries, System Call Interface (But this is still Application Space)
  3. Kernel Space: Memory Management (RAM, Disk), Process Management, File Management (these are core utilities from the GNU project). 
-  - Device Driver  
-  - BIOS (Basic Input/Output System): **First software to run, it does booting: detecting hardware, confugure it and test it. Then, other parts the OS will start.**. 
+    - Device Driver  
+    - BIOS (Basic Input/Output System): **First software to run, it does booting: detecting hardware, confugure it and test it. Then, other parts the OS will start.**. 
  However, a new firmware interface is UEFI (Unified Extensible Firmware Interface), which might replace BIOS with
-   1. has a GUI, WIFI network connection
-   2. Can boot on a disk larger than 2 TB
-   3. Backward, forward compatible. 
+       1. has a GUI, WIFI network connection
+       2. Can boot on a disk larger than 2 TB
+       3. Backward, forward compatible. 
  4. Hardware
 
-- **A distribution is how linux installs and updates its softwares. But as a result, each distro has different sets of softwares**: 
- 1. Before 1993, users usually needed to compile an application source code into binary levels, then install them into Linux. We want to just pull them down. 
- 2. Then we had **Slackware**, which still requires compilation, but versioning and location searching was made easier. (Source based distributions)
- 3. Then, we have **Debian** as an alternative, which installs pre-compiled software from the internet. (Debian Distributions)
-  - dpkg (.deb) focuses on **Stable packges**, even if older 
-  - Ubuntu makes money from Ubuntu Server Support. 
-  - Kubuntu, Lubuntu uses the same Ubuntu software stack. But they have different interfaces. 
- 4. 除了Debian, 还有Red Hat 系？？ (RPM, Red Hat Package Manager). 
-  - RedHat -> Fedora, CentOS. Redhat diverted from Desktop to Servers, Fedora becomes testbed for Red Hat Software. After Quality Assurance, software will go to Fedora Linux. RedHat sells "subscription" so ppl can get access to the Red Hat community. 
-  - CentOS: RedHat only owns the logo of the software **on Red Hat public servers**. CentOS installs all software on Red Hat Public Servers. Binary Compatible. This is community support, so organizations might wanna pay RedHat instead. 
-  - Suse
+    - **A distribution is how linux installs and updates its softwares. But as a result, each distro has different sets of softwares**: 
+ 5. Before 1993, users usually needed to compile an application source code into binary levels, then install them into Linux. We want to just pull them down. 
+ 6. Then we had **Slackware**, which still requires compilation, but versioning and location searching was made easier. (Source based distributions)
+ 7. Then, we have **Debian** as an alternative, which installs pre-compiled software from the internet. (Debian Distributions)
+    - dpkg (.deb) focuses on **Stable packges**, even if older 
+      - ```sudo dpkg --install [.deb File]```
+    - Ubuntu makes money from Ubuntu Server Support. 
+    - Kubuntu, Lubuntu uses the same Ubuntu software stack. But they have different interfaces. 
+ 8. 除了Debian, 还有Red Hat 系？？ (RPM, Red Hat Package Manager). 
+    - RedHat -> Fedora, CentOS. Redhat diverted from Desktop to Servers, Fedora becomes testbed for Red Hat Software. After Quality Assurance, software will go to Fedora Linux. RedHat sells "subscription" so ppl can get access to the Red Hat community. 
+    - CentOS: RedHat only owns the logo of the software **on Red Hat public servers**. CentOS installs all software on Red Hat Public Servers. Binary Compatible. This is community support, so organizations might wanna pay RedHat instead. 
+    - Suse
   
-- Other Distros
- 1. redhat: you can run multiple virtual servers on top of the red hat server (virtualization, means runs one computer as a software on another computer). It has "openstack"
- 2. Ubuntu: developed in 2003, has Ubuntu desktop and ubuntu server. 
- 3. Fedora: NASA: fedora servers. GUI is fast. Also has desktop and server
- 4. Kali Linux: for Hacker. Hacking tools. Accessing to system. 
- 5. Suse: 1994. IBM Watson OS. IBM is a huge fan of it. 
+ 9. Other Distros
+     1. redhat: you can run multiple virtual servers on top of the red hat server (virtualization, means runs one computer as a software on another computer). It has "openstack"
+     2. Ubuntu: developed in 2003, has Ubuntu desktop and ubuntu server. 
+     3. Fedora: NASA: fedora servers. GUI is fast. Also has desktop and server
+     4. Kali Linux: for Hacker. Hacking tools. Accessing to system. 
+     5. Suse: 1994. IBM Watson OS. IBM is a huge fan of it. 
 
 
 ### File System
 1. Basic structure of **UBUNTU**: This is called the tree program. 
- - home file systems, private for each user
- - root file system
- - /usr file system, sharable read-only programs and data
-    - /usr/bin: files to execute, **stores standalone utilites, not shell built-in**, and comes with man page. 
-    - /usr/lib: shared libraries for programs
- - /var: "variable data files", logs. 
- - /dev: hardware devices
- - /etc: Important files for system config, like IP address
- - /opt: add on software 
- - /sbin: system administrator's binary files, used only by root. 
-    - **like userdel, so you can have a guess where things are already** 
- - /bin: non-system administrator's binary files for commands, **like ls**
- - /lib: shared libraries, kernel modules
- - /mnt: mount points
- - /media: removable media devices
- - /run: run time temporary data, used to be stored in var
- - /proc: enables processes and kernels to interact
- - /snap: Ubuntu snap: packages programs and all their dependencies together
+   - home file systems, private for each user
+   - root file system
+   - /usr file system, sharable read-only programs and data
+      - /usr/bin: files to execute, **stores standalone utilites, not shell built-in**, and comes with man page. 
+      - /usr/lib: shared libraries for programs
+   - /var: "variable data files", logs. 
+   - /dev: hardware devices
+   - /etc: Important files for system config, like IP address
+   - /opt: add on software 
+   - /sbin: system administrator's binary files, used only by root. 
+      - **like userdel, so you can have a guess where things are already** 
+   - /bin: non-system administrator's binary files for commands, **like ls**
+   - /lib: shared libraries, kernel modules
+   - /mnt: mount points
+   - /media: removable media devices
+   - /run: run time temporary data, used to be stored in var
+   - /proc: enables processes and kernels to interact
+   - /snap: Ubuntu snap: packages programs and all their dependencies together
  
 2. File types
- - Ordinary Disk files
- - Directory files (files that contain other files)
- - Special Files, for extra devices.  
+   - Ordinary Disk files
+   - Directory files (files that contain other files)
+   - Special Files, for extra devices.  
 
 3. File names
- - Special characters, such as *, &, /, should be avoided. 
- - * is wild card, ? is one whatever char.    
+   - Special characters, such as \*, &, /, should be avoided. 
+   - \* is wild card, ? is one whatever char.    
 
 
 4. Permission
- - ls -l is to see file permissions
- - drwxr-xrwx   d means directory, else it will be _. r is read, w is write,x is to execute. user|group|other (other ppl on the computer can read the file. ). **For a group, r means to see what's in the folder, w means to move files around. x means entering that directory** 
- - 2 ways to change file permission: 
-  - chomd u+x, or # - is to remove, u g o are user, group, others.  
-    Or **chmod u=x, o=wx**
-  - chmod 755 (each number is binary representation of rwx combination.), is common to set python script. chmod 664 is to set python script back to its original permissions. 
+   - ls -l is to see file permissions
+   - drwxr-xrwx   d means directory, else it will be _. r is read, w is write,x is to execute. user|group|other (other ppl on the computer can read the file. ). **For a group, r means to see what's in the folder, w means to move files around. x means entering that directory** 
+   - 2 ways to change file permission: 
+    - chomd u+x, or # - is to remove, u g o are user, group, others.  
+      Or **chmod u=x, o=wx**
+    - chmod 755 (each number is binary representation of rwx combination.), is common to set python script. chmod 664 is to set python script back to its original permissions. 
 
 5. Play around users and groups
-  - Add/delete users
-    sudo useradd USERNAME
-     - if you see $ when you login, that's dash shell. Check the default shell interface.  
-  - change password: 
-    ```
-        su
-        password USER
-    ```
-  - Switch between users: 
+    - Add/delete users
+      sudo useradd USERNAME
+       - if you see $ when you login, that's dash shell. Check the default shell interface.  
+    - change password: 
       ```
-        getent passwd #to see all users
-        getent groups   #see all groups
-        su #switch user
-        su USER
+          su
+          password USER
       ```
-  - Add a group 
-    ```
-        sudo addgroup lol
-    ```
-  - make a user in sudo group: 
-    ```
-        su 
-        usermod -aG sudo USER
-    #**restart the User**
-    #verify it's in sudo group: 
-        groups USER
-        sudo ls /root  
-    ```
- - change owner if you get readonly issues: 
+    - Switch between users: 
+        ```
+          getent passwd #to see all users
+          getent groups   #see all groups
+          su #switch user
+          su USER
+        ```
+    - Add a group 
+      ```
+      sudo addgroup lol
+      ```
+    - make a user in sudo group: 
+      ```
+      su 
+      usermod -aG sudo USER
+      #**restart the User**
+      #verify it's in sudo group: 
+      groups USER
+      sudo ls /root  
+      ```
+   - change owner if you get readonly issues: 
      ```
-         sudo su    # 1. chown needs sudo priviledge, so User needs to be in sudo admin group.   
-         chown (-R for folder) $USER:$USER folder_or_file 
-         chgrp (-R for folder) $USER:$USER folder_or_file 
+     sudo su    # 1. chown needs sudo priviledge, so User needs to be in sudo admin group.   
+     chown (-R for folder) $USER:$USER folder_or_file 
+     chgrp (-R for folder) $USER:$USER folder_or_file 
      ```   
- - make an account expired or recover it 
+   - make an account expired or recover it 
      ```shell script
-        sudo chage -E 0 ACCOUNT  #make the account expired
-        sudo chage -E -1 ACCOUNT #recover the account
-     
-        #passwd method does not lock an account for non-interactive shells like SSH
-        sudo passwd -l ACCOUNT
-        sudo passwd -u ACCOUNT    
-        
-        #change interactive shell to a "fake one", but this only works for interactive shells. Non-interactive shells 
-        # (even SSH has it), still works. 
-        sudo usermod -s FAKESHELL ACCOUNT
+      sudo chage -E 0 ACCOUNT  #make the account expired
+      sudo chage -E -1 ACCOUNT #recover the account
+   
+      #passwd method does not lock an account for non-interactive shells like SSH
+      sudo passwd -l ACCOUNT
+      sudo passwd -u ACCOUNT    
+      
+      #change interactive shell to a "fake one", but this only works for interactive shells. Non-interactive shells 
+      # (even SSH has it), still works. 
+      sudo usermod -s FAKESHELL ACCOUNT
      ```
 
 6. package management
- - everything inside ubuntu repo is very well tested. eveyrthing else is not. 
-Debian uses APT, and APT has too many commands. 
-
- - apt-get: apt is one level above apt-get.Repositories are servers for software downloads. 
-   -  /etc/apt/sources.list.d lists servers to search from.   
-   - /etc is configuration file
-   - apt-get remove keeps the configuration files. If you don't want them, do apt-get purge.
- - apt-cache
-  - apt-cache search something: lists all softwares installed.
-    you can also use aptitude to see status of those related files as well.
-    ```
+    - everything inside ubuntu repo is very well tested. eveyrthing else is not. 
+    - Debian uses APT, and APT has too many commands. 
+    - apt-get: apt is one level above apt-get.Repositories are servers for software downloads. 
+       -  /etc/apt/sources.list.d lists servers to search from.   
+       - /etc is configuration file
+       - apt-get remove keeps the configuration files. If you don't want them, do apt-get purge.
+    - apt-cache
+      - apt-cache search something: lists all softwares installed.
+      - you can also use aptitude to see status of those related files as well.
+        ```
         aptitude search vlc
         #c means config files, p means not existing on system, i means installed.  
-    ```     
- - install Deb
- sudo apt install path_to_deb_file      
+        ```     
+     - Install using apt
+      ```bash
+      apt update #updates list of available packages and versions. 
+      apt upgrade -y  # update the list of software
+      ```
+     - install using Deb
+     sudo apt install path_to_deb_file      
+
 
 ### Key files
  - bashrc

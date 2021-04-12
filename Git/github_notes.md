@@ -1,3 +1,9 @@
+## Basic concepts
+- HEAD: where am I right now in the repo, or "the last commit in the current branch"
+  - detached head means: now HEAD is pointing to a commit, instead of a branch
+    - In detached state, you can make experimental changes, without affecting any branches. 
+  - [good read](https://www.cloudbees.com/blog/git-detached-head)
+
 ## Sample Workflows
 - Pull Request, feature branch model  
     ```shell script
@@ -26,25 +32,129 @@
       or 
       git reset -- hard				    #Discard all local changes permanently
     ```
-## Commands 
-### Set up a Repo
-- Start a new account: 
+- if develop is ahead, how to merge it into my branch? 
+		```
+		git checkout develop
+		git pull	#this only pulls from the same remote branch. 
+		git checkout feature
+		git merge develop
+		```
+- Check changes you've made
+	```bash
+	git checkout develop
+	git pull
+	git checkout FEATURE
+	git diff develop FEATURE
+	```
+		- sometimes, after git checkout, you may see M, D... Those are uncommited changes from the last branch. You can still see them, but won't after you commit. 
+	
+- Request for review
+	- Make sure your commit is a draft
+	- Then, change it back to "ready for review"
+	- you can change it back any time: just go under the reviewers - **convert to draft**
+
+- git rebase and squashing
+	- Scenario: **once you're going to merge it into develop branch**
+	- Workflows
+		```git
+			gitk or git	log --oneline #to find which commits to squash
+			git rebase -i HEAD~2  #this is to pull out the most recent 2 commits, so you can find the last two
+			# A file will come up, change the newer commit from "pick" to "squash", close the file
+        #the newer one should be close to the bottom
+        # This is because a remote repo is more likely to have the older version 
+			# Another file comes up, use # to commment out the old commit messages. 
+		```
+
+### Other common scenarios
+- **git clone a branch**, ```git clone -b <branch_name> ...```
+
+- **clone a tag:** 
+  - You might find a version in tags. ```git clone -b <tag_name> --single-branch repo```
+
+- **Create a new branch from an exisiting branch** 
+  - ```  git checkout -b NEW_BRANCH branch2?```
+  - or 
+    ```
+      git branch NEW_BRANCH     #so please do git branch -a, not git branch a
+      git checkout NEW_BRANCH
+    ```
+
+- **Undo the last changes**
+	- ```git reset --hard HEAD~1``` remove the changes since last commit. 
+	- ```git reset --soft HEAD~1 (or SHA1)``` -- still keeps the changes. but as unstaged
+	- ```git revert``` (TODO) ,adds the unstaged changes as a new commit? 
+
+- **Start a new account:** 
 	- Follow the github page steps closely, add your [personal ssh](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 	
-- ```git remote add NAME URL```
+-  **reset a url**  
+  - ```git remote add NAME URL```
     - E.g, ```git remote add origin git@github.com:ME495-EmbeddedSystems/homework-2-RicoJia.git```
     - Use SSH instead of HTTPs so you always automatically push
--  ```git push origin --delete BRANCH_NAME```
-    - Delete a branch remotely
-- ```git ls-tree -r master --name-only```
-    - list all files
+-  **delete a branch**
+  - ```git push origin --delete BRANCH_NAME``` Delete a branch remotely
+  - ```git branch -d BRANCH``` to locally delete branch, if not committed, fails
+  - ```git branch -D BRANCH``` to locally delete branch force
+- **list all files**
+  - ```git ls-tree -r master --name-only```
 - git config: 
     - ```git config --global user.name "name"``` 
     - ```git config --global user.email "email"```           
+- **discard local changes** 
+	```
+	git stash save --keep-index --include-untracked
+	git stash drop
+	```
+- Copy a commit from one branch to another
+  ```cpp
+  git cherry-pick COMMIT_SHA
+  ```
+- insert a commit before a previous one: 
+  ```
+    git checkout -b temp PREVIOUS_COMMIT
+    git commit 
+    git rebase temp develop
+    #fix some conflicts
+    git add files_changed
+    git rebase --continue
+  ```
+- Go back to a previous commit, test. 
+    ```
+    git checkout COMMIT_SHA1  // don't include ., else you will not enter a "detached state", and anything you do WILL be saved as a last commit
+    #do tests
+    ```
+  - then come back without having any changes, 
+    ```
+      # don't commit anything
+      git checkout BRANCH_NAME
+    ```
+  - If you want to keep the changes, then make a branch
+     ```
+        git checkout -b NEW_BRANCH
+     ``` 
+- Scenario: you want to update your branch from another branch: 
+  ```
+    git pull origin FEATURE 
+  ```
+  - if pulling doesn't solve the problem, maybe you're change **is already ahead of the branch!!**
+- Scenario: files exist on another branch, and you want to get them here
+  ```
+    git checkout FEATURE -- FILENAME
+  ```
 
+- Github Best Practices
+  - PR should not live > 1 wk. 
+  - First work on your own branch. When you're close to finishing it, open a draft PR. 
+  - [QA-529] some fixes ... (informative title)
+  - post a link to the Channel once code ready for review
+  - Delete your branch
+
+
+## Commands 
 ### Update Repo
 - ```git fetch``` + ```git merge``` allows you to choose which branch of local repo you want to update.  
     - conflict: two person changing the same lines.
+		- Make sure you remove all the conflict markers ```<<<<<<```, else there will be problems. 
     - ```git fetch```
         - Get update from remote to local branch, including all commits, but this doesn't update anything
     - ```git merge```
@@ -65,7 +175,7 @@
         git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
         git stash list                                  #check out a list of stashes
         git stash apply stash@{0}                       #you can save the changes back to your branch
-        git stash pop                                   #or you delete it.          
+        git stash pop                                   #to  dump stash here.
         git merge branchB                               #on branch B, merging branch A
    ```
 - ```git pull``` pull all branches
@@ -73,11 +183,30 @@
     - git push is equivalent to ```git fetch REMOTE``` + ```git merge```
         - You can also ```git pull --rebase```, which shoves the local commits right after the remote commits. 
         **rebase is good for keeping a linear history** ![](git_pull_rebase.png)
+		- But now I prefer 
+			```git
+				git checkout develop
+				git pull 
+				git checkout feature
+				git rebase develop
+				#solve conflict
+			```
 - ```git add filename```
     - Stage the new file. nothing being added right now but it's telling git that it's going to add something for commit
     - ```git add -A```: **stage all files/deleted files, better than git add.**	
 - ```git commit -m "message"```
     - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
+
+2. git push 
+    - ```git push -u```: -u is to make sure the branch on the remote host will be tracked, so git pull will work seamlessly. 
+    - ```git push origin --delete name```, delete remote branch
+
+3. git add: 
+  ```
+    git add . is dangerous
+    git add -p file  # you can incrementally add files 
+  ```
+4.  ```git commit -am ""``` Don't use that, use ```git commit -m```
 
 ### Status & Diff
 - ```git status```
@@ -85,8 +214,11 @@
 - ```git diff ```
     - See differences you have made.
         - ```git diff BRANCH1 BRANCH2``` Compare two branches            
+    - **git diff of a certain path** ```git diff develop feature PATH```
+    - **git diff ignoring white space** ```git diff -w develop feature ```
+    - **checking diff between current commit and last commit** ```git diff HEAD^ HEAD```, ^ means one prior commit
 - ```git log``` : show commit history
-- ```git show FILE_NAME```: show the file content
+- ```git show FILE_NAME```: show the file content; ```git show``` just shows **files changed from the previous commits!!**
    
 ### Branching
 - ```git branch -a ```
@@ -94,6 +226,7 @@
     - \* means current branch; HEAD is the pointer pointing to your current branch
 -  ```git branch -d branch_name``` 
     - deletes a local branch
+- ```git branch -m rico/Refactored_REST_endpoint```, change name of branch
 
 ## Misc
 - How to write .gitignore? 
@@ -105,6 +238,13 @@
     -  Continuous Integration
         - When you have a conflict, you want to find it quickly, even if they're in the feature branches. 
         - CI will continuously build their versions(?), test the build (the tests are stored in a different locations) (What test?), and and Inform them (?) 
+
+- a bare git repo has only .git, with head, config, etc. 
+mirror push to your own repo: 
+```git push --mirror https://github.com/<your_github_handle>/lab-exercises.git```
+    - Question: can you use ssh instead of https? 
+ 
+- semantic versioning: V 0.1.2 - the first major version, with 1st generation features, and 2 bug fixes 
 
 ## References
 - [render latex](https://www.codecogs.com/latex/eqneditor.php):

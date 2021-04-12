@@ -24,6 +24,7 @@
         - $(dirname ${0}), $() is also called command substitution
         - \# expands to the number of arguments. 
 	- $(pwd): pwd is a command. 
+	- watch: trying to run command at an interval ```watch -n INTERVAL_IN_SECONDS COMMAND```
    
  4. Interesting tools & tricks
     - !v is the most recent command starting with a v. Called "event designator"
@@ -69,6 +70,9 @@
         - ```tree -I ".pyc"``` #ignore pyc    
         - rsync: copy files to ssh computer's folders root folder and above, you don't have access to other folders.
     - du FILE: estimate file memory size
+	- curl
+		```-s means silent, hids progress bar, etc. ```
+  - ```sudo dmidecode -t system | grep Serial``` serial number
     
 ##  Scripting
 ### Basics
@@ -418,4 +422,33 @@
     4. you might need **find, which searches the sub-directories under a given path in real time, slower**
         - find PATH -name userdel
 
-          
+### Common Small Tasks
+- read everyline of a file
+	```shell_script
+		for F in $(cat FILE_PATH) ; do
+			something 
+		done
+	```
+- go thru all file names in a directory 
+	```shell_script
+		for i in $(ls $(pwd)/boost) ; do 
+		done
+	```
+- Add things to an array and read the array
+	```shell_script
+		arr=("a" "b")
+		arr+=("x")
+		for t in ${arr[@]} ; do	#[@] means all array elements. 
+			t	#is an element of the array
+		done 
+		for i in ${!arr[@]}; do now i is the elements
+			done 
+	```
+- export lines matching certain pattern to a file: ```grep -o "PATTERN" FILE_NAME > another_file```
+
+### General tips
+- Avoid using pwd, since pwd might be different as you navigate. Use $(dirname $(realpath ${0})) as much as possible
+	- realpath is used here to get the absolute path. 
+- Map out all the direcotries, avoid using relative paths. ls
+- Avoid hard code the version numbers. major, minor, patch
+         

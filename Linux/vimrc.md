@@ -1,4 +1,3 @@
-### Basic Operations
 - source it: ```:so % #so means source, % means this file``` 
 	- or reload it by opening and reopening the file
 - ```help usr_05.txt    #useful user manual for vimrc```
@@ -65,6 +64,9 @@
 
 
 ### Syntax (refer to this when necessary)
+#### Basics
+- ```\$``` means the last line, ```\.``` means the current line in ```: commands```
+#### mappings
 - nmap <C-f> :NERDTreeToggle<CR>: so you can run C-f directly on vim. 
 - \<C-S-v> and \<C-v> are really the same. 
 - let is used to set variables
@@ -73,17 +75,24 @@
 - <Leader> means backslash
 - :verbose nmap <binding>... this helps debug keybindings!!
 - <Left> determine the default position of cursor, from the end of line  ```nnoremap <Leader>r :%s///g<Left><Left><Left>```
+- ```map <S-k> <Nop>``` you can disable a mapping like this. 
+- xnoremap <expr> j mode() ==# "v"? "c```jk" : "kj" //remappiong j in different modes. 
+
+#### Functions
 - call a function on an event
-	- autocmd QuitPre * exec 'FloatermKill!' 
+	- ```autocmd QuitPre * exec 'FloatermKill!``` 
 		- exec means to call the plugin command
 		- QuitPre is quite useful
-	- autocmd QuitPre * call VIM_COMMAND
+	- ```autocmd QuitPre * call VIM_COMMAND```
 - | is command separator
 
 - References
     - [Remapping tutorial](https://vim.fandom.com/wiki/Alternative_tab_navigation)
     - good [youtube](https://www.youtube.com/watch?v=fP_ckZ30gbs)
-        
+- copy word under cursor to command:
+	```
+	:vs <C-R><C-W><CR>
+	```
 #### Low Level Details
 - CTRL - <char> generates keycode of char - 64 (All ASCII)
 	- So CTRL-I = TAB 
@@ -98,54 +107,74 @@
     - Use vim-plug: 
         ```
         - add plug line, 
-      
         - restart vim
         - PlugInstall
         - Remove the pluglin
-      
         - restart vim
         - PlugClean
-      
         - PlugUpdate    #update all plugins
         ```   
 - vim has default .vimrc, even if it's deleted
-- Plugins 
-    - ag: - you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
-    - File Explorers (generate a new buffer for u)
-        - netrw
-            - Stores in buffer as a hidden buffer file
-            - ```shell script
-                :e .  #to see all files 
-              d DIR_NAME  # make a new direcotry
-              ```
-        - I use nerdtree + ctrlp
-            - ctrl+p is to search for a file, if there are so many of them. 
-            - ctrl+t is to open file in ctrl + p
-        - nerdtree 
-            - Great references
-                - [repo](https://github.com/preservim/nerdtree)
-            - Nerd Tree List
-                - - is enter nerd tree
-                - **I've set up [auto start](https://github.com/preservim/nerdtree)**
-                - m is to show list. You can create, delete files easily
-                - **I've remapped ```F2``` as the quick way of opening/hiding nerd tree**
-                - I is to see the hidden directories
-                - q is to close the nerd tree window
-            - File Nav
-                - o is to open and close
-                - x is to close the current node. 
-            - Within a directory
-                - P is root (current cwd)
-                - p is the the parent directory
-                - K is to jump to the top of the current list
-                - J is the last node
-                - U, u is to move tree root up a dir.
-                - C is to select the current dir  
-                - To move down a dir, do we need to s 
-                - F toggle whether files are used. (you need to hit F again to re-enable it)
-            - Help 
-                - :help NERDTree-TOPIC
-                
-               
-            
-       
+
+#### Plugins 
+- ag:
+	- you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
+- File Explorers (generate a new buffer for u)
+	- netrw
+		- Stores in buffer as a hidden buffer file
+		- ```shell script
+				:e .  #to see all files 
+			d DIR_NAME  # make a new direcotry
+			```
+	- I use nerdtree + ctrlp
+		- ctrl+p is to search for a file, if there are so many of them. 
+		- ctrl+t is to open file in ctrl + p
+	- nerdtree 
+			- Great references
+					- [repo](https://github.com/preservim/nerdtree)
+			- Nerd Tree List
+					- - is enter nerd tree
+					- **I've set up [auto start](https://github.com/preservim/nerdtree)**
+					- m is to show list. You can create, delete files easily
+					- **I've remapped ```F2``` as the quick way of opening/hiding nerd tree**
+					- I is to see the hidden directories
+					- q is to close the nerd tree window
+			- File Nav
+					- o is to open and close
+					- x is to close the current node. 
+			- Within a directory
+					- P is root (current cwd, the top one in orange)
+					- p is the the parent directory
+					- K is to jump to the top of the current list
+					- J is the last node
+					- U, u is to move tree root up a dir.
+					- C is to select the current dir  
+					- t is to open a file in new tab
+					- R is to refresh.	
+					- F toggle whether files are used. (you need to hit F again to re-enable it)
+			- Help 
+					- :help NERDTree-TOPIC
+					- ? opens the key binding menu
+					
+- Code Snippets
+	- Fzf uses ultisnippets, really handy. You type the name of the snippets, in Fzf, then hit tab. **Note, space not allowed.** 
+	- UltiSnippets is the engine, vim-snippets provides all the rules. If you want to customize, go to 
+		```~/.vim/plugged/vim-snippets/UltiSnips``` to change
+- ctags
+	- install like here vim - follow [this link](https://linuxhint.com/vim_ctags/)
+	- usage: generate a tags file in the root, ```ctags -R .```
+- fzf
+	- exclude searches that contains a word: ```!word```
+	- exlude searches that start with a word ```!^word```
+	- ```:History``` is to see most recent files. 		 
+- coc
+  - python: CocInstall coc-python coc-pyright coc-json
+    ```
+       pip3 install -U jedi-language-server
+       sudo apt install python3-venv
+    ```
+  - cocconfig: add: 
+    "python.setInterpreter": "/usr/bin/python3",
+    "python.linting.enabled": true
+  - Basic operations: 
+    - ```gd``` for defintion, ctrl-o

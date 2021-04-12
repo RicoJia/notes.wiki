@@ -1,0 +1,28 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../my_lib/include/my_lib/addition.h
+
+../my_lib/include/my_lib/division.h
+
+../my_lib/include/my_lib/print_result.h
+
+/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp
+my_lib/addition.h
+/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/my_lib/addition.h
+
+/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp
+my_lib/division.h
+/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/my_lib/division.h
+
+/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp
+iostream
+-
+my_lib/print_result.h
+/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/my_lib/print_result.h
+
