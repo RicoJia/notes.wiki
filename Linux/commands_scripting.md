@@ -133,6 +133,7 @@
 2. Positional arguments
     - ${0} is the path to the script (first thing in the commandline)
     - ${1} is the first argument. 
+    - ${#} number of arguments
 
 3. $PATH: lists for searching for commands. Not the same for every computer.
     - The way to check which file is executed for a command is: ```which COMMAND``` , this is the first file on $PATH
@@ -236,6 +237,10 @@
     - {} vs ()
         - These are keywords
         - {} will make code blocks run in the current shell (the shell you're using), while () will run in a sub-shell     
+7. replace using ```tr```: 
+  - ```tr -s 'CHAR' \\012```
+  - ```\\012``` means '\n'
+
 ### Math 
  - integer math $(())
     ```$((VAR + 1))```
@@ -343,7 +348,8 @@
     ```
 
 - functions
-    ``` shell script
+  - Basics
+    ```shell 
           function log(){   #keyword function is optional 
         if [[ "${GLOBAL_VERBOSE}" ]]
         then
@@ -359,6 +365,11 @@
     - you can create a function in command line, and check that by type -a FUNC
     - Variables don't have to be local, a lot of ppl do that. Global Variables might cause issues when functions try to modify them.  
     - return: -echo: to actually "return something"; -return only works with int exit codes
+  - one-line: ```if ps aux | grep some_proces[s] > /tmp/test.txt; then echo 1; else echo 0; fi```
+    - **each line must terminated by newline or semi-colon**
+    - then, else do not need ```;```. 
+  - elif also needs ```[[ ]]```
+
       
 - Conditional, if  
     ```shell script

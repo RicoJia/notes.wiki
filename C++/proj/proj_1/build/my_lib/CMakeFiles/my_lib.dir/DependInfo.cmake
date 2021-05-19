@@ -4,9 +4,9 @@ set(CMAKE_DEPENDS_LANGUAGES
   )
 # The set of files for implicit dependencies of each language:
 set(CMAKE_DEPENDS_CHECK_CXX
-  "/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp" "/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o"
-  "/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp" "/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o"
-  "/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp" "/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o"
+  "/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp" "/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o"
+  "/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp" "/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o"
+  "/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp" "/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o"
   )
 set(CMAKE_CXX_COMPILER_ID "GNU")
 

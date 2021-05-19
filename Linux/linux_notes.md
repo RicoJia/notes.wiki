@@ -16,6 +16,7 @@
        - System portability: moving from one brand of computer to another, with minimum change of code. Also, when upgrading the system, the user do not need to input data again. 
        - Program -> Kernel (System calls) -> Hardware
        - Proprietary: Expensive, hard to fix. 
+  - What is HiLinux? Small OS for streaming vid?
 
  3. Kernel: flour dough of a cake. **Kernel** can be customized for different flavours. Ubuntu is the biggest (since it's like MacOS), then Debian. Cloud server (Redhat). **Linux commands are all the same!! the kernel is the same as well**. Like DOS in windows. 
     - What is Linux: small programs that do one thing well. 
@@ -39,9 +40,18 @@
  4. linux has terminal, tty, console. tty is teletypewriter that emulates a teletype writer 
     - Each virtual console (tty)can be switched using: ctrl + alt + f1, f2, f3, f4. and you can switch by alt + left or right. 
     - terminal (teletypewriter) takes keyboarw inpuq -> shell -> terminal output.
-        tty (is terminal emulator). terminal emulates physical devices. ctrl + alt +f1 to login page
-        counsel?, ctrl+ alt+f2 is your current interface. ctrl+alt+f3 is tty3, ctralt+f4 is tty4. (two different virtual counsels)
+      - tty was "teletypewriter", it's like instant messaging in 1800s. 
+      - On linux there's "Pseudo TTY, like you're writing to a another teletypewriter." There's also virtual TTY (hardware that emulates DEC teletypewriter)
+      - `terminal emulates physical devices. To access virtual TTY: 
+        - ctrl + alt +f1 to login page
+        - ctrl+ alt+f2 is your current interface. 
+        - ctrl+alt+f3 is tty3, ctralt+f4 is tty4. (two different virtual counsels)
         on a tty, you alt <-,  
+        - If there's freeze in graphical UI, try logging into virtual TTY, then 
+          ```bash
+          top
+          kill
+          ```
     - Search in terminal:
         -  ctrl + r.  searches command line through history in reverse order. 
         -  You type part of the command, and up and down like Matlab to auto complete. but you need to 
@@ -267,28 +277,29 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
 
 ### SSH
 1. Configure SSH 
-    - 
 	```
 	ssh-keygen -t rsa #generate ssh keypair, you can choose where to store it, and if a password is required on your loacl machine. called rsa
 	ssh sheena@192.168.0.11 mkdir -p .ssh
 	cat .ssh/id_rsa.pub | ssh sheena@192.168.0.11 'cat >> .ssh/authorized_keys'	#copy things over
 	ssh sheena@192.168.0.11 "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"
 	```	
-    2. ```ssh-copy-id SERVER_NAME```    copy the keypair over to the remote machine
-    3. You can execute any bash command over ssh: 
-   ``` ssh SERVER_NAME COMMAND``` 
-        - Execute two commands together
-            ```ssh SERVER_NAME `COMMAND1; COMMAND2'```  You need '' and ; 
-        - if you don't have '', then you exeucte the second command on the local machine
-        ```ssh SERVER_NAME COMMAND1; COMMAND2```     
-        - sudo
-        ``` ssh SERVER_NAME sudo COMMAND1```. And you need sudo password for that. 
-    4. ping the SSH 
-        if you don't get anything back from ping, it might be the firewall blocking you.         
-- rsync
- 	- you don't need ssh
-	- pay attention to the dir you write to. use ls -l | grep home to see permission
-	```rsync -av --delete arm_install/ student@turtlebotX:/home/student/instal```
+  - check existing users on this system ```cut –d: –f1 /etc/passwd```
+  - add an existing user as sudo: $ usermod -aG sudo User_name (you still need password once!)
+  - if you do not want to put in password for anything (but you still need the sudo keyword)
+    1. edit /etc/sudoer: you have to use ```sudo visudo```
+    2. edit ```%sudo ALL=(ALL:ALL) NOPASSWD:ALL```
+2. Misc SSH Commands
+  - ```ssh-copy-id SERVER_NAME```    copy the keypair over to the remote machine
+  - You can execute any bash command over ssh: 
+  ``` ssh SERVER_NAME COMMAND``` 
+      - Execute two commands together
+          ```ssh SERVER_NAME `COMMAND1; COMMAND2'```  You need '' and ; 
+      - if you don't have '', then you exeucte the second command on the local machine
+      ```ssh SERVER_NAME COMMAND1; COMMAND2```     
+      - sudo
+      ``` ssh SERVER_NAME sudo COMMAND1```. And you need sudo password for that. 
+  - ping the SSH 
+      if you don't get anything back from ping, it might be the firewall blocking you.         
 
 3. see last login ip address: ${SSH_CLIENT}
     - check port: grep -i port /etc/ssh/sshd_config
@@ -297,11 +308,6 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
     sudo -i
     passwd
     ```
- - check existing users on this system ```cut –d: –f1 /etc/passwd```
- - add an existing user as sudo: $ usermod -aG sudo User_name (you still need password once!)
- - if you do not want to put in password for anything (but you still need the sudo keyword)
-    1. edit /etc/sudoer: you have to use ```sudo visudo```
-    2. edit ```%sudo ALL=(ALL:ALL) NOPASSWD:ALL```
 - SSH
 	- Find server IP address: ```hostname -I```
 	- Start SSH on server
@@ -318,6 +324,11 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
 
 	- share ssh keypair (optional)
 		- share key pair, credentials
+- rsync
+ 	- you don't need ssh
+	- pay attention to the dir you write to. use ls -l | grep home to see permission
+	```rsync -av --delete arm_install/ student@turtlebotX:/home/student/instal```
+  - ```work_interface``` is the folder, ```work_interface/``` is everything in there. 
 - sshfs
 	- mount the system
 		- ```sshfs -p 1337 ricojia@10.120.224.176:/REMOTE_DIR /LOCAL_MOUNT_POINT```
@@ -342,6 +353,12 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
              info for the "new tools"? it's better than man
    ```
 6. make .bak to back up your stuff
+
+### Common Errors
+1. Dummy output in sound
+  ```bash
+  pulseaudio -k && sudo alsa force-reload
+  ```
 
 ### GPU
 1. See Process: nvidia-smi

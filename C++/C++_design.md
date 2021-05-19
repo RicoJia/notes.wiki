@@ -31,8 +31,7 @@
         std::unique_ptr<impl> pimpl;
     };
     ```
-  
-  - .cpp
+  - Eg
     ```cpp
     struct PRM::impl{   // This is a member of impl
       // We technically need all big 5, since ~impl() is  a must. But, we can get the code compile without them. 
@@ -42,7 +41,7 @@
       double map_y_max = 10;
       impl(double x, double y): map_x_max(x), map_y_max(y)
       {}
-};
+    };
 
     // Now let's define the special member functions that were not defined
     PRM::PRM(double x, double y):pimpl(new impl(x,y))  //initialize impl. you can also use std::make_unique
@@ -544,13 +543,21 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
 ## Pointers ------------------------------------------
 ### raw pointers
 1. new and delete: new must be deleted, **otherwise there will be a memory leak!!**
+  - new
+    - new will call default initialization (if we don't have args ofc). 
   - new[]:**size must be provided as part of the signature** 
+    - initialize an array using new: ```new int[10]();```
     ```new int[5] {1,2,3};  // without 5 wouldn't compile```
-	- new[] must match delete[]. A simple delete will yield undefined behaviour. 
-	- delete should not be used on heap allocated objects
-	- delete vs delete[]
-		- delete will take not into account the number of objects, but delete[] will.   
-		- delete[] should not be used on regular char*, unless it is ```char* c = new char[size_]; ```. 
+    - new[] must match delete[]. A simple delete will yield undefined behaviour. 
+  - delete
+    - delete should not be used on heap allocated objects
+    - delete vs delete[]
+      - delete will take not into account the number of objects, but delete[] will.   
+      - delete[] should not be used on regular char*, unless it is ```char* c = new char[size_]; ```. 
+
+2. struct that contains ptrs, and we create struct using new
+    - ptr's default initialization is nullptr, so no memory allocation is done
+    - so we need to call new to create that memory
 
 2. Use Pointers
 	- Initialization
@@ -594,6 +601,8 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
 - Basics
   - **Same size as a raw pointer**
   - Internally has a pointer pointing to heap memory, then delete it using delete.
+  - destruct the object by ```reset()```
+  - return ptr and gives up ownership: ```release()```
 - Examples 
 	1. declaration
 		```
@@ -676,6 +685,23 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
         return raw_ptr;//no ownership transferring
         }
     ```
+  - ref to object created by unique_ptr, what if unique_ptr is nullptr? How to check the reference? using ```&```.
+    ```c++
+    #include <memory>
+    #include <iostream>
+    using std::cout;
+    using std::endl;
+
+    void foo(int & i){
+        if (&i == nullptr) cout<<"ha"<<endl;
+        else cout<<"he"<<endl;
+    }
+    int main(){
+        std::unique_ptr<int> i;
+        foo(*i);
+    }
+    ```
+
 - Advanced Uses
   - C++ unique_ptr signature allows a custom deleter (second template argument): 
     ```cpp
@@ -724,6 +750,8 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
     - If you have lambda expression like ```[&](){ptr...}```, sure go for it. 
     - don't use pointer to a smart pointer. That totally loses its purpose. 
     - don't use reference to smart pointer either. Bad. 
+  - unique_ptr is meant to replace new, delete. 
+    - so it doesn't work with ptrs to stack allocated objects. 
 
 ### Shared_pointer
 - Motivation

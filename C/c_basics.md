@@ -8,18 +8,99 @@
   - contains: Author, Purpose, Usage, References, 
   - You spend more than half of your time maintaining your code, so be clear
   - OOP, structured programming, goto-less programming.... These are "cults"
+- A program can launch multiple processes
+  - In Unix systems, each program has an initial process
+  - Then you can launch "clone" of the original process
+- software has a life cycle, it dies, and gets replaced by a younger product
+  1. **write a project description, then show it to your boss and colleague** (like a google doc)
+  2. build a minimal prototype
+  3. Understanding someone else's work is the hard part.
+    - Initial meeting: which files, what they do on a high level, how to build and launch, how to test (if there's a recommendation)
+    - cross reference, indenters are great tools.
+    - TODO: any other tool?
+  4. taking notes is very important.
+  5. need to learn some debugger
+  6. When you work on new functions, start from the new functions, understand how it works, then work your way up
+  7. actually starts processor commands, can be used to edit something other than c.
+- development philosophy: 
+  1. reproduce the bug  + locate it (90% of the time)
+- Floating point 
+  - floating addition requires floating nums to shift. floating numbers' multiplication do not require them to shift. So they take about the same amount of time
+  - **Don't use floating point nums with money**
+  - storage and calculations may have different accuracies. 
+  - floating pointer arithmatic is required to be in double by c
+  - sine values might have bad precision at some angles.
+- Files
+  - printer, terminals are files too. 
+  - each file is treated as a series of bytes
+- expose: add an interface to manipulate objects.
 
+## Basic Functions
+- printf 
+  - %g is for scientific numbers
+  - printf loads args like a stack (**same as cout**)
+    ```cpp
+    int i = 1; 
+    printf("%d, %d", i, i++);       // see 2,1
+    ```
+  - printf does not check if args are supplied, and it will make one up if nothing is supplied
+    ```c
+    printf("%d, %d");       // see garbage values
+    ```
+  - printf("%p", ptr), print address stored in a pointer
+    
+- argc (num of args), argv (args themselves, the first arg is the name of the program); 
+  ```c
+
+  while ((argc > 1) && (argv[1][0] == '-')){
+    switch(argv[1][1]){
+      case 'v': 
+        //DO_STUFF
+        break; 
+      case '0': 
+        //do stuff
+        break; 
+      default: 
+          break; 
+    }
+    --argc; 
+    ++argv;     // move onto the next arg
+  }
+  ```
+- fgets + sscanf
+  - read in an array and parse an array using scanf
+    ```c
+    char arr[15]; 
+    fgets(arr, 15, stdin);    //stdin is the keyboard 
+    int count, total; 
+    sscanf(arr, "%d %d", &count, &total);     //sscanf just parses the arr
+    ```
+    - don't use scanf cuz it's fussy about '\n'
+    - Initialize char arr: 
+      ```c
+      char arr[] = "123";     //method 1
+      char arr2[12]; 
+      #include <string.h>
+      strcpy(arr, "lol"); 
+      ```
+    - fgets automatically has a '\n' at the end, so **STRIP OFF \n if you need to**
+    - sscanf has a sister function: fscanf, just scans thru files.
+- '\n' vs '\n\n'
+  - UNIX uses ```'\n'```(called <LINE FEED>), where MS-DOS uses ```'\n\r'```  (<LINE FEED> <RETURN>), apple uses ```<RETURN>```
+  - Before computer, there's a tele-typewriter. It takes two unit time to switch lines, where 1 unit time is for typing a char
+  - After computer, ASCII chooses to have just one <LINE FEED>. UNIX
+
+  
 ## Pointers
 - Misc
-    - pointers are also called callbacks
+    - pointers are also calledscript callbacks
 - sizeof
 	- sizeof(ptr) gives the number of bytes of each datatype
 	- pointer arithmatics
-	```c
-	int *p = arr + 2; //second element of the array
-	p - 2		//returns 2. 
-	
-	```	
+    ```c
+    int *p = arr + 2; //second element of the array
+    p - 2		//returns 2. 
+    ```	
 - Null pointer (C and C++)
     - (int*)0 is a **constant expression whose value is a null pointer**
     - 0 or (void*)0 in C are **null pointer constant.**
@@ -31,6 +112,12 @@
     long *c = (void *)0;   // ok in C, invalid conversion in C++
     long *d = (int *)0;    // invalid conversion in both C and C++, long and int, different types!!
     ```
+- Pointer Casting: 
+  ```c
+  char i = 1; 
+  int *p = &i; 
+  printf("%d", %p);     // We're forcing the compiler to read i as an int!
+  ```
 - Void Pointers
     - Motivation: **void pointer can hold address of any type of pointer.** However, they must be used after type-casting
         ```c
@@ -85,16 +172,143 @@
         qsort(arr, n, sizeof(int), compare);  //generic programming
     }
     ```    
+- Double Pointers
+  ```c
+  int i = 1;
+  int * const p = &i; 
+  int * const *pp = &p;
+  ```
+  - int* const* int_double_ptr
+    - const here means const ptr, which means the address pointer points to cannot be modified. 
+
 ## Keywords
 - Static 
-    - Purpose: limits a function only in the current file scope. 
+  - static has two meanings:
+    - in a function, variable is allocated from static memory
+    - static variables are exclusive to a function, but not the thread.
+      - **AND accessible only within that translation unit**
+        - So if your header includes the same global varable, you'll have to change names.
+      - A single translation unit is any preprocessed **source file** with included headers, i.e, can be compiled into an object file, library, or executable program.
+
 - volatile: value can be changed without any code of yours changing it. anytime. 
   - So optimization is omitted. 
+    - Compiler will copy the value from a memory to a register, and keep accessing the register. Volatile prevents this. 
     - such as if two values are stored in a row, the compiler must store the values twice, instead of once. 
       ```cpp
       i = 2; 
       i = i; // must store twice
       ```
+- keyword extern
+  - summary
+    - tells the compiler **go outside my scope**, the variable is defined somewhere, but the compiler doesn't need to know where it is at the moment.
+    - not definition
+    - The .o files will be linked together, this happens at that stage. 
+  - Canonical Use 1, in a header file
+    ```c
+    //h file
+    extern int i;     //extern means it's defined somewhere else. 
+    // source_1.cpp
+    int i = 3; 
+    //sournce_2.cpp
+    int main(){
+        cout <<i; 
+      }
+    ```
+  - Canonical Use 2: in two source files, which are linked thru a header file
+    ```c
+    // source_1.cpp
+    int i = 3; 
+    // sournce_2.cpp
+    extern i; 
+    cout <<i;     
+    ```
+    - This was done in linking. 
+    - ** If you can't find i, you will get undefined reference.** 
+    - Multiple definition is not allowed, you can define i only once
+  - Edge Use 3: **extern tell the compiler to go outside the current scope.
+**
+    ```c
+    //source.cpp
+    int a = 9; 
+    {
+      extern int a; 
+      printf("%d", a);  
+    }
+    ```
+  - extends variable visibility, only for declaring, not for defining.
+    ```c
+    #include "def.h"    // has int i = 3; in its
+    extern int i;
+    int main (){
+        i = 1;
+      }
+    ```
+    - So memory will be allocated
+    - So function not defined locally will lead to error
+      ```c
+      extern int i;
+      int main(){
+        i = 3;    // has not been defined yet
+        }
+      ```
+    - Exception is function declared with an initial value
+      ```c
+      extern int i = 1;
+      int main(){
+          i = 3;
+        }
+      ``` 
+- define
+  - ```#define``` vs ```const```
+    1. const is always better than ```#define```, but old code uses a lot of define
+    2. const can work with any type, like struct. #define can work with only basic types
+    3. Except #define is essential for conditional compilation. 
+  - Conditional Compilation: debug using #define
+    ```c
+    #define DEBUG
+    #ifdef DEBUG
+      printf(); 
+    #endif
+    ```
+    -  or create DEBUG using ```cmake -DDEBUG```
+  - Comment with /* */: doesn't work with another /* */
+    - **So better alternative is**
+      ```c
+      #if 0
+      #end
+      ```
+  - Force remove ```#define```, so ```#undefine``` will not be effective
+    ```c
+    #undef DEBUG
+    ```
+  - [design pattern]: create ```const.h``` to store all consts. 
+    ```c
+    #ifndef __CONST_H__   // checks if const.h has been included somewhere
+      #define ...
+    #endif
+    ```
+  - technically you can do
+    ```c
+    #define count int
+    count flag;
+    ```
+
+
+- Auto  (TODO)
+- pragma
+  - What is it? TODO
+    - ```#pragma``` is for compiler dependent commands
+  - visibility
+    - use it to declare functions only within the scope of a **shared library**
+      ```c
+      #pragma GCC visibility push (hidden)
+      some_code_hidden from the callers
+      #pragma GCC visibility pop
+      ```
+    - So the dynamic symbol will become smaller. Something for optimization
+    - http://hirntier.blogspot.com/2008/09/gcc-visibility.html
+
+
 ### Operators
 - assignment
   - ```=``` 
@@ -117,74 +331,122 @@
   
 ## Data types
 ### char
-- print string: 
-``` c
-char string[] = "1 233"; 
-printf("%s", string);
-```
-- ```strcmp(char*, char*)```
-    - <string.h>
-    - return 0 if 2 strings are identical, else, return > 0 or < 0 for the first different chars chars 
-- ```strncmp(char*, char*, size_t)```
-    - pretty much the same as strcmp, but we just look at a portion of the string. 
+- Basics
+  - char array needs to have '\n'
+  - those created by string literals will automatically have '\n'
+- Operations
+  1. print string: 
+    ``` c
+    char string[] = "1 233"; 
+    printf("%s", string);
+    ```
+    - you get 0.0 if you do
+      ```c
+      char str[2] = "hh";
+      printf("%.1f", str); 
+      ```
+  2. string functions: 
+    - strcpy: have to use this to copy a string literal over. 
+      ```c
+      char arr[15];
+      strcpy(arr, "lolol");
+      ```
+    - ```strcmp(char*, char*)```
+        - <string.h>
+        - return 0 if 2 strings are identical, else, return > 0 or < 0 for the first different chars chars 
+    - ```strncmp(char*, char*, size_t)```
+        - pretty much the same as strcmp, but we just look at a portion of the string. 
+        - **strncmp caution: returns 0 if two strings are the same** 
 - Advanced: 
-	- char [] is allocated on stack, while ```char* str="something"``` stores the address of the first char of the string literal (so read-only) in char*. Therefore, dereferencing char* doesn't give you the char array. Instead you should use char**
-		```cpp
-			void getStr(char** str){
-						*str = "GFG"; 
-			}
-				
-			int main()
-			{
-				char* str = "lol"; 
-				getStr(&str); 
-				cout<<str; 
-			}
-		```
-		- char[] arr = "SOMETHING" is actually modifiable, contrast to char*
-	- char*str = "something", "something" is a **string literal**, which is also in **read-only** memory. 
-		- so *str = 'a'; will fail, since it points to read-only memory. 
+	1. string literal is allocated on stack, 
+    - char [] has the copy of the whole string literal as a char array
+      - ```char[] arr = "SOMETHING"```is modifiable,  because it's a copy
+    - ```char* str="something"``` stores the address of the first char of the string literal **(so read-only)** in char\*. 
+      - so you can't directly modify the string literal str points to. 
+        - so ```*str = 'a'```; will fail, since it points to read-only memory. 
+      - But you can change the address of string literal that ```str``` stores. 
+      - The solution: 
+      ```c
+      //void getStr(char* str_copy); //creates a copy that stores the same address to the string literal,but we want to change str itself!
+      void getStr(char** str){
+            *str = "GFG"; 
+      }
+        
+      int main()
+      {
+        char* str = malloc(5);  
+        char* str = "lol";  // This is string literal, but you have a memory leak here. as str now points to something completely different. 
+        getStr(&str); 
+        cout<<str; 
+      }
+      ```
 		- You may succeed with 
-			```
-			char str[] = "something"; 
-			str[1] = 'a';		// C++ is lenient, and let you pass in the address as non-const*
-			```
-		- **The best way is to use strcpy**
 			```c
-			strcpy(str, "this is a test"); 
-			```
-	- Passing char* out of a function is safe, but char[] is not, since it's on stack
-		```c
-			char* getStr(){
-					char* str = "GFG"; 
-					return str;		//Safe
-				}
-			char* getStr2(){
-					char str[] = "GFG"; 
-					return str;		//not safe. 
-				}
-		```
+			char str[] = "something"; 
+			str[1] = 'a';		// C++ is lenient, and let you pass in the address as non-const\*
+      ```
+  - **The best way to create a string is to use strcpy**
+    ```c
+    strcpy(str, "this is a test"); 
+    ```
+	2. Passing char* out of a function is safe, but char[] is not, since it contains a copy of the str on stack
+      ```c
+      char* getStr(){
+          char* str = "GFG"; 
+          return str;		//Safe
+        }
+      char* getStr2(){
+          char str[] = "GFG"; 
+          return str;		//not safe.
+        }
+      ```
 ### int
 - printf("%u") is to print unsigned int
   - For int types, 
     ```c
     printf("%8u", i);    //if i shorter than 8 chars, the front will be padded with blank; else, it won't be trucated
     printf("%08u", i);    // pad 0 if there's not enough 0
-    printf("%8.10u", i);    //10 chars will be printed no matter what. 0 will be padded. Nothing will be truncated 
     ```
   - For float types, 
     ```c
     printf("%4.2f", 32.145);    //get 32.15
+    printf("%4.10f", 32.145);    //10 digits after decimal point will be printed no matter what and no spacing at front. 0 will be padded. Nothing will be truncated, get 32.145000..0
     ```
   - combine two bytes into one
     ```cpp
     uint16_t value = (highByte << 8) | lowByte; 
     ```
   - on most windows, int is 16 bits, but on POSIX, 32 bits. 
-### bool
-- bool wasn't reserved prior to C99, _Bool was. 
-  - Include ```<stdbool.h>```, and you can use bool, true, false, they're macros there.
+- converting float to unsigned int: 
+  ```c
+  union {
+    float f;
+    uint32_t u;
+  } f2u;
+  f2u.f = 1.1
+  uint32_t out = f2u.u; 
+  ```
+  - Reason is: copying no-negative float to uint is "order-preserving" on bits. 
+  - if you work on x86, ARM, you need to swap the bits as well
+  - floats ar stored as magnitude and sign bit, int is **two's compliment**. So need to flipthe non-sign bit. 
+- converting float to string: 
+  ```c
+  #include <stdio.h>
+  int main()
+  {
+     float f = 1.123456789;
+     char c[50]; //size of the number
+      sprintf(c, "%g", f);
+      printf(c);
+      printf("\n");
+  }
+  ```
 
+
+### bool
+- ```_Bool On = 0;  // it's not false. ```
+  -  _Bool is part of C99. 
+  - ```bool, true, false``` are defined in ```<stdbool.h>```, so may need to explicitly include it.
    
 ### Union
 - Basics
@@ -210,14 +472,61 @@ printf("%s", string);
 	- Uses: 
 		- Use union when you just need one var at a time. 
 ### Struct 
-- Basics
-    ```c
+- Creation
+    1. basic structure
+      ```c
+      struct TYPE_NAME{
+
+        } VAR_NAME
+      ```
+    2. Initialization done after definition
+      ```c
+      struct Foo{
+          
+      }; 
+      struct Foo f;
+      ```
+    3. using typedef: - you're just adding a name here, not to replace the original one!
+      ```c
       typedef struct node{
           struct node* prev_;     // You need struct, struct is not fully declared until it gets defined.     
-      }node;
-    ```
+      }Foo_node;
+
+      Foo_node fn; 
+      struct node fn2;    //the original one is still valid
+      ```
+    4. Anonymous structure: no structure name, so there's only one struct object
+      ```c
+      structure{
+
+        } VAR_NAME
+      ```
+    5. Initialization: use {}
+      ```c
+      struct Foo{
+          char name[30];
+      };
+      int main()
+      {
+          printf("Hello World");
+          struct Foo f = {"heheee"};
+      }
+      ```
+- bit fields: code to extract bit fields is huge, so don't use this unless storage is a problem
+  ```c
+  typedef struct{
+    int i : 1; 
+    int parity: 1; 
+    int error: 1;     //1 bit assgined in the same register
+  }hee; 
+  ```
+
+
+
+
 - Cautions
 	- typedef name and the struct tags are slightly different: this is an old convention, where typedef and the struct names are different.  
+  - _t means type, _s means structure
  
 ## Memory Management
 - Malloc vs Calloc
@@ -273,6 +582,82 @@ printf("%s", string);
   }
   void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){}
   ```
+### Macros
+1. Basics
+  - The preprocessor language is not c, so don't use = or ;!
+  - single line 
+  - multi line
+    ```c
+    #define Bar(x) {\   // need {} to enclose the macro!
+      x + 1; 
+      x + 1;    // This is simply text substitution
+    } \       
+    ```
+## Low Level firmware
+- How malloc works
+  - You may have around 6GB physical RAM
+  - If you just do malloc and not using it, OS will allow you to ask for as much as possible
+  - But if you use it, memset, then you can only use around 6GB, (or a bit more as virtual memory can use some disk space)
+- Memory Mapped IO
+  - On uC, there're two ways to interface with registers:
+    1. Port mapped (use special CPU instructions)
+    2. Memory Mapped
+      - More convenient
+      - each device register is assigned to an address in virtual memory
+  - Illustration
+    1. Memory Map of STM32
+    <p align="center">
+    <img src="imgs/memory_map.png" height="300" width="300"/>
+    <figcaption align="center">Memory Map of STM32</figcaption>
+    </p>
+ 
+    2. Memory Map of Linux
+    - Heap starts from the bottom, till **program break**
+    - When you do malloc, top of heap goes up. 
+    - When you do free, top of heap goes down
+    - Two functions that change the program break: 
+      - **not recommented for personal use, cuz they're for implementing malloc**
+      ```c
+      #include <unistd.h>
+      brk(void *addr);   #push program break to a location
+      void *sbrk(intprt_t increment)    // specify by how much you want program break to move up, returns the address of the previous break.
+      ```
+      - sbrk may effectively move by 4096 bytes, Cuz virtual memory using paging, size of one page is 4096 
+      - 
+    <p align="center">
+    <img src="imgs/linux_memory_map.png" height="300" width="200"/>
+    <figcaption align="center">Linux Memory Map</figcaption>
+    </p>
+  
+  - mmap 
+    ```c 
+    #include <stdio.h>
+    #include <unistd.h>
+    #include <sys/mman.h>
+    int main()
+    {
+        #define PAGESIZE 4096
+        unsigned int* first = mmap((void*)0xFEEDBEEF, PAGESIZE, PROT_READ | PROT_WRITE, 
+        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);    
+        //change 0xFEEDBEEF to 0 or NULL means "I don't care where you put this memory"
+        // PAGESIZE is how much memory you're asking for
+        // we're allowing read and write, PROT_READ | PROT_WRITE
+        // We're not sharing, but private to the process MAP_PRIVATE | MAP_ANONYMOUS
+        // The beginning of the block has to be the top of a page. So it will try to allocate the 
+        // address we requested. 
+        
+        printf("Address %p", first);
+    }
+    ```
+- open a file
+  ```c
+  fd_ = open(loc_.c_str(), O_RDWR | O_CREAT, (mode_t)0600)
+  ```
+  - If fails, make sure you have the directory created already
+
+### Signal
+- ctrl-c has to do with signal in Unix
+
 
 ## Common Errors
 - type don't match (with delctype...): (no return type, ooops)
@@ -281,3 +666,5 @@ printf("%s", string);
 - std::bad_alloc 
   - For emplace_back, If reallocation fails bad_alloc exception is thrown.
   - check if the list itself is valid. if there's type casting, vec.size() doesn't really solve the problem
+- segfault
+  - ```printf(1);  //print a number in printf, unlike in C++, it gives you segfault ```

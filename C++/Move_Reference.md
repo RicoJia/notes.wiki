@@ -124,6 +124,20 @@
       template <typename T>
       void f(const T&& param);    // Even const will make T&& an rvalue!
     ```
+  - E.g, find the mistake in the above code
+    ```cpp
+    #include <utility>
+    void foo(int&&){}
+    int main()
+    {
+        const int&& j = 7;        //const int&& is that rvalue?
+        foo(std::forward<const int>(j));
+        return 0;
+    }
+    ```
+    - const rvalue reference ```const in&&``` is not recommended, as we think we should always be able to change it. 
+    - we are passing in const int&& as int&& into foo(int&&), which is not allowed. 
+
 5. Misc
 	- ```const char(&a)[5]``` is an array of 5 char references
 	- If you pass a rvalue into a const lvalue reference: 
@@ -486,3 +500,21 @@ i.e, **if a lvalue universal reference is bound to a lvalue, then this variable 
               }
 
           ```     
+### Misc
+1. std::ref 
+  - Creates a ```reference_wrapper``` object that acts like a reference.
+  - Uses 
+    1. in std::thread, cuz it copies arguments into func
+      ```cpp
+      int i = 3; 
+      void func(int&); 
+      std::thread(func, std::ref(i)); 
+      ```
+    2. in a container. 
+      ```cpp
+      int& arr[] = {x,y,z};     //illegal
+      //use reference wrapper instead
+      reference_wrapper<int> arr[] {x,y,z};
+      ```
+2. std::reference_wrapper TODO
+  - ```std::reference_wrapper::get()```

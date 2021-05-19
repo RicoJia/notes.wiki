@@ -89,3 +89,7 @@
 ## GDB
 ### Basic Operations
 - Backtrace (top is the last function) bt full? 
+### With Python
+1. gdb can work with python, but not so well with other imported modules
+2. gdb can work with running process, but if you have a docker, be careful
+

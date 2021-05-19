@@ -8,10 +8,56 @@
     - ```std::thread``` is Cpp API for accessing lower level software threads (pthreads, Windows' threads)
 3. Terms
   - Asynchronous means: you can do something else while waiting. Synchronous means: you have to wait there while something is being executed. 
+4. History
+  - C++11 is when the nice API came about
+    - in C++98, no formal memory-model was proposed. So you have to use C-APIs or compiler specific API
+    - C++ include: ```std::thread, std::unique_lock, std::atomic```
+    - Based on Boost implementation. Then boost started accomodating to STL as well
+    - RAII is also quite important here.
+    - **we have a memory-model, and raw atomic operations for manipulating bits, bytes, and synchronization**
+    - **You don't pay for what you don't get, most of the time**
+      - but contention on mutices could be problematic.
+5. Context switching 
+  - Single core machine can do **task switching** (or context switch) on a core for having a "quasi" multi-threaded behavior
+    - Multi-core machines need this as well, 
+      - so you have many background processes running, e.g, word, web browser. 
+  -  A process or a thread? 
+    1. process:
+      - **Cons** 
+        1. interprocess communication is tricky
+          - added protection from OS, to prevent changing data of another process
+        2. info sharing may generate overhead
+        3. overhead on starting and managing multiple processes.
+      - **pros**: 
+        1. safer concurrent code. 
+          - Erlang's concurrency is based on this, and is very successful
+        2. Run on different machines
+    2. Threads: 
+      - Pros: 
+        1. Threads have the same address space
+          - meaning memory could be shared
+        2. communication is much easier, without all the data protection
+        3. C++ doesn't have intrinsic suport for interprocess communcation
+        4. Now the free lunch is over
+          - Before, we just need to have more and more cores on a processor, and more processes can be run at the same time
+      - Cons: 
+        1. Too many threads will take up too much stack-space
+          - quite common, one thread has 1MB stack space, on 4GB RAM
+          - thread pool can help, for handling say too many TCP connections.
+        2. Code is more complicated
+          - **DON'T USE MULTI_PROCESS AT THE BEGINNING, unless the gains are larger**
+
 ### threads and join
 - Basics: create a thread, put a callable in there -> the thread is "joinable" -> join the thread if you want to wait for it to finish, or detach it if you want it to run in the background
 - std::thread 
 	- by default there's a main thread.
+  - thread: default ctor is a new thread object that does not represent a thread
+    ```cpp
+    std::thread t;
+    std::thread t2 {func, arg};   //a new "thread of execution"
+    t = std::move(t2);
+    ```
+
 	- basics
 		```c++
 		#include <thread>
@@ -32,6 +78,17 @@
 		// lambda expression
 		std:;thread obj([]{cout<<"haha"; });
     ```
+    - Functor:
+      ```cpp
+        class Func{
+          void operator()() const{
+          }
+        };
+        Func f;
+        std::thread th1(f);
+        std::thread th2(Func());    // ERROR: This is most-vexing parse:
+        std::thread th3{Func()};    // Works :)
+      ```
   - Create a thread, running another member object's function:  
     ```cpp
     class UtilWebserverTests : public testing::Test {
@@ -54,7 +111,12 @@
     //id of the current thread
     std::this_thread::get_id()
     ```
+- when referencing data from the outside:
+  - **smart pointer or ref: make sure the object is stored as a class variable, or at least persists beyond the lifetime of the thread.
+** 
 - join() 
+  - clears up any storage allocated to the thread
+  - can only be joined once, so **this is important: **: ```if(th.joinable())```
 	- another thread can call ```th1.join()``` to wait for th1 to finish. 
 	```cpp
 	std::thread th1(func); 
@@ -76,6 +138,7 @@
     - If you don't call thread.join() on an obj, thread's destructor will be called at return. And **An error for std::terminate will be called**
 
 - detach()
+  - after detach, the thread object is not joinable any more.
 	- Daemon/Background threads: these thread objects are no longer associated with their objects. 
 		```cpp
 		if (th.joinable()) //same thing with the daemon thread. 
@@ -98,6 +161,7 @@
     }
     ```
   - One app is logger, or you sure something will be done very fast. 
+      - Or  a file editor, which starts a thread for a window. the window can terminate on its own. 
 
 - **Caution** 
   - pass in argument by reference:
@@ -147,6 +211,7 @@
   - Suspend a thread only once: 
     - Use ```std::promise and std::future```
     ```cpp
+    #include <future>
     std::promise<void> p; 
     void react(); 
     void detect(){
@@ -172,6 +237,9 @@
       p.set_value(); 
     }
     ```
+    - Cautions
+    1. For threadRAII, You might see multiple destructor msgs, if you're in a dynamically allocated container.
+
     - For cons, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all** 
     ```cpp
     std::promise<void> p; 
@@ -220,6 +288,8 @@
       // unlock, sleep, wakes up by cv.notify_one(), locks, evaluate predicate
       cv.wait(ul, [](){return balance > 60; }); //lambda has access to global variable;  
       // because Foo is executed once, cv will always sleep
+      // lock is still locked here
+      // process with mtx being locked
     }
     
     int main(){
@@ -264,7 +334,10 @@
         }
       ```
       - no polling! 
-      - Drawback: you set a bool, but also do notifying! Not clean up
+      - Drawback: 
+        1. Bar may not aquire the lock! 
+        2. you set a bool, but also do notifying! Not clean
+
     3. ```std::promise & std::future```
       ```cpp
      std::promise<void> p;
@@ -302,6 +375,124 @@
     ```cpp
     pthread_getschedparam(t1.native_handle(), &policy, &sch);
     ```
+
+### Thread Pool 
+- threadpool: fixed num of threads, saves on overhead for thread creation, (which might be expensive).
+  - Notes
+    - future: can I bind a class function? yes. 
+    - class function can modify class members?
+    - Can I use this on decoder?
+  - Code
+    ```cpp
+    #include <vector>
+    #include <queue>
+    #include <memory>
+    #include <thread>
+    #include <mutex>
+    #include <condition_variable>
+    #include <future>
+    #include <functional>
+    #include <stdexcept>
+
+    class ThreadPool {
+    public:
+        ThreadPool(size_t);
+        template<class F, class... Args>
+        auto enqueue(F&& f, Args&&... args) 
+            -> std::future<typename std::result_of<F(Args...)>::type>;
+        ~ThreadPool();
+    private:
+        // need to keep track of threads so we can join them
+        std::vector< std::thread > workers;
+        // the task queue
+        std::queue< std::function<void()> > tasks;
+        
+        // synchronization
+        std::mutex queue_mutex;
+        std::condition_variable condition;
+        bool stop;
+    };
+     
+    // the constructor just launches some amount of workers
+    inline ThreadPool::ThreadPool(size_t threads)
+        :   stop(false)
+    {
+        for(size_t i = 0;i<threads;++i)
+            workers.emplace_back(
+                [this]
+                {
+                    for(;;)
+                    {
+                        std::function<void()> task;
+
+                        {
+                            std::unique_lock<std::mutex> lock(this->queue_mutex);
+                            this->condition.wait(lock,
+                                [this]{ return this->stop || !this->tasks.empty(); });
+                            if(this->stop && this->tasks.empty())
+                                return;
+                            task = std::move(this->tasks.front());
+                            this->tasks.pop();
+                        }
+
+                        task();
+                    }
+                }
+            );
+    }
+
+    // add new work item to the pool
+    template<class F, class... Args>
+    auto ThreadPool::enqueue(F&& f, Args&&... args) 
+        -> std::future<typename std::result_of<F(Args...)>::type>
+    {
+        using return_type = typename std::result_of<F(Args...)>::type;
+
+        auto task = std::make_shared< std::packaged_task<return_type()> >(
+                std::bind(std::forward<F>(f), std::forward<Args>(args)...)
+            );
+            
+        std::future<return_type> res = task->get_future();
+        {
+            std::unique_lock<std::mutex> lock(queue_mutex);
+
+            // don't allow enqueueing after stopping the pool
+            if(stop)
+                throw std::runtime_error("enqueue on stopped ThreadPool");
+
+            tasks.emplace([task](){ (*task)(); });
+        }
+        condition.notify_one();
+        return res;
+    }
+
+    // the destructor joins all threads
+    inline ThreadPool::~ThreadPool()
+    {
+        {
+            std::unique_lock<std::mutex> lock(queue_mutex);
+            stop = true;
+        }
+        condition.notify_all();
+        for(std::thread &worker: workers)
+            worker.join();
+    }
+
+    ```
+  - Cautions: 
+    1. You need a while loop in the main function to make sure your objects don't get destructed
+    2. future.get() will wait till when the function gets updated. So if you have a while loop at the end, you might be screwed
+    3. Destruction could be tricky for threadpool 
+      - In a class, destruction order is the order in **declaration**
+      - if your task has a while loop inside, you must know how to terminate it properly. 
+        - throwing an exception if necessary
+      - If your threadpool has tasks from two different objects, then you must terminate the two objects first
+        - **If their destructions are dependent on each others', then don't use threadpool** 
+      -tricks: 
+        - use a std::unique_ptr, if you need to free raw pointers. That will ensure destruction sequence.
+        - **you can explicitly call destructor on unique_ptr** without worrying about double freeing
+        - If you haven't initialized unique_ptr, dtor won't be called 
+        
 
 ## Std::future, Std::Promise makes a "task"
 - Data Channel: two end points, pass in ```std::promise``` and read from ```std::future```
@@ -479,8 +670,21 @@
     ```
       - ```std::launch::deferred``` and ```std::launch::async``` are in the enum ```launch```
 
-- Wait (TODO)
+- Wait (TODO) (std::future)
   - wait_for
+    ```cpp
+    do{
+      status = future.wait_for(std::chrono::seconds(1));    // release after 1s, or the result becomes available
+      if (status == std::future_status::deferred) {
+            std::cout << "deferred\n";
+        } else if (status == std::future_status::timeout) {
+            std::cout << "timeout\n";
+        } else if (status == std::future_status::ready) {
+            std::cout << "ready!\n";
+      }while (status != std::future_status::ready); 
+
+    future.get(); 
+    ```
   - wait_until
 
 - **Advantages of async**
@@ -544,13 +748,14 @@
 - std::future will handle the mutex, condition_variable for u. 
 
 ## Concurrent Object
-- std::atomic<bool> 
+1. Basic Usage: std::atomic<bool> 
   ```cpp
   #include <atomic>
   std::atomic<bool> if_write_data_(true); 
   if_write_data_ = false; 
   ```
-  - ```std::atomic``` is for concurrent, not designed for special registers. Special registers should use volatile
+2. ```std::atomic``` restrictions
+  1. It's for concurrent, not designed for special registers. Special registers should use volatile
     ```cpp
     volatile x;
     auto i = x
@@ -568,11 +773,7 @@
       - You get some random value while reading and writing to the same value
       - this is called "Data race"
     - **But you can have volatile std::atomic<int>**, which is: atomic can be changed externally any time, but each thread has to change it atomically. 
-  - Other implementation details
-    - std::atomic does not use mutex internally
-    - std::atomic uses RMW hardware operations. 
-    - std::atomic ensures sequential consistancy
-  - ```std::atomic``` restrictions: 
+  2. ```std::atomic``` restrictions: 
     1. cannot be copied (ctor, =), or moved (ctor, =)
       - Because on hardware it's very difficult to read the value and write to another register atomically. 
     2. needs special load and store because of the above restriction
@@ -581,6 +782,39 @@
       std::atomic<int> y(x.load()); 
       y.store(x.load()); 
       ```
+  3. Other implementation details
+    - std::atomic does not use mutex internally
+    - std::atomic uses RMW hardware operations. 
+    - std::atomic ensures sequential consistancy
+3. Atomic Container 
+  - std::atomic<std::string> doesn't exist
+    - not trivially_copyable
+    - trivially copyable = continguous storeage, arrays.
+  - std::unique_ptr cannot be atomic because it's not copyable
+  - std::shared_ptr can be atomic. 
+    - But there's a bunch of atomic operations shared_ptr can do [see here](https://en.cppreference.com/w/cpp/memory/shared_ptr/atomic)
+    - std::shared_ptr's control block is atomic, but not the resource. 
+    - ```value = std::atomic_load(ptr)``` atomically loads the ptr
+
+### Closer look at std::atomic. 
+1. everything is built on top of std::atomic_bool. which can be used to build a lock
+  - it's very basic, don't use it. 
+2. std::atomic is a template, has load(), store(), assignment
+  - assignment: returns a copy of the value, not a reference, (otherwise race condition is easy)
+    - can be used for implicit type conversions
+  - store: essentially the same as assignment
+3. std::atomic may have locks(TODO)
+
+### std::atomic types
+1. std::bool
+  - store()
+- About destruction with thread_pool
+  1. destruct the objects first, then the thread pool
+  2. when destructing objects, stop the loops first. 
+    - certain tricks are useful: 
+      1. have a stop variable
+      2. if you have another loop internally, make sure it can get out too.
+
 ## Make const function thread-safe 
 - There're scenarios where const member function modifies a mutable object, and this function is called by different threads
 - So you 

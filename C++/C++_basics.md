@@ -29,7 +29,7 @@ namespace geometry_msgs{
 			*a dereference
 		tier 4: 
 		tier 5: 
-		tier 6: a + b (so *a + 1 is not *(a+1)) 
+		tier 6: a + b (so *a + 1 is not *(a+1))
     tier 7: >> << 
     tier 8: 
     tier 9: 
@@ -42,9 +42,17 @@ namespace geometry_msgs{
     tier 16: = assignment, a?b:c
     tier 17: , 
 		```
+  - Implementing a++: 
+    ```cpp
+    class Foo{
+        public: 
+        // Note that you're returning Foo here. 
+        Foo operator ++(int);   // This is sucky but the only way to implement the postfix a++, by using a dummy
+      }
+    ```
 
 5. sizeof: returns the number of bytes, 
-	- works with array, but not ptr. 
+	- **works with array, but not ptr.** 
 		```cpp
 		int arr[]={1,2,3,4,5};
 		int* arr_ptr = arr; 
@@ -59,18 +67,18 @@ namespace geometry_msgs{
     typedef std::unique_ptr<int> p; 
     using p = std::unique_ptr<int>; 
     ```
-  - Template Alias: short hand for a templated struct or class
+  - **[REVIEW]** Template Alias: **short hand for a templated struct or class**
     ```cpp
-      template <typename T>
-      struct MyList{
-          std::list<T> list_; 
-        };      //It's just a std::list with a templated param. 
-     
-     //Use: 
-     template <typename T>
-     using MyList = std::list<T>; 
+    template <typename T>
+    struct MyList{
+        std::list<T> list_; 
+      };      //It's just a std::list with a templated param. 
+   
+    //Use: 
+    template <typename T>
+    using MyList = std::list<T>; 
 
-     MyList<int> ls;
+    MyList<int> ls;
     ```
     
 ## iostream
@@ -83,7 +91,9 @@ namespace geometry_msgs{
 	```
 		- Note: so if you have #include <fstream>, you can get both ifstream and ofstream. 
 	- You can only write to any output stream, and read from any input stream. 
-- cout is thread-safe. 
+- cout 
+  - is thread-safe. 
+  - is a stack (LIFO). 
 - General Cautions
   - **Do NOT copy streams**, because a stream might contain bits that have & haven't been read, copying a stream doesn't make much sense. The copy constructor of stream has been disabled. 
 
@@ -115,12 +125,11 @@ namespace geometry_msgs{
 
 ### Enum
 - Basics
-  - enum color {black, white} is callled "unscoped enum (C++98)"
+  - enum color {black, white} is callled **"unscoped enum (C++98)"** 
   - scoped enum's Default type is int,  unscoped enum doesn't have a default underlying type. But you can specify them for both cases. 
 
-
-- Unscoped Enum vs scoped enum
-  - **caution: unscoped enum leaks names, while scoped enum doesn't pollute namespace**
+- Unscoped Enum vs scoped enum **[REVIEW]**
+  - **Caution: unscoped enum leaks names, while scoped enum doesn't pollute namespace**
     ```cpp
     enum Color{red, black}; 
     auto red = false;   //red has been defined in enum, you can't use it
@@ -165,7 +174,7 @@ namespace geometry_msgs{
 
       enum Color_2: std::uint32_t;    //this is also valid
       ```
-  - **Advantage of unscoped enum: design pattern for looking up a field in tuple, using its implicitly conversion**
+  - **Advantage of unscoped enum: design pattern for looking up a field in tuple, using its implicitly conversion** **[REVIEW]**
       ```cpp
       using UserInfo = std::tuple<std::string, std::string, std::size_t>; 
       enum Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
@@ -176,26 +185,38 @@ namespace geometry_msgs{
       ```
       - Using scoped enum will be much more verbose: 
         ```cpp
-        enum Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
+        enum class Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
         auto val = std::get<static_cast<std::size_t>(Fields::uiname)>(info); 
         ```
+### iomanip
+```cpp
+#include <iostream>
+#include <iomanip>
+#include <ctime>
+ 
+int main()
+{
+    std::time_t t = std::time(nullptr);
+    std::tm tm = *std::localtime(&t);
+    std::cout << "ru_RU: " << std::put_time(&tm, "%c %Z") << '\n';
+}
+```
 
 ## Functions -----------------------------------------------
-### Passing a function
-1. Passing function as argument and having default argument：func( double another_func = func2)
-【坑】： default argument: **should only be defined once in class declaration or definition, but not at the same time!!**
+### Passing a Function
+1. Passing function as argument and having default argument:```func( double another_func = func2)```
+  -  **should only be defined once in class declaration or definition, but not at the same time!!**
 
-### inline functions
+### Inline Functions
 1. 一个完整的function call 会callee give the function control -> cpu find the instruction addresses, puts them on stack -> execute function instructions -> return the values to predesignated memory-> return control to the callee function. 
 
 2. 当你return control to the callee function 相对耗时很长时（你实际function很短），你可以减少这个control 所谓switching time （overhead），因为这些短的程序可能会被经常调用。所以你可以搞inline func(){}... 这个inline是一个request（不是一个command） 给compiler，让compiler把整个程序copy到callee里边。
 	
-3. inline function - 【one definition rule】所以你要在h file 中把整个的declaration 都要写出来，不然有可能会有overloading【？？？】
+3. Inline function - 【one definition rule】所以你要在h file 中把整个的declaration 都要写出来，不然有可能会有overloading【？？？】
 
-4. header File: 每个std中的类型都有一个header file。如std::string，所以你要 #include <string>
- - 不能include function definition! inline 除外。
+4. Header File: 每个std中的类型都有一个header file。如std::string，所以你要 #include <string>
 
-5. in a class, 
+5. In a class, 
     - functions defined inside the class is implicitly inline. So this is bad:
     ```cpp
     class Foo{
@@ -215,8 +236,14 @@ namespace geometry_msgs{
     - Virtual functions cannnot be inline, since they're resolved during run time. 
 		- override is an identifier that enforces cpp to check for a virtual base class. If there's not one, there will be an error. 
 ### Switch CASE
-- switch case? 
+- switch case? **[REVIEW]**
 	- break is optional. If omitted, control will go on until reaching the next break. 
+  - default is optional too. 
+    ```cpp
+    switch(var)
+      case 1: break; 
+      default: 
+    ```
 
 ## iterator -----------------------------------------------
 1. Basics
@@ -346,6 +373,10 @@ namespace geometry_msgs{
     auto func = [=](int i){};     //default
     auto func = [data](){}
     ```
+  - Capture by reference
+    ```cpp
+    [=, &i]{};      // OK: by-copy capture, except i is captured by reference
+    ```
                     
 2. lambda expression can be used as predicate for std::find 
     ```cpp
@@ -375,7 +406,7 @@ namespace geometry_msgs{
     auto func = [vec]()mutable{vec[1]=1000;};      //compiles
     ```
     - Code from the body will be transferred into the operator() function. 
-    - **Mutable Lambdas are "stateful", i.e, the params are stored as a member variable, and change everytime we call it**
+    - **Mutable Lambdas are "stateful" if you copy a lambda, i.e, the params are stored as a member variable, and change everytime we call it**
       ```cpp
       int x = 0;
       auto foo = [x] () mutable { 
@@ -421,7 +452,7 @@ namespace geometry_msgs{
       // 3. That object is an lvalue inside std::bind, so use const std::vector<int>&, or std::vector<int>&
       auto func = std::bind([](const std::vector<int>& data){......}, std::move(data));   
       ```
-6. C++14 has "generic lambda"
+6. C++14 has "generic lambda" (I think this is the only place you can see auto as an argument)
   - Basics
     ```cpp
     auto some_func = [&](auto a, auto b){};     //valid
@@ -436,6 +467,7 @@ namespace geometry_msgs{
         // Don't forget the const, by default operator () of lambdas are const functions
       }
       ```
+
   - Universal reference
     ```cpp
     auto some_func1 = [](int&& x){}; 
@@ -459,8 +491,8 @@ namespace geometry_msgs{
   - Lambda is more concise (see [cautions in std::bind](./C++_design.md) )
     - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in. 
   - You need type casting to disambiguate overloaded functions
-  - Functions inside a Lambda is inlined, while in std::bind, they're function ptrs, which might be slower
-  - std::bind by default creates copies to params passed by it
+  - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
+  - **std::bind by default creates copies to params passed by it** 
     
 8. Cautions: 
   - Pass by reference: You gotta make sure the reference will live longer than the closure
@@ -472,7 +504,7 @@ namespace geometry_msgs{
       }   // Error: divisor lives shorter than the closure
     ```
     - **So make sure you use the closure right after the references**
-    - Good practice: write out all the references. 
+    - Good practice: **write out all the references.** 
       ```cpp
       std::all_of(vec.begin(), vec.end(), [](int i){return i > 0;});
       std::all_of(vec.begin(), vec.end(), [](const auto& i){return i > 0;})
@@ -698,13 +730,13 @@ namespace geometry_msgs{
 
 ## Keywords-----------------------------------------------
 ### Storage Specifiers
-- Types
+- C keywords
   - extern
   - static
   - auto (automatic, in functions, etc.)
   - register
-  - thread_local
-  - mutable
+
+- mutable
 
 - thread_local  
   - global/static variable but actually has a copy in each thread
@@ -757,7 +789,7 @@ namespace geometry_msgs{
         std::cout<<i<<std::endl;    // now you get 42
     }
     ```
-  - static variables are exclusive to a function, but not the thread. 
+
 
 ### explicit
 - 但是你要有explicit，即explicit foo(int n,int m=20):num(n),num2(m){}，那么这种type conversion 就被禁止了，你只能有foo bar(3) 而不是foo bar = 3; 
@@ -858,7 +890,7 @@ namespace geometry_msgs{
 		```
 	- Other dangers of NULL or 0: 
 		- other programmers don't know if this is pointer type
-		- Yeah null or 0 works with smart pointers individually, but templates can only deduce them as int type. Which causes a problem
+		- Yeah NULL or 0 works with smart pointers individually, but templates can only deduce them as int type. Which causes a problem
 			```cpp
 			template<typename FuncType, typename PtrType>
 			decltype(auto) lockAndCall(FuncType func, // C++14
@@ -1039,7 +1071,7 @@ namespace geometry_msgs{
   0xD0  //Hex
   "cd"  //c-style string 
   ```
-- std::literals: **No underscores**
+- ```std::literals```: **No underscores**
   - "Hello"s, std::string literal (not c-string literal!, C++14)
     ```cpp
     #include <iostream>
@@ -1123,20 +1155,19 @@ bin_num.count();        //# of 1s
   - i = (i<<2); **Don't forget that i<<2 cannot modify i!!**
 2. Bit field: Can effectively reduce the size of a struct. **coming from C**
   ```cpp
-    // C
-    struct {
-     unsigned int age : 3;    //only 3 bits long
-    } Age;
-  
-    int main(){
-      Age.age = 4;    // will get 4
-      Age.age = 8;    // will get 0
-    }   
+  // C
+  struct {
+   unsigned int age : 3;    //only 3 bits long
+  } Age;
 
-    //C++
-    Age A; 
-    A.age ... 
+  int main(){
+    Age.age = 4;    // will get 4
+    Age.age = 8;    // will get 0
+  }   
 
+  //C++
+  Age A; 
+  A.age ... 
   ```
 ### Sort and Iteration
 1. std::for_each(): 给每个ｅｌｅｍｅｎｔ　做东西, 按照顺序来。
@@ -1148,22 +1179,47 @@ bin_num.count();        //# of 1s
     (s1.begin(),s1.end(),to_append_iterator,func): 这个时在s1中iterate, 把每个iterator。
 
 ### c functions
+- memset
+  ```c
+  #include <cstring>
+  memset(void *str, int ch, size_t n);  Copies n char to str. 
+  ```
+	- undefined behaviours:
+    - if n is greater than what str can hold
+       - ch cannot be copiable (like not a c struct, array, scalar)
+       - **DO NOT USE THIS IN INT ARRAYS!!! it works by writing byte by byte, (int has 4 bytes, so you only want to write once!!)** 
+- memcpy (void* destination, void* src, size_t num);   //copies value directly.  
+- cmath functions: ```std::pow, std::log2```
+  ```c
+  #include<climits> INT_MIN; 
+  #include<cmath> 
+  std::pow(2, n); //2^n 
+  log2(bin_num)           //the most significan bit. 
 
-- #include <cstring>
-	- ```memset(void *str, int ch, size_t n);```     //this copies n numbers of ch to the memory pointed to by str. undefined behaviours:
-	- if n is greater than what str can hold
-	   - ch cannot be copiable (like not a c struct, array, scalar)
-	   - **DO NOT USE THIS IN INT ARRAYS!!! it works by writing byte by byte, (int has 4 bytes, so you only want to write once!!)** 
-	- memcpy (void* destination, void* src, size_t num);   //copies value directly.  
-    
-- #include<climits> INT_MIN; 
-- #include<cmath> 
-	- std::pow(2, n); //2^n 
-	- log2(bin_num)           //the most significan bit. 
+  #include<cstring> std::memset;
+  printf("%u, %lu, %c", unsigned, long_unsigned, char); 
+  ```
 
-- #include<cstring> std::memset; 
-	- printf("%u, %lu, %c", unsigned, long_unsigned, char); 
-  - ```%ld```is for 64bit int
+- Logging:
+  - __FILE__, __FUNCTION__ are useful for generating logs
+  - they're macros
+    ```cpp
+    #include<iostream>
+    using namespace std;
+    int errorLog (const char* file, const std::string& msg){
+       cerr << "[" << file << "] " << msg << endl;
+    }
+    #define LOG( msg ) errorLog( __FILE__, msg )
+    main() {
+       LOG("This is a dummy error");
+    }
+    ```
+- Sleep 
+  ```c
+  #include <unistd.h>
+  sleep(10);    //sleep for 10 seconds
+  ```
+
 ## System commands-----------------------------------------------
 1. exit
 - exit() exits the whole program, where return just returns to the caller stack. exit(0) means successful, exit(1) means unsuccessful.
@@ -1219,6 +1275,8 @@ bin_num.count();        //# of 1s
 	- you don't need all members variables to be const if you wanna have const object. 
 9. "Implicit declaration of function": you're missing a function declaration in .h file
 10. Do not have the same variable and function name!! Else they'll be mixed
+11. When you see ```_Allocator...```, you should know this is vector resizing. 
+12. ```Invalid use of incomplete type```  - you must include <.h> file, otherwise you see the error
 
 ### LEETCODE tricks
 1. Do not use memset. 

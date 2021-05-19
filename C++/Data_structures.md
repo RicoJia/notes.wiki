@@ -67,9 +67,10 @@
 		//Or
 		 s1!=s2 
 		```
-	- find in string 
+	- find in string, return ```size_t```
 		```c++
 		string::find(substr) - returns size_t, position of the first char, or string::npos if nothing is found. 
+    str.find("substring", 4);   //4 is the starting pos
 		```
 - Misc
 	- std::to_string: to_string(123.56) = "123.56"; 
@@ -99,6 +100,7 @@
 ### Stringstream
 1. stringstream.c_str() returns a **copy of** char*, stringstream.str() returns string. 
     -. Therefore they are temp objects, rvalue. 
+2. ss.str("") - sets s as the contents of the stream, discarding any previous contents
     
 ## Unordered_Map & map-----------------------------------------------
 - Common Basics
@@ -225,17 +227,15 @@ access a map element in const member function:
         
 ### Vector
 
-#### Before you use vector
-Do you need push_back, erase, etc? If not, you can use an array array?
-```
-#include <cstring>
-int arr[100]; 
-memset(arr, 0, sizeof(arr));            //I tripped here before: it must be sizeof(arr), as this is the number of bytes you need!!
-``` 
-#### Iterators
-    a. vector.front() vs vector.begin():
-        vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
-    b. vector::back()给你最后一个element， 但是access empty vector will cause trouble!!
+- vector::front, vector::back() returns reference
+  - vector.front() vs vector.begin(): vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
+- Cautions
+  1. Before you use vector: Do you need push_back, erase, etc? If not, you can use an array array?
+    ```cpp
+    #include <cstring>
+    int arr[100]; 
+    memset(arr, 0, sizeof(arr));            //I tripped here before: it must be sizeof(arr), as this is the number of bytes you need
+    ``` 
 
 #### Simple Operations
 1. Push_back 同样的push_back， vector 要比list 复制的次数多，因为vector 的push_back 需要不停dynamically allocate memory. 但是list 比vector 加的要慢？？？ 是的，因为vector 更compact。

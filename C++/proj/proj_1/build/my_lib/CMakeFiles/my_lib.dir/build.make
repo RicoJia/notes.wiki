@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1
+CMAKE_SOURCE_DIR = /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build
+CMAKE_BINARY_DIR = /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build
 
 # Include any dependencies generated for this target.
 include my_lib/CMakeFiles/my_lib.dir/depend.make
@@ -59,16 +59,16 @@ include my_lib/CMakeFiles/my_lib.dir/flags.make
 
 my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o: my_lib/CMakeFiles/my_lib.dir/flags.make
 my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o: ../my_lib/src/addition_lol.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/my_lib.dir/src/addition_lol.cpp.o -c /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o"
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/my_lib.dir/src/addition_lol.cpp.o -c /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp
 
 my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/my_lib.dir/src/addition_lol.cpp.i"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp > CMakeFiles/my_lib.dir/src/addition_lol.cpp.i
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp > CMakeFiles/my_lib.dir/src/addition_lol.cpp.i
 
 my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/my_lib.dir/src/addition_lol.cpp.s"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp -o CMakeFiles/my_lib.dir/src/addition_lol.cpp.s
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp -o CMakeFiles/my_lib.dir/src/addition_lol.cpp.s
 
 my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o.requires:
 
@@ -83,16 +83,16 @@ my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o.provides.build: my_lib/CMake
 
 my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o: my_lib/CMakeFiles/my_lib.dir/flags.make
 my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o: ../my_lib/src/division.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/my_lib.dir/src/division.cpp.o -c /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o"
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/my_lib.dir/src/division.cpp.o -c /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp
 
 my_lib/CMakeFiles/my_lib.dir/src/division.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/my_lib.dir/src/division.cpp.i"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp > CMakeFiles/my_lib.dir/src/division.cpp.i
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp > CMakeFiles/my_lib.dir/src/division.cpp.i
 
 my_lib/CMakeFiles/my_lib.dir/src/division.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/my_lib.dir/src/division.cpp.s"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp -o CMakeFiles/my_lib.dir/src/division.cpp.s
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp -o CMakeFiles/my_lib.dir/src/division.cpp.s
 
 my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o.requires:
 
@@ -107,16 +107,16 @@ my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o.provides.build: my_lib/CMakeFile
 
 my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o: my_lib/CMakeFiles/my_lib.dir/flags.make
 my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o: ../my_lib/src/print_result.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/my_lib.dir/src/print_result.cpp.o -c /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o"
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/my_lib.dir/src/print_result.cpp.o -c /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp
 
 my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/my_lib.dir/src/print_result.cpp.i"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp > CMakeFiles/my_lib.dir/src/print_result.cpp.i
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp > CMakeFiles/my_lib.dir/src/print_result.cpp.i
 
 my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/my_lib.dir/src/print_result.cpp.s"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp -o CMakeFiles/my_lib.dir/src/print_result.cpp.s
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp -o CMakeFiles/my_lib.dir/src/print_result.cpp.s
 
 my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o.requires:
 
@@ -143,9 +143,9 @@ my_lib/libmy_lib.a: my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o
 my_lib/libmy_lib.a: my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o
 my_lib/libmy_lib.a: my_lib/CMakeFiles/my_lib.dir/build.make
 my_lib/libmy_lib.a: my_lib/CMakeFiles/my_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libmy_lib.a"
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && $(CMAKE_COMMAND) -P CMakeFiles/my_lib.dir/cmake_clean_target.cmake
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/my_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libmy_lib.a"
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && $(CMAKE_COMMAND) -P CMakeFiles/my_lib.dir/cmake_clean_target.cmake
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/my_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 my_lib/CMakeFiles/my_lib.dir/build: my_lib/libmy_lib.a
@@ -159,10 +159,10 @@ my_lib/CMakeFiles/my_lib.dir/requires: my_lib/CMakeFiles/my_lib.dir/src/print_re
 .PHONY : my_lib/CMakeFiles/my_lib.dir/requires
 
 my_lib/CMakeFiles/my_lib.dir/clean:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && $(CMAKE_COMMAND) -P CMakeFiles/my_lib.dir/cmake_clean.cmake
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib && $(CMAKE_COMMAND) -P CMakeFiles/my_lib.dir/cmake_clean.cmake
 .PHONY : my_lib/CMakeFiles/my_lib.dir/clean
 
 my_lib/CMakeFiles/my_lib.dir/depend:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1 /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1 /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : my_lib/CMakeFiles/my_lib.dir/depend
 

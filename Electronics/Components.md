@@ -43,75 +43,13 @@
   - Active low flip-flop, you see S_, R_ for that. When input = 1, you get 0 out
   - The gated ones have an enable
 
-## Micro-Controllers
-### STM32
-- I2C 
-  ```HAL_I2C_IsDeviceReady(&hi2c1, DEVICE_ADDRESS,1, HAL_MAX_DELAY)```
-  - all it does is send the address and wait for the ACK from the slave.
-  - **It requires the 7 bit address shifted to the left by 1 bit, last bit is R/W**
-    - e.g, **0x70 -> 0xE0** 
-  - In some datasheet: ```p = stop, s = start```
-  - Adding delays: 
-    - lower the frequency to ping your sensor may help
-    - adding delays b/w multiple sequences will help too. 
-  - printf will slow down this process, or may cause hanging
-  - last frame / first frame: sending a start bit / stop bit
-- Timer 
-  - sysclock is for RTOS
-  - clocktree in the manual is very important
-  - **prescaler = real prescaler - 1, Counter period (value that counts up to) is the same**
-  - watch dog: **if someone doesn't kick it, it will try to restart.** 
-- Serial
-  - use ```\r\n``` (windows style) instead of ```\n```
+## Circuit Theory
+- PCA: printed circuit assembly (PCA) is PCB with electronics soldered on top
+##Logic Circuits
+### Mux (multiplexing)
+- Basics
+  - [Image](https://www.geeksforgeeks.org/frequency-division-and-time-division-multiplexing/)
+### Pull up, Pull down
+- Open Drain
+  - [illustration](https://forum.digikey.com/t/what-does-open-drain-mean/716)
 
-
-### 555 Timer
-- One-shot timer
-  - one shot timer is: when you push a button once, an LED will keep on for a while, then it will stay off again. 
-    - E.g, you press a button and you get a stable on waveform for a while. 
-
-    <p align="center">
-    <img src="./imgs/one_shot_waveform.png" height="200" width="400"/>
-    <figcaption align="center">one_shot_waveform</figcaption>
-    </p>
-    
-    - pinouts of 555 timer: Discharge is key to having this to work
-
-    <p align="center">
-    <img src="./imgs/55_timer.png" height="200" width="400"/>
-    <figcaption align="center">555 Timer Pinouts</figcaption>
-    </p>
-
-    - Internal Circuit of 555
-      - Set output pin to high: 
-
-      <p align="center">
-      <img src="./imgs/555_set.png" height="400" width="400"/>
-      <figcaption align="center">Set 555</figcaption>
-      </p>
-
-      - Set output pin to low, because we need to feed high to R thru C2. We want 6 to be Vcc.
-        - Note that we assume we have released the button before we want to feed high to R. 
-
-      <p align="center">
-      <img src="./imgs/555_reset.png" height="400" width="400"/>
-      <figcaption align="center">Reset 555</figcaption>
-      </p>
-
-      - So we can put a cap, which takes time to charge and discharge, thus set 555 to high and low
-
-      <p align="center">
-      <img src="./imgs/555_cap.png" height="400" width="400"/>
-      <figcaption align="center">With capacitor</figcaption>
-      </p>
-   
-      - Finally we can drive an LED
-
-      <p align="center">
-      <img src="./imgs/555_full.png" height="400" width="400"/>
-      <figcaption align="center">555_full</figcaption>
-      </p>
-
-  - Auto-reload timer:  
-    - in STM32, there's auto-reload timer, whose value will reset the timer back to 0. (ARR)
-      - the timer might be a count-up timer or count-down timer

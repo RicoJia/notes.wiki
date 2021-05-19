@@ -97,11 +97,14 @@
 - Delete container, images
   - ```docker container rm CONTAINER_NAME```
   - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
+  - docker container prune: remove all the containers
 
 ## More advanced operations
 1. Run a command in this running container. ```docker exec -ti my_container sh -c "echo a && echo b"```
 2. login to a container as root: 
 docker exec -it --user root omnid_dockint /bin/bash
+3. docker volumes: used to save data in host filesystems from a running container, so data will persisit
+    - stored in ```/var/lib/docker/volumes/```
 
 ## Docker interactive
 The goal is to do ROS development on non-Ubuntu machines with minimal differences, so we can

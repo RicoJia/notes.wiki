@@ -17,13 +17,19 @@ Without const, you might see an error like: ```no match for call to ‘(const So
   ```cpp
   //foo.hpp
   class Foo{
-      Foo(){
-          static_num++; 
-        }
-      static int static_num;    // This is declaration 
-    }
-
-  Foo::static_num = 0; // If in hpp, then every instance will get the same value. Else, should be in the source file. This is definition
+    public:
+    Foo(){
+        static_num++;
+      }
+    static int static_num;    // This is declaration
+  };
+  int Foo::static_num = 12; // If in hpp, then every instance will get the same value. Else, should be in the source file. This is definition
+  int main()
+  {
+      Foo foo;
+      Foo foo2;
+      printf("%d", Foo::static_num);      //see 14
+  }
   ```
   - **static members can be accessed without any objects** 
   - The Standard requires that **Any static member, const, or non-const, must be defined outside of the class**, in the same namescope using ::
@@ -55,7 +61,9 @@ Without const, you might see an error like: ```no match for call to ‘(const So
     - 第二个const 是在执行过程中对objectread only access. 如果没有第一个const，他并不会在compile 中出现问题，但是这会在使用中出现问题。若无第二个const，便无法保证他object不会被改变。那么compile的时候就会出现问题！
     - mutable 可能是一个很好的工具，他可以让这个指针本身会变，即使你用const template function.如果你有const member functions 的话，有的member的子variable可能不让你 access。 这个时候你应该加上mutable。 			
     - 或者用const_cast
-4. Inner class: define a class inside a class
+5. member variables
+  - Declare **struct before member variables, too!**
+6. Inner class: define a class inside a class
   ```cpp
     class Enclosing {
        private:
@@ -90,8 +98,9 @@ Without const, you might see an error like: ```no match for call to ‘(const So
   - **Rule of Five just includes the move ctor and =**
   - **Rule of zero means if you don't touch Any of the above, don't declare anything. If you've touched any of them, follow the previous rules. **
 
-- Explicit should be in front of ctor
-  - Direct initialization vs copy initialization
+- Explicit 
+  - Explicit should be in front of non-copy ctor
+  - Explicit doesn't work with copy constructor(using =)
     - direct initialziation uses () or {} ```obj(args); or obj{args}```
     - copy initialization uses = for contruction. 
     - direct initialization works with explicit, but copy initialization doesn't 
@@ -197,7 +206,10 @@ Without const, you might see an error like: ```no match for call to ‘(const So
     - If you have a move constructor, then these are not going to be generated: 
       - assignment operator
       - copy constructor
-	
+    - You may need a move constructor for ```std::vector``` resizing.
+	  - default move ctor can be ill-formed, if one of your members is not movable
+      - Store smart pointers to that instead
+
 5. Inheritance: **object slicing ** from up-casting (references, or pointers, derive -> base)
   - Base part is built first, then the derived part
     - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
@@ -220,6 +232,35 @@ Without const, you might see an error like: ```no match for call to ‘(const So
     Eat_value(Foo f){f.eat()};  //calls Foo::eat()
     Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
   ```
+#### Destructor
+- To destruct object properly: 
+  - If you have a while loop running: have something like this: 
+    ```cpp
+      //params for destruction
+      std::atomic<bool> stop_requested_;
+      std::atomic<bool> run_stopped_;
+
+       ~Foo() {
+        // stop the main loop
+        stop_requested_ = true;
+        while(!run_stopped_.load());
+       }
+
+      void run(){
+        while(!stop_request_.load()){
+            ...
+        }
+        run_stopped_ = true;
+      }
+    ```
+  - **Be EXTREAMLY CAREFUL about the destruction sequence**: main dtor (body), members in reverse order in initializer list.
+    So certain items may already be destructed when your main loop might be destructed, which causes crashes
+    - if you have a thread pool, destruct it after your object
+    - but we almost never explicitly call the dtor
+      - else, there'd be double-freeing at the end of the dtor
+    - So place thread pool as the last item in member declaration, so the task in thread pool can be terminated properly
+      - Caveat: if you have another thread loop the major task loop, this will still get stuck
+      - solution: an atomic<bool> that signals that. 
 
 #### Initialization
 - [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
@@ -548,6 +589,7 @@ When you have a primary template, but you want to have something different for a
 - std::enable_if
   - template
     ```cpp
+    #include <type_traits>
     template <bool cond, class T>
     struct enable_if{}
 

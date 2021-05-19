@@ -78,11 +78,15 @@
       git branch NEW_BRANCH     #so please do git branch -a, not git branch a
       git checkout NEW_BRANCH
     ```
+- rename a branch: 
+  ```
+  git branch -m <BRANCH_NAME>
+  ```
 
 - **Undo the last changes**
 	- ```git reset --hard HEAD~1``` remove the changes since last commit. 
 	- ```git reset --soft HEAD~1 (or SHA1)``` -- still keeps the changes. but as unstaged
-	- ```git revert``` (TODO) ,adds the unstaged changes as a new commit? 
+	- ```git revert``` (TODO) ,adds the unstaged changes as a new commit? (yes, but found some changes were not undone. Need further investigation)
 
 - **Start a new account:** 
 	- Follow the github page steps closely, add your [personal ssh](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
@@ -171,13 +175,16 @@
               commit all changes and push 
             ```
 - ```git stash``` Should there be a merging conflict, 
-    ```shell script
-        git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
-        git stash list                                  #check out a list of stashes
-        git stash apply stash@{0}                       #you can save the changes back to your branch
-        git stash pop                                   #to  dump stash here.
-        git merge branchB                               #on branch B, merging branch A
-   ```
+  - git stash: after ```git stash pop```, you might get conflicts
+    - to solve it, do ```git add```
+  - More comprehensively,
+    ```bash
+      git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
+      git stash list                                  #check out a list of stashes
+      git stash apply stash@{0}                       #you can save the changes back to your branch
+      git stash pop                                   #to  dump stash here.
+      git merge branchB                               #on branch B, merging branch A
+     ```
 - ```git pull``` pull all branches
     - ```git pull origin BRANCH```
     - git push is equivalent to ```git fetch REMOTE``` + ```git merge```
@@ -206,7 +213,16 @@
     git add . is dangerous
     git add -p file  # you can incrementally add files 
   ```
-4.  ```git commit -am ""``` Don't use that, use ```git commit -m```
+
+5. Git Submodules
+  - git clone recursive clones the module and all submodules
+  - update/download submodules: ```git submodule update --init --recursive```
+  - Add git submodules: 
+    ```
+  [submodule "SUBMODULE_NAME"]
+    path = RELATIVE_PATH_TO DESTINATION
+    url = destination url
+    ```
 
 ### Status & Diff
 - ```git status```
@@ -227,6 +243,20 @@
 -  ```git branch -d branch_name``` 
     - deletes a local branch
 - ```git branch -m rico/Refactored_REST_endpoint```, change name of branch
+
+## Jimmy's Github Rules
+1. Create a branch off of develop
+  - rico/JIRA_ID_name
+  - You can have multiple PRs under the same JIRA Ticket
+2. Github User name is First name + Last name
+  - CHANGES.txt is generated this way
+3. Mark your PR as draft
+4. Make sure your tests have been passed! on ```ocean_builds```
+5. Add tests if you add a new feature
+6. Do not run ```git add .```
+  - ```git commit -am ""``` Don't use that, use ```git commit -m```
+7. Do not check in temp files. Use ```.gitignore``` for that
+8. Post on ocean_pr, even for comments addressed. 
 
 ## Misc
 - How to write .gitignore? 

@@ -1,4 +1,4 @@
-# Install script for directory: /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib
+# Install script for directory: /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

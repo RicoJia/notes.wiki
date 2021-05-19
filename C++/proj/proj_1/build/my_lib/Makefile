@@ -48,10 +48,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1
+CMAKE_SOURCE_DIR = /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build
+CMAKE_BINARY_DIR = /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -80,14 +80,14 @@ edit_cache/fast: edit_cache
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/progress.marks
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles 0
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/progress.marks
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/clean
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/clean
 .PHONY : clean
 
 # The main clean target
@@ -97,22 +97,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/preinstall
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/preinstall
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 my_lib/CMakeFiles/my_lib.dir/rule:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/CMakeFiles/my_lib.dir/rule
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f CMakeFiles/Makefile2 my_lib/CMakeFiles/my_lib.dir/rule
 .PHONY : my_lib/CMakeFiles/my_lib.dir/rule
 
 # Convenience name for target.
@@ -122,7 +122,7 @@ my_lib: my_lib/CMakeFiles/my_lib.dir/rule
 
 # fast build rule for target.
 my_lib/fast:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/build
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/build
 .PHONY : my_lib/fast
 
 src/addition_lol.o: src/addition_lol.cpp.o
@@ -131,7 +131,7 @@ src/addition_lol.o: src/addition_lol.cpp.o
 
 # target to build an object file
 src/addition_lol.cpp.o:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o
 .PHONY : src/addition_lol.cpp.o
 
 src/addition_lol.i: src/addition_lol.cpp.i
@@ -140,7 +140,7 @@ src/addition_lol.i: src/addition_lol.cpp.i
 
 # target to preprocess a source file
 src/addition_lol.cpp.i:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.i
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.i
 .PHONY : src/addition_lol.cpp.i
 
 src/addition_lol.s: src/addition_lol.cpp.s
@@ -149,7 +149,7 @@ src/addition_lol.s: src/addition_lol.cpp.s
 
 # target to generate assembly for a file
 src/addition_lol.cpp.s:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.s
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.s
 .PHONY : src/addition_lol.cpp.s
 
 src/division.o: src/division.cpp.o
@@ -158,7 +158,7 @@ src/division.o: src/division.cpp.o
 
 # target to build an object file
 src/division.cpp.o:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o
 .PHONY : src/division.cpp.o
 
 src/division.i: src/division.cpp.i
@@ -167,7 +167,7 @@ src/division.i: src/division.cpp.i
 
 # target to preprocess a source file
 src/division.cpp.i:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/division.cpp.i
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/division.cpp.i
 .PHONY : src/division.cpp.i
 
 src/division.s: src/division.cpp.s
@@ -176,7 +176,7 @@ src/division.s: src/division.cpp.s
 
 # target to generate assembly for a file
 src/division.cpp.s:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/division.cpp.s
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/division.cpp.s
 .PHONY : src/division.cpp.s
 
 src/print_result.o: src/print_result.cpp.o
@@ -185,7 +185,7 @@ src/print_result.o: src/print_result.cpp.o
 
 # target to build an object file
 src/print_result.cpp.o:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o
 .PHONY : src/print_result.cpp.o
 
 src/print_result.i: src/print_result.cpp.i
@@ -194,7 +194,7 @@ src/print_result.i: src/print_result.cpp.i
 
 # target to preprocess a source file
 src/print_result.cpp.i:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.i
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.i
 .PHONY : src/print_result.cpp.i
 
 src/print_result.s: src/print_result.cpp.s
@@ -203,7 +203,7 @@ src/print_result.s: src/print_result.cpp.s
 
 # target to generate assembly for a file
 src/print_result.cpp.s:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.s
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(MAKE) -f my_lib/CMakeFiles/my_lib.dir/build.make my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.s
 .PHONY : src/print_result.cpp.s
 
 # Help Target
@@ -235,6 +235,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build && $(CMAKE_COMMAND) -H$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

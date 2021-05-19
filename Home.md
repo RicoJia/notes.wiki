@@ -1,6 +1,7 @@
 ## C
 
-- [[c_basics]] | [[Comp Sci Basics|c_basics#comp-sci-basics]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Memory Management|c_basics#memory-management]] | [[Functions|c_basics#functions]] | [[Common Errors|c_basics#common-errors]]
+- imgs
+- [[c_basics]] | [[Comp Sci Basics|c_basics#comp-sci-basics]] | [[Basic Functions|c_basics#basic-functions]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Memory Management|c_basics#memory-management]] | [[Functions|c_basics#functions]] | [[Low Level firmware|c_basics#low-level-firmware]] | [[Common Errors|c_basics#common-errors]]
 - [[makefile]] | [[Basics|makefile#basics]] | [[The "Compilation" Process|makefile#the-compilation-process]] | [[Components      |makefile#components------]] | [[Makefile|makefile#makefile]]
 - Makefile_Proj
   - LibraryDesigning
@@ -199,7 +200,8 @@
 - [[Multithreading]] | [[Concurrency|Multithreading#concurrency]] | [[Std::future, Std::Promise makes a "task"|Multithreading#stdfuture-stdpromise-makes-a-task]] | [[Concurrent Object|Multithreading#concurrent-object]] | [[Make const function thread-safe |Multithreading#make-const-function-thread-safe-]]
 - [[type_auto]] | [[Types-----------------------------------------------|type_auto#types-----------------------------------------------]]
 - [[Move_Reference]] | [[Move_semantics & Reference |Move_Reference#move_semantics--reference-]]
-- [[Cmake]] | [[Basics|Cmake#basics]] | [[Examples|Cmake#examples]] | [[Commands|Cmake#commands]] | [[Strings and Texts, Variables|Cmake#strings-and-texts-variables]] | [[Conditionals|Cmake#conditionals]] | [[loops|Cmake#loops]] | [[Functions |Cmake#functions-]] | [[Modules|Cmake#modules]] | [[Using a package|Cmake#using-a-package]] | [[Linking to External Libs|Cmake#linking-to-external-libs]] | [[Misc |Cmake#misc-]] | [[Errors|Cmake#errors]]
+- [[third_party]] | [[Pybind |third_party#pybind-]]
+- [[Cmake]] | [[Basics---------------------------------------------------------------------|Cmake#basics---------------------------------------------------------------------]] | [[Examples---------------------------------------------------------------------|Cmake#examples---------------------------------------------------------------------]] | [[Commands---------------------------------------------------------------------|Cmake#commands---------------------------------------------------------------------]] | [[Misc |Cmake#misc-]] | [[Cache Variables ---------------------------------------------------------------------|Cmake#cache-variables----------------------------------------------------------------------]] | [[Using a package---------------------------------------------------------------------|Cmake#using-a-package---------------------------------------------------------------------]] | [[Assistive tools---------------------------------------------------------------------|Cmake#assistive-tools---------------------------------------------------------------------]] | [[Misc ---------------------------------------------------------------------|Cmake#misc----------------------------------------------------------------------]] | [[Errors---------------------------------------------------------------------|Cmake#errors---------------------------------------------------------------------]]
 - [[C++_design]] | [[Idioms ------------------------------------------|C++_design#idioms-------------------------------------------]] | [[Multi-threading ------------------------------------------|C++_design#multi-threading-------------------------------------------]] | [[Pointers ------------------------------------------|C++_design#pointers-------------------------------------------]]
 - [[struct_oop_temp]] | [[OOP -----------------------------------------------|struct_oop_temp#oop------------------------------------------------]] | [[Template -----------------------------------------------|struct_oop_temp#template------------------------------------------------]] | [[Typedef and Struct-----------------------------------------------|struct_oop_temp#typedef-and-struct-----------------------------------------------]]
 - [[C++_application]] | [[Basic Utils|C++_application#basic-utils]] | [[Operating System|C++_application#operating-system]] | [[Third party libs|C++_application#third-party-libs]]
@@ -208,16 +210,26 @@
 ## Electronics
 
 - imgs
-- [[Communication_Protocols]] | [[I2C|Communication_Protocols#i2c]]
-- [[Circuits]]
-- [[Components]] | [[Rectifiers|Components#rectifiers]] | [[Diodes|Components#diodes]] | [[Regulators|Components#regulators]] | [[Small Components|Components#small-components]] | [[Micro-Controllers|Components#micro-controllers]]
+- [[Components]] | [[Rectifiers|Components#rectifiers]] | [[Diodes|Components#diodes]] | [[Regulators|Components#regulators]] | [[Small Components|Components#small-components]] | [[Circuit Theory|Components#circuit-theory]]
+- [[Micro_Controllers]] | [[Micro-Controllers|Micro_Controllers#micro-controllers]] | [[Communication Protocols|Micro_Controllers#communication-protocols]]
+
+## Fun_Projects
+
+- Security_Camera
+  - [[Development_Notes]] | [[ESP8266 Web Server Cam|Development_Notes#esp8266-web-server-cam]]
 
 ## Git
 
-- [[github_notes]] | [[Basic concepts|github_notes#basic-concepts]] | [[Sample Workflows|github_notes#sample-workflows]] | [[Commands |github_notes#commands-]] | [[Misc|github_notes#misc]] | [[References|github_notes#references]]
+- [[github_notes]] | [[Basic concepts|github_notes#basic-concepts]] | [[Sample Workflows|github_notes#sample-workflows]] | [[Commands |github_notes#commands-]] | [[Jimmy's Github Rules|github_notes#jimmys-github-rules]] | [[Misc|github_notes#misc]] | [[References|github_notes#references]]
+
+## Ink_Scape
+
+- [[Ink_Scape]] | [[Making a Flow Chart|Ink_Scape#making-a-flow-chart]]
+- imgs
 
 ## Life
 
+- [[English]] | [[Phrases|English#phrases]]
 - [[recipes]] | [[Vegeterian|recipes#vegeterian]] | [[Non-Vegeterian|recipes#non-vegeterian]]
 - [[career]] | [[First 90 days by Michael Watkins|career#first-90-days-by-michael-watkins]] | [[Career Thoughts|career#career-thoughts]]
 
@@ -244,5 +256,9 @@
 
 ## Python
 
-- [[Python_notes]] | [[Types |Python_notes#types-]]
+- [[Python_notes]] | [[Basics ----------------------------------------------------------------|Python_notes#basics-----------------------------------------------------------------]] | [[OOP ----------------------------------------------------------------|Python_notes#oop-----------------------------------------------------------------]] | [[Data Types ----------------------------------------------------------------|Python_notes#data-types-----------------------------------------------------------------]] | [[Threading----------------------------------------------------------------|Python_notes#threading----------------------------------------------------------------]] | [[Low level ----------------------------------------------------------------|Python_notes#low-level-----------------------------------------------------------------]] | [[Testing----------------------------------------------------------------|Python_notes#testing----------------------------------------------------------------]] | [[Numpy|Python_notes#numpy]] | [[Tools ----------------------------------------------------------------|Python_notes#tools-----------------------------------------------------------------]]
+
+## Robotics
+
+- [[Computer_Vision]]
 

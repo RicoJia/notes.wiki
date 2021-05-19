@@ -3,10 +3,10 @@
 
 my_lib/CMakeFiles/my_lib.dir/src/addition_lol.cpp.o
  ../my_lib/include/my_lib/addition.h
- /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp
+ /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/addition_lol.cpp
 my_lib/CMakeFiles/my_lib.dir/src/division.cpp.o
  ../my_lib/include/my_lib/division.h
- /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp
+ /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/division.cpp
 my_lib/CMakeFiles/my_lib.dir/src/print_result.cpp.o
  ../my_lib/include/my_lib/print_result.h
- /home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp
+ /home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/src/print_result.cpp

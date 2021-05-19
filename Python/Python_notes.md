@@ -1,3 +1,545 @@
-## Types 
-- msg_buf = b''  this is bytes.
+## Basics ----------------------------------------------------------------
+- Scope
+  1. Function and local scopes are the same as cpp
+  2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
+    ```python
+    if True: 
+        x=123
+    print(x)
+    ```
+- For loop 
+  - enumeration: to access element and index at the same time
+    ```python
+    list = ["a","b","c"]
+    for index, value in enumerate(list):
+      print(index, value)
+    ```
+  - Inner Mechanism: 
+    TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
 
+- Basic Concepts: 
+  - mutable: values can change. e.g, list, dict. 
+
+### Keywords
+1. del
+  ```python
+  # case 1: delete an element from dictionary/list
+  result = {}
+  del result[topic]  
+
+  #case 2: delete a tuple
+  my_tuple = (1,2,3)
+  del my_tuple
+
+  #case 3 delete variable
+  my_var = 5
+  del my_var
+
+  #case 4: delete a user-defined variable
+  del my_obj
+  ``` 
+  - You can't delete items from tuples/strings, cuz they're immutables. 
+2. return keyword: automatically return none
+3. with keyword
+  - a context manager has ```__enter``` and ```__exit``` 
+  - with will first call ```__enter```, then the code inside, then ```__exit```
+  - e.g, 
+    ```python
+    with open("file.txt", 'w') as file:   #open is a context manager
+       file.write("Hello World") 
+    ```
+
+4. ```is```: used to identify if two objects are the same object. 
+  - ```==``` is to compare their values
+  - Cases
+    ```python
+
+    True is True  #see True, because True is an object
+    None is None  # see True
+    
+    [] == []      #because list is mutable, == should be used
+    {} == {}      #because dict is mutable, == should be used.
+
+    [] is []      # see false
+    {} is {}      # see false
+    
+    '' == ''      
+    '' is ''      # string is immutable (once created, value never changes), refers to the same memory location
+
+    () == ()
+    () is ()      # tuple is immutable as well
+    ```
+5. global makes a local variable global
+  - Create a global variable inside a function
+    ```python
+    def func():
+      global i = 1
+    print i;
+    ```
+  - Change the value of a global variable
+    ```python
+    x = 123
+    def func():
+      global x = 1
+    ```
+### Functions
+1. (arg:type)
+  - called "type hints", won't be enforced. 
+  - Syntax: 
+    ```python3
+    def headline(text: str, align: bool = True) -> str:   #note, there's a hint for return type as well
+    ```
+  - style:
+    1. space around =
+    2. space around ->
+    3. no space before :, space after :
+2. nested function and ```non-local```
+  ```python
+  def outer_func(z):
+    a = 5
+    b = 10
+    c = 20
+    def inner_func():
+      a =100
+      print(a)      #see 100, the local a
+      print(b)      #see 10, the outer b
+      print(z)      # see the value of z
+      nonlocal c
+      c = 50        # since c is declared nonlocal, you can modify it now
+    inner_func()
+    print(c)        # see 50
+  ```
+  - Principles:
+    1. inner_func is a nested function, which has access to variables in the outer function.
+    2. The outer function variables are by-default read only.
+    3. if you declare a variable locally, then that will be a local variable, nothing to do with the outer one
+    4. If you declare a variable nonlocal, then you can modify the original copy.
+
+3. closure
+  - once a tmp data is passed into an function object, its value gets saved. Three conditions must be met: 
+    1. you have a nested function in an outer func
+    2. the outer func returns the nested function as an object
+    3. the nested func accesses an variable in the outer func.
+  - e.g, 
+    ```python
+    def outer_func(msg): 
+      def print_msg(): 
+        print(msg)      #nested function can access variable from the outer function. By-default, it's read-only
+      return print_msg
+
+    another_func = outer_func("hola")
+    del outer_func    # Everything in python is an object, a function object here
+    another_func()    # see "hola", which is saved, even tho the original outer_func is deleted
+    ```
+  - When to use closure: 
+    - when you need to save some input data, but just need one function, this is better than class
+      ```python
+      func1 = outer_func("hola")
+      func2 = outer_func("holi")
+      ```
+  - You can see what's in the closure: 
+    ```python
+    func1.__closure__   # returns a closure attribute object
+    func1.__closure__[0].cell_contents   # see "hola"
+    ```
+ 4. decorators: 
+  - a function that takes in a function, do some stuff with it, and return another
+  - Without decorator, it'd look like this: 
+    ```python
+    def func(): 
+      print("hehe")
+    def outer_func(func)
+      def inner_func(): 
+        print("lol")
+        func()
+      return inner_func
+
+    another_func = outer_func(func)
+    another_func()
+    ```
+  - with decorator
+    ```python
+    #Note that the order of functions also changes quite a bit
+    def outer_func(func):
+        def inner_func(): 
+          print("lol")
+          func()
+        return inner_func
+
+    @outer_func     #this plugs func into outer_func
+    def func(): 
+        print("hehe")
+        
+    func()      # you call the same exact function
+    ```
+  - Python is smart: it can relay the input args for you automatically: 
+   ```python
+    def outer_func(func):
+        def inner_func(a, b): 
+          print("lol")
+          func(a,b)
+        return inner_func
+
+    @outer_func     #this plugs func into outer_func
+    def func(msg_a, msg_b): 
+        print(msg_a)
+        print(msg_b)
+        
+    func("holi", "hola")      # python will relay the two args to the inner_func
+   ``` 
+  - chaining decorators
+    ```python 
+    def func1(func): 
+      def inner(arg): 
+        print(func1.__name__)   #this is how you print the name 
+        func(arg)
+      return inner
+
+    def func2 (func): 
+      def inner(arg): 
+        print(func2.__name__)
+        func(arg)
+      return inner
+
+    @func1
+    @func2
+    def func(msg):      #will first execute func1, then func2. 
+      print(msg)
+      
+    func("holi")
+    ```
+  - decorators heavily use closures
+  - decorator returns a callable
+    - **in python, an object with __call__() is a callable**
+  - **functions that take in other funcs as arguments are called higher order functions**
+    - so map is also a higher-order function
+## OOP ----------------------------------------------------------------
+1. Making private variables with ```_``` prefix (but this not really "private", python doesn't have private members. )
+  ```python
+  class MyClass: 
+    def __init__(self): 
+      self._temperature = 123
+  ```
+  - Also, self._temperature and self.temperature are two different variables. 
+2. property 
+  - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
+  - e.g, 
+    ```python
+    # Making Getters and Setter methods
+    class Celsius:
+        def __init__(self, temperature=0):
+            self._temperature = temperature
+
+        def to_fahrenheit(self):
+            return (self._temperature * 1.8) + 32
+
+        # getter method
+        def get_temperature(self):
+            print("getter")
+            return self._temperature
+
+        # setter method
+        def set_temperature(self, value):
+            print("setter")
+            if value < -273.15:
+                raise ValueError("Temperature below -273.15 is not possible.")
+            self._temperature = value
+
+        # creating a property object
+        temperature = property(get_temperature, set_temperature)    #tells what is getter, what is setter
+
+    human = Celsius(37) #in init we're not calling the setter
+    print(human.temperature)    # calling get_temperature
+    print(human.to_fahrenheit())  #calling set_temperature
+    human.temperature = -300    #calling set_temperature, then there's an error
+    ```
+  - if you want to use the ```@property decorator```, 
+    - we can reuse the same function name as the variable, so property can create the property object accordingly
+    ```python
+    # Making Getters and Setter methods
+    class Celsius:
+        def __init__(self, temperature=0):
+            self._temperature = temperature
+
+        def to_fahrenheit(self):
+            return (self._temperature * 1.8) + 32
+
+        # getter method
+        @property
+        def temperature(self):      #note: the name needs to be changed
+            print("getter")
+            return self._temperature
+
+        # setter method
+        @temperature.setter
+        def temperature(self, value):   # name needs to match the outside variable
+            print("setter")
+            if value < -273.15:
+                raise ValueError("Temperature below -273.15 is not possible.")
+            self._temperature = value
+
+    human = Celsius(37) #in init we're already calling the setter method
+    print(human.temperature)    # calling get_temperature
+    # print(human.to_fahrenheit())  #calling set_temperature
+    human.temperature = -12    #calling set_temperature
+    ```
+
+### Misc 
+1. Helper functions: 
+  - isinstance: checks if an object is an instance of class/type 
+    ```python 
+    isinstance(some_list, list) #checks if this is a list
+    ```
+2. see a class internal functions using ```dir```: 
+  ```python
+  class Bday: 
+    pass    #pass works in class too
+  bday = Bday()
+  print(dir(bday))    # this will print __class__, __init__....
+  #if Bday is an iterable, you will see __iter__ and __next__
+  ```
+
+
+## Data Types ----------------------------------------------------------------
+### Basic Types
+- msg_buf = b''  this is bytes.
+### Iterator
+- "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
+  - Use next() on iterables
+  - Use ```iter()``` to get an iterator
+  - Use ```for i in ``` to loop over 
+  1. Minimal Iterable Example
+    ```python
+    class Bday:
+        def __iter__(self):
+            return self
+        def __next__(self):
+            return 100
+            # raise StopIteration   #or do this
+
+    bday = Bday()         # __iter__ returns an iterator
+    print(next(bday))     # __next__ returns the next value of the iterable
+    ```
+    - you must have ```__iter__``` and ```__next__``` for iterators
+  2. iterables are everywhere, like list, tuple, etc.
+    - but iterable itself cannot do next().
+    - You have to get an iterator
+    - Then you can do next()
+      ```python
+      ls = [1,2,3]
+      ls_iter = iter(ls)
+      next(ls_iter)
+      ```
+    - or ```for i in```
+      ```python
+      for i in ls_iter:
+        print(i)
+      ```
+    - dictionary
+      ```python
+      #create an iterable from dictionary
+      dict =  {"one": 1, "two":2}
+      dict_iterable = dict.keys()
+      dict_iterator = iter(dict_iterable)
+      print(next(dict_iterator))
+
+      for i in dict_iterable: 
+        print(i)    #print each key, but sequence is not guranteed
+      ```
+
+- Design Pattern: read all elements in iterable, then quit
+  ```python
+  def Bday_Gen(): 
+      yield 1
+      yield 2
+      yield 3
+  bday_gen = Bday_Gen()
+  while (True): 
+      try: 
+          print(next(bday_gen))
+      except StopIteration: 
+          break
+  print("Done")
+  ```
+
+### Generator
+1. Generator: iterable that can be iterated only once. 
+  - Do not store all values in memory at once, generated on the fly
+  - **Can be iterated only once**
+
+2. Generator using yield, Example - Make an iterable could be lengthy
+  - use yield, which is like return, but returns a generator object
+    - This generator object does not run the code, until ```for i in``` is called. 
+    - **Good for stuff that's generated indefinitely, real time**
+    - terminates the loop comes to an end. 
+  ```python
+  def Bday_Gen(): 
+      yield 1
+      yield 2
+  bday_gen = Bday_Gen()
+  print(next(bday_gen))
+  print(next(bday_gen))
+  print(next(bday_gen))   # you get a StopIteration exception
+  ```
+3.  ```for ... in``` is a generator object
+  ```python
+  g = (x for x in range(10))
+  # print(next(g))   # this is totes valid
+  for i in generator: 
+      print(i)
+  for i in generator:     # Illegal since it can be iterated only once
+  ```
+### Functions that supports iterables
+- list.extend() adds an iterable's values to the list
+  ```python
+  list_1 = [1,2,3]
+  list_2 = [4,5,6]
+  list_1.extend(list_2)   # list_2 is an iterable,
+  list_1.extend(create_generator())   #generator is also an iterable
+  ```
+- higher order functions: 
+  - map: apply a transform to the old iterable, and store in a new iterable
+  - filter
+    - apply predict to the old iterable, and store the "true" ones into a new iterable
+  - sorted
+
+### Dictionary 
+1. Creation: dict is slower than literal syntax
+  - dict 
+    ```python
+    dict(name = "john", age = 13)
+    ```
+  - literal syntax: 
+    ```python
+    {"name": "john", "age":13}
+    ```
+### String
+1. str::split
+  - to split a string into a list of words, based on delim
+    ```python
+    str_ = "lol, lol"
+    print(str_.split(','))    # see['lol', ' lol']
+    ```
+
+## Threading----------------------------------------------------------------
+- you actually just have one thread
+  ```python
+    # foo_thread = threading.Thread(target=start_foo, args=())
+    # foo_thread.start()
+    foo_thread.join()
+  ```
+## Low level ----------------------------------------------------------------
+### Logging and Warning
+- Warnning
+  ```python
+  raise StopIteration
+  raise ValueError("Temperature below -273.15 is not possible.")
+  ```
+### Import
+- relative import
+  ```
+  └── project
+      ├── package1
+      │   ├── module1.py
+      │   └── module2.py
+      └── package2
+          ├── __init__.py
+          ├── module3.py
+          ├── module4.py
+          └── subpackage1
+              └── module5.py
+  ```
+- If we have the above class and func definitions:
+  ```
+  package1/module2.py contains a function, function1.
+  package2/__init__.py contains a class, class1.
+  package2/subpackage1/module5.py contains a function, function2.
+  ```
+  1. import function1 into the package1/module1.py
+    ```from .module2 import function1```
+  2. import class1 and function2 into the package2/module3.py
+    ``` python
+    from . import class1 #. means the current package, and __init__ is automatically imported as a module
+    from .subpackage1.module5 import function2
+    ```
+  3. import function 1 into module5.py
+    ```python
+    from ...package1.module2 import function1     # .. ... can be used as well.
+    ```
+- Cautions:
+  1. No . .. ... in import
+  2. if launched as a single file, "__name__" becomes "__main__", so it doesn't contain package structure info
+    - Python doesn't look at the file system structure, so **you cannot do from .. import**
+    - If a file is launched by another file, then "__name__" will become the relative file path.
+
+### OS
+1. Functions
+  - ```os.listdir(path)```: list all directories in the path
+2. Command line argument
+  ```python
+  import sys
+  print(sys.argv[1])   #will see -t, or something like that, be careful with -
+  ```
+
+
+## Testing----------------------------------------------------------------
+1. mock
+  - patch
+    - to substitute an object or function in a test (so you don't have to actually call something, like an RTSP call)
+    - Set up:
+      ```python
+      # src.py
+      import unittest.mock    #python3
+      from some_module import some_func
+      def func()
+        return some_func()
+
+      # test_src.py
+      # mock.patch("src.some_func")     #IMPORTANT: should be where it's used, not where it'd defined.
+      # mock.patch("src.some_func", return='some_value')    # return the value
+      ```
+      - side_effect
+        ```python
+        # mock.patch("src.some_func", side_effect=ITERABLE)    # return the next value of the iterable
+        # mock.patch("src.some_func", side_effect=SOME_EXCEPTION)    # raise the exception every time
+        # mock.patch("src.some_func", side_effect=SOME_VALUE)    # return the value every time
+        ```
+      - import sequence: import function to be patched -> import patcher function, then make a patch -> start the patch -> import the big process you want to run.
+    - mock test
+      1. decorator method
+        ```python
+        from src import func
+        #mock.patch('src.some_func', return_value = b'lol')
+        def test_func(mock_check_input):   #mock_check_input as a dummy input, required by mock
+          actual_res = func()   #Now mock is acting as some_func in func
+          assertIn(actual_res, "actual_result")
+        ```
+      2. context manager TODO
+      3. inline
+        ```python
+        class TestExamples(TestCase):
+          def setUp(self):    #in Python Unit Test, setUp is called first
+            self.patcher = mock.patch('src.some_func', return_value = b'lol')
+            self.patcher.start()
+
+          def test_func(self):
+            actual_res = func()   #Now mock is acting as some_func in func
+            assertIn(actual_res, "actual_result")
+
+          def tearDown(self): #tearDown is called last
+            self.patcher.stop()
+        ```
+
+## Numpy
+### numpy array
+- dimensions:
+  ```python
+  import numpy as np
+  arr = np.array([1,2,3,4])
+  print(arr.shape)    #see (4,)
+  print(arr.ndim)     #see 1
+  ```
+  - **ndim a smart way, because arr doesn't necessarily have a row number**
+## Tools ----------------------------------------------------------------
+### Ipython
+- breakpoint: ```b file:line```

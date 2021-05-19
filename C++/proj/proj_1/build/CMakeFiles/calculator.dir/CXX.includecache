@@ -12,13 +12,13 @@
 
 ../my_lib/include/my_lib/print_result.h
 
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/main.cpp
+/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/main.cpp
 iostream
 -
 my_lib/addition.h
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/addition.h
+/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/addition.h
 my_lib/division.h
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/division.h
+/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/division.h
 my_lib/print_result.h
-/home/ricojia/work_interface/notes.wiki/C++/proj/proj_1/my_lib/print_result.h
+/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/my_lib/print_result.h
 
