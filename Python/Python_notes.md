@@ -83,16 +83,34 @@
       global x = 1
     ```
 ### Functions
-1. (arg:type)
-  - called "type hints", won't be enforced. 
-  - Syntax: 
-    ```python3
-    def headline(text: str, align: bool = True) -> str:   #note, there's a hint for return type as well
-    ```
-  - style:
-    1. space around =
-    2. space around ->
-    3. no space before :, space after :
+1. args
+  - (arg:type)
+    - called "type hints", won't be enforced. 
+    - Syntax: 
+      ```python3
+      def headline(text: str, align: bool = True) -> str:   #note, there's a hint for return type as well
+      ```
+    - style:
+      1. space around =
+      2. space around ->
+      3. no space before :, space after :
+  - any number of args using ```*args, **kwargs``` TODO: https://www.geeksforgeeks.org/args-kwargs-python/
+    - ```*``` is to make anything associated with it an iterable. So you can iterate over it
+    - ```*args``` is basically a tuple of variables, that can correspond to arg.
+      ```python
+      def func(arg1 ,*args):
+          for i in args: 
+            print(i)      #see ("haha", "lal"
+      func(1, "haha", "lal") 
+      ```
+    - ```**kwargs``` can be thought of as a dictionary
+      ```python
+      def func(arg1, **kwargs): 
+        for key, value in kwargs.items(): 
+          print(key, value)  #see ashwin, lal; sree: lal; 
+      func(1,ashwin="lal", sree="lal")
+      ```
+
 2. nested function and ```non-local```
   ```python
   def outer_func(z):

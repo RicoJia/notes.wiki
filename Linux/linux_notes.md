@@ -34,6 +34,8 @@
 	- kill process: ```kill -9 {PID}``` will always kill process
 		- process can ignore some signals, send SIGKILL you might not be able to kill it. 
 		- This is how you kill a known node: kill -9 $(pidof discovery_server)
+    - to restart deja-dup without backup-now greyed-out - pkill, seems to kill a process using regex
+      - ```pkill deja-dup```
   - repeat a command every N seconds: 
     ```watch -n N command```
   

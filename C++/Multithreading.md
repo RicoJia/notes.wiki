@@ -49,6 +49,7 @@
 
 ### threads and join
 - Basics: create a thread, put a callable in there -> the thread is "joinable" -> join the thread if you want to wait for it to finish, or detach it if you want it to run in the background
+
 - std::thread 
 	- by default there's a main thread.
   - thread: default ctor is a new thread object that does not represent a thread
@@ -748,6 +749,14 @@
 - std::future will handle the mutex, condition_variable for u. 
 
 ## Concurrent Object
+### Thread safe queue
+1. queue never pops (mutex not acquired) - wait condition
+    - why? conditional variable not waken up? - because if queue push happens before queue_pop (on a different thread), then push's notify_one has no effect on pop. 
+    - This may cause hanging if we have complex destruction order, because only explicitly calling destructor can "unblock this"
+      - say we have object A that uses ```threadsafe_queue```. A has to be destructed before ```threadsafe_queue```, because it has an infinite loop which has to be stopped first by A's own signal. If ```threadsafe_queue``` gets destructed, the infinite loop may keep running and hits a segfault. 
+      - in that case, we want to have an "stop()" function that the user can use to notify ```threadsafe_queue::pop``` to get out of the wait. 
+
+## atomic
 1. Basic Usage: std::atomic<bool> 
   ```cpp
   #include <atomic>
@@ -857,4 +866,18 @@
       std::atomic<int> val; 
     ```
 
+## Common Errors & Cautions
+1. dangerous scenario: after detach, local variable is no more valid
+  ```cpp
+  void oops(int some_param) {
+    char buffer[1024];
+    sprintf(buffer, "%i",some_param);
+    std::thread t(f,3,buffer); //you first have to convert char const* of char[] into std::string, which might finish after the function goes out of scope (undefined behavior)
+    t.detach();
+    }
+  ```
+2. std::thread will copy a variable, cuz its ctor has the same mechanism w ```std::bind```
+  ```cpp
+    std::thread(some_func, std::ref(data))
+  ```
 

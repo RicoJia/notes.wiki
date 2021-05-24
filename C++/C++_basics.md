@@ -123,6 +123,18 @@ namespace geometry_msgs{
     read.close();
 	```
 
+### std::initializer_list
+- initializer_list
+  - c++ 11 invented **initializer_list**, which unifies copy construction with ().
+  - initializer_list can be used as a template variable as well.
+    ```cpp
+      void foo(std::initializer_list<int> li){
+          for (std::initializer_list<int> it = list.begin(); it != list.end(); it++){
+              vec.push_back(*it);
+            }
+        }
+    ```
+
 ### Enum
 - Basics
   - enum color {black, white} is callled **"unscoped enum (C++98)"** 
@@ -202,6 +214,7 @@ int main()
 }
 ```
 
+- POD (plain old data, i.e, no ctor or dtors)
 ## Functions -----------------------------------------------
 ### Passing a Function
 1. Passing function as argument and having default argument:```func( double another_func = func2)```
@@ -235,7 +248,8 @@ int main()
     
     - Virtual functions cannnot be inline, since they're resolved during run time. 
 		- override is an identifier that enforces cpp to check for a virtual base class. If there's not one, there will be an error. 
-### Switch CASE
+
+### Control-Flow
 - switch case? **[REVIEW]**
 	- break is optional. If omitted, control will go on until reaching the next break. 
   - default is optional too. 
@@ -244,494 +258,30 @@ int main()
       case 1: break; 
       default: 
     ```
-
-## iterator -----------------------------------------------
-1. Basics
-  - iterator algebra 
-    - adding two pointers/iterators together e.g, a+b， 两个都有address. 所以你无法a+b, 只能a-b!
-  - Iterator types: 
-    - output iterator: output_iterator ++ 是可以指向下一个元素的
-    - **back_inserter 是一种output iterator， ostream_iterator<something>(cout, " ")也是output iterator**  
-      ```cpp
-      #include<iterator>
-      std::copy(vec.begin(), vec.end(), std::back_inserter(vec2));  // back_inserter is a library function that constructs a std::back_insert_iterator. Equivalent to std::back_insert_iterator< std::vector<int> > back_it (vec2)
-      it = something;     // This will call push_back() on the container. So the container should have push_back. *, ++ does not work on back_inserter.   
-      ```
-
-2. Const Iterator
-  - 什么是const iterator? 是iterator over const type. 所以， 他是node_itr<const T>。 const T 在这里成为了type. Const iterator can point to different const objects.  
-    - **General rule of thumb: use const_iterator if you're not modifying any element.** 
-    - **const_iterator: const object 需要const_iterator 来access** 
-  - C++98, C++11 and C++ 14 const_iterators, 
-    - C++98: don't use const_iterator, as there's no portable way to convert const_iterator -> iterator
-    - C++98: vector.insert(iterator),**const_iterator here won't work, you must have a regular iterator** 
-    - C++11: vector.insert(const_iterator, 1998), more practical. 
-    - C++11: non_const_vector.cbegin() can give you the const_iterator. 
-    - C++11: std::begin is introduced. 
-      ```cpp
-        std::begin(const_vector) will give std::vector<int>::const_iterator. 
-      ```
-    - C++14: std::cbegin(), std::rbegin() is introduced. 
-      - C++11, you can define your own cbegin: 
-      ```cpp
-        template <typename Container>
-        auto cbegin(const Container& c)
-        -> decltype(std::begin(c)){
-          return std::begin(c); 
-        // yields const_iterator
-        }
-      ```
-
-4. Design your own iterator
-    1. Design your own const_iterator: make it a template, and add bool to see if it's constant iterator
+- try-catch
+  - you can have multiple catch statements: 
     ```cpp
-	    #include<type_traits>
-	    template <typename T, bool is_const = true>           
-	    //we need to make this a separate class because of b++ and it cannot be in class ls for the 					underlying ls object
-	    class node_itr              //= , != can be synthesized.
-	    {
-	    public:
-	        typedef typename std::conditional<is_const, node<T>*, node<T>* >::type node_T_ptr;}
-    ```		
-		    
-    2. iterator 要可以转化为const_iterator， 但是const_iterator 无法转化为iterator。 同时要保证iterator =iterator, const_iterator = const_iterator. 如下是一个copy constructor
-    ```cpp
-      node_itr(node_itr<T,true>& n):data(n.data){} //for conversion bw non-const to const.
-    ```
-      - 你不用在定义其他的，因为synthesized = 就是要copy 你指向的address，进而如果你modify 了一个object，你的iterator 有可能被Invalidate.	
-      - 你需要unqualified type (比方说去掉const volatile int 中的const volatile)来，这样你的pointer也是unqualified,也就有了弹性。不过，你需要用std::remove_cv_t来转换iterator 到const iterator.  (c++14)
-
-    3. 一定要保证使用iterator 时，你用pass by value, 而不是pass by reference
-        ```cpp
-          ls(const_iterator b,const_iterator e){uncrear(); ls_crear(b,e);}
-        ```
-
-    4. 可以考虑当std::iterator 的child class
-        ```cpp
-        template<class Category, class T, class Distance = ptrdiff_t, class Pointer = T*, class Reference = 				T&>. 
-        Argument 1: check out cpp reference for the iterator you want to implement, 
-        Argument 2: the type of object we are going to iterate over. 
-        Argument 3-5: use the default value. 
-        ```
-    
-    5. conversion operator:   ```operator node_itr<const T>() const```
-    6. template里边可以进行简单的Type 处理. 比如
-      ```cpp
-      template<class T, class unqualified_T = std::remove_cv_t<T> >            // specify node_itr<const T> for const_iterator
-      ```
-    7. destructor 不应该destroy 指向的delete,除非是在erase 里. 因为一个iterator 的消失本身并不代表指向的对象也会消失. 
-      8.eg.
-      ```cpp 
-      template<class T, class unqualified_T = std::remove_cv_t<T> >            // specify node_itr<const T> for const_iterator
-      class node_itr:public std::iterator<
-        std::bidirectional_iterato
-        node<T> >
-        {
-        public:
-            node_itr(node<unqualified_T>* d = 0):data(d){}        //not node_itr& cuz it will be out of scope. but return a new node_itr?? If not, you have to modify data, which means you can never have a const iterator
-
-            T& operator*() const {
-          return data->val;
-            }
-
-            operator node_itr<const T>() const			
-            {
-          return node_itr<const T>(data);
-            }
-        private:
-            node<unqualified_T>* data;
-        }
-
-          typedef node_itr<T> iterator;
-          typedef node_itr<const T> const_iterator;
-    ```
-    
-## Lambda Expression -----------------------------------------------
-0. An anonymous function object (or functor). 
-1. Basic structure is 
-  ```cpp
-  [capture](inputs)->return_type`{
-      return something
-  }  
-  //Capture is capturing a variable in the current scope (inside a vector is not a scope). capture a copy[=], a reference[&], a specific variable [var]
-  // return type is optional. 
-  ```
-  - An example is 
-    ```cpp
-    auto get_point = [range_vec](unsigned int index)-> rigid2d::Vector2D {
-      double theta = rigid2d::PI*2.0* static_cast<double>(index)/360.0;
-      double range = range_vec[index];
-      double x = range * sin(theta);
-      double y = range * cos(theta);
-      rigid2d::Vector2D point (x,y);
-      return point; 
-    };          // you only get a functor here 
-    ```
-  - capture by value: 
-    ```cpp
-    double data; 
-    auto func = [=](int i){};     //default
-    auto func = [data](){}
-    ```
-  - Capture by reference
-    ```cpp
-    [=, &i]{};      // OK: by-copy capture, except i is captured by reference
-    ```
-                    
-2. lambda expression can be used as predicate for std::find 
-    ```cpp
-    auto search_result = std::find_if(this->open_list.begin(), this->open_list.end(), 
-            [&id](const A_star_node& node){return id == node.prm_vertex.id; }); 
-    ```
-
-3. **Lambda expression's return type is required when you have recursive calls within itself**. 
-  - You also need 
-  ```cpp
-  #include <functional> 
-  std::function <bool (args)>
-  ``` 
-4. Lambda Expression Theory
-  - In compilation, closure class is created from an lambda expression
-  - In runtime, a closure object is created as an instance of closure class. It can be copied
-  - **Empty parameter list () can be omitted, if there's no mutable, constexpr, noexcept, trailing types**
-    ```cpp
-    auto func = [vec]{return 1;};   //OK
-    auto func = [vec]mutable{return 1;};    //wrong
-    ```
-  - **Mutable Lambdas: the closure by default, sets capture-by-copy params reference-to-const, i.e, they're not modifiable**
-    - Because operator () inside the closure class is const, so the params are consts
-    ```cpp
-    std::vector<int> vec= {1,2,3};
-    auto func = [vec]{vec[1]=1000;};      //Wrong, vec is automatically const
-    auto func = [vec]()mutable{vec[1]=1000;};      //compiles
-    ```
-    - Code from the body will be transferred into the operator() function. 
-    - **Mutable Lambdas are "stateful" if you copy a lambda, i.e, the params are stored as a member variable, and change everytime we call it**
-      ```cpp
-      int x = 0;
-      auto foo = [x] () mutable { 
-       /* "x" cannot be modified without keyword mutable. */
-       x++; //OK
-       return x;
-      };
-       // call foo
-      std::cout << foo() << " ";    //get 1
-      // assign foo to bar, they are both objects!!
-      auto bar = foo;               //copied 1
-      // call foo again
-      std::cout << foo() << " ";    // get 2
-      // call bar
-      std::cout << bar() << " ";    //get 2
-      ```
-5. Move an object into a closure
-  - In C++14, there's an easy way to do it 
-    - Because in C++11, you cannot capture the result of an expression, but in C++14 you can, it's now called "generalized lambda capture"
-    ```cpp
-      auto func = [pw = std::make_unique<Widget>()]{pw -> foo = 100; };    //OK, pw is a move-constructed copy 
-      auto func = [pw = std::move(widget_ptr)]{};    //OK 
-    ```
-  - In C++11, you have to find substitutes
-    1. Functor
-      ```cpp
-      class Functor{
-        public: 
-          using Ptr = std::unique_ptr<Widget>; 
-          explicit Functor(Ptr&& ptr) : ptr_(std::move(ptr)){}    //you need std::move to transfer ownership
-          bool operator() ()const{return true;}
-          
-        private: 
-          Ptr ptr_;
-      }; 
-      auto func = Functor(std::make_unique<Widget>()); 
-      ```
-    2. std::bind objects
-      ```cpp
-      std::vector<int> data; 
-      // 1. the second argument of std::bind is std::move
-      // 2. Because internally, std::bind will create a copy of all arguments, and that object will be created using its move ctor
-      // 3. That object is an lvalue inside std::bind, so use const std::vector<int>&, or std::vector<int>&
-      auto func = std::bind([](const std::vector<int>& data){......}, std::move(data));   
-      ```
-6. C++14 has "generic lambda" (I think this is the only place you can see auto as an argument)
-  - Basics
-    ```cpp
-    auto some_func = [&](auto a, auto b){};     //valid
-    auto some_func = [](auto a, int b){};       //params don't have to be all auto
-    ```
-    - Internally, some_func becomes 
-      ```cpp
-      class CompilerGeneratedLambda{
-        template<typename T, typename B>
-        auto operator()(T a, B b) const{   
-          }   
-        // Don't forget the const, by default operator () of lambdas are const functions
-      }
-      ```
-
-  - Universal reference
-    ```cpp
-    auto some_func1 = [](int&& x){}; 
-    auto some_func2 = [](auto&& x){}; 
-    int i = 1; 
-    some_func1(i);    //Error, needs rvalue reference
-    some_func2(i);    //Fine
-    ```
-  - Variadic Params
-    ```cpp
-    // for auto&& and iny&&, many others
-    auto some_func1 = [](auto&& ...args){
-        return f(std::forward<decltype(args)>(args)...); 
-      }; 
-    // for auto&& only
-    auto some_func2 = [](auto&& ... args){
-        return f(decltype(args)(args));     //?
-      }
-    ```
-7. Lambda vs std::bind
-  - Lambda is more concise (see [cautions in std::bind](./C++_design.md) )
-    - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in. 
-  - You need type casting to disambiguate overloaded functions
-  - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
-  - **std::bind by default creates copies to params passed by it** 
-    
-8. Cautions: 
-  - Pass by reference: You gotta make sure the reference will live longer than the closure
-    ```cpp
-      std::vector<std::function<int(int)>>; 
-      void addDivisor(){
-        int divisor = 32; 
-        filters.emplace_back([&](int value){return value/divisor;}); 
-      }   // Error: divisor lives shorter than the closure
-    ```
-    - **So make sure you use the closure right after the references**
-    - Good practice: **write out all the references.** 
-      ```cpp
-      std::all_of(vec.begin(), vec.end(), [](int i){return i > 0;});
-      std::all_of(vec.begin(), vec.end(), [](const auto& i){return i > 0;})
-      ```
-  - Pass by value: 
-    1. You should not copy raw pointer, use a unique ptr. Otherwise, there might be double freeing/dangling ptr
-    2. static/global variables are accessible to any lambdas
-      - static/global variables are known during compile time, so their memory is known and won't change 
-      - pass by reference/copy means "to put the reference/copy into the function". 
-        - So there's no need to put a reference/copy to static/global variables
-      - So pass by value is not immuned to accessing static variables
-        ```cpp
-        void addDivisor(){
-            static int divisor
-            std::vector<std::function<int(int)>> lambda_vec; 
-            lambda_vec.emplace_back(){
-                [=](int value){return value/divisor;}   
-              }
-            ++divisor;    // You think you've passed a copy of divisor? Wrong! 
-          }
-        ```
-    3. You cannot copy a member variable directly
-      ```cpp
-        class Foo{
-          int divisor; 
-          void addDivisor(){
-              std::vector<std::function<int(int)>> lambda_vec; 
-              lambda_vec.emplace_back(){
-                  [divisor](int i){return value/divisor;}   //ERROR: divisor is not a local variable
-                  [=](int i){return value/divisor;}   //This works, because = will copy this pointer, then divisor is implicitly
-                  expanded as this -> divisor
-                }
-            }
-        };
-      ```
-      - but even using = can possibly put a dangling pointer into the vector. 
-        ```cpp
-            std::vector<std::function<int(int)>> lambda_vec; 
-            int main(){
-              Foo* foo_ptr = new Foo();
-              foo_ptr -> addDivisor(); 
-              delete foo_ptr; 
-              //From now on, lambda_vec has dangling ptr in it!
-            }
-        ```
-      - **The simplest and safest thing to do, is to make a copy of the member variable, then push it into the function**
-        ```cpp
-        std::vector<std::function<int(int)>> lambda_vec;
-        void Foo::addDivisor(){
-          auto divisor_copy = divisor; 
-          lambda_vec.emplace_back(
-              [divisor_copy](int value){return value/divisor;}   //ERROR: divisor is not a local variable
-            });       //C++11 way
-
-          lambda_vec.emplace_back(
-            [divisor = divisor](int value){return value/divisor}
-          ); 
-        }
-        ```
-  - Pass by value might be better than pass by reference
-    - Scenario: two functions for lvalue, rvalue std::string are kinda redundant. 
-      - If they're inlined, that's fine, because inline functions are eventually **not actual function calls in machine code**
-      - If they're not inlined, they will be two functions in object code, that'd be kinda redundant!!
-    - Solution 1: universal reference
-      ```cpp
-      template <typename T>
-      class Foo{
-          void Bar(T&& b);      // here T should either be std::string&& or std::string&&
-      }
-      ```
-      - Cons: 
-        1. **May stay only in header file because of the template** 
-        2. When you pass in a string literal, a temp obj will be created for std::string, then you move the temp obj, and finally you destroy it. 
-          - **So functions taking in universal reference will be more expensive with input args**
-        3. Perfect forwarding can fail: 
-          1. Passing in bitfields, cuz bits cannot be referenced 
-            - On hardware level, ref and pointer are the samething.
-          2. Passing in Templated function without casting its type. 
-          3. 0 or NULL as they will be deduced to int instead of ptr type 
-            - if type deduction fails, perfect fowarding fails. 
-          4. Braced Initializer
-            - you can explicitly create such an object using auto 
-          5. Specific to ```std::string```
-            - ```char 16_t[]``` cannot be directly converted to std::string
-            - If ```char　16_t[]``` is passed in as an argument and perfect-forwarded to std::string, error msg is ugly
-    - Solution 2: pass by value
-      ```cpp
-      Foo::Bar(std::string new_name); 
-      Bar(std::move(some_name)); 
-      ```
-      - Pros: 
-        1. new_name is completely independent 
-        2. You can use std::move for a name that's not used any more.
-      - Cons: 
-        1. **One more move if we pass in ```std::move``` (but if this move is not expensive, we can totally use it!!)** 
-          - the cost is: move-construct temp obj, use it just as passing in lvalue ref and rvalue ref, finally destroy it
-          - cost for lvalue ref, rvalue ref: 0. 
-        2. Consider this only for copyable objects. **Non-copyable objects will likely be movable only, which is better for rvalue-refeence + std::move**
-      - Cautions: 
-        1. You construct object by 1. ctor, 2. assignemnt = 
-        2. ```std::string``` move assignment (like ```std::vector```) will steal the ptr to the underlying char[]
-        3. copy ctor won't steal the ptr, instead it will copy chars. 
-           - the old char[] will be deallocated, if it's shorter than the new string. 
-        4. **This can add up, so by default DO NOT USE PASS BY VALUE** 
-        5. You might have some "slicing issues" with pass-by reference (no inheritance enabled)
- 
- 
-### const and constant expression -----------------------------------------------
-- const  (run-time constant)
-	- const in a function is a promise for not changing the value of a variable. 
-		```cpp
-		void foo(int i); 
-		const int j = 1; 
-		foo(j);			//error: you're violating the promise to keep foo constant, but use const_cast instead. 
-		```
-	- **const can be located in read-only memory.**
-- An expression (series of operands and operators, that can be evaluated directly) that can be evaluated at compilation time. It can be used as a constant.**Essentially, it's equivalent to copying code**
-	- motivation: it's possible for it to be evaluated during compile time or runtime. A pure runtime value is not allowed here. 	 
-- So you need to make sure your value needs to be know during compile time, before run time for sure. Otherwise, they are evaluated at runtime. 
-
-- Benefits: you can get more code compiled before run time (ex, int x = 3)!
-
-
-
-### Constexpr (compile-time constant)
-1. Basics
-- constexpr variables must be know at compile time, so it's const, but not all consts are constexpr
-  ```cpp
-    int i; 
-    constexpr auto j = i;     //Error, not known during compile time
-    std::array<int, sz> data1;    //error, size not known during compile time. 
-    constexpr auto sz = 10;     //Fine
-  ```
-- **constexpr function is very different from constexpr varibles:** 
-  - it can be used during run time as well, if at least one variable is not available during compile time 
-	- class with constexpr constructors or functions with constexpr return type
-		```c++
-			class point{
-			public:
-				constexpr Point (double x_val = 0, double y_val = 0)noexcept: x(x_val), y(y_val){
-				}
-				
-				constexpr double xValue()const noexcept{
-					return x;
-				}
-			private:
-				double x,y;
-			}
-			
-			constexpr Point ret_midpoint(const Point& a, const Point& b) noexcept{
-				Point mid((a.Xvalue()+b.xvalue())/2.0, (a.Yvalue()+b.Yvalue())/2.0);
-				return mid; 
-			}
-			
-			constexpr auto point = ret_midpoint(a, b); 
-		``` 
-- **c++11: only one executable statement inside constexpr function! (so use ?: and recursion)** 
-    ```cpp
-    constexpr int pow(int base unsigned exp) noexcept{return (exp==0?1:base*pow(base, exp-1));}
-    ``` 
-  - c++14: no restriction on function length. 
-- Constexpr function **returns and takes in literal types, built-in and user-defined**
-  ```cpp
-  class Point{
-      constexpr Point(double x, double y) noexcept : x(x), y(y) {}      //OK, because args might be known during compilation. 
-      constexpr double getX() const noexcept {return x;}        // because ctor is constexpr, we may declare a constexpr object. Then, we might be able to get X as constexpr as well! 
+    try {
+      // code here
     }
-
-  int main(){
-      constexpr Point p1 (1.0, 2.0);      //We can have constexpr because of the constexpr ctor
-    }
-  ```
-  - **Because Point object can be ```constexpr```, we can use it as an argument, and return type of another constexpr function**
-    ```cpp
-    constexpr returnPoint(const Point& p1){
-        return p1; 
-      }
-
-    constexpr Point p1(1.0, 2.0); 
-    constexpr auto mid = returnPoint(p1); 
+    catch (int param) { cout << "int exception"; }
+    catch (char param) { cout << "char exception"; }
     ```
-  - **C++11 has two more restrictions, while C++14 lifted them: **
-    - **constexpr functions cannot have void as return type** 
-    - **constexpr functions are implicitly const functions.** 
-    - E.g, 
-      ```cpp
-        class Point{
-          // Not valid in C++ 11, but valid in C++14. 1. not const member function 2. void as return type
-          constexpr void setPoint(double x, double y){x_ = x; y_ = y; }
-
-        }
-      ```
-
-2. Cautions
-- **```constexpr``` is part of interface. So taking it off is hard** 
-- constexpr std::string 不能在compile time compile。 但你可用const char[]
-- Functions not available at compile time
-	- math libraries' pow, mod functions are not available during compile time. So don't use them!! 
-	- std:: cout is also not available during run time!!
-            
-3. Usage
-- situations that require constant expression:
-   - integral type
-    1. an array bounds
-        ```cpp
-        const int cn=2;
-        std::array<int, cn> a2; 
-        ```
-    2. enumerator values
-    3. case values
-    4. bit field sizes (like sizeof)
-    5. value template arguments
-    6. static member initializers
-- "symbolic constants: " constants that are literals. Typically, #define is used, but please don't do that. 
-- static_assert() requires constexpr 
-	- simple fix: non-type template params, work for integral.  
-		```
-		template<std::size_t N>	// template non-type params is a compiletime thing. 
-		constexpr void f(){
-			static_assert(N==42);	 
-			}
-		```
 
 ## Keywords-----------------------------------------------
 ### Storage Specifiers
 - C keywords
   - extern
+    - extern "C"
+      1. first make the ```.o``` from c, then link it to c++
+      2. example
+      ```cpp
+        extern "C"{
+            int a(a,b); 
+          }  
+        // foo.c
+        int a(a,b){return 1;}
+      ```
   - static
   - auto (automatic, in functions, etc.)
   - register
@@ -1277,6 +827,9 @@ bin_num.count();        //# of 1s
 10. Do not have the same variable and function name!! Else they'll be mixed
 11. When you see ```_Allocator...```, you should know this is vector resizing. 
 12. ```Invalid use of incomplete type```  - you must include <.h> file, otherwise you see the error
+
+## Lesson -----------------------------------------------
+1. check type if you don't get what you want: ```bool a = 10; //ofc you don't get the right thing```
 
 ### LEETCODE tricks
 1. Do not use memset. 

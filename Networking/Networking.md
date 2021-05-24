@@ -8,7 +8,7 @@
 	- Webservers always use 80 as their port number. But this can be randomly assigned. Since there's only
 	65536 number, this is not really a safety feature. 
 	- Once a connection is gone, the socket should be cleaned. 
-
+  - **a switch is faster than a router** 
 - Lo
 	- In ifconfig, lo means "loopback interface", which is the physical connection bw the device with itself or another device of the same type. 
 	- A loop back test is used to test if the device can send/receive signals, for hardware failures. 
@@ -210,3 +210,4 @@
 
 ## Commandline tools
 - netstat -plntc
+- ```sudo arp-scan``` to scan devices on the same network

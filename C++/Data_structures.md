@@ -1,18 +1,122 @@
-## Simple Data Strucutures ------------------------------------------
+## Universal Tools for Data Structures -----------------------------------------------
+### iterator 
+1. Basics
+  - iterator algebra
+    - adding two pointers/iterators together e.g, a+b， 两个都有address. 所以你无法a+b, 只能a-b!
+  - Iterator types:
+    - output iterator: output_iterator ++ 是可以指向下一个元素的
+    - **back_inserter 是一种output iterator， ostream_iterator<something>(cout, " ")也是output iterator**
+      ```cpp
+      #include<iterator>
+      std::copy(vec.begin(), vec.end(), std::back_inserter(vec2));  // back_inserter is a library function that constructs a std::back_insert_iterator. Equivalent to std::back_insert_iterator< std::vector<int> > back_it (vec2)
+      it = something;     // This will call push_back() on the container. So the container should have push_back. *, ++ does not work on back_inserter.
+      ```
 
-0. find: in set, map, you can do set.find(key). However, for vector and list, you need to do #include <algorithm>, std::find(vec.begin(). vec.end(), something), which returns end() if nothing is found. 
-1. iniliaze using iterator. Many containers (vector, map) can be initialized by another container's iterator. 
-    do vector<int> b(a.begin(), a.end());       // 【注意】： 不要做 auto b(a.begin(), a.end()); 
+2. Const Iterator
+  - 什么是const iterator? 是iterator over const type. 所以， 他是node_itr<const T>。 const T 在这里成为了type. Const iterator can point to different const objects.
+    - **General rule of thumb: use const_iterator if you're not modifying any element.**
+    - **const_iterator: const object 需要const_iterator 来access**
+  - C++98, C++11 and C++ 14 const_iterators,
+    - C++98: don't use const_iterator, as there's no portable way to convert const_iterator -> iterator
+    - C++98: vector.insert(iterator),**const_iterator here won't work, you must have a regular iterator**
+    - C++11: vector.insert(const_iterator, 1998), more practical.
+    - C++11: non_const_vector.cbegin() can give you the const_iterator.
+    - C++11: std::begin is introduced.
+      ```cpp
+        std::begin(const_vector) will give std::vector<int>::const_iterator.
+      ```
+    - C++14: std::cbegin(), std::rbegin() is introduced.
+      - C++11, you can define your own cbegin:
+      ```cpp
+        template <typename Container>
+        auto cbegin(const Container& c)
+        -> decltype(std::begin(c)){
+          return std::begin(c);
+        // yields const_iterator
+        }
+      ```
+
+4. Design your own iterator
+    1. Design your own const_iterator: make it a template, and add bool to see if it's constant iterator
+    ```cpp
+	    #include<type_traits>
+	    template <typename T, bool is_const = true>
+	    //we need to make this a separate class because of b++ and it cannot be in class ls for the 					underlying ls object
+	    class node_itr              //= , != can be synthesized.
+	    {
+	    public:
+	        typedef typename std::conditional<is_const, node<T>*, node<T>* >::type node_T_ptr;}
+    ```
+
+    2. iterator 要可以转化为const_iterator， 但是const_iterator 无法转化为iterator。 同时要保证iterator =iterator, const_iterator = const_iterator. 如下是一个copy constructor
+    ```cpp
+      node_itr(node_itr<T,true>& n):data(n.data){} //for conversion bw non-const to const.
+    ```
+      - 你不用在定义其他的，因为synthesized = 就是要copy 你指向的address，进而如果你modify 了一个object，你的iterator 有可能被Invalidate.
+      - 你需要unqualified type (比方说去掉const volatile int 中的const volatile)来，这样你的pointer也是unqualified,也就有了弹性。不过，你需要用std::remove_cv_t来转换iterator 到const iterator.  (c++14)
+
+    3. 一定要保证使用iterator 时，你用pass by value, 而不是pass by reference
+        ```cpp
+          ls(const_iterator b,const_iterator e){uncrear(); ls_crear(b,e);}
+        ```
+
+    4. 可以考虑当std::iterator 的child class
+        ```cpp
+        template<class Category, class T, class Distance = ptrdiff_t, class Pointer = T*, class Reference = 				T&>.
+        Argument 1: check out cpp reference for the iterator you want to implement,
+        Argument 2: the type of object we are going to iterate over.
+        Argument 3-5: use the default value.
+        ```
+
+    5. conversion operator:   ```operator node_itr<const T>() const```
+    6. template里边可以进行简单的Type 处理. 比如
+      ```cpp
+      template<class T, class unqualified_T = std::remove_cv_t<T> >            // specify node_itr<const T> for const_iterator
+      ```
+    7. destructor 不应该destroy 指向的delete,除非是在erase 里. 因为一个iterator 的消失本身并不代表指向的对象也会消失.
+      8.eg.
+      ```cpp
+      template<class T, class unqualified_T = std::remove_cv_t<T> >            // specify node_itr<const T> for const_iterator
+      class node_itr:public std::iterator<
+        std::bidirectional_iterato
+        node<T> >
+        {
+        public:
+            node_itr(node<unqualified_T>* d = 0):data(d){}        //not node_itr& cuz it will be out of scope. but return a new node_itr?? If not, you have to modify data, which means you can never have a const iterator
+
+            T& operator*() const {
+          return data->val;
+            }
+
+            operator node_itr<const T>() const
+            {
+          return node_itr<const T>(data);
+            }
+        private:
+            node<unqualified_T>* data;
+        }
+
+          typedef node_itr<T> iterator;
+          typedef node_itr<const T> const_iterator;
+    ```
+
+### Misc
+0. find: in set, map, you can do set.find(key). However, for vector and list, you need to do #include <algorithm>, std::find(vec.begin(). vec.end(), something), which returns end() if nothing is found.
+1. iniliaze using iterator. Many containers (vector, map) can be initialized by another container's iterator.
+    do vector<int> b(a.begin(), a.end());       // 【注意】： 不要做 auto b(a.begin(), a.end());
     or use a map's iterator to initialize vector: vector<std::pair<int, Vertex> > a(map.begin(), map.end())
 
-3. std::sort. predicate is asceding order (return a\<\b). 
-【注意】： 1. it only works with sequential containers. 2.如果你用map， 用vector 来表示。 
+3. std::sort. predicate is asceding order (return a\<\b).
+【注意】： 1. it only works with sequential containers. 2.如果你用map， 用vector 来表示。
           2. 可以用 predicate 和 reference wrap 来达到简化memory use 和code length：
                 #include <functional>
-                std::vector<std::reference_wrapper<type>> vec(type_vec.begin(), type_vec.end()); 
-                vec.front().get().data_member       //when you use member accessor on a reference wrapper, it s operating on the wrapper, not the object being wrapped. So you need get(). 
-          3. 之后，你可以直接用& 来代表一个reference wrapper variable 
-    
+                std::vector<std::reference_wrapper<type>> vec(type_vec.begin(), type_vec.end());
+                vec.front().get().data_member       //when you use member accessor on a reference wrapper, it s operating on the wrapper, not the object being wrapped. So you need get().
+          3. 之后，你可以直接用& 来代表一个reference wrapper variable
+
+
+## Simple Data Strucutures ------------------------------------------
+
 4. std::pair:
     **Before you use pair: can you use a 2d vector or 2d array?** 
     1. c++ 11 beyond can use std::pair{a,b} to initialize
@@ -102,7 +206,7 @@
     -. Therefore they are temp objects, rvalue. 
 2. ss.str("") - sets s as the contents of the stream, discarding any previous contents
     
-## Unordered_Map & map-----------------------------------------------
+## Unordered_Map & map -----------------------------------------------
 - Common Basics
   - **Internally, unordered_map and unordered_set are both using hash-table; map and set are using red-black tree. Search, insert, delete are all o(log(N))**
     ```cpp
@@ -225,7 +329,7 @@ access a map element in const member function:
     b. find 
         myset.find(something)
         
-### Vector
+## Vector -----------------------------------------------
 
 - vector::front, vector::back() returns reference
   - vector.front() vs vector.begin(): vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
@@ -368,7 +472,7 @@ access a map element in const member function:
 
 9. [] does not check bounds, since **You don't pay for what you don't use**
 
-### Stack -----------------------------------------------
+## Stack -----------------------------------------------
 std::stack <int> stack
 stack.push_back()
 stack.pop_back()

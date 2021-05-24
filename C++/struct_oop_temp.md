@@ -679,3 +679,4 @@ When you have a primary template, but you want to have something different for a
     typedef struct lol{...}
     lol* ptr; 
     ``` 
+

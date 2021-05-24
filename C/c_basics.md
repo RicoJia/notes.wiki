@@ -8,9 +8,18 @@
   - contains: Author, Purpose, Usage, References, 
   - You spend more than half of your time maintaining your code, so be clear
   - OOP, structured programming, goto-less programming.... These are "cults"
+    - goto is useful for breaking out of nested for loops, without using too many flags
+  - avoid side effects, use ++ or -- on separate lines
+  - the law of least astonishment: no surprise = the best
+  - surround macros with {}
+    ```c
+      #define DIE(msg) {printf("eheh"); }
+    ```
+  - use ```#ifdef, #undef``` at the top of the program
 - A program can launch multiple processes
   - In Unix systems, each program has an initial process
   - Then you can launch "clone" of the original process
+- C comes from Free Software Foundation, distributing it to computers
 - software has a life cycle, it dies, and gets replaced by a younger product
   1. **write a project description, then show it to your boss and colleague** (like a google doc)
   2. build a minimal prototype
@@ -24,16 +33,34 @@
   7. actually starts processor commands, can be used to edit something other than c.
 - development philosophy: 
   1. reproduce the bug  + locate it (90% of the time)
+  2. talk to other ppl will help you find the bug
 - Floating point 
   - floating addition requires floating nums to shift. floating numbers' multiplication do not require them to shift. So they take about the same amount of time
   - **Don't use floating point nums with money**
   - storage and calculations may have different accuracies. 
   - floating pointer arithmatic is required to be in double by c
   - sine values might have bad precision at some angles.
+
 - Files
   - printer, terminals are files too. 
   - each file is treated as a series of bytes
 - expose: add an interface to manipulate objects.
+
+- optimization might be expensive: and can bring only 10-20% speed up.
+  - register: for fast access. Unit has 12 registers. 
+    ```c
+      register int i;     
+    ```
+  - shift instead of multiply
+    ```c
+      a <<2;
+    ```
+  - for nested loops, have the simple function in the inner loop
+  - the ultimate optimizations: floating pointer acclerator -> high speed RISC computer -> macros -> assembly directly.
+  - instead of having ascii files, have binary files
+     - Ascii is like web pages. binary files: images
+- Compiler
+  - compiler first has a lexical analyzer, spitting out tokens and operators for words. 
 
 ## Basic Functions
 - printf 
@@ -183,7 +210,9 @@
 
 ## Keywords
 - Static 
-  - static has two meanings:
+  - static has three meanings:
+    - static functions can only be used in the current translation unit
+      - it won't be exported to .o file
     - in a function, variable is allocated from static memory
     - static variables are exclusive to a function, but not the thread.
       - **AND accessible only within that translation unit**
@@ -310,6 +339,11 @@
 
 
 ### Operators
+- comma: 
+  ```c
+  c = (a,b); //equivalent to a; c = b;
+  ptr = &(a, b)   //a; ptr = &b; 
+  ```
 - assignment
   - ```=``` 
     - returns the lhs value after evaluation
@@ -563,6 +597,14 @@
    memset(void* dest, int c, size_t n);
    void* memcpy(void* to, const void* from, size_t size); 
    ```
+   - memset
+    - set byte by byte to a value. So, two -1 or 0 (0xFF) works for one uint16_t(0xFFFF)
+      ```c
+      char str[20];
+      #include <stdio.h>
+      memset(str, -1, sizeof(string));
+      ```
+
 ## Functions
 ### Weak Functions
 - Basics: 
@@ -668,3 +710,4 @@
   - check if the list itself is valid. if there's type casting, vec.size() doesn't really solve the problem
 - segfault
   - ```printf(1);  //print a number in printf, unlike in C++, it gives you segfault ```
+- ```!2 = 0 ``` because this is a bool
