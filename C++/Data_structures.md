@@ -313,12 +313,9 @@ access a map element in const member function:
   5. null leaf nodes always black. 
   6. No 2 consecutive red nodes, but 2 consecutive black nodes are legit. 
                             
-### Set 
-### multiset
-- like ordered set, but you can insert multiple same elements.
-- emplace is kinda interesting
+## Set -----------------------------------------------
 
-#### unordered_set
+### unordered_set
 0. #include <unordered_set>     //using hash table  
 1. operations: 
     a. insert 
@@ -328,6 +325,79 @@ access a map element in const member function:
         myset.insert(beg, end); 
     b. find 
         myset.find(something)
+
+### ```std::multiset``` and ```std::multimap```
+- ordered
+- allows multiple instances
+- can erase more than 1 element by providing start and end iterator
+- e.g 
+  ```cpp
+    #include <set>
+    multiset<int> s; 
+    s.insert(12); 
+    s.insert*(10); 
+    s.insert*(10); 
+    s.insert*(2); 
+
+    //ascending order
+    for(auto it = s.begin(); it != s.end(); it++){
+      cout << *it <<endl; 
+    }
+
+    auto it1 = s.find(90); 
+    auto it2 = s.find(10); 
+    s.erase(it1, it2); 
+  ```
+- multimap: multiple elements can have the same key, always sorted
+- get elements from ```tuple```
+  ```cpp
+    double gpa;
+    char grade;
+    std::string name;
+    std::tie(gpa, grade, name) = std::make_tuple(3.8, 'A', "张三");
+  ```
+
+## array -----------------------------------------------
+  - why not vector? 
+    1. ```std::array``` has fixed size, where ```vector``` is dynamically allocating stuff. 
+    2. **vector DOES NOT AUTOMATICALLY return unused space**
+      ```cpp
+      vec.clear(); 
+      cout<<vec.capacity()<<endl;     // this still returns a large number
+      vec.shrink_to_fit();            // this will return the unused memory back to OS
+      ```
+  - why not ``` traditional array```? 
+    1. This is a proper object. 
+      ```cpp
+        void foo(int *p, int len){}
+        std::array<int, 4> arr = {1,2,3,4}; 
+        foo(arr, arr.size());       //illegal, cuz arr does not decade into int*
+        foo(&arr[0], arr.size());   //This is legal
+        foo(arr.data(), arr.size());    // also legal
+      ```
+    2. Has proper member functions: 
+      ```cpp
+        std::array<int, 4> arr = {1,2,3,4}; 
+        arr.empty(); 
+        arr.size(); 
+
+        for(auto &i : array){}
+
+        //sort, 
+        std::sort(arr.begin(), arr.end(), [](int a, int b){return b < a; }); 
+      ```
+  - quirks: 
+    ```cpp
+      constexpr len = 3; 
+      std::array<int, len> arr = {1,2,3};     // must have constexpr length
+    ```
+  - ```std::forward_list```
+    1. singly-linked list, more memory efficient than ```std::list```
+    2. **The only container that does NOT have .size()**
+    3. ofc, no bi-directional access
+- ```sort``` naturally makes ascending arr
+  - predicate tells whether the first arg passed should go before the second passed arg, e,g ```[](int a, int b){return b < a; } //makes the second element go first, resulting in a descending arr```
+
         
 ## Vector -----------------------------------------------
 
