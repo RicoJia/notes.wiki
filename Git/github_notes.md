@@ -34,6 +34,7 @@ Resources:
       or 
       git reset -- hard				    #Discard all local changes permanently
     ```
+- if you hit ```git reset accidentally``` try ```git reflog```
 - if develop is ahead, how to merge it into my branch? 
 		```
 		git checkout develop
@@ -68,54 +69,78 @@ Resources:
 		```
 
 ### Other common scenarios
-- **git clone a branch**, ```git clone -b <branch_name> ...```
+1. remove changes
+  ```bash
+    git reset HEAD file (unstage staged but uncommited changes)
+    git checkout -- file (remove all unstaged changes made to a file)   # -- means to a file, VERY IMPORTANT
+  ```
+2. delete files
+  ```bash
+    git checkout --filename   #恢复
+    git add filename    #delete filename from stage
+  ```
 
-- **clone a tag:** 
-  - You might find a version in tags. ```git clone -b <tag_name> --single-branch repo```
+3. clone a branch, or tag
+  - **git clone a branch**, ```git clone -b <branch_name> ...```
+  - **clone a tag:** 
+    - You might find a version in tags. ```git clone -b <tag_name> --single-branch repo```
 
-- **Create a new branch from an exisiting branch** 
+4. **Create a new branch from an exisiting branch** 
   - ```  git checkout -b NEW_BRANCH branch2?```
   - or 
     ```
       git branch NEW_BRANCH     #so please do git branch -a, not git branch a
       git checkout NEW_BRANCH
     ```
-- rename a branch: 
+5. rename a branch: 
   ```
   git branch -m <BRANCH_NAME>
   ```
 
-- **Undo the last changes**
+6. **Undo the last changes**
 	- ```git reset --hard HEAD~1``` remove the changes since last commit. 
 	- ```git reset --soft HEAD~1 (or SHA1)``` -- still keeps the changes. but as unstaged
 	- ```git revert``` (TODO) ,adds the unstaged changes as a new commit? (yes, but found some changes were not undone. Need further investigation)
+  - **discard local changes** 
+    ```
+    git stash save --keep-index --include-untracked
+    git stash drop
+    ```
+  - Go back to a previous commit, test. 
+      ```
+      git checkout COMMIT_SHA1  // don't include ., else you will not enter a "detached state", and anything you do WILL be saved as a last commit
+      #do tests
+      ```
+    - then come back without having any changes, 
+      ```
+        # don't commit anything
+        git checkout BRANCH_NAME
+      ```
+    - If you want to keep the changes, then make a branch
+       ```
+          git checkout -b NEW_BRANCH
+       ``` 
 
-- **Start a new account:** 
+7. **Start a new account:** 
 	- Follow the github page steps closely, add your [personal ssh](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-	
--  **reset a url**  
-  - ```git remote add NAME URL```
-    - E.g, ```git remote add origin git@github.com:ME495-EmbeddedSystems/homework-2-RicoJia.git```
-    - Use SSH instead of HTTPs so you always automatically push
--  **delete a branch**
+  -  **reset a url**  
+    - ```git remote add NAME URL```
+      - E.g, ```git remote add origin git@github.com:ME495-EmbeddedSystems/homework-2-RicoJia.git```
+      - Use SSH instead of HTTPs so you always automatically push
+8. **delete a branch**
   - ```git push origin --delete BRANCH_NAME``` Delete a branch remotely
   - ```git branch -d BRANCH``` to locally delete branch, if not committed, fails
   - ```git branch -D BRANCH``` to locally delete branch force
-- **list all files**
+9. **list all files**
   - ```git ls-tree -r master --name-only```
-- git config: 
+10. see config, git config: 
     - ```git config --global user.name "name"``` 
     - ```git config --global user.email "email"```           
-- **discard local changes** 
-	```
-	git stash save --keep-index --include-untracked
-	git stash drop
-	```
-- Copy a commit from one branch to another
+11. Copy a commit from one branch to another
   ```cpp
   git cherry-pick COMMIT_SHA
   ```
-- insert a commit before a previous one: 
+12. insert a commit before a previous one: 
   ```
     git checkout -b temp PREVIOUS_COMMIT
     git commit 
@@ -124,37 +149,15 @@ Resources:
     git add files_changed
     git rebase --continue
   ```
-- Go back to a previous commit, test. 
-    ```
-    git checkout COMMIT_SHA1  // don't include ., else you will not enter a "detached state", and anything you do WILL be saved as a last commit
-    #do tests
-    ```
-  - then come back without having any changes, 
-    ```
-      # don't commit anything
-      git checkout BRANCH_NAME
-    ```
-  - If you want to keep the changes, then make a branch
-     ```
-        git checkout -b NEW_BRANCH
-     ``` 
-- Scenario: you want to update your branch from another branch: 
+12. Scenario: you want to update your branch from another branch: 
   ```
     git pull origin FEATURE 
   ```
   - if pulling doesn't solve the problem, maybe you're change **is already ahead of the branch!!**
-- Scenario: files exist on another branch, and you want to get them here
+13. Scenario: files exist on another branch, and you want to get them here
   ```
     git checkout FEATURE -- FILENAME
   ```
-
-- Github Best Practices
-  - PR should not live > 1 wk. 
-  - First work on your own branch. When you're close to finishing it, open a draft PR. 
-  - [QA-529] some fixes ... (informative title)
-  - post a link to the Channel once code ready for review
-  - Delete your branch
-
 
 ## Commands 
 ### Update Repo
@@ -200,11 +203,6 @@ Resources:
 				git rebase develop
 				#solve conflict
 			```
-- ```git add filename```
-    - Stage the new file. nothing being added right now but it's telling git that it's going to add something for commit
-    - ```git add -A```: **stage all files/deleted files, better than git add.**	
-- ```git commit -m "message"```
-    - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
 
 2. git push 
     - ```git push -u```: -u is to make sure the branch on the remote host will be tracked, so git pull will work seamlessly. 
@@ -215,6 +213,13 @@ Resources:
     git add . is dangerous
     git add -p file  # you can incrementally add files 
   ```
+    - git has a "buffer" called stage, which is the main difference from SVN. git add is "staging"
+    - git commit -am "": a is to add all tracked files to stage.
+    - Stage the new file. nothing being added right now but it's telling git that it's going to add something for commit
+    - ```git add -A```: **stage all files/deleted files, better than git add.**	
+
+4. ```git commit -m "message"```
+    - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
 
 5. Git Submodules
   - git clone recursive clones the module and all submodules
@@ -235,6 +240,8 @@ Resources:
     - **git diff of a certain path** ```git diff develop feature PATH```
     - **git diff ignoring white space** ```git diff -w develop feature ```
     - **checking diff between current commit and last commit** ```git diff HEAD^ HEAD```, ^ means one prior commit
+    - git diff file: see what's changed
+
 - ```git log``` : show commit history
 - ```git show FILE_NAME```: show the file content; ```git show``` just shows **files changed from the previous commits!!**
    
@@ -259,6 +266,12 @@ Resources:
   - ```git commit -am ""``` Don't use that, use ```git commit -m```
 7. Do not check in temp files. Use ```.gitignore``` for that
 8. Post on ocean_pr, even for comments addressed. 
+9. Github Best Practices
+  - PR should not live > 1 wk. 
+  - First work on your own branch. When you're close to finishing it, open a draft PR. 
+  - [QA-529] some fixes ... (informative title)
+  - post a link to the Channel once code ready for review
+  - Delete your branch
 
 ## Misc
 - How to write .gitignore? 

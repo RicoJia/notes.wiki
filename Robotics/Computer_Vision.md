@@ -191,3 +191,7 @@
   1. Scale all filter values so their standard deviation become 1
   2. Scale the local patch values so their standard deviation become 1 as well
   3. do the correlation across the image, and find the patch with the highest value
+- template can only work for the exact same images
+
+4. edge detection: 
+  1. edge is sudden decrease/increase in pixel values

@@ -29,8 +29,16 @@ def show_img_pil_main():
     plt.imshow(p, cmap='gray', vmin=0, vmax=255)
     plt.show()
 
+def find_template_pos(template, img): 
+    """
+    template, img are from cv2.imread
+    return: (W-w+1) x (H-h+1) map, where you can find maximum value
+    """
+    template_map = cv.matchTemplate(img,template,cv.TM_CCOEFF_NORMED)
+    a = np.array(template_map)
+    return np.unravel_index(a.argmax(), a.shape)
 
-## filters
+# filters
 ## make sure you have done pip install opencv-python
 import numpy as np
 import cv2 as cv
@@ -40,8 +48,11 @@ kernel = np.ones((5,5),np.float32)/25
 dst = cv.filter2D(img,-1,kernel)
 #or Gaussian (img, kernel_size, x_sigma, y_sigma)
 blur = cv.GaussianBlur(img,(15,15),10,20)
-plt.subplot(121),plt.imshow(img),plt.title('Original')
-plt.xticks([]), plt.yticks([])
-plt.subplot(122),plt.imshow(blur),plt.title('Averaging')
-plt.xticks([]), plt.yticks([])
-plt.show()
+# plt.subplot(121),plt.imshow(img),plt.title('Original')
+# plt.xticks([]), plt.yticks([])
+# plt.subplot(122),plt.imshow(blur),plt.title('Averaging')
+# plt.xticks([]), plt.yticks([])
+# plt.show()
+
+print(find_template_pos(img, blur))
+
