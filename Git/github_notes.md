@@ -136,10 +136,11 @@ Resources:
 10. see config, git config: 
     - ```git config --global user.name "name"``` 
     - ```git config --global user.email "email"```           
-11. Copy a commit from one branch to another
-  ```cpp
-  git cherry-pick COMMIT_SHA
-  ```
+    - Technically, you can remap commands
+      ```
+      git config --global alias.st status #Remap status to st
+      ```
+11. ```git cherry-pick SHA```: 将一个commit 直接移植过来。(only the commit, nothing else)
 12. insert a commit before a previous one: 
   ```
     git checkout -b temp PREVIOUS_COMMIT
@@ -161,36 +162,40 @@ Resources:
 
 ## Commands 
 ### Update Repo
-- ```git fetch``` + ```git merge``` allows you to choose which branch of local repo you want to update.  
+1. ```git fetch``` + ```git merge``` allows you to choose which branch of local repo you want to update.  
     - conflict: two person changing the same lines.
 		- Make sure you remove all the conflict markers ```<<<<<<```, else there will be problems. 
     - ```git fetch```
         - Get update from remote to local branch, including all commits, but this doesn't update anything
-    - ```git merge```
-        - git mergetool is a good tool to see merge conflicts. 
-        - ```git merge``` 
-            - will merge try to merge the newest local commit, and the newest remote commit, and you gotta solve merging conflicts. Then, a new commit is created
-            - **go to the main branch, then merge feature branch into it** ```$git checkout develop``` ```$ git merge feature```
-        ![](git_merge.svg)
-        -  Merge two remote branches: 
-           ```shell script
-              git clone repo.git                         #you can download only one branch?? Well, check git branch -a to see all your options!! 
-              git checkout destination_branch            #(could be a remote one, like origin/something, but just type the name after origin)
-              git pull --allow_unrelated_histories repo.git branch_name
-              commit all changes and push 
-            ```
-- ```git stash``` Should there be a merging conflict, 
+2. ```git merge```
+    1. ```git merge``` 
+        - will merge try to merge the newest local commit, and the newest remote commit, and you gotta solve merging conflicts. Then, a new commit is created
+        - **go to the main branch, then merge feature branch into it** ```$git checkout develop``` ```$ git merge feature```
+    ![](git_merge.svg)
+    2. git mergetool is a good tool to see merge conflicts. 
+    3.  Merge two remote branches: 
+       ```bash
+          git clone repo.git                         #you can download only one branch?? Well, check git branch -a to see all your options!! 
+          git checkout destination_branch            #(could be a remote one, like origin/something, but just type the name after origin)
+          git pull --allow_unrelated_histories repo.git branch_name
+          commit all changes and push 
+      ```
+    4. ```git merge -no-ff BRANCH```
+      - ```no-ff``` is no fast forward: if BRANCH is a newer branch, then instead of bring head to BRANCH, you go one step further and create a new commit on top of it
+
+3. ```git stash``` Should there be a merging conflict, 
   - git stash: after ```git stash pop```, you might get conflicts
     - to solve it, do ```git add```
   - More comprehensively,
     ```bash
       git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
-      git stash list                                  #check out a list of stashes
-      git stash apply stash@{0}                       #you can save the changes back to your branch
-      git stash pop                                   #to  dump stash here.
+      git stash list                                  #check out a list of stashes, what is stashed from which branch. 
+      git stash apply stash@{0}                       #you can save the changes back to your branch. Note: this step does not remove the stash
+      git stash drop stash${1}                                   #to  dump stash here.
       git merge branchB                               #on branch B, merging branch A
      ```
-- ```git pull``` pull all branches
+
+4. ```git pull``` pull all branches
     - ```git pull origin BRANCH```
     - git push is equivalent to ```git fetch REMOTE``` + ```git merge```
         - You can also ```git pull --rebase```, which shoves the local commits right after the remote commits. 
@@ -204,11 +209,11 @@ Resources:
 				#solve conflict
 			```
 
-2. git push 
+5. git push 
     - ```git push -u```: -u is to make sure the branch on the remote host will be tracked, so git pull will work seamlessly. 
     - ```git push origin --delete name```, delete remote branch
 
-3. git add: 
+6. git add: 
   ```
     git add . is dangerous
     git add -p file  # you can incrementally add files 
@@ -218,10 +223,10 @@ Resources:
     - Stage the new file. nothing being added right now but it's telling git that it's going to add something for commit
     - ```git add -A```: **stage all files/deleted files, better than git add.**	
 
-4. ```git commit -m "message"```
+7. ```git commit -m "message"```
     - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
 
-5. Git Submodules
+8. Git Submodules
   - git clone recursive clones the module and all submodules
   - update/download submodules: ```git submodule update --init --recursive```
   - Add git submodules: 
@@ -245,13 +250,26 @@ Resources:
 - ```git log``` : show commit history
 - ```git show FILE_NAME```: show the file content; ```git show``` just shows **files changed from the previous commits!!**
    
-### Branching
-- ```git branch -a ```
-    - check all existing branches in your repo directory;  
-    - \* means current branch; HEAD is the pointer pointing to your current branch
--  ```git branch -d branch_name``` 
-    - deletes a local branch
-- ```git branch -m rico/Refactored_REST_endpoint```, change name of branch
+### Branching and Tagging 
+1. git branch
+    1. ```git branch -a ```
+        - check all existing branches in your repo directory;  
+        - \* means current branch; HEAD is the pointer pointing to your current branch
+    2.  ```git branch -d branch_name``` 
+        - deletes a local branch
+    3. ```git branch -m rico/Refactored_REST_endpoint```, change name of branch
+
+2. ```git tag```
+    1. a pointer pointing to a commit
+    2. ```git tag v1.0``` create a new tag
+        - ```git tag v0.9 f52c633``` create a new tag on this commit
+        - ```git tag -a v0.1 -m "version 0.1 released" 1094adb``` add some msg
+    3. ```git tag``` to see all tags
+        - ```git show TAG```: see the tag commit info
+    4. ```git tag -d v0.1 ``` delete tag
+        - ```git push origin :refs/tags/v0.1``` delete a remote tag, you don't have to delete the local tag
+    5. ```git push origin v0.1 ``` push this tag to the remote machine
+        - ```git push origin --tags``` push all tags 
 
 ## Jimmy's Github Rules
 1. Create a branch off of develop
@@ -274,22 +292,33 @@ Resources:
   - Delete your branch
 
 ## Misc
-- How to write .gitignore? 
+1. How to write .gitignore? 
     - just file names, or *
     - if you want to exclude a file in the current directory: /CMakeLists.txt
     - or a directory: /dist . / means directory, and is relative to where .gitignore resides. 
+    - git ignore
+      ```
+      *.class
+
+      # 不排除.gitignore和App.class:
+      !.gitignore   #so you can't do git add -f
+      !App.class
+      ```
+    - ```git add -f App.class ``` override gitignore
+
     
-- Continuous Integration and Continuous Delivery
+2. Continuous Integration and Continuous Delivery
     -  Continuous Integration
         - When you have a conflict, you want to find it quickly, even if they're in the feature branches. 
         - CI will continuously build their versions(?), test the build (the tests are stored in a different locations) (What test?), and and Inform them (?) 
 
-- a bare git repo has only .git, with head, config, etc. 
+3. a bare git repo has only .git, with head, config, etc. 
 mirror push to your own repo: 
 ```git push --mirror https://github.com/<your_github_handle>/lab-exercises.git```
     - Question: can you use ssh instead of https? 
  
-- semantic versioning: V 0.1.2 - the first major version, with 1st generation features, and 2 bug fixes 
+4. semantic versioning: V 0.1.2 - the first major version, with 1st generation features, and 2 bug fixes 
+5. if you see ``` insufficient permission for adding an object```, go change the file permission
 
 ## References
 - [render latex](https://www.codecogs.com/latex/eqneditor.php):

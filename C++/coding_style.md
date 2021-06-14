@@ -29,3 +29,9 @@
 - Always use a smart pointer to hold a raw pointer
 	- it's as efficient as a raw pointer
 	- manages resources for you
+
+- Cases
+    1. Camel 
+    2. Snake 
+        
+

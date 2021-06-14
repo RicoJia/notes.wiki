@@ -326,7 +326,9 @@
 - Auto  (TODO)
 - pragma
   - What is it? TODO
-    - ```#pragma``` is for compiler dependent commands
+    - ```#pragma``` is for compiler dependent commands. 
+    - ```pragma startup FUNC1``` Specify FUNC1 that need to run before program start up (before control passed to main)
+    - ```pragma exit FUNC2``` FUNC2 just before the program exits (control returned from main)
   - visibility
     - use it to declare functions only within the scope of a **shared library**
       ```c

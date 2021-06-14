@@ -376,6 +376,7 @@
     ```cpp
     pthread_getschedparam(t1.native_handle(), &policy, &sch);
     ```
+- spinlock vs mutex: mutex will have thread scheduling, when going out of a quantum, other threads will execute on the core. spin lock: always waits in a loop, good when wait time is shorter than the quantum
 
 ### Thread Pool 
 - threadpool: fixed num of threads, saves on overhead for thread creation, (which might be expensive).

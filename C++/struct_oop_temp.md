@@ -110,9 +110,9 @@ Without const, you might see an error like: ```no match for call to ‘(const So
         Foo() = default; 
         ~Foo() = default; 
         Foo(const Foo&) = default;  //copy ctor
-        Foo& (const Foo&) = default;//= 
+        Foo& operator= (const Foo&) = default;//= 
         Foo(Foo&& ) = default;      //move copy ctor
-        Foo&& (Foo&&) = default;    //move =
+        Foo& operator= (Foo&&) = default;    //move =
       }
   ```
 
@@ -199,6 +199,14 @@ Without const, you might see an error like: ```no match for call to ‘(const So
 			- Your base class doesn't have an **accessible copy ctor**
 
 4. move constructor and assignment 
+  - move assignment reminder
+    ```cpp
+    Obj& operator=(Obj&&){
+      std::cout<<__FUNCTION__<<"RICO TODO "<<std::endl;
+      return *this;
+    }
+    ```
+
   - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
   - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**
     - So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
@@ -283,6 +291,16 @@ Without const, you might see an error like: ```no match for call to ‘(const So
         }
       ```
   - reference members must be initialized using initializer list. 
+- copy initialization:
+  ```cpp
+    class Foo{
+      private:
+        Obj obj_;     // requires default initialization
+        Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
+        Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
+    }
+  ```
+
 - list initalization: 
 ```cpp
 MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
@@ -421,6 +439,13 @@ MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both 
 				}
 			Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
 			```
+- On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
+  ```
+    Obj obj; 
+    obj.~Obj();   //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
+    obj.~Obj(); 
+    obj.~Obj(); 
+  ```
 			
 - Private Destructor
 		- will not affect constructor`

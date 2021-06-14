@@ -1,4 +1,117 @@
-## Pybind 
+## ffmpeg ------------------------------------------------------
+1. Basics
+    - Encoding: 1. camera -> RGB 2. RGB to h264 (YUV encoding) 3. h264 to FLV 4. FLV to RTMP for CDN (CDN is the streaming server)
+    - Initialization
+        ```cpp
+            extern "C"{
+              #include "lib..."   // we need extern, because C doesn't support overloading. Without "extern", C++ will add function signature to function names, which is not what C does. Then, C cannot find the function.
+            }
+        ```
+    - muxing: multiple parallel sources being serialized
+           - MP4, WEBM... they're "containers" that contain audio and video, and subtitles. And they're compressed into that container (mux).
+           - Your media player will decompress them (demux)
+
+2. Initialization: 
+    1. formats
+        ```
+          AVInputFormat, AVOutputFormat are container types, like MPEG4.
+          av_register_all(): flv, mp4. mov... all of them
+        ```
+    - Codec: encode and decode, happens after muxing / demuxing. 
+    2. open all formats: 
+        ```
+            // Context, which subsequent operations will depend on this. That includes format and io (file io or internet io)
+            AVFormatContext *ictx;            
+
+            const char* inUrl = "rtsp://..."; // or "...mp4"
+            
+            // fmt: input container. Null means no designated input container. System will tell from file suffix?
+            AVInputFormat* fmt = NULL; 
+            AVDictionary **options = NULL;    //no need for NULL
+
+            int ret = avformat_open_input(AVFormatContext** ps  = &ictx, const char* inUrl, AVInputFormat *fmt);    
+
+            // For h254, flv, stream info (fps, height...) are in every individual frame. 
+            av_find_stream_info(ictx,0);    // here ictx has been allocated memory, so we pass it in directly
+
+        ```
+        - in C, **if taking in a ptr to ptr, it is to allocate memory** 
+        - **For convenience, add getchar() to pause for debugging**
+
+    3. print stream info
+        ```
+        av_dump_format(ictx, 0 ,inUrl, )
+        ```
+        - stereo is stereo audio
+  ### Create output stream
+      ```
+        AVFormatContext *octx = NULL; 
+        AVOutputFormat *oformat = NULL; 
+        const char* outUrl = "rtmp://192...."
+        // allocate memory to output context
+        avformat_alloc_output_context2(&octx, oformat, "flv", outUrl);    // we specify "flv" because outUrl does not specify the format 
+        if (!octx){cout<<error;}    
+
+      ```
+      - Technically, within a process, you should immediately release resources if you're done. Else, when exiting, some resources will be released at a delayed time
+  5. AVFormatContext explaination
+      ```
+        AVFormatContext{
+          AVStream **streams;     //multiple video+audio streams
+          int nb_streams;   //number of streams
+        }
+        AVStream{
+          AVRational time_base;     //time stamp?
+          AVCodecParameters codecpar;     // parameters, you can also know if this is audio/subtitles/vidoe from here
+          AVCodecContext *codec;      // 
+        }
+      ```
+  6. Then all streams in AVStream will be read. [link](https://www.udemy.com/course/cffmpeg-ffmpegqt5opencv/learn/lecture/8607800#overview)
+
+3. Misc   
+  1. bit rate: fixed bit rate is preferred; adaptive bit rate is: when frames don't change much, h264 doesn't require high bit rate
+  2. bi-lateral filtering (better than Gaussian Blurring)
+  3. cmake: to successfully compile ffmpeg for a shared_object, ffmpeg needs to be a shared object. 
+      ```
+      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14 -O3 -fPIC")
+      set(CMAKE_CXX_FLAGS "${CMAKE_C_FLAGS} -O3 -fPIC")
+      add_definitions(${GCC_COMPILE_FLAGS})
+
+      include_directories("${FFMPEG_DIR}/include")
+      LINK_DIRECTORIES("${FFMPEG_DIR}/lib/")
+      # to use static lib ffmpeg for our shared lib
+      set (CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-Bsymbolic")
+
+      target_link_libraries(obj PUBLIC
+      # ffmpeg libs, you need all these! -l are system libraries
+      avdevice avformat avfilter avcodec avutil avresample swresample postproc swscale
+      -lmp3lame -lX11 -lvdpau -lva-x11 -lstdc++fs
+      -lssl -lcrypto -ldl
+      )
+      ```
+
+### Read stream into packets
+1. av_read_frame()
+    ```
+      // contains: 
+      //  1. stream_index: which stream to read from 
+      //  2. pts: pts * (num/den) is which second will this frame be played. num, den are stored in time_base? p is for print
+      //  3. there's pframe, bframe, and keyframe in H264. keyframe is a complete frame; pframe is the difference from the last frame; bframe is the difference from the next frame, so you need to decode the next frame first, then display (b is optional)
+      //  bframe may provide higher compression ratio, cuz the changes might be smaller?
+      // dts if for bframe, d is to decode
+      AVPacket pkt; 
+    ```
+2. ```av_packet_free(&packet);```
+  - If you don't use this packet, free it. This is an old function
+  - ```av_packet_unref``` is to "unreference the packet", and ffmpeg will free the packet automatically when ref is 0. 
+
+3. rtsp protocol: like rtmp, but used in surveillance. RTMP used in internet streaming. 
+
+## libJpeg------------------------------------------------------
+- libjpeg works with the decoded packet, which is [R, G, B, R, G, B ...]
+
+## Pybind ------------------------------------------------------
+[example_ptroject](https://coderefinery.github.io/mma/03-pybind11/)
 ### Build 
 - you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
 - lib.so is what you need
@@ -28,6 +141,8 @@
     assert 'codec' in packet
     assert 'buf' in packet
     ```
+  - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
+
 ### Data type 
 - py::str to regular string: obj.cast<std::string>();
 - tuple

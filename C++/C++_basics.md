@@ -637,7 +637,7 @@ int main()
     std::complex<double> z4 = 1.0 + 2i;   //ONLY double + 2i, no int!!
     std::cout << z4<< '\n';
     ```
-  - hours:  (C++14)
+  - std::chrono_literals:  (C++14), **Have to have using namespace std::chrono_literals**
     - 5h, std::chrono::hours
     - 5min
     - 5s
@@ -647,8 +647,10 @@ int main()
       int main(){
         using namespace std::chrono_literals; 
         cout<<1h/30min;       //you'll get 2
+        std::this_thread::wait_for(40ms);
       }
       ```
+    
 - User Defined Literals: UDL
   ```cpp
   long double operator"" _kg(long double x){return 1000*x;} 

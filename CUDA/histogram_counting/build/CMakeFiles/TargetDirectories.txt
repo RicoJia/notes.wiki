@@ -1,0 +1,6 @@
+/srv/arc/histogram_counting/build/CMakeFiles/rebuild_cache.dir
+/srv/arc/histogram_counting/build/CMakeFiles/edit_cache.dir
+/srv/arc/histogram_counting/build/src/CMakeFiles/rebuild_cache.dir
+/srv/arc/histogram_counting/build/src/CMakeFiles/edit_cache.dir
+/srv/arc/histogram_counting/build/src/CMakeFiles/hello_world.dir
+/srv/arc/histogram_counting/build/src/CMakeFiles/hello_world_lib.dir

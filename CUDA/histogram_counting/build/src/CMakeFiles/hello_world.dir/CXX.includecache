@@ -1,0 +1,14 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/srv/arc/histogram_counting/src/hello_world.cpp
+hello_world.cuh
+/srv/arc/histogram_counting/src/hello_world.cuh
+
+/srv/arc/histogram_counting/src/hello_world.cuh
+

@@ -255,7 +255,6 @@
         vim ~/.bashrc
         alias foxit='/home/luigi/Foxit/FoxitReader'
    ```
-   
          
 ## Hardware & Communication
 ### USB
@@ -356,10 +355,15 @@ once you copy the udev rules to /etc/udev/rules.d, your usb device will be recog
    ```
 6. make .bak to back up your stuff
 
-### Common Errors
+### Common Errors & Small Adjustments
 1. Dummy output in sound
   ```bash
   pulseaudio -k && sudo alsa force-reload
+  ```
+2. Change Desktop
+  ```
+   gsettings get org.gnome.desktop.background picture-options #see what we have for the picture options
+   gsettings set org.gnome.desktop.background picture-options 'scaled'
   ```
 
 ### GPU

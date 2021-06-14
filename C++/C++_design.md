@@ -872,16 +872,23 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
 	1. declaration
 		```
 		#include<memory>
+    // 1. make unique
 		std::unique_ptr<LargeObject> pLarge = make_unique<LargeObject> ();
-		// Not recommended, since it's not exception safe. std::unique_ptr<LargeObject> pNewLarge(new LargeObject()); 
 
+		// 2. create using reset. 
 		std::unique_ptr<LargeObject> ptr; 
-		// create using reset. 
 		ptr.reset(new LargeObject()); 
+
+    // 3. very convenient!
+    using Ptr = std::unique_ptr<int>;
+    auto i = new int(1);
+    Ptr ptr(i);
+
+		// 4. Not recommended, since it's not exception safe. 
+    std::unique_ptr<LargeObject> pNewLarge(new LargeObject()); 
 
     //NOT WORK: IMPLICIT CONVERSION RAW POINTER -> SMART POINTER might cause problems. 
     unique_ptr = some_ptr;    // not working, have to use reset.   
-
 		```
 		- In a class, You can initialize a unique pointer like
 		```

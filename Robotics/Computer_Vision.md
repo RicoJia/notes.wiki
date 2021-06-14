@@ -140,13 +140,13 @@
     - the bigger the kernel, the blurrer it will be 
     
 2. Filters
-  - If a filter does cross-correlation with an impulse, you get "flipped version" of the impulse
+  - If a filter does cross-correlation with an impulse, you don't get "flipped version" of the impulse
     <p align="center">
     <img src="imgs/convolution.png" height="100" width="300"/>
     <figcaption align="center">Impulse response is flipped!</figcaption>
     </p>
 
-    - Convolution is when you don't have filter or the image "flipped" around a pixeli (or rotate by 180 deg). you flip a filter (about the center), then move it around the image, multply and add.
+    - Convolution is when you do have filter or the image "flipped" around a pixeli (or rotate by 180 deg). you flip a filter (about the center), then move it around the image, multply and add.
     - So the impulse response of a filter will be the impulse response itself
     - **when the filter is symmetric, cross-correlation and convolution give you the same result.**  
     - Convolution properties: 
@@ -155,7 +155,7 @@
       3. del(f * g) = del(f) * g, here ```del f = del (f)/del(x)``` (useful in edge detection)
     - Complexity
       - a convolution: NxN filter on an MxM image, that'd be ```N^2M^2``` multiplcations and additions
-      - if you have linearly separable filter: ```C*R```
+      - if you have linearly separable filter: ```C*R```, think of the two as padded 3x3 matrices, 
         ```
         [1
          2  * [1 2 1] = 
@@ -165,12 +165,12 @@
                          2 4 2
                          1 2 1]
         ```
-        The complexity is (C * R) * F = C * (R*F) = 2xN x M^2
-  - with zero-padding, dark edge will "leak in" after filtering
-    <p align="center">
-    <img src="imgs/darK-edge.png" height="200" width="200"/>
-    <figcaption align="center">Dark Edge</figcaption>
-    </p>
+        The complexity is ```(C * R) * F = C * (R*F) = 2xN x M^2 ```
+    - with zero-padding, dark edge will "leak in" after filtering
+      <p align="center">
+      <img src="imgs/darK-edge.png" height="200" width="200"/>
+      <figcaption align="center">Dark Edge</figcaption>
+      </p>
 
   - Unsharp Mask: just  (could be done with chemicals, because it's a blurry version of the original), then you do ```F - M```, you will get a sharper picture
     ```
@@ -186,12 +186,283 @@
   
 
 3. Filters as templates
-- A template is a "pattern" that we're looking for. When a filter cross-correlates itself, it gets its highest value when being with a similar pattern
-- The technique we use is called "normalized correlation"
-  1. Scale all filter values so their standard deviation become 1
-  2. Scale the local patch values so their standard deviation become 1 as well
-  3. do the correlation across the image, and find the patch with the highest value
-- template can only work for the exact same images
+  - A template is a "pattern" that we're looking for. When a filter cross-correlates itself, it gets its highest value when being with a similar pattern
+  - The technique we use is called "normalized correlation": ```Normalised_CrossCorr = (1/N)*sum((x-mean(x))*(y-mean(y)))/(sqrt(var(x)*var(y));```
+    1. Scale all filter values so their standard deviation become 1
+    2. Scale the local patch values so their standard deviation become 1 as well
+    3. do the correlation across the image, and find the patch with the highest value
+  - template can only work for the exact same images
 
 4. edge detection: 
-  1. edge is sudden decrease/increase in pixel values
+    1. edge is sudden decrease/increase in pixel values, perpendicular to the image gradient 
+        - a gradient in image is by using the difference equation: (f(x+1) - f(x)/1) = (f(x+1) - f(x))
+        - so you can use a small filter: x direction: [-1,1], y direction [-1,1]T (assumey is going down from top left corner)
+    2.  Sobel Operator is an edge filter: 
+      ```
+        G_x: : comes from a smoothing filter [1,2,1]/4 and [-1, 0, 1]/2 (see above for the 2)
+        [ -1, 0, 1]
+        [ -2, 0, 2] * 1/8
+        [ -1, 0, 1]
+
+        G_y: 
+        [ 1, 2, 1]
+        [ 0, 0, 0] * 1/8 (y goes up, which is the opposite of the above direction)
+        [ -1, -2, -1]
+
+        Ax = G_x * A  (A is original image, * is correlation, convolution will flip the image, but if you flip the filter first, doesn't matter)
+        Ay = G_y * A  (A is original image, * is correlation)
+        G = sqrt(A_x^2 + A_y^2)   (this is the gradient at each pixel, A_x, A_y are pixel values)
+        theta = atan(A_x/A_y), the direction of the gradient (atan2)
+      ```
+      - the 1/8 is important, otherwise normalization will not be correct, and edges will be wrong
+      - In real life, you just calculate ```G``` at each image, then plot it, and you can even threshold
+      - there's Prewitt, Roberts filters that're similar
+        - the 1/8 is important, otherwise normalization will not be correct, and edges will be wrong
+        - In real life, you just calculate ```G``` at each image, then plot it, and you can even threshold
+        - there's Prewitt, Roberts filters that're similar
+
+    3. Noise reduction: in real world, noise will create lots of high gradients
+
+    <p align="center">
+    <img src="imgs/edge_detection_smooth1.png" height="150" width="250"/>
+    <figcaption align="center">1d noise</figcaption>
+    </p>
+
+    <p align="center">
+    <img src="imgs/edge_detection_smooth2.png" height="150" width="250"/>
+    <figcaption align="center">More edges in noisy pictures</figcaption>
+    </p>
+
+    3. Therefore we need to smooth the pic first: (take x direction for example) (so this is different smoothing than sobel operator)
+      ```
+        del(h * f)/del(x) = del(h)/del(x) * f
+      ```
+      - smoothing function h, and h' are, which will save us from a whole differentiation cycle. 
+      - This is because differentiation allows associativity, and associaitivity allows us to get direvative of the filter.
+        <p align="center">
+        <img src="imgs/edge_detection_smooth3.png" height="150" width="250"/>
+        <figcaption align="center"></figcaption>
+        </p>
+
+      - How do we know where there's a peak? use second derivative. We can identify extremas 
+        <p align="center">
+        <img src="imgs/edge_detection_smooth4.png" height="150" width="250"/>
+        <figcaption align="center">Second Order Derivative</figcaption>
+        </p> 
+
+      - To visualize the first order derivative of the fitlers: 
+        <p align="center">
+        <img src="imgs/edge_detection_smooth5.png" height="150" width="250"/>
+        <figcaption align="center">Visualization of First Order Derivative of Smoothing Filters</figcaption>
+        </p>
+
+      - The bigger the smoothing filter, the less noise will be incorporated
+        <p align="center">
+        <img src="imgs/edge_detection_smooth6.png" height="150" width="350"/>
+        <figcaption align="center">Smoothing Filter</figcaption>
+        </p>
+
+    4. Canny Edge detection: 
+        - Developed by Jhon Canny, as his masters thesis
+        - 4 steps: Smooth, Thresholding (find the significant edges), Thinning (Replace a fat edge with a thin one.), Link separate contours
+            1.  Smoothed - image gradient (Like Sobel)
+                <p align="center">
+                <img src="imgs/Canny_Smooth.png" height="300" width="300"/>
+                <figcaption align="center">Smoothing + Image Gradient</figcaption>
+                </p>
+            2.  Threshold
+                <p align="center">
+                <img src="imgs/Canny_Thresholding.png" height="300" width="300"/>
+                <figcaption align="center">Thresholding</figcaption>
+                </p>
+            3. Thinning, aka non-maximum suppresion. I will keep the strip that exceeds the threshold the most. (i.e, find the local maxima in the edge)
+               <p align="center">
+               <img src="imgs/canny2.png" height="200" width="400"/>
+               <figcaption align="center">Thinning</figcaption>
+               </p> 
+
+               <p align="center">
+               <img src="imgs/Canny_Thinning.png" height="300" width="300"/>
+               <figcaption align="center">Thinning Result</figcaption>
+               </p>
+
+            4. Linking: Link broken Contours together, really cool
+                - Two threshold for thresholding: high one for "strong" edges, low one for  "weak edges". Connect strong edges and weak edges together. Here **we assume we want to keep weak edges that are linked to strong edges.**
+
+                <p align="center">
+                <img src="imgs/Canny_Linking.png" height="300" width="300"/>
+                <figcaption align="center">Linking</figcaption>
+                </p>
+
+5. Hough Transform
+    1. finding a line! Finding a circle
+        - it's actually "fitting a line", because you may have gaps, noise, etc. 
+        - each edge point will get to vote, including the noisy ones, but the noisy ones shouldn't be consistent enough for a good feature
+        - Hough transform vote for lines
+        - A point in xy space is a line in Hough space (k-b space), then you plot those lines, and whichever bin has the most votes, will win
+            <p align="center">
+            <img src="imgs/hough1.png" height="200" width="400"/>
+            <figcaption align="center">Hough Space</figcaption>
+            </p>
+
+            <p align="center">
+            <img src="imgs/hough2.png" height="200" width="400"/>
+            <figcaption align="center">Voting</figcaption>
+            </p>  
+
+        - but ```y=kx+b``` suffers from vertical slope. So we use parametric representation: ```d = xcos(theta) + y sin(theta)```
+            <p align="center">
+            <img src="imgs/hough_parametric.png" height="200" width="300"/>
+            <figcaption align="center">A point in x-y space will become a sinusoid in d-theta space</figcaption>
+            </p>
+
+            - theta: [0,2p), d>0
+        - Algorithm: the bins are also called "Hough Accumulator Array". 
+            1. Initialize each bin to 0
+            2. for a given (x0, y0), iterate thru theta, then calculate d. 
+            3. Find the (theta, d) with the max value
+        - complexity: K^2 * (k bins along each dimension.)
+        - E.g: 
+            <p align="center">
+            <img src="imgs/Hough_eg1.png" height="200" width="300"/>
+            <figcaption align="center">A perfect line is that bright spot </figcaption>
+            </p>
+
+            <p align="center">
+            <img src="imgs/hough_square.png" height="200" width="300"/>
+            <figcaption align="center">caption</figcaption>
+            </p>
+
+        - Cautions: 
+            1. you may want to take a look at probablistic Hough Transform, which samples points to find the best fit. 
+            2. Noise can bump you off, so you may want to smooth the edges a bit more
+        - Extensions: 
+            1. use gradient imgs (del(f)/del(x), del(f)/del(y)) instead of just one edge pic, so for each edge pixel will only vote for thetas close to the gradient orientations.
+            3. **you can use hough transform, instead of regression, to find circles.**
+            4. Give stronger edges more votes
+    6. Hough Transform for a circle!
+        1. assume you know r, then all you do is vote for (a, b)    
+        2. If you don't know r, then it's a pain  
+        3. But if you have gradient, you can check if (a,b) generates a radius that corresponds to the gradient
+    7. Pros & cons: 
+        1. pros: 
+            - Some robustness to noise
+            - Occlusion is fine, cuz all points are processed independently
+            - can detect multiple models in a single pass
+        2. Cons: 
+            - Complexity goes exponential as number of params go up
+            - Detected targets can be spurious
+            - difficult to pick a good bin
+    8. Generalized Hough Transform
+        - generalized hough transform: 
+            1. You have a template, and an image, you're going to search fro the template in the image. 
+            2. The template has irregular shape, so you can't express it in parametric eqns. 
+            3. For simple case where shape and location don't change, Instead, you express it like this: 
+                ```
+                  1. Find centroid (Xc, Yc) in template (offline)
+                  2. Find edges in centroid
+                  3. For each edge k (a,b), Calculate its distance to Xc,Yc dk, the angle of (Xc - a, Yc - b), theta_k
+                  4. Build an R table, based on the orientation of its gradient, Phi_i
+                      Phi1 (dk, theta_k)
+                      phi2 (dm, theta_m), (dn, theta_n)
+                      ....
+                      Because we may have parallel edges, we may have multiple entries under a single Phi
+                  5. In the image, identify the blobs, and find its edges. (Online)
+                  6. For each blob, 
+                        a. For each edge point on the blob, 
+                            1. get its gradient direction, Phi_i
+                            2. look up (dm, theta_m), (dn, theta_n)... under Phi_i, 
+                            3. then calculate the corresponding reference point (x1, y1), (x2,y2), and increase their votes. 
+                        b. Once you're done with all edges, find the pixel with most votes. If the votes are more than a threshold, 
+                        then we think: 1. the blob matches the template 2. the pixel is the location of the contour
+                  7. Move on to the next blob, repeat 6. 
+                ```
+        - generalized Hough Transform with random scale and orientation: 
+            1. sample scale space: S1, S2 ...
+            2. For each scale, do the above
+
+        - edges are old. Features (code words) will be more prevalent. 
+            ```
+              1. Features (like Harris Corner), are small image patches. They represent a code word? Equivalent to "edge" here
+              2. Offline, using a centroid, features develop an R-table for codeword and displacement(feature, centroid). 
+              3. Online, identify each feature, and their blobs, following the same idea.
+            ```
+
+        - Hough Forest: with classifiers like random forrest, using voting for displacement, orientation with features
+            
+### Fourier Transform
+1. Aliasing happens when sampling frequency is lower than 2 times of the highest fequency in the signal, like jagged lines
+    - a set doeson't have to be orthogonal, just independent is fine.
+    - fourier transform in image analysis:
+
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121304615-33035880-c8c2-11eb-9c48-c7b1624518a1.png" height="300" width="500"/>
+      <figcaption align="center">Lower frequency vs high frequency</figcaption>
+      </p>
+
+    - computer vision
+2. frequency analysis
+    1. ringing: after removing some high frequency
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121471002-9bb30980-c984-11eb-9ab5-26931407266e.png" height="200" width="200"/>
+      <figcaption align="center">Ringing</figcaption>
+      </p>
+
+    2. Getting rid of low frequency components is like edge image
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121471052-b08f9d00-c984-11eb-8f55-cd375c7dcd39.png" height="200" width="200"/>
+      <figcaption align="center">"Edge images created by high pass filter" </figcaption>
+      </p>
+
+    3. accentuate low frequncy will give u stronger edges
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121471104-c4d39a00-c984-11eb-8480-497cbb416887.png" height="200" width="200"/>
+      <figcaption align="center">Stronger edges with weaker low frequency components</figcaption>
+      </p>
+
+    4. Some interesting patterns
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121471192-e16fd200-c984-11eb-909b-15a399b702ae.png" height="200" width="200"/>
+      <figcaption align="center"></figcaption>
+      </p>
+
+    5. horizontal line in 2D FFT:
+      - in 1d, [1,1,1,1,1] (frequency domain) is impulse response [0, 0, 1, 0, 0]
+      - in 2d,it's equivalent to summing up e(...x,y) * u(x,y) along y first, then along x (order here doesn't matter)
+        [link](https://blogs.mathworks.com/steve/2010/09/22/fourier-transforms-vertical-lines-and-horizontal-lines/)
+      - a perfect fourier transform assumes periodic signal (images wrapped around and around). So if you have a dark edge at the bottom of your image, you get sharp edge on Fourier analysis.
+          - **use a gaussian filter (on the whole thing?)**
+
+    6. multiplication in spatial/frequency = convolution in frequency/spatial
+    7. What is Fourier Transform? note amplitude (A), phase (phi) are both encoded in F(w)
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121561014-b49bd900-c9dd-11eb-8f2a-5da4f7fdf4d2.jpg" height="400" width="200"/>
+      <figcaption align="center">Fourier Transform Derivation</figcaption>
+      </p>
+
+    8. If mask and image are big, use the "Fourier Trick"
+
+    9. A gaussian in spatial space is also a gaussian in frequency domain. But, the sigmal will be inverse. So: the larger spatial sigma is (of the kernel), the narrower it is in frequency domain, so the lower frequency it allows to pass.
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121573651-1d3d8280-c9eb-11eb-9b51-a89ed5c3feb9.png" height="200" width="width"/>
+      <figcaption align="center">Gaussian kernal's sigma is inversed in frequency domain</figcaption>
+      </p>
+
+      - Effect of Gaussian 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121590102-85955f80-c9fd-11eb-91e0-cd1a275f7d57.png" height="300" width="width"/>
+        </p>
+
+    10. ringing and its counterpart (which cancels ringing)
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121590391-e329ac00-c9fd-11eb-95fb-5f4f7e8c38d5.png" height="300" width="width"/>
+      </p>
+
+    11. box filter is a sync in frequency domain. ```sinc = sin(x)/x```. See the ripples? they cause the jagged thing in spatial domain.
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121599638-f5f5ae00-ca08-11eb-8d7d-3f843d345169.png" height="200" width="width"/>
+      </p>
+
+      - sinc in frequency is a box in spatial as well!
+      - **So why you don't want to just cut out the high frequencies!** which will introduce ringing
+

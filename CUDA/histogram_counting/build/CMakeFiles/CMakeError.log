@@ -1,0 +1,55 @@
+Determining if the pthread_create exist failed with the following output:
+Change Dir: /srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp
+
+Run Build Command:"/usr/bin/make" "cmTC_56d82/fast"
+/usr/bin/make -f CMakeFiles/cmTC_56d82.dir/build.make CMakeFiles/cmTC_56d82.dir/build
+make[1]: Entering directory '/srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_56d82.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -fPIC    -o CMakeFiles/cmTC_56d82.dir/CheckSymbolExists.c.o   -c /srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+Linking C executable cmTC_56d82
+/usr/local/lib/python3.6/dist-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_56d82.dir/link.txt --verbose=1
+/usr/bin/cc -fPIC     -rdynamic CMakeFiles/cmTC_56d82.dir/CheckSymbolExists.c.o  -o cmTC_56d82 
+CMakeFiles/cmTC_56d82.dir/CheckSymbolExists.c.o: In function `main':
+CheckSymbolExists.c:(.text+0x1b): undefined reference to `pthread_create'
+collect2: error: ld returned 1 exit status
+CMakeFiles/cmTC_56d82.dir/build.make:86: recipe for target 'cmTC_56d82' failed
+make[1]: *** [cmTC_56d82] Error 1
+make[1]: Leaving directory '/srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp'
+Makefile:121: recipe for target 'cmTC_56d82/fast' failed
+make: *** [cmTC_56d82/fast] Error 2
+
+File /srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <pthread.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef pthread_create
+  return ((int*)(&pthread_create))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+
+Determining if the function pthread_create exists in the pthreads failed with the following output:
+Change Dir: /srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp
+
+Run Build Command:"/usr/bin/make" "cmTC_94d1c/fast"
+/usr/bin/make -f CMakeFiles/cmTC_94d1c.dir/build.make CMakeFiles/cmTC_94d1c.dir/build
+make[1]: Entering directory '/srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_94d1c.dir/CheckFunctionExists.c.o
+/usr/bin/cc   -fPIC -DCHECK_FUNCTION_EXISTS=pthread_create   -o CMakeFiles/cmTC_94d1c.dir/CheckFunctionExists.c.o   -c /usr/local/lib/python3.6/dist-packages/cmake/data/share/cmake-3.13/Modules/CheckFunctionExists.c
+Linking C executable cmTC_94d1c
+/usr/local/lib/python3.6/dist-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_94d1c.dir/link.txt --verbose=1
+/usr/bin/cc -fPIC -DCHECK_FUNCTION_EXISTS=pthread_create    -rdynamic CMakeFiles/cmTC_94d1c.dir/CheckFunctionExists.c.o  -o cmTC_94d1c -lpthreads 
+/usr/bin/ld: cannot find -lpthreads
+collect2: error: ld returned 1 exit status
+CMakeFiles/cmTC_94d1c.dir/build.make:86: recipe for target 'cmTC_94d1c' failed
+make[1]: *** [cmTC_94d1c] Error 1
+make[1]: Leaving directory '/srv/arc/histogram_counting/build/CMakeFiles/CMakeTmp'
+Makefile:121: recipe for target 'cmTC_94d1c/fast' failed
+make: *** [cmTC_94d1c/fast] Error 2
+
+

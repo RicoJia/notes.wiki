@@ -21,20 +21,19 @@
 			return RUN_ALL_TESTS();		// MAKE SURE TO RUN this only once, else it might conflict with other advanced features. 
 		 }
 	```
-		- Test Fixure: object that holds funcs/ stuff that will be used multiple times. 
-			- For code sharing, not data sharing. Each test is given a fresh copy, so data doesn't get passed from test to test. 
-			- So if two tests need to share data together, they should be one big test. 
-			- Also, macros like ```EXPECT_TRUE``` invokes functions of the Test class, so you cannot use these macros in a global function. 
-			- 
+  - Test Fixure: object that holds funcs/ stuff that will be used multiple times. 
+    - For code sharing, not data sharing. Each test is given a fresh copy, so data doesn't get passed from test to test. 
+    - So if two tests need to share data together, they should be one big test. 
+    - Also, macros like ```EXPECT_TRUE``` invokes functions of the Test class, so you cannot use these macros in a global function. 
 		```cpp
-		class UtilWebserverTests : public testing::Test {
+		class UtilFooTests : public testing::Test {
 		  protected: // make objects protected so they can only be accessed by outside objects.
-			util::Webserver ws_;
+			util::Foo ws_;
 			// setup() will be called after each run.
 			void SetUp() override {
 
-				ws_ = util::Webserver("test_ip", 10086, {"test_route1", "test_route2"},
-								std::bind(&UtilWebserverTests::callback1, this, std::placeholders::_1));
+				ws_ = util::Foo("test_ip", 10086, {"test_route1", "test_route2"},
+								std::bind(&UtilFooTests::callback1, this, std::placeholders::_1));
 			}
 			void TearDown() {
 			}
@@ -89,6 +88,7 @@
 ## GDB
 ### Basic Operations
 - Backtrace (top is the last function) bt full? 
+- execute a cpp command
 ### With Python
 1. gdb can work with python, but not so well with other imported modules
 2. gdb can work with running process, but if you have a docker, be careful

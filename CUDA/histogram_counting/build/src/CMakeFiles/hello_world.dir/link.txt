@@ -1,0 +1,1 @@
+/usr/bin/c++    -rdynamic CMakeFiles/hello_world.dir/hello_world.cpp.o CMakeFiles/hello_world.dir/cmake_device_link.o  -o hello_world  -L/usr/local/cuda/targets/x86_64-linux/lib libhello_world_lib.a /usr/local/cuda/lib64/libcudart_static.a -lpthread -ldl -lrt -lpthread -lcudadevrt -lcudart_static -lrt -lpthread -ldl 

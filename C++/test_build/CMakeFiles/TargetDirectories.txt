@@ -1,2 +1,0 @@
-/home/ricojia/work_interface/notes.wiki/C++/test_build/CMakeFiles/rebuild_cache.dir
-/home/ricojia/work_interface/notes.wiki/C++/test_build/CMakeFiles/edit_cache.dir

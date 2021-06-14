@@ -238,6 +238,51 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
           return 0;
       }
     ```
+12. shared_ptr, weak_ptr
+  1.  shared_ptr, reset() will reduce reference count, use_count() will see how many there are
+    ```cpp
+      #include <iostream>
+      #include <memory>
+      using namespace std;
+
+      int main()
+      {
+          auto ptr1 = std::make_shared<int>(1);
+          auto ptr2 = ptr1;
+          cout<<ptr2.use_count()<<endl;       // show reference count
+
+          ptr2.reset();       //reduce reference count by 1
+          cout<<ptr1.use_count()<<endl;       // now reference count is 1
+
+      }
+    ```
+  2. weak ptr: does not involve in reference count, nothing about reference. No * and ->.
+    - **meant to solve circular reference**,
+      - cuz you may have ```shared_ptr1 -> shared_ptr2, shared_ptr2->shared_ptr1```.
+      - when you want to destruct the two objects owning them, you cannot.
+    - e.g,
+      ```cpp
+        #include <iostream>
+        #include <memory>
+        using namespace std;
+
+        int main()
+        {
+            std::shared_ptr<int> ptr;
+            std::weak_ptr<int> wk_ptr;
+            {
+                auto ptr1 = std::make_shared<int>(1);
+                wk_ptr = ptr1;
+                cout<<wk_ptr.expired()<<endl;       //0
+                ptr = wk_ptr.lock();
+            }
+            cout<<wk_ptr.expired()<<endl;       // still 0, cuz ptr is still alive
+            ptr.reset();
+            cout<<wk_ptr.expired()<<endl;       // 1
+
+        }
+      ```
+
 ## C++ 14
 1. ```decltype(auto)```, for "perfect forwarding" reference of the return type
   ```cpp
@@ -260,13 +305,13 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
     ```
 
 ## C++ 17
-- you can create a temporary variable inside an if, or switch
+1. you can create a temporary variable inside an if, or switch
   ```cpp
     if (const std::vector<int>::iterator itr = std::find(vec.begin(), vec.end(),3); itr != vec.end()){
       *itr = 4;
       } 
   ```
-- get things directly from std::tuple
+2. get things directly from std::tuple
   ```cpp
     #include <iostream>
     #include <tuple>
@@ -277,7 +322,7 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
         auto [x,y] = f(); 
       }
   ```
-- keep the keyword "register", but with no actual meaning
+3. keep the keyword "register", but with no actual meaning
   - **If something is obsolete, it may still be kept**
 - constexpr (see SFINAE Alternatives in types.)
 - std::is_signed_v, std::is_integral_v are ```std::is_signed::value``` and ```std::is_integral::value```
@@ -286,6 +331,25 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
       template< class T >
       inline constexpr bool is_signed_v = is_signed<T>::value
     ```
+4. optional
+  ```cpp
+    #include <iostream>
+    #include <optional>
+    using namespace std;
+    int main()
+    {
+        std::optional <int> o{2};
+        cout<<o.value()<<endl;      // return a value here
+        
+        std::optional <int> j; 
+        cout<<j.value_or(3)<<endl;  // if j doesn't have a value, return 3
+        
+        j.emplace(100);             // emplace helps avoid copy/move construction!
+        cout<<j.value_or(3)<<endl;  // if j doesn't have a value, return 3
+        
+        return 0;
+    }
+  ```
 
 ## C++ 20: 
   - compilation: https://askubuntu.com/questions/1079885/install-g-9-for-c20
@@ -468,4 +532,87 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
 
         }
     ```
+###  type punning - to see byte representation of int using char array. 
+1. union in C++: 
+  1. all data members share the same data location
+  2. only one member of a union can be accessed at a time
+  3. accessing other data members are illegal
+  4. there's no way to tell which data members are active
+  5. Cannot store std::string, std::vector, reference data types, etc. 
+  - In C  it's okay
+    ```c
+      union pun{
+        int x; 
+        unsigned char c[sizeof(int)]; 
+      };
 
+      void bad(Pun& u)
+      {
+        u.x = 200; 
+        cout<<u.c[0];      // the first byte 
+      }
+    ```
+2. in C++, reading another data member in union is **undefined behavior.** This is called type safety: prevents you from using one data member in another type. 
+  - union has bad type safety. So there's "undefined behavior"
+  - So use reinterpret_cast
+    ```cpp
+     int x = 200; 
+     auto p = reinterpret_cast<char*>(&x); 
+     cout<<p[0]; 
+    ```
+- in C++ 17, use std::variant 
+
+3. std::variant
+  1. introduced in boost in 2004, implemented as an variadic template
+  2. each data member is called an **alternative**
+    - only one alternative can hold a value at a given time
+    - if no alternative is not found using ```std::get<type>```, an exception is thrown. Much better than undefined behavior
+      - it will try to find the best type, if type can be transformed
+      - or nullptr is returned?
+    - ```std::variant::index()``` shows the index of the current active value
+  3. When default-constructed, **the first element gets default-constructed** 
+    - So make sure the first element has a default ctor, 
+    - else, use ```std::monostate```, for empty state
+  4. Complete e.g, 
+    ```cpp
+    #include <iostream>
+    #include <variant>
+    using namespace std;
+    int main()
+    {
+
+        std::variant<std::monostate, bool, int> var; 
+        cout<<var.index()<<endl;      // see 0
+        
+        var = true; 
+        cout<<var.index()<<endl;      // see 1
+        cout<<std::get<1>(var)<<endl;       //if other alternative is accessed, then will see exception
+        
+        var = 100; 
+        cout<<std::get<int>(var)<<endl; 
+        
+        cout<<std::holds_alternative<int>(var)<<endl;       // does the current variant holds int? 
+        cout<<std::holds_alternative<bool>(var)<<endl;      // false, cuz now it's int
+
+        if(std::get_if<int>(&var) == nullptr)               // can throw nullptr
+            cout<<"Cannot get ptr to int alternative"<<endl;
+        else
+            cout<<"Got ptr to int alternative!"<<endl;
+    }
+    ```
+  5. Trap: 
+    ```cpp
+    #include <iostream>
+    #include <variant>
+    #include <string>
+    using namespace std;
+    int main()
+    {
+        std::variant<std::monostate, bool, std::string> var;
+        var = "holi"; 
+        cout<<var.index()<<endl;        // see 1, because const char* is resolved into bool, not std::string in C++17. In c++20, it's std::string
+    }
+    ```
+  6. Errors
+    - If there's two same types, you will see ```no match for ‘operator=’ (operand types are ‘std::variant’ and ‘bool’)```
+    - If no convertible type is found, we will see ```no match for ‘operator=’ (operand types are ‘std::variant’ and ‘const char [4]’)```

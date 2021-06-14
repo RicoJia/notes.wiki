@@ -1,6 +1,0 @@
-/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles/rebuild_cache.dir
-/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles/calculator.dir
-/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/CMakeFiles/edit_cache.dir
-/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/rebuild_cache.dir
-/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/my_lib.dir
-/home/jruotong/work_interface/notes.wiki/C++/proj/proj_1/build/my_lib/CMakeFiles/edit_cache.dir

@@ -133,6 +133,15 @@
             1. -r FILE_NAME #paste everything in FILE_NAME to the cursor position
             2. -r !ls       # pase everything from the external command over here, GREAT FOR REPORT!!
           ```  
+  1. In File Navigation
+    ```
+    ]] (like >>, next), [[ (like going back)goes to the beginning of the next {} (with the outmost indentation)
+    [], like go back to the previous, then come the end. 
+    ][, like go down to the next {}, then come back to the current's end
+  ```	
+  2. gf: go to file under cursor
+
+
 - Indent and unindent: 
     ```shell script
     shift . # do this twice
@@ -214,8 +223,8 @@
         - ```C-W-C```   Close the window
         - ```C-W-Direction```   hjkl, arrows, switch windows
         - ```C-W-O``` is to close all other windows? 
-        - vertical window -> horizontal window: ```ctrl-W-H``` 
-        - horizontal window -> vertical window: ```ctrl-W-K``` 
+        - vertical window -> horizontal window: ```ctrl-w shift-h``` 
+        - horizontal window -> vertical window: ```ctrl-w shitf-k``` 
 	4. Adjust window size: 
 		- ```C-W-=``` All windows with same size
 		- ```C-W-o``` To maximize a window

@@ -1,1 +1,0 @@
-/usr/bin/c++  -DRICO_OPTION  -rdynamic CMakeFiles/calculator.dir/main.cpp.o  -o calculator my_lib/libmy_lib.a 

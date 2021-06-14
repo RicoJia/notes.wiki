@@ -10,49 +10,107 @@ from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
 
-PIC_FILE_PATH = "whyhard.png"
+# open image
+def open_img():
+    # you will see 4 channels, the 4th channel is "trasparency" from png.
+    #return an Image object
+    return Image.open(PIC_FILE_PATH)
+
 def to_np_array(p): #p is Image object
    return np.array(p) 
 
 def resize_img(p, percent : float = 1): 
-    """
-    p is an Image object
-    """
+    #p is an Image object
     return p.resize((int(percent * p.size[0]),int(percent * p.size[1])),Image.ANTIALIAS)
 
-def show_img_pil_main(): 
-    # you will see 4 channels, the 4th channel is "trasparency" from png.
-    p = Image.open(PIC_FILE_PATH)   
-    p = resize_img(p, 0.7)
+def rgb_to_gray(img):
+    # img is np.array
+    # Y' = 0.2989 R + 0.5870 G + 0.1140 B 
+    return np.dot(img[...,:3], [0.2989, 0.5870, 0.1140])
+
+#Display
+def show_np_img(img): 
     #select channel
-    p = (to_np_array(p))[:, :, 2]
-    plt.imshow(p, cmap='gray', vmin=0, vmax=255)
+    plt.imshow(img, cmap='gray', vmin=0, vmax=255)
     plt.show()
 
+def show_two_plots(img1, img2): 
+    plt.subplot(121),plt.imshow(img1),plt.title('Original')
+    plt.xticks([]), plt.yticks([])
+    plt.subplot(122),plt.imshow(img2),plt.title('Averaging')
+    plt.xticks([]), plt.yticks([])
+    plt.show()
+
+#template
 def find_template_pos(template, img): 
     """
     template, img are from cv2.imread
     return: (W-w+1) x (H-h+1) map, where you can find maximum value
     """
-    template_map = cv.matchTemplate(img,template,cv.TM_CCOEFF_NORMED)
+    template_map = cv2.matchTemplate(img,template,cv2.TM_CCOEFF_NORMED)
     a = np.array(template_map)
     return np.unravel_index(a.argmax(), a.shape)
 
 # filters
+def box_filter(img): 
+    # img is from cv.imread
+    kernel = np.ones((5,5),np.float32)/25
+    dst = cv2.filter2D(img,-1,kernel)    #filter2D actually correlates. If convolve, flip the kernel. -1 means same depth as the input image
+    return dst
+
+def gaussian_blur(img): 
+    # img is from cv.imread
+    #or Gaussian (img, kernel_size, x_sigma, y_sigma)
+    blur = cv2.GaussianBlur(img,(15,15),10,20)
+    return blur
+
+def edge_detection_sobel(img): 
+    # image is from cv.imread
+    #calculate image gradient using Sobel
+    filter = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]) * 1.0/8.0
+    image = rgb_to_gray(img)
+    # the other filter is the transpose of this filter... So doesn't matter which one 
+    new_image_x = cv2.filter2D(image, -1, filter)
+    new_image_y = cv2.filter2D(image, -1, filter.T)
+    new_image = np.sqrt(np.square(new_image_x) + np.square(new_image_y))
+    return new_image
+
+def edge_detection_canny(img):
+    new_image = cv2.Canny(img, threshold1 = 200, threshold2 = 100)
+    return new_image
+
+def hough_transform_inifite_line(edges): 
+    #edges should be after edge_detection
+    theta_step_size = np.pi/360     #bin width of theta
+    rho_step_size = 1   #bin width of rhi
+    minLineLength = 10     #segments shorter than this is not consider a line
+    maxLineGap = 10       # gap between line segments so two lines are considered separate lines
+    min_votes = 5
+    lines = cv2.HoughLines(edges, rho_step_size, theta_step_size, min_votes)
+    print(lines)
+    #display on img, not on edges(not working)
+    for rho,theta in lines[0]:
+        a = np.cos(theta)
+        b = np.sin(theta)
+        x0 = a*rho
+        y0 = b*rho
+        x1 = int(x0 + 100*(-b))
+        y1 = int(y0 + 100*(a))
+        x2 = int(x0 - 100*(-b))
+        y2 = int(y0 - 100*(a))
+
+        cv2.line(img,(x1,y1),(x2,y2),(0,255,0), 5)
+    show_np_img(img)
+    return lines
+
+
 ## make sure you have done pip install opencv-python
 import numpy as np
-import cv2 as cv
+import cv2 
 from matplotlib import pyplot as plt
-img = cv.imread(PIC_FILE_PATH)
-kernel = np.ones((5,5),np.float32)/25
-dst = cv.filter2D(img,-1,kernel)
-#or Gaussian (img, kernel_size, x_sigma, y_sigma)
-blur = cv.GaussianBlur(img,(15,15),10,20)
-# plt.subplot(121),plt.imshow(img),plt.title('Original')
-# plt.xticks([]), plt.yticks([])
-# plt.subplot(122),plt.imshow(blur),plt.title('Averaging')
-# plt.xticks([]), plt.yticks([])
-# plt.show()
+PIC_FILE_PATH = "whyhard.png"
+img = cv2.imread(PIC_FILE_PATH)
+edges = edge_detection_canny(img)
 
-print(find_template_pos(img, blur))
+
 
