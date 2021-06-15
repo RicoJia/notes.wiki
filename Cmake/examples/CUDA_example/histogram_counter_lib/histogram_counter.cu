@@ -1,5 +1,6 @@
 #include <iostream>
 #include <math.h>
+#include "jpeg_reader.hpp"
 #include "histogram_counter.cuh"
 #include <cuda_runtime.h>
 
