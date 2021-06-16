@@ -1,10 +1,10 @@
 ## Comp Sci Basics
-- Endianess
+1. Endianess
 	- Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits or low bits in a register: 
 	```c
 	int 123 -> 1-2-3 or 3-2-1? 
 	```
-- Style
+2. Style
   - contains: Author, Purpose, Usage, References, 
   - You spend more than half of your time maintaining your code, so be clear
   - OOP, structured programming, goto-less programming.... These are "cults"
@@ -16,11 +16,11 @@
       #define DIE(msg) {printf("eheh"); }
     ```
   - use ```#ifdef, #undef``` at the top of the program
-- A program can launch multiple processes
+3. A program can launch multiple processes
   - In Unix systems, each program has an initial process
   - Then you can launch "clone" of the original process
-- C comes from Free Software Foundation, distributing it to computers
-- software has a life cycle, it dies, and gets replaced by a younger product
+4. C comes from Free Software Foundation, distributing it to computers
+5. software has a life cycle, it dies, and gets replaced by a younger product
   1. **write a project description, then show it to your boss and colleague** (like a google doc)
   2. build a minimal prototype
   3. Understanding someone else's work is the hard part.
@@ -31,22 +31,19 @@
   5. need to learn some debugger
   6. When you work on new functions, start from the new functions, understand how it works, then work your way up
   7. actually starts processor commands, can be used to edit something other than c.
-- development philosophy: 
-  1. reproduce the bug  + locate it (90% of the time)
-  2. talk to other ppl will help you find the bug
-- Floating point 
+6. Floating point 
   - floating addition requires floating nums to shift. floating numbers' multiplication do not require them to shift. So they take about the same amount of time
   - **Don't use floating point nums with money**
   - storage and calculations may have different accuracies. 
   - floating pointer arithmatic is required to be in double by c
   - sine values might have bad precision at some angles.
 
-- Files
+7. Files
   - printer, terminals are files too. 
   - each file is treated as a series of bytes
-- expose: add an interface to manipulate objects.
+8. expose: add an interface to manipulate objects.
 
-- optimization might be expensive: and can bring only 10-20% speed up.
+9. optimization might be expensive: and can bring only 10-20% speed up.
   - register: for fast access. Unit has 12 registers. 
     ```c
       register int i;     
@@ -59,9 +56,26 @@
   - the ultimate optimizations: floating pointer acclerator -> high speed RISC computer -> macros -> assembly directly.
   - instead of having ascii files, have binary files
      - Ascii is like web pages. binary files: images
-- Compiler
+10. Compiler
   - compiler first has a lexical analyzer, spitting out tokens and operators for words. 
 
+### Development Philosophy: 
+#### Before you start 
+1. ALWAYS KNOW WHAT THE REQUIREMENTS ARE
+  - ask boss what the final form is. 
+  - Ask him what other potential features they'd like to add, to reduce the amount of "oh could you please add this? could you please change this" etc. 
+  - Know what matters to development, what doesn matter
+2. Design a minimalist development track
+  - Know how to benchmark it? 
+  - Make your input & output exactly like the benchmarks, very easy to benchmark
+    - like the histogram count cuda project, libjpeg doesn't yield the same result as np.histogram(), and we can just output the same array as libjpeg.
+3. Always fast prototype for something small:  
+  1. Try using ```gcc, nvcc``` for compilation (instead of cmake)
+  2. Use existing library to avoid complex libs (may install them)
+
+#### DEBUGGING
+4. reproduce the bug  + locate it (90% of the time)
+5. talk to other ppl will help you find the bug
 ## Basic Functions
 - printf 
   - %g is for scientific numbers

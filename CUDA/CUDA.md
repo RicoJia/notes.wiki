@@ -28,3 +28,5 @@
 ## Programming
 1. You cannot print a device inside a __global__function. 
     ```calling a __host__ function("std::vector<unsigned int, std::allocator<unsigned int> > ::data") from a __global__ function("histogram_gmem_atomics") is not allowed```
+2. Basic compiling:   
+  ```nvcc -o out hist.cu -ljpeg```
