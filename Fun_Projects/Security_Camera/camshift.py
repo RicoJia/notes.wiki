@@ -1,10 +1,14 @@
 import numpy as np
 import cv2
+
+# keyboard control stuff
 from pynput.keyboard import Key, Controller
+import queue
+
 keyboard = Controller()
 
 cv2.namedWindow("preview")
-cap = cv2.VideoCapture(2)
+cap = cv2.VideoCapture(0)
 
 # take first frame of the video
 ret, frame = cap.read()
@@ -43,6 +47,11 @@ cv2.normalize(roi_hist, roi_hist, 0, 255,cv2.NORM_MINMAX)
 term_crit = ( cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 10, 1)
 cv2.imshow('roi',roi)
 
+x_window, y_window, w_window, h_window = cv2.getWindowImageRect('preview')
+
+FRAME_INTERVAL = 30     #ms
+LEFT_THRESH = int (w_window * 0.75)           #remember left should be larger
+RIGHT_THRESH = int (w_window * 0.35)
 
 while(1):
     ret, frame = cap.read()
@@ -61,14 +70,24 @@ while(1):
         #final_image = cv2.rectangle(frame, (x,y), (x+w, y+h), 255, 3)
 
         # mean
-        x_mean = np.mean(pts, axis=1)
+        x_mean = np.mean(pts, axis=0)[0]
         print("mean: ", x_mean)
+        if (x_mean > LEFT_THRESH): 
+            keyboard.press('3')
+            keyboard.release('3')
+            print("l")
+        elif x_mean < RIGHT_THRESH: 
+            keyboard.press('7')
+            keyboard.release('7')
+            print("r")
 
-        cv2.imshow('dst', dst)
-        cv2.imshow('final_image',final_image)
 
 
-        k = cv2.waitKey(30) & 0xff
+        # cv2.imshow('dst', dst)
+        cv2.imshow('preview',final_image)
+
+
+        k = cv2.waitKey(FRAME_INTERVAL) & 0xff
         if k == 27:
             break
     else:

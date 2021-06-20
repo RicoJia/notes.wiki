@@ -276,7 +276,9 @@ $ su
     - reload rules
     ```sudo udevadm control --reload-rules``` 
 
-2.  see attr... of a device from udev rules:  udevadm info /dev/video2
+2. see attr... of a device from udev rules:  udevadm info /dev/video2
+3. see output of a video ```ffplay /dev/video0```
+  - list of devices: ```v4l2-ctl --list-devices```
 
 ### SSH
 1. Configure SSH 
