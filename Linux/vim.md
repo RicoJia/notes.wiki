@@ -214,6 +214,8 @@
 		- **t is to stop at the char before**
     - **(shift 8) is to find all occurences of the word the current cursor points to. Then you can hit h.**
 		- :nohl means no highlight, will turn back on next time. 
+    - exact_match ```/\<exact_match\>```
+
 - File navigation
     1. go back to previous file: ctrl ^
     2. with local .vimrc: move cursor to a file name, then type gf. 

@@ -107,6 +107,7 @@ namespace geometry_msgs{
     write.close();
 	```
 ### ifstream 
+1. Basic Example
 	```cpp
     //read from file
 	ifstream; 
@@ -122,6 +123,20 @@ namespace geometry_msgs{
 
     read.close();
 	```
+
+2. read chars into vector
+  - ```istream_iterator``` is an input iterator, its ```++``` uses operator ```>>```
+  - it has an end of stream iterator, which is constructed out of nothing.
+    ```cpp
+    #include <iostream>
+    #include <iterator>
+    #include <fstream>
+    #include <vector>
+    std::ifstream is("numbers.txt");
+    std::istream_iterator<double> start(is), end;
+    std::vector<double> numbers(start, end);
+    ```
+
 
 ### std::initializer_list
 - initializer_list
@@ -829,6 +844,28 @@ bin_num.count();        //# of 1s
 10. Do not have the same variable and function name!! Else they'll be mixed
 11. When you see ```_Allocator...```, you should know this is vector resizing. 
 12. ```Invalid use of incomplete type```  - you must include <.h> file, otherwise you see the error
+13. multiple definition: 
+    1. check include guard
+    2. check if your binary and you lib have included the same files together. 
+    3. For libs that must have an ```cpp, or cu```, it's okay to have function definitions in ```.hpp``` files, but this case will introduce "multiple definitions" error. 
+      ```cpp
+        // a.hpp
+        #ifndef __A__   //include guard will prevent multiple inclusion in a cpp file, but will not protect its functions will be included, and potentially defined in different translational units (e.g, lib src files and user src file)
+        #define __A__
+        void Foo(){}
+        #endif
+        //b.hpp
+        #include "a.hpp"    
+
+        //lib.cpp
+        #include "b.hpp"
+
+        //user.cpp, using lib
+        #include "b.cpp"
+      ```
+    4. To solve this issue, you can 1. define hpp functions, variables in a src, or 2. declare a function as static (so the functions defined in header will be only visible to the current transaltional unit)
+
+14. when you do ```cout<<some_unsigned_char```, it may not be displayed! **Need to convert it to int**
 
 ## Lesson -----------------------------------------------
 1. check type if you don't get what you want: ```bool a = 10; //ofc you don't get the right thing```

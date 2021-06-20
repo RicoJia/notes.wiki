@@ -442,15 +442,20 @@ access a map element in const member function:
         
 ## Vector -----------------------------------------------
 
-- vector::front, vector::back() returns reference
+1. vector::front, vector::back() returns reference
   - vector.front() vs vector.begin(): vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
-- Cautions
+2. Cautions
   1. Before you use vector: Do you need push_back, erase, etc? If not, you can use an array array?
     ```cpp
     #include <cstring>
     int arr[100]; 
     memset(arr, 0, sizeof(arr));            //I tripped here before: it must be sizeof(arr), as this is the number of bytes you need
     ``` 
+
+3. ptr to the raw array of vector: 
+  ```cpp
+  vec.data();
+  ```
 
 #### Simple Operations
 1. Push_back 同样的push_back， vector 要比list 复制的次数多，因为vector 的push_back 需要不停dynamically allocate memory. 但是list 比vector 加的要慢？？？ 是的，因为vector 更compact。

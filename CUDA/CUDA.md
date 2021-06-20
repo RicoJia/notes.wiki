@@ -30,3 +30,9 @@
     ```calling a __host__ function("std::vector<unsigned int, std::allocator<unsigned int> > ::data") from a __global__ function("histogram_gmem_atomics") is not allowed```
 2. Basic compiling:   
   ```nvcc -o out hist.cu -ljpeg```
+
+3. CMake
+  - For cuda, ```.cu``` file is required, so you have to build a static lib with that. (D)
+    1. Because NVCC (the cuda compiler) can only recognize ```.cu``` files.
+    2. Usually ppl put CUDA kernels into ```.cuh``` (D)
+

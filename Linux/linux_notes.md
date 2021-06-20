@@ -267,14 +267,16 @@ $ su
 # udevadm monitor
 ```
 
-- Udev rule? TODO
-```
-SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="06c2", ATTRS{idProduct}=="00[3-a][0-f]", MODE ="666"
-```
-once you copy the udev rules to /etc/udev/rules.d, your usb device will be recognized. 
+    - Udev rule? TODO
+    ```
+    SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="06c2", ATTRS{idProduct}=="00[3-a][0-f]", MODE ="666"
+    ```
+    once you copy the udev rules to /etc/udev/rules.d, your usb device will be recognized. 
 
-- reload rules
-```sudo udevadm control --reload-rules``` 
+    - reload rules
+    ```sudo udevadm control --reload-rules``` 
+
+2.  see attr... of a device from udev rules:  udevadm info /dev/video2
 
 ### SSH
 1. Configure SSH 

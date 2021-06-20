@@ -608,6 +608,7 @@
 - Basic Usage: you create a future, then designate it to another thread
   - **you must start it on a thread**
   - **movable, not copyable, just like promise**
+  - Characteristics: can create a future, which can be started later. 
   ```cpp
   #include <iostream>
   #include <future>
@@ -618,6 +619,7 @@
     std::packaged_task<int(int, int)> pt(addNumbers);
     std::future<int> fut = pt.get_future();
     std::thread t(std::move(pt), 1, 2);     //You have to launch it. 
+    fut.get_future();       // wait for the task to finish
     t.join();
     std::cout << "The result is: " << fut.get() << "\n";
   }
