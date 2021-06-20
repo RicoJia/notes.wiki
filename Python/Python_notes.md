@@ -498,6 +498,8 @@
   import sys
   print(sys.argv[1])   #will see -t, or something like that, be careful with -
   ```
+3. simulate key strokes
+  1. https://nitratine.net/blog/post/simulate-keypresses-in-python/
 
 
 ## Testing----------------------------------------------------------------
