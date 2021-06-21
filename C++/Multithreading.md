@@ -47,6 +47,13 @@
         2. Code is more complicated
           - **DON'T USE MULTI_PROCESS AT THE BEGINNING, unless the gains are larger**
 
+6. Asynchronous programming vs multi-threaded programming: they're two different models. **multi-threading is about Workers vs asynchronous programming is about tasks.** 
+    1. In multi-threading programming, we focus more on the thread themselves. 
+    2. Async means having multiple functions running at the same time, however, they don't have to be synchronous!
+    3. Analogy: 
+        1. Synchronous: you set a timer, cook an egg, wait, then set a timer, boil some water
+        2. Asynchronous one thread: you set a timer, cook an egg, and while waiting, you set a timer and boil some water, then wait. 
+        3. asynchrouns multi-threaded: one cook set a timer cook an egg, then do something else; another cook boil some water, then do something else. 
 ### threads and join
 - Basics: create a thread, put a callable in there -> the thread is "joinable" -> join the thread if you want to wait for it to finish, or detach it if you want it to run in the background
 
@@ -605,57 +612,78 @@
 - std::shared_future: not working with void Foo(const auto sf)??
 
 ### Std::packaged_tasks(C++11)
-- Basic Usage: you create a future, then designate it to another thread
-  - **you must start it on a thread**
-  - **movable, not copyable, just like promise**
-  - Characteristics: can create a future, which can be started later. 
-  ```cpp
-  #include <iostream>
-  #include <future>
-  int addNumbers(int a, int b) {
-    return a + b;
-  }
-  int main() {
-    std::packaged_task<int(int, int)> pt(addNumbers);
-    std::future<int> fut = pt.get_future();
-    std::thread t(std::move(pt), 1, 2);     //You have to launch it. 
-    fut.get_future();       // wait for the task to finish
-    t.join();
-    std::cout << "The result is: " << fut.get() << "\n";
-  }
-  ```
+1. Basic Usage: you create a future, then designate it to another thread
+    1. packaged_task can wrap around a callable, i,e, a lambda, a regular function
+        - **you must start it on a thread**
+        - **movable, not copyable, just like promise**
+    2. ```std::packaged_task``` and ```std::promise``` both can return a future.
+    3. ```std::packaged_task``` will store the result in an internal shared state, so ```std::future``` can read it.
+    4. Canonical use of packaged_task with a regular function
+      ```cpp
+      #include <iostream>
+      #include <thread>
+      #include <future>
+      int addNumbers(int a, int b) {
+        return a + b;
+      }
+      int main() {
+        std::packaged_task<int(int, int)> pt(addNumbers);
+        std::future<int> fut = pt.get_future();
+        std::thread t(std::move(pt), 1, 2);     //You have to launch it.
+        t.join();       // first wait for the thread to join, then get the result
+        fut.get();       // wait for the task to finish
+        std::cout << "The result is: " << fut.get() << "\n";
+      }
+      ```
+    5. packaged_task with lambda
+      ```cpp
+        #include <iostream>
+        #include <future>
+        #include <thread>
+
+        int main() {
+          std::packaged_task<int(int, int)> pt(
+            [](int a, int b){return a+b;}
+          );
+          std::future<int> fut = pt.get_future();
+          std::thread t(std::move(pt), 1, 2);     //You have to move the packaged_task into the thread
+          t.join();       // first wait for the thread to join, then get the result
+          fut.get();       // wait for the task to finish
+          std::cout << "The result is: " << fut.get() << "\n";
+        }
+      ```
 - Usage: have a queue, and let another thread process these tasks
   - can be created with std::bind, lambda, or use ```std::thread(pt, 1, 2)```
   ```cpp
-  #include <future>
-  #include <iostream>
-  #include <deque>
-  #include <functional>
-  #include <utility>
-  int addNumbers(int a, int b) {
-    return a + b;
-  }
-  std::deque<std::packaged_task<int()>> dq; 
-  void print_num(){
-    while (dq.size() > 0){
-      std::packaged_task<int()> task = std::move(dq.at(0)); 
-      dq.pop_front(); 
-      task();     //it doesn't return int here, it's just executing. You need future to get the return value
+    #include <future>
+    #include <iostream>
+    #include <deque>
+    #include <functional>
+    #include <utility>
+    int addNumbers(int a, int b) {
+      return a + b;
     }
-  }
-  int main() {
-    // std::packaged_task<int()> pt ([](){return 1+1; });
-    // std::packaged_task<int()> pt = std::bind(addNumbers, 1,2);  //doesn't work, why?
-    // std::threadi t1(pt, 1, 2); 
-    std::packaged_task<int()> pt(std::bind(addNumbers, 1,2)); 
-    dq.push_back(std::move(pt)); 
-    std::future<int> fu = dq.front().get_future(); 
-    std::thread t1 (print_num); 
-    t1.join(); 
-    std::cout<<"sum: "<<fu.get()<<std::endl;  
-  }
-
+    std::deque<std::packaged_task<int()>> dq; 
+    void print_num(){
+      while (dq.size() > 0){
+        std::packaged_task<int()> task = std::move(dq.at(0)); 
+        dq.pop_front(); 
+        task();     //it doesn't return int here, it's just executing. You need future to get the return value
+      }
+    }
+    int main() {
+      // std::packaged_task<int()> pt ([](){return 1+1; });
+      // std::packaged_task<int()> pt = std::bind(addNumbers, 1,2);  //doesn't work, why?
+      // std::threadi t1(pt, 1, 2); 
+      std::packaged_task<int()> pt(std::bind(addNumbers, 1,2)); 
+      dq.push_back(std::move(pt)); 
+      std::future<int> fu = dq.front().get_future(); 
+      std::thread t1 (print_num); 
+      t1.join(); 
+      std::cout<<"sum: "<<fu.get()<<std::endl;  
+    }
   ```
+
 ### Std::async
 - See above for basic usage of ```std::async```
   - std::async takes in lambda, functor, and std::function/function
@@ -826,6 +854,53 @@
     - certain tricks are useful: 
       1. have a stop variable
       2. if you have another loop internally, make sure it can get out too.
+
+###Memory-Model
+1. ensuring sequential consistency across multiple threads are costly. (or just on one thread?)
+    1. code optimization by compiler
+    2. instruction reordering 
+    3. write buffers in processors
+2. Need guarantee that write to one var by a thread must be visible to another 
+    1. atomic variables = volatile in Java
+3. what is memory fence? aka memory barrier, instruction that guarantees that a CPU execute an instruction before another, 
+4. CAS: compare and swap    
+    ```cpp
+    CAS(*val, expected, newval){
+        if (*val == expected)
+            expected = new val; 
+            return 0; 
+        else{
+            return 1;
+        } 
+    }
+    ```
+
+    - Implement mutex: 
+
+    ```cpp
+    Lock(*mutex){
+        while(CAS(mutex, 1, 0));    // if another lock has called, this will wait. 
+    }
+    
+    Unlock(*mutex){
+        *mutex = 1;     // set the value to 1.  
+    }
+    ```
+5. Locks for synchronization is slow. Atomic is a lot faster. ```memory_order``` enum forbids the reordering of Memory access 
+    - the default is ```memory_order_seq_cst```, which generates a memory fence after every single load/ memory barrier.
+    - relaxed: no restrictions. i.e, atomic store, and load  are **still atomic actions**, but they can actually happen in any arbitrary order on a single thread, doesn't have to obey the order in the source code at all. 
+        ```cpp
+          // Thread 1:
+          r1 = y.load(std::memory_order_relaxed); // A
+          x.store(r1, std::memory_order_relaxed); // B
+          // Thread 2:
+          r2 = x.load(std::memory_order_relaxed); // C 
+          y.store(42, std::memory_order_relaxed); // D
+        ```
+        - You may still see r1 == r2 ==42, since it's possible to have ```D>A>B>C```
+    - E.g, can be used in implementing a counter, where we only care if the total count has passed a value. So that requires adding atomically, but not and ordering or synchronization.
+    - The other models will generate fences on load, store operations on the same thread
+    - I tested with my compiler, seems that ```memory_order_seq_cst``` was always enforced...
 
 ## Make const function thread-safe 
 - There're scenarios where const member function modifies a mutable object, and this function is called by different threads
