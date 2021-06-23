@@ -8,9 +8,11 @@ Without const, you might see an error like: ```no match for call to ‘(const So
 	- **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
 	- static function 可以这样define 【注意】： **没有static in definition!**
 	```cpp
+  //hpp
 	class A{
 		static bool F2front (student_info& stu);
 	};
+  cpp
 	bool student_info::F2front (student_info& stu) { return (stu.get_letter_grade()=='F'); }
 	```
 3. static member variable:  
@@ -63,6 +65,8 @@ Without const, you might see an error like: ```no match for call to ‘(const So
     - 或者用const_cast
 5. member variables
   - Declare **struct before member variables, too!**
+  - const member variable: must be initialized in ctor.
+
 6. Inner class: define a class inside a class
   ```cpp
     class Enclosing {
@@ -240,8 +244,37 @@ Without const, you might see an error like: ```no match for call to ‘(const So
     Eat_value(Foo f){f.eat()};  //calls Foo::eat()
     Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
   ```
+6. Use another ctor (delegation)
+    ```cpp
+      ctor(int i) : ctor(i, 1,2,3)    //always have the longer ctor here
+      { }
+    ```
+
 #### Destructor
-- To destruct object properly: 
+1. Virtual destructor: only needed when you have 
+		1. inheritance 
+		2. use a base class reference or pointer to delete child class object. 
+		- Pure Virtual Destructor is only useful when: we want to "forcibly" make a class**abstract**, see abstract class
+			- Pure virtual destructor is **the only pure fucntion that needs a function body**, because a base destructor is really not overriden, but called after all child class destructors
+			```cpp
+			class Foo{
+					virtual func1();	//it has a concrete base class definition
+					virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class. 
+				}
+			Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
+			```
+2. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
+  ```
+    Obj obj; 
+    obj.~Obj();   //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
+    obj.~Obj(); 
+    obj.~Obj(); 
+  ```
+			
+3. Private Destructor
+		- will not affect constructor`
+		- will not let main() or other non-child functions delete the object. 
+4. To destruct object properly: 
   - If you have a while loop running: have something like this: 
     ```cpp
       //params for destruction
@@ -426,30 +459,6 @@ MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both 
 		```
 	- It's an **reserved keyword**, only effective in the form ```void func() override{}```
 
-### Destructor
-- Virtual destructor: only needed when you have 
-		1. inheritance 
-		2. use a base class reference or pointer to delete child class object. 
-		- Pure Virtual Destructor is only useful when: we want to "forcibly" make a class**abstract**, see abstract class
-			- Pure virtual destructor is **the only pure fucntion that needs a function body**, because a base destructor is really not overriden, but called after all child class destructors
-			```cpp
-			class Foo{
-					virtual func1();	//it has a concrete base class definition
-					virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class. 
-				}
-			Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
-			```
-- On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
-  ```
-    Obj obj; 
-    obj.~Obj();   //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
-    obj.~Obj(); 
-    obj.~Obj(); 
-  ```
-			
-- Private Destructor
-		- will not affect constructor`
-		- will not let main() or other non-child functions delete the object. 
 	
 ### Friend Class and Function
 - friend functions: 有时，你有一个outside function， 要对一个Private member 有read write access. 但是你又不想把这个member 变public。 这样你需要把这个function declare 成为friend function. 这个

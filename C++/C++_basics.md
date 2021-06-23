@@ -50,6 +50,12 @@ namespace geometry_msgs{
         Foo operator ++(int);   // This is sucky but the only way to implement the postfix a++, by using a dummy
       }
     ```
+  - Example
+    ```cpp
+      std::unique_ptr<std::vector<int>> data = std::make_unique<std::vector<int>>(std::vector<int>(4,2));
+      for (auto& i : ((std::vector<int>)*data)) printf("%d", i);
+    ```
+
 
 5. sizeof: returns the number of bytes, 
 	- **works with array, but not ptr.** 
@@ -866,6 +872,12 @@ bin_num.count();        //# of 1s
     4. To solve this issue, you can 1. define hpp functions, variables in a src, or 2. declare a function as static (so the functions defined in header will be only visible to the current transaltional unit)
 
 14. when you do ```cout<<some_unsigned_char```, it may not be displayed! **Need to convert it to int**
+
+15. ```error: invalid use of destructor '~util::Camera_Streamer' as a type```
+    - You might have ```  ~Camera_Streamer::Camera_Streamer() {} ```
+    - Correction will be ```  Camera_Streamer::~Camera_Streamer() {}```
+
+16. ```invalid declarator before '&' token``` - maybe you forgot namespace in ```namespace::func()```
 
 ## Lesson -----------------------------------------------
 1. check type if you don't get what you want: ```bool a = 10; //ofc you don't get the right thing```

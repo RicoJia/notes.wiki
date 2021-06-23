@@ -107,6 +107,14 @@
 
 3. rtsp protocol: like rtmp, but used in surveillance. RTMP used in internet streaming. 
 
+### Decoding 
+1. this error just means it hasn't seen a keyframe yet:
+  ```
+    non-existing PPS 0 referenced
+    decode_slice_header error
+    no frame!
+  ```
+
 ## libJpeg------------------------------------------------------
 - libjpeg works with the decoded packet, which is [R, G, B, R, G, B ...]
 
