@@ -59,6 +59,7 @@
 10. Compiler
   - compiler first has a lexical analyzer, spitting out tokens and operators for words. 
 
+11. OS will free all memory used by a program, even there's memory leak
 ### Development Philosophy: 
 #### Before you start 
 1. ALWAYS KNOW WHAT THE REQUIREMENTS ARE

@@ -8,9 +8,6 @@
     3. The displacement between the two blocks is "motion vector"
   - Search algorithm will quickly find that displacement
 
-
-
-
 - Intro to computer vision (free course on Coursera)
   1. https://classroom.udacity.com/courses/ud810
   2. microsoft kinect (**cambridge, revolutionary for skeleton tracking**) 
@@ -465,4 +462,90 @@
 
       - sinc in frequency is a box in spatial as well!
       - **So why you don't want to just cut out the high frequencies!** which will introduce ringing
+
+### More Fourier Transform
+1. One Impulse Train (Shah Function) in space is another impulse train in frequency domain
+    - Derivation
+    ![IMG_0037](https://user-images.githubusercontent.com/39393023/121796544-58a0a280-cbdf-11eb-9f19-5d21e932f696.jpg)
+    - when T-> 0, then there's just one impulse in time domain, and we get a solid 1 in frequency domain
+    - Because of shah function, Nyquist Theorem was developed afterwards. 
+2. Aliasing
+    1. if you have too few samples, you can't tell if it's high frequency or low frequency
+    2. Your eyes' framerate are not that high, so you may see wheels turn backwards, then forwards. That's aliasing
+    3. AntiAliasing: Use low-pass filters. This is better than aliasing. 
+      - low pass filtering in inputing
+      - During reconstruction (like in audio), use low-pass filter on the output again, cuz we know the input signals should be thrown away
+    4. Nyquist Theorem
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/121796529-39a21080-cbdf-11eb-986e-68d2fd122a08.jpeg" height="500" width="width"/>
+      <figcaption align="center">Convolution and Sampling</figcaption>
+      </p>
+
+      <p align="center">
+      <img src="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem#/media/File:AliasedSpectrum.png" height="300" width="width"/>
+      <figcaption align="center">2B must < f </figcaption>
+      </p>
+    5. Anti-Aliasing Filter: to get rid of high freuqency components
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121796679-9d790900-cbe0-11eb-8e20-4d18a6a0e1ff.jpeg" height="300" width="width"/>
+        <figcaption align="center">Anti-Aliasing Filter</figcaption>
+        </p>
+
+      - Have to use it before sampling, cuz after sampling, there's no way back!
+    6. Application of Anti-aliasing filter: **when you downsample, to keep the edges better, apply AAF before downsample**
+      - Downsampling: take every other row, for exampe
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121797376-6bb67100-cbe5-11eb-874b-a51be1baa971.png" height="300" width="width"/>
+        <figcaption align="center"></figcaption>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121797378-6c4f0780-cbe5-11eb-9a25-52af1881182a.png" height="300" width="width"/>
+        <figcaption align="center">Carving out every other row, column will lost some features</figcaption>
+        </p>
+
+      - use gaussian
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121797379-6ce79e00-cbe5-11eb-87c2-2d3ddd90813e.png" height="300" width="width"/>
+        <figcaption align="center">AAF will keep the features instead of simply carving pixels out</figcaption>
+        </p>
+
+      - **Might be useful for facial recognition**
+
+    7. Contrast: 
+      - contrast is the range of [low, high]
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121797613-ef249200-cbe6-11eb-9c42-1acde121ebaf.png" height="height" width="width"/>
+        <figcaption align="center">Contrast is the Range of intensity values</figcaption>
+        </p>
+
+      - human eyes are sensitive to different contrasts at different frequencies. **So you can leave out the high frequency high contrast stuff**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121797567-a240bb80-cbe6-11eb-9435-8f2da4179861.png" height="400" width="width"/>
+        <figcaption align="center">Low contrast elements of High Frequency Can be left out</figcaption>
+        </p>
+
+    8. JPEG uses discrete cosine transform
+        - similar to Fourier Transform, DCT gets some coefficients at each frequency, for each cosine (remember fourier transform is e^(j*2pi*w*t))
+          1. disect the image into 8x8 sections
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/121798204-a242ba80-cbea-11eb-980b-eee8ca31fcda.png" height="400" width="width"/>
+          <figcaption align="center">JPEG takes 8x8 pixels</figcaption>
+          </p>
+
+          2. for each 8x8 sections, convolve with each block in these filters: top left is low frequency, then along the x, y axes, f goes up. the rest (i,j) represents cos(f_i*f_j). 
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/121798205-a2db5100-cbea-11eb-93a9-ab2354080021.png" height="400" width="width"/>
+          <figcaption align="center">Visualization of the JPEG filters</figcaption>
+          </p>
+
+          Then you get a component of each frequency. This is Discrete Cosine Transform
+          DCT only works with real values, so it's great! But certain properties wont hold
+
+          3. **Given human perception, we require different accuracies for different frequencies' components**
+            - "Quantize" by rounding to the nearest value, e.g, 3 at top right, so (16/3=5)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/121798352-5f351700-cbeb-11eb-8781-562a77c1a988.png" height="350" width="width"/>
+            <figcaption align="center">Quantization Table</figcaption>
+            </p>
 

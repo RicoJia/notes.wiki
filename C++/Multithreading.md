@@ -1,3 +1,6 @@
+[Chinese Version](https://github.com/xiaoweiChen/Cpp_Concurrency_In_Action/tree/master/content)
+
+
 ## Concurrency
 1. Motivation: Greatest thing of C++ is concurrency in STL, which provides a standardized behavior
 2. There's hardware & software threads: 
@@ -788,6 +791,13 @@
       - in that case, we want to have an "stop()" function that the user can use to notify ```threadsafe_queue::pop``` to get out of the wait. 
 
 ## atomic
+0. Motivation
+    - ```std::atomic``` is much smaller than ```std::mutex```, cuz mutex is operation system level, generating a lot of code
+    - use ```std::atomic<T>::is_lock_free``` to check if a type is lock free
+         ```cpp
+          a.is_lock_free()
+         ```
+
 1. Basic Usage: std::atomic<bool> 
   ```cpp
   #include <atomic>
@@ -855,13 +865,49 @@
       1. have a stop variable
       2. if you have another loop internally, make sure it can get out too.
 
-###Memory-Model
+### Memory Model
+0. Motivation: 
+    1. Shared memory has to be accessed in a certain order.
+    2. Before C++11, primarily everything is on single-threaded apps.
+    3. Pthreads lib assume no data race. Also, it's faster because **it has more relaxed rules**. However, pthreads are **not** guraranteed to work on every single compiler in the same way. Therefore, ```std::thread``` should be implemented as a non-third-party lib
+        - C++ 11 added memory model, threading, atomics,mutexes Before, it could be only done in POSIX, BOOST, or Windows Thread API
+    4. reordering of operations can happen during compilation stage. Or, because writing to memory takes longer than reading from shared memory, there's a store buffer for writing which writes to memory altogether. This is due to **optimization**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/122623940-eacaff80-d052-11eb-9cae-e71d56cb5101.png" height="400" width="width"/>
+        <figcaption align="center">Simplified Modern Chip Architecture</figcaption>
+        </p>
+
+        ```
+          X=5;
+          Y = "go go go";
+          X= 9;
+
+          ->
+          Y = "go go go";
+          x = 9;
+        ```
+
 1. ensuring sequential consistency across multiple threads are costly. (or just on one thread?)
     1. code optimization by compiler
     2. instruction reordering 
     3. write buffers in processors
 2. Need guarantee that write to one var by a thread must be visible to another 
     1. atomic variables = volatile in Java
+    2. memory_order_seq_cst
+      ```cpp
+        std::atomic<int> a;
+        a.store(12, std::memory_order_seq_cst); // memory order sequential consistent, the easiest, the default, and ensures a single-threaded "sequential consistency"
+        int b = a.load(std::memory_order_seq_cst);
+      ```
+    3. 6 orders
+        1. memory_order_relaxed
+        2. memory_order_acquire
+        3. memory_order_release
+        4. memory_order_consume
+        5. memory_order_acq_rel
+        6. memory_order_seq_cst
+
+
 3. what is memory fence? aka memory barrier, instruction that guarantees that a CPU execute an instruction before another, 
 4. CAS: compare and swap    
     ```cpp
