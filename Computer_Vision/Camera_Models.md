@@ -143,24 +143,114 @@
   <figcaption align="center">Parallel Lines Intersect, as long as their slope and camera are given</figcaption>
   </p>
 
+### Epipolar Geometry
+1. Verged Camera Model, Stereo views = multiple views, and we should find how they're related. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123205705-003f8f80-d480-11eb-9e51-fef60484509e.jpeg" height="450" width="width"/>
+    </p>
 
-## Stereo Views
-1. Stereo views = multiple views, and we should find how they're related. 
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122312864-b3d1de00-ceda-11eb-8d8e-c6b33bdec6d5.jpeg" height="400" width="width"/>
-  <figcaption align="center">Epipolar Setup</figcaption>
-  </p>
+    - Epipolar line is the **intersection of plane (point and the two optical centers) and the two image planes**
+        - When you have parallel camera views, the epipolar lines are parallel, too. 
+    - Epipole is **intersection of an image plane and the optical center line.** All epipolar lines will go thru that
+        - For parallel camera views, epipoles are infinitely far. 
+        - The epipolar lines will look verged (the camera view might be too small to show it though)
+    - with known intrinsics, one can know the epipole, then for each point, we can find the corresponding epipolar line on the other screen. 
+    - Estimating shape from scene called "shape from X" used to be popular
+    - Simple Epipolar geometry **for estimating depth**
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/122312866-b46a7480-ceda-11eb-805b-e27c30d10472.jpeg" height="400" width="width"/>
+      <figcaption align="center">When two same cameras are parallel, if z is infinite, x2-x1 -> 0</figcaption>
+      </p>
 
-2. On 2D, points are ambiguous
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122310243-8e8ea100-ced5-11eb-9c4b-4cc3b113ef20.png" height="200" width="width"/>
-  <figcaption align="center">Points on the same ray from the ray to the optical center are the same point</figcaption>
-  </p>
 
-3. Estimating shape from scene called "shape from X" used to be popular
-4. Simple Epipolar geometry **for estimating depth**
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122312866-b46a7480-ceda-11eb-805b-e27c30d10472.jpeg" height="400" width="width"/>
-  <figcaption align="center">When two same cameras are parallel, if z is infinite, x2-x1 -> 0</figcaption>
-  </p>
+
+2. Point Correspondence: On 2D, points are ambiguous
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/122310243-8e8ea100-ced5-11eb-9c4b-4cc3b113ef20.png" height="200" width="width"/>
+      <figcaption align="center">Points on the same ray from the ray to the optical center are the same point</figcaption>
+      </p>
+
+    1. Assume the same focal length, camera parallel, epipolar lines at the same y position
+    2. "soft" constraints on top of the "hard" epipolar constraints: 
+        1. Matching pixels should look about the same
+        2. There should be at most one matching point 
+        3. Points A,B,C from left to right on the left image should be A,B,C from left to right on the right image.
+        4. Disparity gradient is limited? Depth should remain the same. 
+    3. So, the epipolar lines have the same height in this set up: 
+        - Now we use Sum of Squared Difference to calculate the disparity, then find the best match
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123214248-95e11c00-d48c-11eb-9859-93244349f598.png" height="200" width="width"/>
+        <figcaption align="center">We take the SSD of a neighborhood, then find the best match</figcaption>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123214246-95488580-d48c-11eb-87e8-166330365359.png" height="height" width="400"/>
+        <figcaption align="center">The lowest Point is the best match</figcaption>
+        </p>
+        
+        - However, if two cameras have different scaling in intensity, you may get a different neighborhood with the lowest SSD. You can eliminate that using normalized correlation filter? 
+    4. Normalized Correlation in Action: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123364819-b9fb3680-d53a-11eb-892a-ac8524e8a155.png" height="300" width="width"/>
+        <figcaption align="center">Strong peak right there!</figcaption>
+        </p>
+
+        - But there're some "texture-less" patches, where you get good matches all over the place. what do we do? We gotta pick specific features, like the distinctive corners. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123364817-b962a000-d53a-11eb-82e0-873640ccb5af.png" height="300" width="width"/>
+        <figcaption align="center">caption</figcaption>
+        </p>
+
+    5. Different scaling is also a problem. 
+    6. Occulusion is a problem too. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123365443-e6638280-d53b-11eb-9160-9a04ec022adc.png" height="300" width="width"/>
+    <figcaption align="center">You can see an image only partially. </figcaption>
+    </p>
+
+    7. Ordering is a problem in this case, and modern stereo system doesn't handle it too well: 
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/123365622-3a6e6700-d53c-11eb-8495-839819e7e6d5.png" height="300" width="width"/>
+      <figcaption align="center">The fingers are swapped in two views</figcaption>
+      </p>
+
+    8. This is called "window-based approach", and you need to tune the window size. Of course, we do this normalized-cross correlation matching pixel by pixel, individually. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123376238-c76eeb80-d54f-11eb-897b-a481cff85a2d.png" height="300" width="width"/>
+    <figcaption align="center">Ground Truth: from RGBD camera</figcaption>
+    </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123376243-c8a01880-d54f-11eb-9166-3f9272e57848.png" height="300" width="width"/>
+    <figcaption align="center">Does ok job</figcaption>
+    </p>
+
+    9. More advanced techniques - we don't want to match points individually, we want to find that optimal set. Methods include: scanlines - dynamic programming, or even full 2d grid.
+        1. dynamic programming: We have a 2D correspondence graph for two lines. The overall correspondence can be thought of as a path, from right to left. 
+            - Diagonal is the 1-1 correspondence, non 1-1 correspondence happens due to occlusion (some pixels visible to the left eye, but not to the right eye), so we're only considering 2 cases here.
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/123382153-38fe6800-d557-11eb-9f5b-bd96b6f158a6.jpeg" height="400" width="width"/>
+            <figcaption align="center">The Juicy Part is How to assign Costs</figcaption>
+            </p>
+
+            - DP is already better, but there's a shift from line to line. That's because each line doesn't know the other lines.
+             <p align="center">
+             <img src="https://user-images.githubusercontent.com/39393023/123382457-97c3e180-d557-11eb-8573-7df71e9a33c1.png" height="300" width="width"/>
+             <figcaption align="center">DP is already better</figcaption>
+             </p>
+ 
+          2. Coherent Stereo on 2D grid: Kind of like Normalized Correlation + penalty on non-smoothness
+              - Disparity Image is the difference between the two images. 
+              - non-smoothness is measured in a big-neighborhood than a window of interest. We assume that the disparity change within this neighborhood shouldn't be big
+
+    10. Challenges of Stereo System
+        - Camera Calibrations are wrong, so epipolar lines are wrong
+        - Specular Reflection
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123383953-6ba96000-d559-11eb-900e-5a972388a1db.png" height="height" width="width"/>
+        <figcaption align="center">Specular Reflection is the perfect reflection that doesn't diffuse here and there</figcaption>
+        </p>
+
+        - Cameras are placed too far, so image planes don't have much overlapping
+        - Textureless Surfaces
+        - Occulusions
 

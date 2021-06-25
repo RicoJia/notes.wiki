@@ -491,6 +491,13 @@
     }
 
     ```
+
+  - About destruction with thread_pool
+    1. destruct the objects first, then the thread pool
+    2. when destructing objects, stop the loops first. 
+      - certain tricks are useful: 
+        1. have a stop variable
+        2. if you have another loop internally, make sure it can get out too.
   - Cautions: 
     1. You need a while loop in the main function to make sure your objects don't get destructed
     2. future.get() will wait till when the function gets updated. So if you have a while loop at the end, you might be screwed
@@ -846,24 +853,51 @@
     - std::shared_ptr's control block is atomic, but not the resource. 
     - ```value = std::atomic_load(ptr)``` atomically loads the ptr
 
-### Closer look at std::atomic. 
-1. everything is built on top of std::atomic_bool. which can be used to build a lock
-  - it's very basic, don't use it. 
-2. std::atomic is a template, has load(), store(), assignment
-  - assignment: returns a copy of the value, not a reference, (otherwise race condition is easy)
-    - can be used for implicit type conversions
-  - store: essentially the same as assignment
-3. std::atomic may have locks(TODO)
+4. Theory: Closer look at std::atomic. 
+    1. everything is built on top of std::atomic_bool. which can be used to build a lock
+      - it's very basic, don't use it. 
+    2. std::atomic is a template, has load(), store(), assignment
+      - assignment: returns a copy of the value, not a reference, (otherwise race condition is easy)
+        - can be used for implicit type conversions
+      - store: essentially the same as assignment
+    3. std::atomic may have locks(TODO)
 
-### std::atomic types
-1. std::bool
-  - store()
-- About destruction with thread_pool
-  1. destruct the objects first, then the thread pool
-  2. when destructing objects, stop the loops first. 
-    - certain tricks are useful: 
-      1. have a stop variable
-      2. if you have another loop internally, make sure it can get out too.
+
+5. compare_exchange(T& expected, T desired): 
+    1. this is compare and swap (CAS) in cpp. if value is expected, load desired, and return true. Else, store the actual value in expected, and return false.  (Note, it's T&)
+    2. ```compare_exchange_weak()``` can return false spuriously, even though the actual value **is equal to the expected**. In a while loop it should be fine. 
+    3. ```compare_exchange_strong()```
+    4. std::mutex simple implementation 
+        ```cpp
+        #include <iostream>
+        #include <atomic>
+        #include <thread>
+        #include <chrono>
+        using namespace std;
+        using namespace std::chrono_literals; 
+
+        int main()
+        {
+            std::atomic<bool> rico_mtx(false);      //note deleted: std::atomic<bool> rico_mtx = false; 
+            int sum = 0; 
+            auto func = [&rico_mtx, &sum]{                  //note: NOT rico_mtx&! pay attention to the position of &
+                            bool expected = false;          // You must have a separate variable to store the actual value
+                            while(!rico_mtx.compare_exchange_weak(expected, true));     //you can use compare_exchange_strong as well
+                            for (int i = 0; i < 10; ++i){
+                                ++sum; 
+                                std::this_thread::sleep_for(10ms);     
+                            }
+                            rico_mtx = false; 
+                        }; 
+            std::thread th1(func); 
+            
+            std::thread th2(func); 
+            
+            th1.join(); 
+            th2.join(); 
+            cout<<sum<<endl; 
+        }
+        ```
 
 ### Memory Model
 0. Motivation: 

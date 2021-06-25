@@ -824,7 +824,7 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
     - ptr's default initialization is nullptr, so no memory allocation is done
     - so we need to call new to create that memory
 
-2. Use Pointers
+3. Use Pointers
 	- Initialization
     - ptr in class won't be initalized to null_ptr
       - **pointers do not get initialized automatically!! cuz you don't pay for what you don't need. So you need to initialize them to nullptr explicitly.**
@@ -841,13 +841,54 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
 				// because if another shared_ptr is also pointing to the same thing (which you don't know), and you do w.reset(new something ()), you do not modify 
 				that pointer's object. 
 			``` 
-3. Drawbacks: ```int* i```
+4. Drawbacks: ```int* i```
   - Array? 
   - Do you know if you should delete this? Ownership?
     - If yes, how? thru a dedicated destruction function, or delete?
       - If delete, is it delete[] or delete? 
   - Dangling pointer? 
   - missing one of the poitner's occurances?
+
+5. ```std::nothrow```: **disable exceptions during new or new[]**, and get nullptr for return instead. 
+    ```cpp
+    #include <new>
+    while(1){
+        int *ptr = new (std::nothrow) int[100000000ul]; // This will fail
+        if (ptr == nullptr) cout<<"failed to allocate memory"<<endl;    
+    }
+    ```
+
+6. placement new
+    1. uses:
+        - **Placement new allows us to allocate memory on stack, but you can use heap too!**
+        - when memory is limited, there might be memory failure on heap.
+        - Easier memory management (don't need to free that memory yourself)
+        - Faster pointer memory construction
+    2.  example
+        ```cpp
+        #include <iostream>
+        #include <string>
+        using namespace std;
+        int main()
+        {
+            //example 1
+            char *buf  = new char[sizeof(string)]; // pre-allocated buffer
+            string *p = new (buf) string("hi");    // placement new, takes less time to construct
+            string *q = new string("hi");          // ordinary heap allocation
+
+            // Example 2
+            while(1){
+                int *ptr = new (std::nothrow) int[100000000ul]; // This will fail silently
+                char alt_arr[100000000ul * sizeof(int)];
+                int* ptr2 = new(alt_arr) int(5);      //put a single 5 in the slot
+            }
+            return 0;
+        }
+        ```
+    3. Peligros: placement new will yield segfault: the pointer passed in is
+        1. void pointer
+        2. nullptr
+        3. not pointing to anything
 
 ### C++ Pointers (C++11)
 ### Smart Pointers
