@@ -227,6 +227,8 @@
         - ```C-W-O``` is to close all other windows? 
         - vertical window -> horizontal window: ```ctrl-w shift-h``` 
         - horizontal window -> vertical window: ```ctrl-w shitf-k``` 
+        - neutral sub window size: ```ctrl-w-=```
+
 	4. Adjust window size: 
 		- ```C-W-=``` All windows with same size
 		- ```C-W-o``` To maximize a window

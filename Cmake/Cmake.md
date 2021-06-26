@@ -1,41 +1,7 @@
 ## Basics---------------------------------------------------------------------
 - Basic concepts
-  1. .o files can be used as a "library"
-    - Others can use it to link against their programs
-      ```c
-      gcc -g -o output test.c libtest.o
-      ```
-  2. ```.so``` 
-    - aka ```dll``` on windows, ```.dylib``` for macOS
-    - loads in runtime
-    - compile needs ```-fPIC``` and ```-shared``` flags
-    - link needs flag ```-L``` , meaning "look in the current directory"
-    - ```-ltest``` means ```libtest```
-      - ```-lc``` means ```libc```, where holds printf, malloc, etc 
-    - See ```SEARCH_DIR``` for default libraries
-      ```c
-      ld --verbose | grep SEARCH_DIR
-      ```
-      - ```ld --verbose``` ld is link editor that generates object files. 
-      - You will see something like ```/usr/lib```
-    - ```.so``` has smaller code size
-      - Because it's loaded at runtime, the other programs don't need to have this code during compile time
-      - So this gives better modularity for bug fixes as well
-      - If you don't use ```.so```, then you use ```.a``` (static library)
-  3. ```.a```
-    - static library will be part of your program
-    - static library is made by ```ar (archive)```, having the files all bundled up
-    ```c
-    ar rcs libtest.a littest1.o libtest2.o ...
-    ```
-      - r means replacing other files with the same name in the archive 
-      - c means to create if it's not there yet
-      - s means to generate index for the library
-    - linking looks the same as shared lib, you need ```-ltest```
-      - But this lib will be stuffed into your binary
-      - Then you don't need the library anymore 
-  4. How to compile: C++, you need to download IterativeMacros
-    - ```g++ -std=c++14 -pthread A.cpp -o a.out```
+1. How to compile: C++, you need to download IterativeMacros
+  - ```g++ -std=c++14 -pthread A.cpp -o a.out```
 - Motivation: 
 	- Common Linking Process: 
     1. compile each cpp files (functions will be placeholders for linking to solve). 

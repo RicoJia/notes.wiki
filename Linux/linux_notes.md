@@ -239,13 +239,21 @@
         aptitude search vlc
         #c means config files, p means not existing on system, i means installed.  
         ```     
-     - Install using apt
-      ```bash
+   - Install using apt
+      ```shell
       apt update #updates list of available packages and versions. 
       apt upgrade -y  # update the list of software
       ```
-     - install using Deb
-     sudo apt install path_to_deb_file      
+   - install using Deb
+       ```shell
+       sudo apt install path_to_deb_file      
+       ```
+   - 2 commands are required to remove a package completely: 
+      ```shell
+      apt-get --purge remove libjpeg-dev
+      apt-get clean && apt-get autoremove
+      ```
+
 
 
 ### Key files

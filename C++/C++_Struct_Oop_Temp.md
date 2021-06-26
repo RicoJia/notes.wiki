@@ -1,73 +1,18 @@
 ## OOP -----------------------------------------------
-### Members 
+### Regular Members 
 1. const member functions
-Without const, you might see an error like: ```no match for call to ‘(const Solution::smallers) ```
+    - it can only call other const member functions
+    - e.g
+      ```cpp
+      const T& operator[] const(size_type i) {return array[i];}
+      ```
+      - 第一个const 就是返回一个const T& object，
+      - 第二个const 是在执行过程中对objectread only access. 如果没有第一个const，他并不会在compile 中出现问题，但是这会在使用中出现问题。若无第二个const，便无法保证他object不会被改变。那么compile的时候就会出现问题！
+      - mutable 可能是一个很好的工具，他可以让这个指针本身会变，即使你用const template function.如果你有const member functions 的话，有的member的子variable可能不让你 access。 这个时候你应该加上mutable。
+      - 或者用const_cast
+    - const member variable: must be initialized in ctor.
 
-2. static member function:
-	- 用作整个class 的通用function， 这个function 只和class 相关，和object 无关。 他的目的仅仅是access static member variable， 无法access 其他variables
-	- **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
-	- static function 可以这样define 【注意】： **没有static in definition!**
-	```cpp
-  //hpp
-	class A{
-		static bool F2front (student_info& stu);
-	};
-  cpp
-	bool student_info::F2front (student_info& stu) { return (stu.get_letter_grade()=='F'); }
-	```
-3. static member variable:  
-  ```cpp
-  //foo.hpp
-  class Foo{
-    public:
-    Foo(){
-        static_num++;
-      }
-    static int static_num;    // This is declaration
-  };
-  int Foo::static_num = 12; // If in hpp, then every instance will get the same value. Else, should be in the source file. This is definition
-  int main()
-  {
-      Foo foo;
-      Foo foo2;
-      printf("%d", Foo::static_num);      //see 14
-  }
-  ```
-  - **static members can be accessed without any objects** 
-  - The Standard requires that **Any static member, const, or non-const, must be defined outside of the class**, in the same namescope using ::
-    - Exception: **integral const static member func** can be declared with ```initializer``` without definition. 
-      - Reason: compiler applies "constant propagation" on integral types, which is to directly sub in const ints without creating the variable itself. 
-      - **Not applied to other types**
-      - **Be aware that you NEED definition for perfect forwarding**, see [failure of perfect forwarding](./Move_Reference.md)
-    ```cpp
-      class Foo{
-        static int const i;   //Canonical, legit
-        static int const j = 3;     //This is NOT definition, declaration only, can be omitted
-        static double const k = 4.0;
-    };
-    int const Foo::i = 1; 
-    const int Foo::j; 
-    const double Foo::k;    //This is NOT LEGIT
-    int main() {
-    }
-    ```
-4. const member function:
-	- it can only call other const member functions
-	- if you have a pointer, then the address it stores is const, but you can modify the pointee. ```const X* cannot_change_pointee, because it's of const X type``` 
-		- ```X* const can_change_pointee const it's of * const type``` 
-  - e.g
-    ```cpp
-    const T& operator[] const(size_type i) {return array[i];}
-    ```
-    - 第一个const 就是返回一个const T& object， 
-    - 第二个const 是在执行过程中对objectread only access. 如果没有第一个const，他并不会在compile 中出现问题，但是这会在使用中出现问题。若无第二个const，便无法保证他object不会被改变。那么compile的时候就会出现问题！
-    - mutable 可能是一个很好的工具，他可以让这个指针本身会变，即使你用const template function.如果你有const member functions 的话，有的member的子variable可能不让你 access。 这个时候你应该加上mutable。 			
-    - 或者用const_cast
-5. member variables
-  - Declare **struct before member variables, too!**
-  - const member variable: must be initialized in ctor.
-
-6. Inner class: define a class inside a class
+2.. Inner class: define a class inside a class
   ```cpp
     class Enclosing {
        private:
@@ -83,6 +28,59 @@ Without const, you might see an error like: ```no match for call to ‘(const So
        }; // declaration Nested class ends here
     }; // declaration Enclosing class ends here
   ```
+
+### Static Member functions, variables
+1. Accessibility: 
+    1. non-static functions can access static members. 
+    2. **static members can be accessed without any objects** 
+
+2. static member function:
+    - 用作整个class 的通用function， 这个function 只和class 相关，和object 无关。 他的目的仅仅是access static member variable， 无法access 其他variables
+    - **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
+    - static function 可以这样define 【注意】： **没有static in definition!**
+    ```cpp
+    //hpp
+    class A{
+      static bool F2front (student_info& stu);
+    };
+    cpp
+    bool student_info::F2front (student_info& stu) { return (stu.get_letter_grade()=='F'); }
+    ```
+3. static member variable:  
+    ```cpp
+    //foo.hpp
+    class Foo{
+      public:
+      Foo(){
+          static_num++;
+        }
+      static int static_num;    // This is declaration
+    };
+    int Foo::static_num = 12; // If in hpp, then every instance will get the same value. Else, should be in the source file. This is definition
+    int main()
+    {
+        Foo foo;
+        Foo foo2;
+        printf("%d", Foo::static_num);      //see 14
+    }
+    ```
+    - The Standard requires that **Any static member, const, or non-const, must be defined outside of the class**, in the same namescope using ::
+        - Exception: **integral const static member func** can be declared with ```initializer``` without definition. 
+          - Reason: compiler applies "constant propagation" on integral types, which is to directly sub in const ints without creating the variable itself. 
+          - **Not applied to other types**
+          - **Be aware that you NEED definition for perfect forwarding**, see [failure of perfect forwarding](./Move_Reference.md)
+          ```cpp
+            class Foo{
+              static int const i;   //Canonical, legit
+              static int const j = 3;     //This is NOT definition, declaration only, can be omitted
+              static double const k = 4.0;
+            };
+            int const Foo::i = 1; 
+            const int Foo::j; 
+            const double Foo::k;    //This is NOT LEGIT
+            int main() {
+            }
+          ```
 
 ### Constructors
 #### High level summary

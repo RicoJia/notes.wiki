@@ -292,17 +292,6 @@ int main()
 ## Keywords-----------------------------------------------
 ### Storage Specifiers
 - C keywords
-  - extern
-    - extern "C"
-      1. first make the ```.o``` from c, then link it to c++
-      2. example
-      ```cpp
-        extern "C"{
-            int a(a,b); 
-          }  
-        // foo.c
-        int a(a,b){return 1;}
-      ```
   - static
   - auto (automatic, in functions, etc.)
   - register
@@ -850,27 +839,7 @@ bin_num.count();        //# of 1s
 10. Do not have the same variable and function name!! Else they'll be mixed
 11. When you see ```_Allocator...```, you should know this is vector resizing. 
 12. ```Invalid use of incomplete type```  - you must include <.h> file, otherwise you see the error
-13. multiple definition: 
-    1. check include guard
-    2. check if your binary and you lib have included the same files together. 
-    3. For libs that must have an ```cpp, or cu```, it's okay to have function definitions in ```.hpp``` files, but this case will introduce "multiple definitions" error. 
-      ```cpp
-        // a.hpp
-        #ifndef __A__   //include guard will prevent multiple inclusion in a cpp file, but will not protect its functions will be included, and potentially defined in different translational units (e.g, lib src files and user src file)
-        #define __A__
-        void Foo(){}
-        #endif
-        //b.hpp
-        #include "a.hpp"    
-
-        //lib.cpp
-        #include "b.hpp"
-
-        //user.cpp, using lib
-        #include "b.cpp"
-      ```
-    4. To solve this issue, you can 1. define hpp functions, variables in a src, or 2. declare a function as static (so the functions defined in header will be only visible to the current transaltional unit)
-
+13. multiple definition: (see [c++ compilation](./C++_Compilation_Linking.md))
 14. when you do ```cout<<some_unsigned_char```, it may not be displayed! **Need to convert it to int**
 
 15. ```error: invalid use of destructor '~util::Camera_Streamer' as a type```
