@@ -349,6 +349,28 @@
         std::shared_ptr<LargeObject> pLarge(nullptr); 
         pNewLarge.swap(pLarge);          
         ```
+    6. Shared_ptr ```reset()``` and ```use_count()```
+        ```cpp
+        #include<iostream>
+        #include<memory>
+        using std::cout; using std::endl;
+        int main(){
+
+            std::shared_ptr<int> pt = std::make_shared<int>(3);
+            cout<<pt.use_count()<<endl; // see 1. 
+            std::shared_ptr<int> pt2 = pt;
+            cout<<pt.use_count()<<endl; // see 2. 
+            cout<<pt2.use_count()<<endl; // see 2. 
+            pt.reset(); 
+            cout<<pt.use_count()<<endl; // see 0. 
+            cout<<pt2.use_count()<<endl; // see 1. 
+            auto pt3 = pt2.get(); 
+            cout<<pt2.use_count()<<endl; // see 1; 
+            // pt2.get() will return a raw pointer, and the shared_ptr will not change the ref count. 
+            return 0;
+        }
+        ```
+
 
 3. Uses
     1. ```std::shared_ptr<void>``` can be used as a replacement for void*, which can store any type of raw pointer, or unique_ptr!!!

@@ -246,6 +246,8 @@
 			- record your Macros in register a 
 			- ```let @a = ' ' ``` inside '', just copy your reg content by "ap
 				- If you have ' in your macro, use let @char = "... "
+      - how to save a macro: qq, then go to vimrc, do ```"qp```
+
 #### Special CHar
 - find the corresponding character: ```insert mode, then hit ctrl-v, and type in the char```
 - **You can't type ^[ as <Esc>, these are two different chars. You have to use ctrl-v to do that**

@@ -549,3 +549,79 @@
             <figcaption align="center">Quantization Table</figcaption>
             </p>
 
+## Implementation
+1. [Huffman Coding](https://www.youtube.com/watch?v=fPthQE7Li8M)
+    1. The more frequently a letter (or a symbol) appears, the less bits we should use for them. **So we need to know how frequently a symbol may appear**
+    2. However, now the problem is: if H is 0, E is 00, the HE (000) might be the same as EH. So the codewords must not create ambiguity. So they call this "non-prefix code"
+    3. Huffman Coding comes to rescue. It generates a binary tree, Based on how frequent each char is.
+    4. How to form a code for a set of symbols
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/122818222-c870f600-d28d-11eb-9e7d-22dfcf234ca3.jpeg" height="1200" width="width"/>
+    <figcaption align="center">Forming a Huffman Tree</figcaption>
+    </p>
+
+    5. Why?
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/122818218-c73fc900-d28d-11eb-978d-1bc154aead5b.jpeg" height="300" width="width"/>
+    <figcaption align="center">It can't be decoded into anything else, if you decode from start to end!</figcaption>
+    </p>
+
+
+    5. Working Example:
+
+        - Notice how you can't decoded this into anything else: because the tree is a "full" tree, i.e, if a node has only one child, that child must be a leaf node.
+
+    4. Some things to keep in mind:
+        1. Every set of symbol needs to generate a customized code
+
+        2. And The decoder must know the code (the Huffman table)
+
+2. JPEG
+    1. The input is a bmp image. with full on RGB values at each pixel.
+    2. chroma sub-sampling: we can see brightness differences well, but not color differences. So JPEG throws away a lot of colors. The output is a **Y'CbCr** image.
+        - Y is brightness, Cb is blue components, Cr is red components. Cb, Cr are chroma components.
+        - successor of YUV (1950) for transmitting analog TV signals using less bandwidth than RGB. Also, it can have backward compatiblity with black&white TV. (using the fact that if RGB values are the same, they will be a point on the grey scale)
+        - chroma means "color" in greek.
+        - Y, Cb, Cr can be converted from RGB values. Where the brightness of a pixel, is determined by RGB value all together. (Similar to greyscale)
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/77752418/122811424-4ed50a00-d285-11eb-8548-e6bfa729ba82.png" height="height" width="width"/>
+          <figcaption align="center">caption</figcaption>
+          </p>
+
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/77752418/122810406-2dbfe980-d284-11eb-9d8c-c45053d98d21.png" height="250" width="width"/>
+          <figcaption align="center">The higher a value is in dimension, the more "brightness" it has</figcaption>
+          </p>
+
+        - **So Y will be kept the same (since eyes are more sensitive to it), and Cb, Cr resolution will be decreased to save bits.**
+
+    3. DCT & quantization
+        - Separate an image into 8x8 chunks, then run DCT to get frequency components
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/77752418/122819132-e4c16280-d28e-11eb-9b16-caf91eb7dce1.png" height="400" width="width"/>
+          <figcaption align="center">You can see the reconstructed images by adding the frequency components back</figcaption>
+          </p>
+        - For each 8x8 section, you get one number after you convolve it with a frequency pattern. That's called a **DCT term**. Quantization table is how to do the rounding. We want smaller terms for high frequency components
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/77752418/122820488-85645200-d290-11eb-9d1a-6e32e0b409d6.png" height="height" width="width"/>
+          <figcaption align="center">How you get frequency components for compression</figcaption>
+          </p>
+
+        - Human eyes can't see changes occur in close proximity (high frequency components), so there're more low-frequency components, and fewer low frequency components. **Quality Factor controls how big the devisors are**
+
+        - brightness is also quanized: low brightness values have lower resolutions.
+        - Quality factor is how fine the quantization resolution can be
+    4. Huffman coding
+
+
+3. H264 Decoding
+    1. Aka AVC. There's also H.265(HEVC), RM (real player 20 yrs ago ). H264 has AAC (audio), 80% from MJPEG compression
+    2. Will compress on portions which don't move much. (**Temporal Compression**)
+        - iframe (aka keyframe), is pretty much the same as MPEG frames. Requires **higher bit rate, lower processing power**. Also known as intra-frame
+        - pframes are medium size, which illustrates difference s from the previous iframe, or pframes.
+        - bframes will compare itself with the previous and the next iframe, pframe, or bframe. Smallest in filesize, but will introduce latency. **Camera Manufaturer can choose if bframes are used. **
+        - QP means quantization Parameter (20-51)
+    3. MJPEG is simply encoding frames into jpg.
+    4. Spatial Compression: Compare the pixel values block by block, and find matching pixels. Say if a blob moves from position A to B, h264 should be able to find it.
+    - Question: how does this work?
+
