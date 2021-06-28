@@ -5,14 +5,14 @@
     3. Occlusion
     4. Errors may drift
 
-3. General Method
+2. General Method
     1. Shi-Tomasi Tracking: "track the good features", find their displacements. (good for small displacements) TODO.
     2. Use ransac to find points globally that might be good candidates, then use Sift descriptors (To tell if a point is a good match) 
     3. Tracking with dynamics model. Use the model to **predict** where the thing might be on the next frame. That will restrict the search, and will reduce noise due to trajectory smoothness. 
         1. get a estimate of the velocity, accleration
         2. Predict. 
 
-4. Tracking as inference (based on evidence and reasoning) 
+3. Tracking as inference (based on evidence and reasoning), Bayes Filter
     - hidden state x_t, estimate state: y_t. 
     - old belief (prior), new belief (posterior)
     - goal: estimate the probability distribution of ```x_t```
@@ -22,7 +22,153 @@
         </p>
     - Assumptions
         Markovian Assumptions on prediction and states (HMM): only the immediate past matters 
-![IMG_0086](https://user-images.githubusercontent.com/39393023/123528865-fbf1bd00-d69f-11eb-8da9-779989aa713a.JPEG)
-![IMG_0087](https://user-images.githubusercontent.com/39393023/123528866-fc8a5380-d69f-11eb-9a46-c4c9ef042b49.JPEG)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123528865-fbf1bd00-d69f-11eb-8da9-779989aa713a.JPEG" height="200" width="width"/>
+        </p>
 
-    - Steps
+    - Prediction
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123528866-fc8a5380-d69f-11eb-9a46-c4c9ef042b49.JPEG" height="300" width="width"/>
+        </p>
+
+    - Correction
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123555501-b7236000-d74b-11eb-8e57-10d401a488e3.JPEG" height="400" width="width"/>
+    <figcaption align="center">Model for all Bayes Filters</figcaption>
+    </p>
+
+    - What each param is. Note the existence of the scalar. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123555502-b8548d00-d74b-11eb-83cf-c82f440f1b46.JPEG" height="200" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
+
+    - Kalman Filter: 
+        1. first shift is the prediciton
+        2. second stochastic diffusion is the update on miu, which takes into account the noise involved in the prediction. 
+        3. Third step is the blending of observation and the prediction. The variance should be smaller.  
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123556772-b04c1b80-d752-11eb-8a8d-1106e9b8ecc8.png" height="400" width="width"/>
+        <figcaption align="center">Probability Densitiy in Prediction and Correction</figcaption>
+        </p>
+
+        4. Pros: really simple model
+        5. Cons: the model is a unimodel gaussian, too simple. Also, EKF may somehow solve the linearity problem
+      
+4. Particle Filter
+  <p align="center">
+  <img src="https://user-images.githubusercontent.com/39393023/123556968-c9090100-d753-11eb-8e0a-33f2d805931c.png" height="400" width="width"/>
+  <figcaption align="center">Particle Filter can work with multi-modal distributions</figcaption>
+  </p>
+  1. Basic Idea: weighted particles represent the distribution. Note now observations is zt
+  <p align="center">
+  <img src="https://user-images.githubusercontent.com/39393023/123558057-f193f980-d759-11eb-8639-72826f738487.JPEG" height="300" width="width"/>
+  <figcaption align="center">Weighted Particles can Represent The Distribution</figcaption>
+  </p>
+
+  2. Extension of Bayes Filter Framework: control input added 
+      - Given: 
+          1. Previous state
+          2. Action model ```P(x_t | u_t, x_t-1)```, or aka "perturbation"
+          3. Sensor Model: **The likelihood of z given x., also a distribution** ```p(z|x)```
+          4. Series of actions and observations (z_t, u_t ...)
+      - Wanted: 
+          1. Current State Estimate
+          2. The Belief (or posterior) ```bel(x_t) = P (x_t | u_0, z_1, u_1 ... z_t, u_t)```
+      - Goal: we want to get the belief. 
+          1. The assumptions are: ```x_t <- x_t-1, u_t-1```, ```z_t <- x_t```
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/123558059-f22c9000-d759-11eb-8082-d701e394a10a.JPEG" height="200" width="width"/>
+          </p>
+          
+          2. Simply put: it's a representation of Bayes Rule
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/123558060-f2c52680-d759-11eb-9ec5-9f4cc302e4a2.JPEG" height="300" width="width"/>
+          </p>
+
+          3. To Further write out the formulation, we see that belief is an iteration
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/123558061-f2c52680-d759-11eb-9c3e-381791e986ce.JPEG" height="300" width="width"/>
+          </p>
+
+  3. Example: a blind robot pokes a stick out to see if there's a hole on the wall. Sometimes, the stick might be poked at a slight angle (noise).
+      1. Initially, there's an even distribution of particles along s axis. 
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/123559290-bea13400-d760-11eb-9255-31cdf74b0ba5.png" height="200" width="width"/>
+      </p>
+
+      2. It has a sensor model, ```P(Z="hole" | x)```. Because there's a slight error in angle, we see small hills along s. 
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/123559291-bf39ca80-d760-11eb-8922-a182c93f6551.png" height="200" width="width"/>
+      <figcaption align="center">caption</figcaption>
+      </p>
+
+      3. To get started, multiply ```P(s) * P(O|s)``` and get ```P(s)```, a new distribution for belief. Note that P(s) is already the previous belief. The weighted particles **Represent where the robot thinks it is.**
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/123559292-bf39ca80-d760-11eb-95a6-88a93acd2f5d.png" height="200" width="width"/>
+      <figcaption align="center">caption</figcaption>
+      </p>
+
+      4. For the second iteration, before the robot moves, we resample the particles. 
+          - It's ok to resample the same particles. 
+          - All particles will be assigned weight 1. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123560581-c1a02280-d768-11eb-895b-94a35e509631.png" height="200" width="width"/>
+        <figcaption align="center">Resampling</figcaption>
+        </p>
+
+      5. Then we complete the prediction prior ```bel^-(x_t)``` with the control input and some preset noise. Peaks in the resulting particle distribution is where we **predict** the robot will be at. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123560588-ce247b00-d768-11eb-9d2b-f53aa2cbb69b.jpeg" height="300" width="width"/>
+        <figcaption align="center">caption</figcaption>
+        </p>
+
+      6. After we take in the observation, we multiply the sensor model for the given ```z_t```, then the peak will represent the posterior, or belief of where we think the robot is. This is like: tell me where do you predict we are, and does this corresponds to where the maximum possibility to yield what we see? We use world coords here. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123560582-c238b900-d768-11eb-95f2-c50df25591e4.png" height="200" width="width"/>
+        <figcaption align="center">Multiplication of Sensor Model and Prediction Prior, to get belief</figcaption>
+        </p>
+
+      7. Then we can repeat the same procedure, 3-6, for the third iteration. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123560583-c2d14f80-d768-11eb-8666-2df30086fa90.png" height="200" width="width"/>
+        <figcaption align="center">Resampling for the next iteration</figcaption>
+        </p>
+
+    4. Algorithm
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123560959-2bb9c700-d76b-11eb-9300-30799495a703.png" height="400" width="width"/>
+        <figcaption align="center">One iteration - Algorithm is a simplified version of the example</figcaption>
+        </p>
+      
+        - The states are ```<x_t, w_t(weight)>``` 
+        - Step 3 is sampling from the previous belief set ```S_t-1```, **How do we sample - Bins?**  
+        - Step 4 is to apply control model: we can use a gaussian with gaussian noise. So that is, for every ```<x_t, w_t>``` , do determinstic shift + noise. 
+        - Then apply control, and get an observation
+        - Step 5 is: for the current ```<x_t, w_t>```, what's the probability to observe a given ```z_t```? Note, we use this weight directly as the belief, since we **simplify the weight of the resampled point to 1.**  
+        - Step 6 is to calculate that ```eta```, the scalar. 
+        - Step 7 is to insert the point into the set. 
+        - Finally, we normalize the weight. 
+
+    5. Implementation
+        - Sensor Model: Take measurements with the laser sensor, you may get max value, and a distribution, maybe gaussian. 
+        - State: ```x_t = (x,y,theta)```
+        - For a robot: 
+            1. Initially there're particles everywhere. 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/123562219-f1542800-d772-11eb-9439-8b0bc30b4d54.png" height="300" width="width"/>
+            </p>
+            2. As the robot moves around, its localization converges, but there might be blobs too, cuz this environment is kinda symmetric. 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/123562222-f2855500-d772-11eb-9dfe-a641fb77f3bb.png" height="300" width="width"/>
+            </p>
+        - Optimization: 
+            1. You can make the smallest weight 1, and scale all weights accordingly. Then for each particle, we can calculate **how many times it should be resampled**
+    
+    6. Pros and cons: 
+        1. Pros:
+            - simple way to do multi-hypothesis tracking. 
+
+
+    7. Cool little example: a robot can read brightness of lights to localize itself, given the locations of the lights. 
+        - Sensor model is brightness over its distance to its origin.  
