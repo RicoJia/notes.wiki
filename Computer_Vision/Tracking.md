@@ -172,3 +172,42 @@
 
     7. Cool little example: a robot can read brightness of lights to localize itself, given the locations of the lights. 
         - Sensor model is brightness over its distance to its origin.  
+        - This is vision + odometry. vision can improve the overall quality!
+        1. Particle filter is really:
+        - where do you guess we are? take a look, calculate the possibilities of all those points.
+        -  Next iteration, get the most likely points, take an action, guess where we are, then take a look around, calculate each candidate's possibility...
+
+
+### Tracking For Real
+1. Resampling matters: how do you resample?
+    - A roullete wheel can be used: you search for the range the spoke ends up in using binary search.
+    <p alVign="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123823288-a8ab8480-d8c2-11eb-999b-ad4be46cdce1.png" height="400" width="width"/>
+    <figcaption align="center">You can generate examples one by one, but you have n samples to sample from, and n samples to generate, nlog(n)!</figcaption>
+    </p>
+
+    - So a better method was invented: "stochastic universal sampling"
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123823379-c0830880-d8c2-11eb-9b0e-d3799ba63b35.jpeg" height="400" width="width"/>
+    <figcaption align="center">Now you can just traverse thru all the values, see how many spokes have gone past it. </figcaption>
+    </p>
+
+    - Algorithm
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/123824260-7ea69200-d8c3-11eb-9d8c-5f11aefe8887.png" height="400" width="width"/>
+      <figcaption align="center">caption</figcaption>
+      </p>
+
+2. Practical Considerations
+    1. If weights are already uniform, we don't have to resample.
+    2. A huge spike on weight distribution: that means your observation model has a peak. and the other weights on observation is almost 0. **Add some noise to the model**, and make sure the initial proposal is **evenly distributed, so there're no initial peaks.**
+        - Think of **a particle as a Gaussian on its own. **
+        - **Overestimating noise is better than underestimating it. **
+    3. Failure Recovery: if next iteration meausurements **suddenly jump to somewhere with no particles, you'll get zero weights everywhere.**
+        - standard thing to do is to **evenly distribute some points, or randomly.**
+
+3. Tracking for real (Particle Filter Implementation https://answers.opencv.org/question/6985/syntax-for-particle-filter-in-opencv-243/)
+    1. How to represent contours?
+    2. Action Model?
+    3. Sensor Model?
+

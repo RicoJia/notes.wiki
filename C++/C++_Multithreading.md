@@ -920,6 +920,7 @@
           Y = "go go go";
           x = 9;
         ```
+        - Therefore, it's possible that Y (which may be atomic) can be ready before X (which may/may not be atomic)
 
 1. ensuring sequential consistency across multiple threads are costly. (or just on one thread?)
     1. code optimization by compiler
