@@ -2,6 +2,8 @@
 - Motivations: 
  - Linked List, stacks, are customized and stored in each companie's code base. 
  - A library contain: 1. reusable functions, 2. expandable macros 3. constants. E.g, Djikstra needs heap library and graph.     
+- Cool features: 
+  1. make file is smart: it compares the timestamp of a file and its object files. Then it works on the changes made to files. If h file is changed, all src files linking to it will be recompiled. If a src file is changed, only its object file will be recompiled. 
     
 ## The "Compilation" Process
 ### Summary

@@ -933,13 +933,14 @@
         a.store(12, std::memory_order_seq_cst); // memory order sequential consistent, the easiest, the default, and ensures a single-threaded "sequential consistency"
         int b = a.load(std::memory_order_seq_cst);
       ```
-    3. 6 orders
+    3. 6 orders. Note that **all these memory_orders are just for operations on THE SAME object!!**
         1. memory_order_relaxed
         2. memory_order_acquire
         3. memory_order_release
         4. memory_order_consume
         5. memory_order_acq_rel
         6. memory_order_seq_cst
+    4. seq_cst is the default, an
 
 
 3. what is memory fence? aka memory barrier, instruction that guarantees that a CPU execute an instruction before another, 

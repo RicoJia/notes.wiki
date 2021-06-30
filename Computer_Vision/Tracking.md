@@ -172,3 +172,5 @@
 
     7. Cool little example: a robot can read brightness of lights to localize itself, given the locations of the lights. 
         - Sensor model is brightness over its distance to its origin.  
+
+
