@@ -32,10 +32,10 @@
         </p>
 
     - Correction
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/123555501-b7236000-d74b-11eb-8e57-10d401a488e3.JPEG" height="400" width="width"/>
-    <figcaption align="center">Model for all Bayes Filters</figcaption>
-    </p>
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123555501-b7236000-d74b-11eb-8e57-10d401a488e3.JPEG" height="400" width="width"/>
+        <figcaption align="center">Model for all Bayes Filters</figcaption>
+        </p>
 
     - What each param is. Note the existence of the scalar. 
     <p align="center">

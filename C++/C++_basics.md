@@ -65,6 +65,12 @@ namespace geometry_msgs{
     cout<<sizeof(arr)<<endl;		//works
     cout<<sizeof(arr_ptr)<<endl;		//doesn't work
 		```
+### Assert
+1. assert
+    ```cpp
+      #include <cassert>
+      assert(0);
+    ```
 
 ### Using 
 - Uses
@@ -142,7 +148,7 @@ namespace geometry_msgs{
     std::istream_iterator<double> start(is), end;
     std::vector<double> numbers(start, end);
     ```
-
+3. ```std::ifstream``` is also not copyable but movable
 
 ### std::initializer_list
 - initializer_list

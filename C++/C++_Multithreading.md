@@ -378,6 +378,59 @@
       - Cons: 
         - promise can be used only once, so this is for one-shot applications. 
 
+- std::move with ```std::thread```
+    ```cpp
+    #include <iostream>
+    #include <thread>
+    #include <chrono>
+    #include <cassert>
+
+    using namespace std::chrono_literals;
+    using namespace std; 
+
+    void func(){
+        for (int i = 0; i < 10; ++i){
+            cout<<"func"<<endl;
+        }
+    }
+
+    std::thread ret_th(){
+        std::thread t3(func); 
+        cout<<"haha2"<<endl;        // see this first
+        std::this_thread::sleep_for(2s); 
+        cout<<"haha3"<<endl;        // see this after func is done.  So t3 is executed right after we create it!
+        return t3;   
+    }
+
+    int main()
+    {
+        // Case 1
+        std::thread t1(func);
+        std::this_thread::sleep_for(2s); 
+        cout<<"haha"<<endl;
+        std::thread t2 = std::move(t1);     // func is done, won't see func executed again. 
+        t2.join(); 
+        
+        //case 2 return a thread
+        auto t3 = ret_th();
+        t3.join();
+        
+        //case 4 asssigning a thread to a joinable thread -> termination 
+        t1 = std::thread(func);
+        t1 = ret_th();              // termination!
+        t1.join(); 
+        return 0;
+    }
+    ```
+    - Error "terminate called without an active exception"
+        1. Happens when thread is terminated while **still in a joinable state**
+        2. A thread is not joinable when:
+            1. default constructed
+            2. moved from
+            3. join() was called
+            4. detach() was called
+        3. **remember, when a thread is done executing, it's in a JOINABLE state!**
+
 - future::wait(): blocks until result becomes available
   - ```valid() == true``` (shared_state)
 - std::thread::native_handle

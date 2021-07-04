@@ -8,7 +8,7 @@ import queue
 keyboard = Controller()
 
 cv2.namedWindow("preview")
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(2)
 
 # take first frame of the video
 ret, frame = cap.read()
