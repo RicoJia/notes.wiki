@@ -491,7 +491,7 @@
 
 
 ### Small Details about OOP
-Forward declatation - if your class needs another class that depends on yours (circular reference), you need to do this:
+1. Forward declatation - if your class needs another class that depends on yours (circular reference), you need to do this:
     ```cpp
         class IAttack
         class Mob{
@@ -504,7 +504,21 @@ Forward declatation - if your class needs another class that depends on yours (c
             Mob mob;
         }
     ```
+    - only declared, not defined yet. It's just telling the compiler that "it will be defined soon", so **ok to use for pointers, references, not for the whole object.**
+        ```cpp
+        // foo.hpp
+        class Foo{
+            public: 
+              Foo() : bar(Bar()){}    //havent' seen the definition yet. 
+              Bar bar_; 
+        };
 
+        //foo.cpp
+        class Bar{}; 
+        ```
+        - seems like you can completely define the nested class outside of the hpp (forward-declaration). But **this works only with pointers, Not concrete objects (tested)**
+            - **Note that std::vector doesn't work with incomplete type either. ** 
+            - deleting a pointer of incomplete type will lead to undefined behaviour. 
 
 
 ## Template -----------------------------------------------

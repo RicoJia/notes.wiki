@@ -65,6 +65,12 @@ namespace geometry_msgs{
     cout<<sizeof(arr)<<endl;		//works
     cout<<sizeof(arr_ptr)<<endl;		//doesn't work
 		```
+### Assert
+1. assert
+    ```cpp
+      #include <cassert>
+      assert(0);
+    ```
 
 ### Using 
 - Uses
@@ -145,6 +151,7 @@ namespace geometry_msgs{
 
 ### other streams
 1. ```cout<<uint8_t will print a char! ```
+2. ```std::ifstream``` is also not copyable but movable
 
 ### std::initializer_list
 - initializer_list
@@ -529,6 +536,23 @@ int main()
 - Cautions: 
   - **It's easy to add noexcept at the beginning, but it's hard to take it off, as it's part of the interface. your clients will rely on this.** 
   - If you're not sure whether to include it, just don't
+
+### std::exceptions
+1. run_time error
+    ```cpp
+    #include <exception>
+    try
+    {
+        if (badThingHappened)
+        {
+             throw std::runtime_error("Something Bad happened here");
+        }
+    }
+    catch(std::exception const& e)
+    {
+        std::cout << "Exception: " << e.what() << "\n";
+    } 
+    ```
 
 ### Misc
 - ' (C++14) ```int i = 100'000;```

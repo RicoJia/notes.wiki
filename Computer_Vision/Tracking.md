@@ -32,10 +32,10 @@
         </p>
 
     - Correction
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/123555501-b7236000-d74b-11eb-8e57-10d401a488e3.JPEG" height="400" width="width"/>
-    <figcaption align="center">Model for all Bayes Filters</figcaption>
-    </p>
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123555501-b7236000-d74b-11eb-8e57-10d401a488e3.JPEG" height="400" width="width"/>
+        <figcaption align="center">Model for all Bayes Filters</figcaption>
+        </p>
 
     - What each param is. Note the existence of the scalar. 
     <p align="center">
@@ -65,6 +65,8 @@
   <img src="https://user-images.githubusercontent.com/39393023/123558057-f193f980-d759-11eb-8639-72826f738487.JPEG" height="300" width="width"/>
   <figcaption align="center">Weighted Particles can Represent The Distribution</figcaption>
   </p>
+    -   is a type of Bayes Filter, also an optimized version of reinforcement learning. computation load is much higher than that of kalman, L
+  [good article for tracking and its implementation](https://blog.csdn.net/jinshengtao/article/details/30970733), the original filter is [here](https://www.cs.mcgill.ca/~fkaeli/publications/particle_filter.pdf)
 
   2. Extension of Bayes Filter Framework: control input added 
       - Given: 

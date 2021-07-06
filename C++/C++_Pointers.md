@@ -142,6 +142,7 @@
     - auto_ptr is C++ 98's unique_ptr
     - const shared_ptr is equivalent to T*const, where p itself is const, not the pointee. (also if you want pointer to const, do shared_ptr<const T>).
         - must be initialized in initializer_list!
+    - after ```std::move```, an unique_ptr will be nullptr. 
 
 3. Common things to notice 
     1. to initialize smart pointer reference:

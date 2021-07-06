@@ -457,6 +457,10 @@ access a map element in const member function:
   vec.data();
   ```
 
+4. Constructors
+  1. ```std::vector<T>(size)``` for default construction.
+
+
 #### Simple Operations
 1. Push_back 同样的push_back， vector 要比list 复制的次数多，因为vector 的push_back 需要不停dynamically allocate memory. 但是list 比vector 加的要慢？？？ 是的，因为vector 更compact。
     - **push_back needs an assignment cosntructor.** and if you have a reference data member, then you need to define your own assignment operator.  

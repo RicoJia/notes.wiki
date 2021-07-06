@@ -39,3 +39,5 @@
     <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
     </p>
 
+## Misc
+1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
