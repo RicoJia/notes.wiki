@@ -62,7 +62,6 @@
 ```docker build --tag you_can_name_the_image_here path_to_Dockerfile``` it looks for Dockerfile
   1. Where do docker containters exist? In /var/lib/docker. **IMPORTANT TO MAKE A BACKUP here!**
   2. Remove the existing Docker: ```apt remove docker docker-engine docker.io containerd runc```
-   
 - So you can do ```docker run -dit debian``` create a container from an image, and run it. You can create n copies of the container. 
   - If you do not have ```Image_name```, docker will pull it from docker_hub
   - Then you can see container ID 
@@ -80,7 +79,6 @@
   - run an interactive container (where you can execute commands in it) `docker run -it`
   - Run to set a home directory
   `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
-  
 - `docker start CONTAINER_ID` launch a container previously created, stopped by `docker stop CONTAINER_ID`. all settings are the same.   
 - `docker stop NAME` is to stop a docker
   - you can use tab for this
@@ -105,7 +103,11 @@
 docker exec -it --user root omnid_dockint /bin/bash
 3. docker volumes: used to save data in host filesystems from a running container, so data will persisit
     - stored in ```/var/lib/docker/volumes/```
-
+4. Docker commit: save a container into a new image. 
+    ```bash
+    docker commit CONTAINER_ID  svendowideit/testimage:version3
+    docker images
+    ```
 ## Docker interactive
 The goal is to do ROS development on non-Ubuntu machines with minimal differences, so we can
 make running programs in the docker container be as close to the host user experience as possible: this means operating with the same user and group ids as the host user, seeing all devices on the host machine, and being accessible via the host’s network settings.

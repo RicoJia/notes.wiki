@@ -20,6 +20,8 @@
 - Basic Concepts: 
   - mutable: values can change. e.g, list, dict. 
 
+- exit(0)
+
 ### Keywords
 1. del
   ```python

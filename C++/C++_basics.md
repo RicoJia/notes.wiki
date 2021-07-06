@@ -143,6 +143,8 @@ namespace geometry_msgs{
     std::vector<double> numbers(start, end);
     ```
 
+### other streams
+1. ```cout<<uint8_t will print a char! ```
 
 ### std::initializer_list
 - initializer_list
@@ -839,6 +841,12 @@ bin_num.count();        //# of 1s
 10. Do not have the same variable and function name!! Else they'll be mixed
 11. When you see ```_Allocator...```, you should know this is vector resizing. 
 12. ```Invalid use of incomplete type```  - you must include <.h> file, otherwise you see the error
+    - Incomplete type: type whose size cannot be determined.
+    - to create an incomplete type: 
+      ```cpp
+        struct student*ps; 
+      ```
+    - Declare the same type later. 
 13. multiple definition: (see [c++ compilation](./C++_Compilation_Linking.md))
 14. when you do ```cout<<some_unsigned_char```, it may not be displayed! **Need to convert it to int**
 

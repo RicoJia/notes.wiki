@@ -37,6 +37,13 @@
           void f(shared_ptr<widget>& w){use (*w);}
           // because if another shared_ptr may also be pointing to the same thing (which you don't know), and you do w.reset(new something ()), you do not modify that pointer's object. 
         ``` 
+    4. after free a pointer, always set it to nullptr
+        ```cpp
+          free(ptr_);
+          ...
+          realloc(ptr_, size);    // segfault, since ptr is not null but its memory has been freed.
+        ```
+
 4. Drawbacks: ```int* i```
     - Array? 
     - Do you know if you should delete this? Ownership?
@@ -88,6 +95,40 @@
         2. nullptr
         3. not pointing to anything
 
+3. std::experiment::propagate_const (c++14): treats a weapped pointer as a pointer to const, when the upstream caller is const. 
+    ```cpp
+    #include <experimental/propagate_const>
+    #include <iostream>
+    #include <memory>
+    
+    using std::cout; using std::endl; 
+
+    struct X{
+      void g(){cout<<"non const g"<<endl; }
+      void g() const {cout<<"const g"<<endl; }
+    };
+
+    struct Y{
+      Y(): m_ptrX (std::make_unique<X>()){}
+      void f(){
+        cout<<"non const f"<<endl; 
+        m_ptrX->g();
+      }
+      void f() const {
+        cout<<"const f"<<endl; 
+        m_ptrX->g();
+        }
+      std::experimental::propagate_const<std::unique_ptr<X>> m_ptrX; 
+    };
+
+    int main(){
+      Y y; 
+      y.f();    // see "non const g()"; 
+      const Y cy; 
+      cy.f();   // see "const ()"
+    }
+    ```
+
 
 ========================================================================
 ## Smart Pointers Summary 
@@ -101,6 +142,10 @@
     - auto_ptr is C++ 98's unique_ptr
     - const shared_ptr is equivalent to T*const, where p itself is const, not the pointee. (also if you want pointer to const, do shared_ptr<const T>).
         - must be initialized in initializer_list!
+
+3. Common things to notice 
+    1. to initialize smart pointer reference:
+        - for const ptr&, you can use nullptr, for ptr&, you can't
 
 ========================================================================
 ## Unique Pointer 
@@ -279,6 +324,7 @@
           IntUniquePtr p1(new int(42), deleteEvenNumber);
           p1 = IntUniquePtr(new int(43), deleteOddNumber);
         ```
+5. unique_ptr with custom deleter: cannot be left unitialized, must be initialized using (nullptr, nullptr) in ctor.
 
 ### Cautions
 1. Except for copy elision, we cannot copy a unique_ptr, because of ```unique_ptr(const unique_ptr&) = delete;```

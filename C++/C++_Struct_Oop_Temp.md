@@ -333,10 +333,18 @@
   ```
 
 - list initalization: 
-```cpp
-MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
-// no copy ctor, or assignment operator = 
-```
+    ```cpp
+    MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
+    // no copy ctor, or assignment operator = 
+    ```
+  - struct with no ctor
+      1. This is called "aggregate initialization", a type of list initialization.
+      2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
+          ```cpp
+          new X{2, 3.0}
+          ```
+      3. the declaration order **must match that in struct**
+
 - Pre C++: constructor + initializer list
 - C++ 11: **in class non-static member initialization**
   ```

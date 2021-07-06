@@ -115,7 +115,6 @@
        2. Can boot on a disk larger than 2 TB
        3. Backward, forward compatible. 
  4. Hardware
-
     - **A distribution is how linux installs and updates its softwares. But as a result, each distro has different sets of softwares**: 
  5. Before 1993, users usually needed to compile an application source code into binary levels, then install them into Linux. We want to just pull them down. 
  6. Then we had **Slackware**, which still requires compilation, but versioning and location searching was made easier. (Source based distributions)
@@ -254,6 +253,11 @@
       apt-get clean && apt-get autoremove
       ```
 
+7. nohup 
+    1. Use: "no hang up". Processes usually terminates upon terminating the terminal (which generates SIGHUP). But in SSH, if you drop connection, or quitting the terminal, you can use this to keep running a process. ```nohup ./binary```
+    2. nohup will not let the process to receive SIGHUP
+    3. nohup.out will be the file for stdout, stderr. stdin is not available. 
+    4. a & at the end will print the PID
 
 
 ### Key files

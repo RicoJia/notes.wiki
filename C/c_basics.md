@@ -74,6 +74,9 @@
   1. Try using ```gcc, nvcc``` for compilation (instead of cmake)
   2. Use existing library to avoid complex libs (may install them)
 
+#### Development
+1. Experience: for large project, **it's important to have a struct with all params!**
+
 #### DEBUGGING
 4. reproduce the bug  + locate it (90% of the time)
 5. talk to other ppl will help you find the bug
