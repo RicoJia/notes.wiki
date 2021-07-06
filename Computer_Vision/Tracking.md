@@ -210,6 +210,16 @@
 
 3. Tracking for real (Particle Filter Implementation https://answers.opencv.org/question/6985/syntax-for-particle-filter-in-opencv-243/)
     1. How to represent contours?
+        1. what's the contour for tracking? (Condensation Paper in conference, Isard 1998)
+            - contours are hand-initialized first
+            - a contour is an affine deformation ? 6 parameters: 3 point to 3 point mapping, rotation, scale, translation,  scale, sheer. **So each particle is a 6d vector.**
     2. Action Model?
+        - dynamics model: measure the floating head?????
     3. Sensor Model?
+        - edge detector + PCA. 
+        - 12 states in total. 
 
+4. Other Considerations Head tracking: 2002, "Head tracking with contour models"
+    - when there's occulusion there's speed is not being tracked. Because you can't say where the thing is. So overtime it the particles will disperse. 
+    - mean-shift filtering. 
+    - Simplest sensor model possible: mean squared difference of intensities. Or normalized correlation. 

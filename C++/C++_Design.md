@@ -8,6 +8,7 @@
 ### pimpl idioms Example and explanation
 - Motivation
   - If we have a lot of private data members in h file, every time we change them, we have to compile all the dependent files. 
+    - Don't we compile all together? 
   - By putting these data members in a class (Pimp, pointer to implementation), in cpp file, we have shorter compilation time
     - private data hiding technique called pimpl idiom.
   - The class is accessed thru an "opaque pointer" (pointer you cannot see thru). 
