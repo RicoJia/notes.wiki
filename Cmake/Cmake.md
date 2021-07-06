@@ -100,11 +100,11 @@
     # {PYBIND11_INCLUDE_DIR} is added because top level cmake has included it, also it's a convention
     # include_directories is not for a specific target! 
     target_include_directories(MyEXE Private ${PROJECT_SOURCE_DIR}/include ${PYBIND11_INCLUDE_DIR})
+    target_compile_options(MyEXE PUBLIC -Werror -Wall -Wextra)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -std=c++2a -O3") 
+    add_definitions(${GCC_COMPILE_FLAGS})
 
-    # build_specifications is set to private, so we just need c++14 for building this lib. 
-    # So once our user gets this lib, it doesn't need c++14
-    target_compile_features(MyEXE PRIVATE std_cxx_14)
-    target_compile_definition(MyLib PRIVATE -Werror -Wall -Wextra)
+
 
     # we need these libraries only for the executable
     target_link_library(MyEXE PRIVATE Poco::Net Poco::Util)

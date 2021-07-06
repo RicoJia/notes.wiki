@@ -1,4 +1,6 @@
-## ffmpeg ------------------------------------------------------
+========================================================================
+## ffmpeg 
+========================================================================
 1. Basics
     - Encoding: 1. camera -> RGB 2. RGB to h264 (YUV encoding) 3. h264 to FLV 4. FLV to RTMP for CDN (CDN is the streaming server)
     - Initialization
@@ -115,11 +117,15 @@
     no frame!
   ```
 
-## libJpeg------------------------------------------------------
+========================================================================
+## libJpeg
+========================================================================
 - libjpeg works with the decoded packet, which is [R, G, B, R, G, B ...]
 
-## Pybind ------------------------------------------------------
-[example_ptroject](https://coderefinery.github.io/mma/03-pybind11/)
+========================================================================
+## Pybind 
+========================================================================
+1. [example_project](https://coderefinery.github.io/mma/03-pybind11/)
 ### Build 
 - you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
 - lib.so is what you need
@@ -253,3 +259,9 @@
       - for string, a new py::string (so it's a copy) is created, 
       - for STL containers, you should ```make_opaque``` before passing the reference.
 
+========================================================================
+## YAML
+========================================================================
+- yaml string: what is yaml about? map? (a state machine that acts like std::ostream)
+- yaml_cpp: **weird: emit << YAML::Key << " topics" << YAML::Value << YAML::BeginSeq;** will print " topics" instead of  topics. 
+	- also, "" empty string doesn't work here. 

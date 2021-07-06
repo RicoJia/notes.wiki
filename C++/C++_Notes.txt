@@ -497,12 +497,6 @@ stable_partition(s1.begin(),s1.end(),predicate): 不打乱顺序的partition
 但是它比hash table 要慢， 不过hash table 需要用户自己来提供hash function, 并且无法按照顺序来检索。用hash table 来做associative container 比较困难。 
 
 
-7. pseudo-random: 
-	rand() 是[0,RAND_MAX]，两个在<cstdlib>中define. 如果你要generate [0,n）的话，那么你会不会选择rand%(n)呢？ 其实不要这么做。 
-	1. 当n 比较小时，比方说n=2）,那么最后很有可能是0,1 alternate  的。 
-	2. 还有，比如RAND_MAX为32768，假如n = 20000， 那么[0,12768]的数可以被两个rand 值产生。 而剩下[12768,20000)只有一个数相对应。 
-所以，你可以: int r, bin_size; bin_size = RAND_MAX/n; do r = rand()/bin_size; while(r>=n); (discard 那些最靠近RAND_MAX的数)
-
 8. map::empty
 
 9. 【编程经验】： map 最好不要做random iterator. 

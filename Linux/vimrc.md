@@ -77,6 +77,13 @@
 - <Left> determine the default position of cursor, from the end of line  ```nnoremap <Leader>r :%s///g<Left><Left><Left>```
 - ```map <S-k> <Nop>``` you can disable a mapping like this. 
 - xnoremap <expr> j mode() ==# "v"? "c```jk" : "kj" //remappiong j in different modes. 
+    1. xmap is for visual mode only, vmap is for visual and select
+    2. If you want to create something specifically for visual line mode, do this: 
+        ```vimrc
+        xnoremap <expr> j  mode() ==# "v" ? "gj" : "j" 
+        ```
+    3. ```<expr>``` is to invoke a vim function. see ```help mode()``` for all modes
+
 
 #### Functions
 - call a function on an event

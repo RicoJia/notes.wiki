@@ -534,6 +534,23 @@ int main()
   - **It's easy to add noexcept at the beginning, but it's hard to take it off, as it's part of the interface. your clients will rely on this.** 
   - If you're not sure whether to include it, just don't
 
+### std::exceptions
+1. run_time error
+    ```cpp
+    #include <exception>
+    try
+    {
+        if (badThingHappened)
+        {
+             throw std::runtime_error("Something Bad happened here");
+        }
+    }
+    catch(std::exception const& e)
+    {
+        std::cout << "Exception: " << e.what() << "\n";
+    } 
+    ```
+
 ### Misc
 - ' (C++14) ```int i = 100'000;```
 ## non-STL Tool functions -----------------------------------------------
