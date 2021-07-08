@@ -121,7 +121,10 @@
 ## libJpeg
 ========================================================================
 - libjpeg works with the decoded packet, which is [R, G, B, R, G, B ...]
-
+- Compilation
+	1. <stdio.h> and <stdlib.h> must be included, and must before "jpeglib.h"
+	2. in CMakeLists.txt, must have target_link_libraries(util -ljpeg) 
+	3. after having a .c file, have set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fpic -DBUILD_JPEG=ON")
 ========================================================================
 ## Pybind 
 ========================================================================

@@ -104,8 +104,6 @@
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -std=c++2a -O3") 
     add_definitions(${GCC_COMPILE_FLAGS})
 
-
-
     # we need these libraries only for the executable
     target_link_library(MyEXE PRIVATE Poco::Net Poco::Util)
     ```
@@ -169,7 +167,12 @@
       - **static libs do not carry info about its dependencies.**
         - Say A links B as private, A is built as a static lib, and C links A, then C needs B added to the linker command.
         - solution: You need to do ```INCLUDE_DIRECTORIES```, ```LINK_DIRECTORIES``` in both the lib and the target
-
+        - **Also,** need to add ```target_link_libraries(target_name -ljpeg)``` **FOR ALL static libs** in every user of util.
+          - the error message is **not suggestive of where the probablem was: Experience: check the downstream applications if they have linked the libs!** An error looks like:
+              ```
+              ../../util/libutil.a(util_decoder.cpp.o): In function `Jpeg_Compressor_t::write_JPEG_file(char const*, int)':
+              /srv/ocean/util/imaging/util/util_jpeg_compressor.h:54: undefined reference to `jpeg_std_error'
+              ```
 
 ## Commands---------------------------------------------------------------------
 ### Include Files

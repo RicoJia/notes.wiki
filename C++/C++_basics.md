@@ -732,6 +732,15 @@ std::for_each(begin(numbers), end(numbers), [](int num){do stuff});
     int arr[] {1,2,3}; 
     for (int x : arr) cout<<x; 
   ```
+- ```std::for_each```  
+  ```cpp
+  #include <algorithm> 
+  void func (const int& i){};
+  int main(){
+    std::vector<int> vec {1,2,3}; 
+    std::for_each(vec.begin(), vec.end(), &func); 
+  }
+  ```
 
 ### Bit manipulation 
 1. basic 

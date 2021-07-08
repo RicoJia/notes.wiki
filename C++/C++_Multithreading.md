@@ -441,8 +441,28 @@
     ```
 - spinlock vs mutex: mutex will have thread scheduling, when going out of a quantum, other threads will execute on the core. spin lock: always waits in a loop, good when wait time is shorter than the quantum
 
-### Thread Pool 
-- threadpool: fixed num of threads, saves on overhead for thread creation, (which might be expensive).
+## Thread Pool 
+1. simplest "thread pool": good for tasks that don't rely on other threads.
+  ```cpp
+  #include <thread>
+  #include <vector>
+  #include <iostream>
+  #include <functional>
+  #include <algorithm>
+
+  int main(){
+      std::vector<std::thread> thread_vec;
+      for (unsigned int i = 0; i < 10; ++i){
+          thread_vec.emplace_back(
+              std::thread([]{std::cout<<"Hello"<<std::endl;})
+          );
+      }
+
+      std::for_each(thread_vec.begin(), thread_vec.end(), std::mem_fn(&std::thread::join));
+  }
+  ```
+
+2. threadpool: fixed num of threads, saves on overhead for thread creation, (which might be expensive).
   - Notes
     - future: can I bind a class function? yes. 
     - class function can modify class members?

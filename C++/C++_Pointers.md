@@ -43,7 +43,8 @@
           ...
           realloc(ptr_, size);    // segfault, since ptr is not null but its memory has been freed.
         ```
-
+    5. Cautions
+        - **Always initialize your pointer!** 
 4. Drawbacks: ```int* i```
     - Array? 
     - Do you know if you should delete this? Ownership?
@@ -198,6 +199,20 @@
         std::make_unique<std::vector<int>>({1,2,3});		//Bad: Initializer list will not be deduced
         std::make_unique<std::vector<int>>(std::vector<int>{1,2,3});		//Good: Initializer list will not be deduced
         ```
+    - Not recommended way to get a unique_ptr:
+        ```cpp
+        int main(){
+            auto ptr1 = std::unique_ptr<Foo>(new Foo());
+            if (ptr1) cout<<"not null"<<endl;
+            else cout<<"null"<<endl;
+            {
+            auto ptr2 = std::make_unique<Foo>((*ptr1));
+            }
+            if (ptr1) cout<<"not null"<<endl;
+            else cout<<"null"<<endl;
+        }
+        ```
+
 
 4. Other Basic Operations
     1. Get the raw pointer ```pLarge.get();```

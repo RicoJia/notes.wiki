@@ -223,3 +223,68 @@
     - when there's occulusion there's speed is not being tracked. Because you can't say where the thing is. So overtime it the particles will disperse. 
     - mean-shift filtering. 
     - Simplest sensor model possible: mean squared difference of intensities. Or normalized correlation. 
+
+
+## Mean Shift
+    1. Mean Shift algorithm: find the mode of a distribution.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/124198451-9168c480-da85-11eb-8b5f-13bb16af85aa.png" height="400" width="width"/>
+        <figcaption align="center">Finding the mode of the distribution</figcaption>
+        </p>
+
+        - in region of interest, is the center of mass the same as the origin? If not, lets move it, then let's see. Repeat this process
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/77752418/124199346-87e05c00-da87-11eb-96a1-1a9e1aa4a2d1.png" height="400" width="width"/>
+          <figcaption align="center">caption</figcaption>
+          </p>
+        - Most of the time it will converge
+        - Tracking: you need the initial position, the location of the project and the size of the region. A simple mean shift will iteratively do this.
+        - steps
+            1. choose your target
+            2. choose your feature space, here the feature space is the color distribution of the region.
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/124783429-e9764f80-def9-11eb-9e4d-63bf3b7e2d4b.png" height="200" width="width"/>
+            <figcaption align="center">usually in RGB</figcaption>
+            </p>
+            3. normalize the histogram.
+            4. in the second iteration, choose a candidate? then get the histogram, normalize it.
+    2. Meanshift Algorithm theory
+        1. Given a set of data points, convolve it with a kernel function H to generate a **smooth function** f(x). Equivalent to superposition of multiple kernels at each pixel. This is called Kernel Density Estimation, KDE.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/124863634-4d396080-df6c-11eb-8ff6-56b3975a655b.jpeg" height="100" width="width"/>
+        <figcaption align="center">Mean shift is the gradient ascent of a kernel smoothed filter</figcaption>
+        </p>
+
+        2. KDE setup
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/124864088-2cbdd600-df6d-11eb-8652-1cb4b06dad52.JPEG" height="300" width="width"/>
+          <figcaption align="center">KDE set up</figcaption>
+          </p>
+
+          - bandwidth is h. if h is too small, you don't see any changes. Else, the image will be all blurred!
+
+        3. Mean shift - the mean is the center of mass, if we consider each kernel value to be a weight
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/124864091-2d566c80-df6d-11eb-98f0-dc9b884cd9cd.JPEG" height="200" width="width"/>
+        <figcaption align="center">Some sort of mean shift is gradient ascent on some sort of kernel smoothed image</figcaption>
+        </p>
+
+        4. Proof
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/124864093-2def0300-df6d-11eb-925d-aeebaca16502.JPEG" height="600" width="width"/>
+        </p>
+
+        5. use in image processing, Choose K(r) = exp(-||r||^2/2)
+    3. What kinda values do we get?
+        - For a given ROI centered at a point, we calculate the color distribution, and get the "likelihood" of each color in a region. Then, we compute the bhatacharya coefficient b/w the two distributions, and that in the target. That's the "values" we do mean shift with.
+        - So, the goal is to find the pixel with the maximum bhatacharya coefficient.
+
+    4. Particle filter using color distribution as sensor model is still better than mean shift, since if a better distribution comes up, particle distribution will catch up to that.
+        - but the mean shift might be confused if a distribution closeby has a similar color distribution.
+
+    5. Some practical questions:
+        1. how do you initialize? Manual, object detector (only fires when there's a clear view of something), or Background subtraction
+        2. How to get dynamics model? learn from real data (hard), derive.
+        3. Does the tracker get stuck? Maybe, adaptive trackers may get stuck, when it's not confident, it stays right there.
+    6. Multi-hypotheses tracking: data association problem, what measurements go to which. Paticle is a hypothesis of the state.
+

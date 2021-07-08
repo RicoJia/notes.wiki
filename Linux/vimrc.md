@@ -162,6 +162,7 @@
 			- Help 
 					- :help NERDTree-TOPIC
 					- ? opens the key binding menu
+      - if nerd tree says "1 file cannot be loaded", it's probably file permissions.
 					
 - Code Snippets
 	- Fzf uses ultisnippets, really handy. You type the name of the snippets, in Fzf, then hit tab. **Note, space not allowed.** 

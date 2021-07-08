@@ -41,3 +41,8 @@
 
 ## Misc
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
+2. Bhattacharya Coefficient: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/124863635-4dd1f700-df6c-11eb-8ebb-7cc36d24a536.jpeg" height="400" width="width"/>
+    <figcaption align="center">Bhattacharya Coefficient is the sum of square root of element-wise product, and is the cosine</figcaption>
+    </p>

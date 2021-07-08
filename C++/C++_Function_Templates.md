@@ -369,18 +369,17 @@
       (foo.*mfn)(11);   //Pay attention to the syntax here!!
       }
     ```
-    2. Functor for member function, using ```std::mem_fn```, which generates a wrapper object for pointers to members.
+    2. Functor for member function, using ```std::mem_fn```, which generates a wrapper that can call a member function of the parent object. 
       ```cpp
-      struct Foo {
-        void display_greeting() {
-            std::cout << "Hello, world.\n";
-        }
-      };
+      #include <functional>
+      struct Foo{
+        void foo(int i){}
+      }; 
 
-      int main() {
-          Foo f;
-          auto greet = std::mem_fn(&Foo::display_greeting);
-          greet(f);
+      int main(){
+        Foo f; 
+        auto foo_wrapper = std::mem_fn(&Foo::foo); 
+        foo_wrapper(f, 20); 
       }
       ```
       - Cons: you have to know the exact type of the object. If the object type is different, even if your function is of the same type, you're done. 

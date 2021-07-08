@@ -560,7 +560,7 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
      auto p = reinterpret_cast<char*>(&x); 
      cout<<p[0]; 
     ```
-- in C++ 17, use std::variant 
+  - in C++ 17, use std::variant 
 
 3. std::variant
   1. introduced in boost in 2004, implemented as an variadic template
