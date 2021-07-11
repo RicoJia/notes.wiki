@@ -379,7 +379,8 @@
        if [[ "${UID}" -eq 0 ]]
                1. **you need spacing after if, before [[. ]]**. 
                2. **"" is used whenever the variable might contain space or is empty. This way, the entire thing is treated as a single argument** Else, the string might be broken into many. 
-               3. -eq for equal, = for comparing strings, == is for bash only. -ne is not equal. 
+               3. -eq for equal, = for comparing strings, == is for bash only. -ne is not equal. != for strings.
+                  - **spacing matters, else it won't evaluate properly!!**
                   -le is less than or equal to
                4. **You also need space for -eq, so it is a separate word.**
                5. UID is 0 if you execute the script as root, UID is a **shell built-in variable, not an environment variable**.  

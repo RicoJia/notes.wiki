@@ -603,19 +603,36 @@ int main()
   - standard operator's type can be omitted in C++14, so ```std::plus<int> -> std::plus<>```
 
 ### Algorithm
-- accumulate
-  ```cpp
-  #include <numeric>
-  sum = std::accumulate(begin_itr, end_itr, initial_value, lambda(sum, new_num){return something;});
-  ```
-- max_element
+1. ```std::accumulate``` acceptable forms: 
+    1. simple summing
+        ```cpp
+        sum = std::accumulate(vec.begin(), vec.end(), 0.0); 
+        ```
+        - Note: sum will be casted to int, even if ```std::vector<double> vec``` : 
+        ```cpp
+        sum = std::accumulate(vec.begin(), vec.end(), 0); 
+        ```
+    2. Other accumulative tasks: 
+        ```cpp
+        T accumulate(Iterator first, Iterator Last, T init, Binary_Operation op){
+          for(; first != last; ++first){
+            init = op(std::move(init), *first); 
+          }
+        }
+        ```
+        - E.g, 
+        ```cpp
+        std::accumulate(vec.begin(), vec.end(), 1, [](int product, int b){return product*b}); 
+        ```
+
+2. max_element
   ```cpp
   #include <algorithm>
   std::max_element(begin_itr, end_itr, policy)
   **注意， 如果vector 自己是空的话，max_element 本身只是返回vec.end(), 但是你要dereference 的话，那么你就会有error！**
   ```
 
-- std::min() 
+3. std::min() 
     ```cpp
     // find min between 2 nums
     #include <algorithm>
@@ -623,79 +640,82 @@ int main()
     // find min in a list
     std::min({a,b,c...} compare)  // returns the smallest in the initializer list!
     ```
-- **在用partition, transform 等时，你的predicate 的argument是\*(itr), 而不是iterator 本身**
-- std::transform
-  1. unary operations
-    ```cpp
-    // Definition
-    transform(Iterator inputBegin, Iterator inputEnd, 
-             Iterator OutputBegin, unary_operation) 
-    // example: increment a number in an array
-    int arr[] = {1,2,3,4}; 
-    n = sizeof(arr)/sizeof(int); 
-    std::transform(arr, arr+n, arr, [](int x){return x+1;})
-    ```
-  2. binary operation
-    ```cpp
-    // Definition
-    transform(Iterator inputBegin1, Iterator inputEnd1, Iterator inputBegin2, 
-              Iterator outputBegin, binary_operation)
-    // Example: arr_1 - arr 2 
-    int arr_1[] = {1,2,3,4}; 
-    int arr_2[] = {1,2,3,4}; 
-    int result[5]; 
-    std::transform(arr_1, arr_1+4, arr_2, result, [](int i1, i2){return i1 - i2; }); 
-    ```
-### Others 
-- Classic Literals
-  ```cpp
-  42    //int
-  2.4   //double
-  3.2F  //float
-  'w'   //char
-  32ULL //unsigned long long 
-  0xD0  //Hex
-  "cd"  //c-style string 
-  ```
-- ```std::literals```: **No underscores**
-  - "Hello"s, std::string literal (not c-string literal!, C++14)
-    ```cpp
-    #include <iostream>
-    cout<<"Hello"s; 
-    ```
-  - 0b10: a binary number literal
-    ```cpp
-    cout<<0b10; //you get 2;
-    ```
-  - complex<double> 5i
-    ```cpp
-    using namespace std::complex_literals;
-    std::complex<double> z4 = 1.0 + 2i;   //ONLY double + 2i, no int!!
-    std::cout << z4<< '\n';
-    ```
-  - std::chrono_literals:  (C++14), **Have to have using namespace std::chrono_literals**
-    - 5h, std::chrono::hours
-    - 5min
-    - 5s
-    - E.g
+    - std::min(unsigned int, int) is not allowed!
+
+4. **在用partition, transform 等时，你的predicate 的argument是\*(itr), 而不是iterator 本身**
+
+5. std::transform
+    1. unary operations
       ```cpp
-      #include<chrono>
-      int main(){
-        using namespace std::chrono_literals; 
-        cout<<1h/30min;       //you'll get 2
-        std::this_thread::wait_for(40ms);
-      }
+      // Definition
+      transform(Iterator inputBegin, Iterator inputEnd, 
+               Iterator OutputBegin, unary_operation) 
+      // example: increment a number in an array
+      int arr[] = {1,2,3,4}; 
+      n = sizeof(arr)/sizeof(int); 
+      std::transform(arr, arr+n, arr, [](int x){return x+1;})
       ```
+    2. binary operation
+      ```cpp
+      // Definition
+      transform(Iterator inputBegin1, Iterator inputEnd1, Iterator inputBegin2, 
+                Iterator outputBegin, binary_operation)
+      // Example: arr_1 - arr 2 
+      int arr_1[] = {1,2,3,4}; 
+      int arr_2[] = {1,2,3,4}; 
+      int result[5]; 
+      std::transform(arr_1, arr_1+4, arr_2, result, [](int i1, i2){return i1 - i2; }); 
+      ```
+### Others 
+1. Classic Literals
+    ```cpp
+    42    //int
+    2.4   //double
+    3.2F  //float
+    'w'   //char
+    32ULL //unsigned long long 
+    0xD0  //Hex
+    "cd"  //c-style string 
+    ```
+2. ```std::literals```: **No underscores**
+    - "Hello"s, std::string literal (not c-string literal!, C++14)
+      ```cpp
+      #include <iostream>
+      cout<<"Hello"s; 
+      ```
+    - 0b10: a binary number literal
+      ```cpp
+      cout<<0b10; //you get 2;
+      ```
+    - complex<double> 5i
+      ```cpp
+      using namespace std::complex_literals;
+      std::complex<double> z4 = 1.0 + 2i;   //ONLY double + 2i, no int!!
+      std::cout << z4<< '\n';
+      ```
+    - std::chrono_literals:  (C++14), **Have to have using namespace std::chrono_literals**
+      - 5h, std::chrono::hours
+      - 5min
+      - 5s
+      - E.g
+        ```cpp
+        #include<chrono>
+        int main(){
+          using namespace std::chrono_literals; 
+          cout<<1h/30min;       //you'll get 2
+          std::this_thread::wait_for(40ms);
+        }
+        ```
     
-- User Defined Literals: UDL
-  ```cpp
-  long double operator"" _kg(long double x){return 1000*x;} 
-  long double operator"" _g(long double x){return x;} 
-  long double weight = 3.6_kg; 
-  3.6_kg/2_g; 
-  ```
-  - only suffix form is supported for UDL (e.g, _kg)
-  - UDL is treated as a call to the literal operator ""
+3. User Defined Literals: UDL
+    ```cpp
+    long double operator"" _kg(long double x){return 1000*x;} 
+    long double operator"" _g(long double x){return x;} 
+    long double weight = 3.6_kg; 
+    3.6_kg/2_g; 
+    ```
+    - only suffix form is supported for UDL (e.g, _kg)
+    - UDL is treated as a call to the literal operator ""
 ### macros
 1. What is a macro: it looks a like a function, but processed during compile time (scripted derivative). *Why does it exist: because this is from C.*
 ``` #define square(x) x*x```
@@ -767,13 +787,28 @@ bin_num.count();        //# of 1s
   A.age ... 
   ```
 ### Sort and Iteration
-1. std::for_each(): 给每个ｅｌｅｍｅｎｔ　做东西, 按照顺序来。
+1. ```std::for_each()```: 给每个ｅｌｅｍｅｎｔ　做东西, 按照顺序来。
     (begin, end, my_func)
 2. nth_element: using introsort.
 
 3. std::transform 
+    ```cpp
     #include <algorithm>    
     (s1.begin(),s1.end(),to_append_iterator,func): 这个时在s1中iterate, 把每个iterator。
+    ```
+4. std::advance
+    1. iterator only? yes.
+    ```cpp
+    #include <iterator>
+    std::advance(it, distance);
+    ```
+    2. what if out of limits?
+      - if distance < 0, decrement
+      - If distance out of bounds,**undefined behavior**
+  - increment for loop not by ++
+    ```cpp
+    for(auto start = id; start < test_vec.size(); start += num_threads){}
+    ```
 
 ### c functions
 - memset

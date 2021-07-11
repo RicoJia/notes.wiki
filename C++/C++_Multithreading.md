@@ -1,7 +1,8 @@
 [Chinese Version](https://github.com/xiaoweiChen/Cpp_Concurrency_In_Action/tree/master/content)
 
-
+========================================================================
 ## Concurrency
+========================================================================
 1. Motivation: Greatest thing of C++ is concurrency in STL, which provides a standardized behavior
 2. There's hardware & software threads: 
   - hardware threads: usually more than one per core. 
@@ -271,8 +272,36 @@
     ...     // Here you may get an exceptions, but fu will be destroyed, and other threads can read it!
     p.set_value(); 
     ```
+### std::hardware_concurrency
+1. ```int i = std::thread::hardware_concurrency();``` returns the max available threads.
+    - maybe num of cores on a multi-core machines. And this will be 0 if the info is not available.
 
-- Condition Variable
+
+### Uses of ```std::this_thread::get_id()```
+1. shared thread_local storage: remember only a static member function / global function can be passed into C as a callback? You can store some thread_local data there: 
+    ```cpp
+    std::map<int, double> storage; 
+    ...
+    storage.at(std::this_thread::get_id()) = ...
+    ```
+2. Make different thread do different work 
+    ```cpp
+    // thread 1: 
+    std::thread::id master_thread_id = std::this_thread::get_id(); 
+    // All functions: 
+    void func(){
+      if (std::this_thread::get_thread_id() == master_thread_id){
+        do_master_work(); 
+      }
+      else{
+        do_common_work(); 
+      }
+    }
+    ```
+
+========================================================================
+## Condition Variable
+========================================================================
   - Say you have two functions, that one function depends on another
     - You need an mtx, one lock guard, **at least one unique_lock**, and one condition variable
       - unique_lock so condition_variable can do ul.unlock(); 
@@ -441,7 +470,9 @@
     ```
 - spinlock vs mutex: mutex will have thread scheduling, when going out of a quantum, other threads will execute on the core. spin lock: always waits in a loop, good when wait time is shorter than the quantum
 
+========================================================================
 ## Thread Pool 
+========================================================================
 1. simplest "thread pool": good for tasks that don't rely on other threads.
   ```cpp
   #include <thread>
@@ -585,8 +616,56 @@
         - **you can explicitly call destructor on unique_ptr** without worrying about double freeing
         - If you haven't initialized unique_ptr, dtor won't be called 
         
+### Segmenting an array into Blocks 
+1. A simple block implementation of threads:
+  ```cpp
+  #include <iostream>
+  #include <thread>
+  #include <vector>
+  #include <algorithm>
+  #include <functional>
+  #include <numeric>
 
+  using namespace std;
+
+  // parallel accumulation: a vector is segmented into blocks, block has n threads.
+  // n = 2 if returned is 0 or 1; or n = length(vec) if we don't have many elements.
+  // Or n = std::thread::hardware_concurrency() - 1 since you already have a thread.
+  // Too many threads = lots of context switching
+  // We store the result of each block, then we sum them up.
+
+  int main()
+  {
+      std::vector<int> test_vec {1,2,3,4,5,6,7,8,9,10};
+      unsigned int num_hardware_threads = std::thread::hardware_concurrency();
+      unsigned int num_threads = std::min((num_hardware_threads == 0 || num_hardware_threads == 1)? 2 : num_hardware_threads - 1, (unsigned int) test_vec.size());
+
+      std::vector<int> results(num_threads);
+      std::vector<std::thread> thread_pool;
+      for(unsigned int id = 0; id < num_threads; id++){
+          thread_pool.emplace_back(
+              std::thread(
+                  [&results, &test_vec, id, num_threads]{
+                      for(auto start = id; start < test_vec.size(); start += num_threads){
+                          results.at(id) += test_vec.at(start);
+                      }
+                  }
+              )
+          );
+      }
+      std::for_each(thread_pool.begin(), thread_pool.end(), std::mem_fn(&std::thread::join));
+
+      auto sum = std::accumulate(results.begin(), results.end(), 0);
+      cout<<sum<<endl;
+      return 0;
+  }
+
+  ```
+
+
+========================================================================
 ## Std::future, Std::Promise makes a "task"
+========================================================================
 - Data Channel: two end points, pass in ```std::promise``` and read from ```std::future```
   - **Each promise has one associated future**
     - A promise is meant to be used only once. 
@@ -694,7 +773,9 @@
 - Cautions of ```std::future```
 - std::shared_future: not working with void Foo(const auto sf)??
 
-### Std::packaged_tasks(C++11)
+========================================================================
+## Std::packaged_tasks(C++11)
+========================================================================
 1. Basic Usage: you create a future, then designate it to another thread
     1. packaged_task can wrap around a callable, i,e, a lambda, a regular function
         - **you must start it on a thread**
@@ -767,7 +848,9 @@
     }
   ```
 
-### Std::async
+========================================================================
+## Std::async
+========================================================================
 - See above for basic usage of ```std::async```
   - std::async takes in lambda, functor, and std::function/function
   - std::async by default will randomly start running the function immediately / defer its start. 
@@ -862,7 +945,9 @@
   - If we want to return 100 different values in different points in time, this method is not practical
 - std::future will handle the mutex, condition_variable for u. 
 
+========================================================================
 ## Concurrent Object
+========================================================================
 ### Thread safe queue
 1. queue never pops (mutex not acquired) - wait condition
     - why? conditional variable not waken up? - because if queue push happens before queue_pop (on a different thread), then push's notify_one has no effect on pop. 
@@ -870,7 +955,9 @@
       - say we have object A that uses ```threadsafe_queue```. A has to be destructed before ```threadsafe_queue```, because it has an infinite loop which has to be stopped first by A's own signal. If ```threadsafe_queue``` gets destructed, the infinite loop may keep running and hits a segfault. 
       - in that case, we want to have an "stop()" function that the user can use to notify ```threadsafe_queue::pop``` to get out of the wait. 
 
+========================================================================
 ## atomic
+========================================================================
 0. Motivation
     - ```std::atomic``` is much smaller than ```std::mutex```, cuz mutex is operation system level, generating a lot of code
     - use ```std::atomic<T>::is_lock_free``` to check if a type is lock free
@@ -972,7 +1059,9 @@
         }
         ```
 
-### Memory Model
+========================================================================
+## Memory Model
+========================================================================
 0. Motivation: 
     1. Shared memory has to be accessed in a certain order.
     2. Before C++11, primarily everything is on single-threaded apps.
@@ -1057,7 +1146,9 @@
     - The other models will generate fences on load, store operations on the same thread
     - I tested with my compiler, seems that ```memory_order_seq_cst``` was always enforced...
 
+========================================================================
 ## Make const function thread-safe 
+========================================================================
 - There're scenarios where const member function modifies a mutable object, and this function is called by different threads
 - So you 
   - **Use a std::atomic, if there's only one memory locations requiring synchronization**, as std::atomic is less expensive than a lock acquiring and releasing
@@ -1099,7 +1190,9 @@
       std::atomic<int> val; 
     ```
 
+========================================================================
 ## Common Errors & Cautions
+========================================================================
 1. dangerous scenario: after detach, local variable is no more valid
   ```cpp
   void oops(int some_param) {
@@ -1113,4 +1206,10 @@
   ```cpp
     std::thread(some_func, std::ref(data))
   ```
+3. This happens when you "double-joining" a thread 
+  ```
+  terminate called after throwing an instance of 'std::system_error' what():  Invalid argument
+  ```
+4. throw error ```resource temporarily not available```?? **Must be you're trying to create too many threads!!**
+
 

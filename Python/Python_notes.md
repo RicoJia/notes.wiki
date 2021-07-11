@@ -1,5 +1,9 @@
 ## Basics ----------------------------------------------------------------
-- Scope
+1. Nice way to print: 
+  ```python
+  print(f'{var} is not a valid variable')
+  ```
+2. Scope
   1. Function and local scopes are the same as cpp
   2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
     ```python
@@ -7,7 +11,7 @@
         x=123
     print(x)
     ```
-- For loop 
+3. For loop 
   - enumeration: to access element and index at the same time
     ```python
     list = ["a","b","c"]
@@ -17,10 +21,10 @@
   - Inner Mechanism: 
     TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
 
-- Basic Concepts: 
+4. Basic Concepts: 
   - mutable: values can change. e.g, list, dict. 
 
-- exit(0)
+5. exit(0)
 
 ### Keywords
 1. del
@@ -493,8 +497,15 @@
     - If a file is launched by another file, then "__name__" will become the relative file path.
 
 ### OS
-1. Functions
-  - ```os.listdir(path)```: list all directories in the path
+1. list all files
+  - iterative 
+      ```python
+      for root, subdir, files in os.walk(input_dir): #subdir is a list of sub dirs under the current dir
+          for item in files: 
+              input_file = str(os.path.join(root, item))
+              print(input_file)
+      ```
+  - ```os.listdir(path)```: list all immediate files in the path
 2. Command line argument
   ```python
   import sys
@@ -502,6 +513,41 @@
   ```
 3. simulate key strokes
   1. https://nitratine.net/blog/post/simulate-keypresses-in-python/
+
+
+## Applications
+1. argparse
+    ```python
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--directory', required=True, type=str, help='some comments here')
+    python3 file.py --directory "/srv"
+    ```
+2. How to test the vaVlidity of YAML?
+    ```python
+    import yaml
+    with open(input_file, 'r') as file: #file handler
+      data = yaml.safe_load(file)
+    with open(output_file, 'w') as file:  #without w will see "object not writable error"
+      yaml.dump(data, output_file)
+    ```
+    - yaml.dump: the same key-value order 
+
+3. catching the python exception, add it with something else.
+    ```python
+    # Method 1
+    try:
+      do_Stuff()
+    except:
+      #do something else
+
+    #Method 2
+    try:
+      do_Stuff()
+    except BaseException as error:
+      print(error)
+    ```
+
 
 
 ## Testing----------------------------------------------------------------
@@ -551,6 +597,30 @@
           def tearDown(self): #tearDown is called last
             self.patcher.stop()
         ```
+2. Pytest
+    1. Pytest by default 
+      - runs files that start with ```test_``` 
+      - or end in ```_test```. Test method will start with ```test```, not necessarily ```test_``` 
+      - run pytest: 
+          1. ```py.test``` will run all tests in the current directory
+          2. ```py.test test_blah.py```
+          3. ```python3 -m module_name```, ```module_name``` is on the python module path
+            - ```python3 -m pytest test_blah.py```
+    2. pytest fixture
+        - code run before running every single test
+        - marked as fixture: ```@pytest.fixture```
+        - e.g,
+          ```python
+          @pytest.fixture
+          def input_value(): 
+            input = 39
+            return input
+          def test_blah(input): 
+            assert input == 0
+          ```
+    3. Good practice: 
+      - try to use assert() for exit
+
 
 ## Numpy
 ### numpy array

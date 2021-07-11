@@ -34,10 +34,14 @@
 	- kill process: ```kill -9 {PID}``` will always kill process
 		- process can ignore some signals, send SIGKILL you might not be able to kill it. 
 		- This is how you kill a known node: kill -9 $(pidof discovery_server)
-    - to restart deja-dup without backup-now greyed-out - pkill, seems to kill a process using regex
-      - ```pkill deja-dup```
-  - repeat a command every N seconds: 
-    ```watch -n N command```
+  - to restart deja-dup without backup-now greyed-out - pkill, seems to kill a process using regex
+    - ```pkill deja-dup```
+    - usually, use kill -9 ($pidof processname)
+        - ```pkill shelf_manager``` may kill ```shelf_manager_test.yaml``` 
+        - pkill, why not even worked when we changed our name? 
+          - **by default, it works with partial names**  
+    - repeat a command every N seconds: 
+      ```watch -n N command```
   
  4. linux has terminal, tty, console. tty is teletypewriter that emulates a teletype writer 
     - Each virtual console (tty)can be switched using: ctrl + alt + f1, f2, f3, f4. and you can switch by alt + left or right. 
@@ -101,6 +105,8 @@
    - configuration files: non-login needs ~/.bashrc, login needs ~/.bash_profile. Mac users uses zsh: ~/.zshrc
    - For ROS, most supported shells are dash, bash and zsh 
 
+7. max number of threads on linux: ```cat /proc/sys/kernel/threads-max```
+
 ### Linux Distro
 - Linux Structure 
  1. Application User Interface (AUI)
@@ -136,7 +142,7 @@
      5. Suse: 1994. IBM Watson OS. IBM is a huge fan of it. 
 
 
-### File System
+## File System
 1. Basic structure of **UBUNTU**: This is called the tree program. 
    - home file systems, private for each user
    - root file system

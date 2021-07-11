@@ -265,6 +265,23 @@
 ========================================================================
 ## YAML
 ========================================================================
-- yaml string: what is yaml about? map? (a state machine that acts like std::ostream)
-- yaml_cpp: **weird: emit << YAML::Key << " topics" << YAML::Value << YAML::BeginSeq;** will print " topics" instead of  topics. 
-	- also, "" empty string doesn't work here. 
+1. What is yaml-cpp?
+    - yaml string: what is yaml about? map? (a state machine that acts like std::ostream)
+2. Small Nuisances: 
+    - yaml_cpp: **Pay attention to spacing: emit << YAML::Key << " topics" << YAML::Value << YAML::BeginSeq;** will print " topics" instead of  topics. 
+    - also, "" empty string doesn't work here. 
+3. use https://onlineyamltools.com/validate-yaml to validate YAML. 
+4. YAML-cpp template
+    ```cpp
+    YAML::Emitter out;
+    out << YAML::Key << "camera_calibration" << YAML::Value << YAML::BeginSeq;
+    out << YAML::BeginMap;
+    out << YAML::Key << "before camera_id" << YAML::Value << cf->camera_id;
+
+    out << YAML::EndSeq;
+    out << YAML::EndMap;
+    out << YAML::Key << "camera_frame_info" << YAML::Value;
+    out << YAML::BeginMap;
+    out << YAML::Key << "shelf_id" << YAML::Value << cfi.shelf_id;
+    out << YAML::EndMap;
+    ```
