@@ -160,13 +160,15 @@
     ```
   - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
 
+2. example yields segfault on my computer, but fine in the docker??
+
 ### Data type 
-- py::str to regular string: obj.cast<std::string>();
-- tuple
+1. py::str to regular string: obj.cast<std::string>();
+2. tuple
   ```cpp
   py::tuple args = py::make_tuple(1234, "hello", some_instance);
   ```
-- py::dict:
+3. py::dict:
   ```python
   dict.get(key) = dict[key]
   dict.get(non_existent_key, val)   #return val
@@ -191,7 +193,7 @@
     another_dict["foo"]  = "dummy"  #make some modifications
     dict["bar"] = another_dict      #you will see the last modifications only, because copy construction is actually reference.
     ```
-- operations
+4. operations
   1. you need to cast everything, once getting an object from a dictionary
     ```python
       py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
@@ -204,6 +206,79 @@
       Foo* f = new Foo();
       memcpy(f, arr.data(), size);
     ```
+5. buffer protocols: many objects satisfies this? 
+  - py::array
+      ```cpp
+      #include <pybind11/numpy>
+      void f(py::array_t<double> array);
+      ```
+  - get pyarray
+      ```cpp
+      #include <pybind11/pybind11.h>
+      #include <pybind11/numpy.h>
+      #include <vector>
+      #include <cstring> //memcpy
+
+      #include <iostream>
+
+      using namespace std;
+      namespace py = pybind11;
+
+      //https://github.com/tdegeus/pybind11_examples/tree/master/03_numpy-1D_cpp-vector
+      template <typename T>
+      py::array_t<T> vector1D_to_numpy_array(const std::vector<T>& vec){
+
+          py::array_t<T> arr(vec.size()); 
+          auto arr_buffer = arr.request(); 
+          double* arr_ptr = (T*) arr_buffer.ptr; 
+          
+          std::memcpy(arr_ptr, vec.data(), vec.size() * sizeof(T)); 
+          return arr; 
+      }
+
+      py::array_t<double> pybind_test(){
+          std::vector<double> vec {1.0, 2.0, 3.0};
+          return vector1D_to_numpy_array(vec); 
+      };
+      ```
+
+  - fill in numpy array: 
+      ```
+      py::dict pybind_test(){
+          std::vector<double> vec {1.0, 2.0, 3.0};
+          auto vec_arr =  vector1D_to_numpy_array(vec); 
+
+          py::gil_scoped_acquire acquire;
+          py::dict return_dict;
+          return_dict["hee"] = vec_arr; 
+          py::gil_scoped_release release;
+          return return_dict; 
+      };
+      ```
+6. wrapping C++ exceptions into python exceptions. 
+    ```cpp
+    class CppExp : public std::exception{
+      
+      public:  
+        CppExp(const std::string& msg): msg_(msg){}
+        virtual char const* what() const noexcept {return msg_.c_str();}
+      private: 
+        std::string msg_; 
+    };
+
+    throw CppExp("lol"); 
+
+    PYBIND11_MODULE(example, m) { //module name must match file name
+        py::register_exception<CppExp>(module, "PyExp");
+    }
+
+    // in python: 
+    try:
+      test.test1.fn(...)
+    except test.PyExp as ex:
+      print("exception error.", ex)
+    ```
+ 
 
 ### Functions
 - callback:
