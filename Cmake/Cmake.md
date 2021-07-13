@@ -252,6 +252,11 @@
 ## Misc 
 - Execute a bash Commands
 	- ```execute_process(COMMAND "echo "holi"")```
+- make a copy with a different name: 
+    ```cmake
+    add_custom_command(TARGET PUBLIC example  POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/example.cpython* ${CMAKE_BINARY_DIR}/example.so)
+    ```
 
 ## Cache Variables ---------------------------------------------------------------------
 1. Basics
