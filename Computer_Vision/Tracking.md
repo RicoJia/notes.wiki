@@ -207,6 +207,9 @@
         - **Overestimating noise is better than underestimating it. **
     3. Failure Recovery: if next iteration meausurements **suddenly jump to somewhere with no particles, you'll get zero weights everywhere.**
         - standard thing to do is to **evenly distribute some points, or randomly.**
+    4. **When the robot doesn't move: you should suspend resampling**. Because over time, because of randomness, if not moving, only some samples will survive. 
+        - when weights are uniform, its variance of is 0, no resampling should be perfomed. 
+        - when weights are at peaks, its variance is higher, then resample. 
 
 3. Tracking for real (Particle Filter Implementation https://answers.opencv.org/question/6985/syntax-for-particle-filter-in-opencv-243/)
     1. How to represent contours?

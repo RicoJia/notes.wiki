@@ -1,4 +1,6 @@
-## Universal Tools for Data Structures -----------------------------------------------
+========================================================================
+## Universal Tools for Data Structures 
+========================================================================
 ### iterator 
 1. Basics
   - iterator algebra
@@ -115,7 +117,9 @@
           3. 之后，你可以直接用& 来代表一个reference wrapper variable
 
 
-## Simple Data Strucutures ------------------------------------------
+========================================================================
+## Simple Data Strucutures 
+========================================================================
 
 4. std::pair:
     **Before you use pair: can you use a 2d vector or 2d array?** 
@@ -247,7 +251,9 @@
     -. Therefore they are temp objects, rvalue. 
 2. ss.str("") - sets s as the contents of the stream, discarding any previous contents
     
-## Unordered_Map & map -----------------------------------------------
+========================================================================
+## Unordered_Map & map 
+========================================================================
 - Common Basics
   - **Internally, unordered_map and unordered_set are both using hash-table; map and set are using red-black tree. Search, insert, delete are all o(log(N))**
     ```cpp
@@ -354,7 +360,9 @@ access a map element in const member function:
   5. null leaf nodes always black. 
   6. No 2 consecutive red nodes, but 2 consecutive black nodes are legit. 
                             
-## Set -----------------------------------------------
+========================================================================
+## Set 
+========================================================================
 
 ### unordered_set
 0. #include <unordered_set>     //using hash table  
@@ -398,7 +406,9 @@ access a map element in const member function:
     std::tie(gpa, grade, name) = std::make_tuple(3.8, 'A', "张三");
   ```
 
-## array -----------------------------------------------
+========================================================================
+## array 
+========================================================================
   - why not vector? 
     1. ```std::array``` has fixed size, where ```vector``` is dynamically allocating stuff. 
     2. **vector DOES NOT AUTOMATICALLY return unused space**
@@ -440,7 +450,9 @@ access a map element in const member function:
   - predicate tells whether the first arg passed should go before the second passed arg, e,g ```[](int a, int b){return b < a; } //makes the second element go first, resulting in a descending arr```
 
         
-## Vector -----------------------------------------------
+========================================================================
+## Vector 
+========================================================================
 
 1. vector::front, vector::back() returns reference
   - vector.front() vs vector.begin(): vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
@@ -592,7 +604,9 @@ access a map element in const member function:
 
 9. [] does not check bounds, since **You don't pay for what you don't use**
 
-## Stack -----------------------------------------------
+========================================================================
+## Stack 
+========================================================================
 std::stack <int> stack
 stack.push_back()
 stack.pop_back()
@@ -654,7 +668,9 @@ This is a linked list of array, where new elements are stored in these arrays. w
 3. **list::remove(val), this is different than vector::remove()**. this removes an element by value. 
  
 
-## Function & functors ------------------------------------------
+========================================================================
+## Function & functors 
+========================================================================
 1. std::transform needs a unary function. You're fine with 
 ```cpp
 int increment(int a){return ++a}; 
@@ -680,7 +696,9 @@ std::transform(arr, arr+n, arr, increment(a));      //equivalent to calling incr
 std::make_heap(arr, arr+n, greaters());         //calls constructor first, then inside the function, it will call the overloaded(). 
 ```
 
-## Advanced Data Structures ------------------------------------------
+========================================================================
+## Advanced Data Structures 
+========================================================================
 1. Represent a graph: use an adjacency matrix, implemented by sparcematrices in armadillo
     Armadillo: ease of use, beats eigen. 
     

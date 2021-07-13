@@ -45,6 +45,8 @@
 		};
 
 		```
+    - must have ```class ParticleFilterTestFixture : public ::testing::Test{}```
+    - Must use ```TEST_F``` instead of ```TEST``` in ```TEST_F(ParticleFilterTestFixture, InitializationTest)```. Else, you will see **somevar was not declared in this scope**
 		- how to compare
 			- ```ASSERT_NE(val1, val2)```
 			- ```ASSERT_TRUE(condition)```
