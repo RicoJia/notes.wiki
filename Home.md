@@ -5,45 +5,6 @@
 - [[makefile]] | [[Basics|makefile#basics]] | [[The "Compilation" Process|makefile#the-compilation-process]] | [[Components      |makefile#components------]] | [[Makefile|makefile#makefile]]
 - [[C_Coding_Standards]]
 - [[c_basics]] | [[Comp Sci Basics|c_basics#comp-sci-basics]] | [[Basic Functions|c_basics#basic-functions]] | [[Pointers|c_basics#pointers]] | [[Keywords|c_basics#keywords]] | [[Data types|c_basics#data-types]] | [[Memory Management|c_basics#memory-management]] | [[Functions|c_basics#functions]] | [[Low Level firmware|c_basics#low-level-firmware]] | [[Common Errors|c_basics#common-errors]]
-- Makefile_Proj
-  - LibraryDesigning
-    - ApplnIntegration
-    - MakefileAssignment
-      - assignment
-        - common_math
-        - complex_math
-        - trig_math
-    - .git
-      - branches
-      - info
-      - objects
-        - info
-        - 65
-        - 73
-        - 19
-        - pack
-        - f6
-        - 08
-      - logs
-        - refs
-          - heads
-          - remotes
-            - origin
-      - refs
-        - tags
-        - heads
-        - remotes
-          - origin
-      - hooks
-    - Morefunctions
-    - LibFileOrganization
-    - ProgrammableLib
-      - comparison_callbacks
-      - Assignment
-      - search_callbacks
-    - Preprocessor
-    - [[README]]
-    - IterativeMacros
 
 ## C++
 
@@ -74,45 +35,6 @@
 
 ## Cmake
 
-- examples
-  - proj
-    - Master_CMake_for_Cross-Platform_C++_Project_Building_update_06Dec2020
-      - m6l2_Modification_of_Cache_Variables
-        - build
-      - m7l4_Using_a_3rd_party_Package_in_our_Project
-        - test
-          - build
-      - m7l2_Installation_Process_of_Packages
-        - build
-      - m2l2_Build_Files_Generation_Process
-        - my_build_dir
-      - m7l3_Exporting_a_Package
-        - build
-      - m9l4_GTK_PC
-        - build
-      - m3l1_Sub_directories
-        - build
-      - m9l6_GTK_FindModule
-        - build
-      - m2l6_FAQ_on_Targets
-        - my_build_dir
-      - m5l7_Listfiles_and_Modules
-        - build
-      - m2l3_Generating_the_First_Executable_using_CMake
-        - my_build_dir
-      - m2l4_Generating_the_First_Library
-        - my_build_dir
-      - m3l2_Managing_Header_Files
-        - build
-      - m3l5_Propagation_of_Target_Properties
-        - build
-      - m5l5_Scopes
-        - v2_directory_scope
-          - build
-      - m3l3_CMake_way_of_Including_the_Header_Files
-        - build
-      - m6l1_Setting_a_Cache_Variable
-        - build
 - [[Cmake]] | [[Basics|Cmake#basics]] | [[Examples|Cmake#examples]] | [[Commands|Cmake#commands]] | [[Misc |Cmake#misc-]] | [[Cache Variables |Cmake#cache-variables-]] | [[Using a package|Cmake#using-a-package]] | [[Assistive tools|Cmake#assistive-tools]] | [[Misc |Cmake#misc-]] | [[Errors|Cmake#errors]]
 
 ## Computer_Vision
