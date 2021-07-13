@@ -46,13 +46,53 @@
   - namespace: on kernel level, docker uses namespace for access. 
 
 ### Basic Operations:
-- **Find help, their help is very well-written!!**: ```docker run --help```
-  - For sub commands do ```docker image prune --help```
-- Download an image: ```docker pull Image```
-  - no building
-  - ```docker history Image_NAME``` Shows how IMAGE_NAME was built. 
-    - shows the commands for building each layer.
-    - missing means somthing not available locally_
+1. layer model: saves space cuz it will keep track of changes we've made.
+    - Each layer is a "delta", or changes, compared to the layer underneath it.
+    - So these deltas allow us to use caching.
+2. Build a docker image
+    1. docker pull nginx:
+        - ```docker run``` will check if we need to pull, but that will run a container first.
+    2. docker history nginx: shows the commands to create such an image line by line.
+        - missing means somthing not available locally_
+    3. check tag: latest is labelled by human, so it may not be latest.
+        ```shell script
+        #tag is optional, cuz it's latest by default
+        docker tag SOURCE_IMAGE[:tag] TARGET_IMAGE[:tag]
+        # example, creating a tag, which will NOT erase the original one.
+        docker tag nginx:latest nginx:my_blog_stable
+        ```
+        - hub.docker.com
+        - a docker image on ```hub.docker.com``` links to a dockerfile on github, very common pattern.
+    4. Find the docker file on dockerhub, then start building your own:
+        ```shell script
+        ENV my_env 1.1.7    #like linux environment variables
+        COPY my_config.yam /var/www/config    # Copying a local file onto a docker image.
+        EXPOSE 80     #exposing port 80 for TCP communication
+        CMD["nginx", "-g", "daemon off;"]    #run the binary, using JSON array (java script object notation). Daemon off is to run the binary in foreground. Else, it will terminate as soon as it starts?? Most applications require slight changes like this when containerized.
+        Run apt-get update \
+          && apt-get install -y nginx \   #&& will make all changes here in one layer. The fewer the layer, the faster.
+          && apt-get clean    # this will remove the source code of the installed packages.
+        ```
+    5. build the image
+        ```shell script
+        docker build -t my_nginx_tag .    #-t allows tag, . means to use the Dockerfile in the current directory
+        ```
+        - You may see other images as they are required to build the current image.
+
+    6. Run the image
+        ```shell script
+        docker run -dit my_nginx_tag
+        ```
+    7. ```--help```
+        - **Find help, their help is very well-written!!**: ```docker run --help```
+    8. ```docker image prune``` to prune dangling images, which are not associated with any tagged images.
+        - ```docker system prune ```: remove dangling images, built cache, stopped containers, networks not used by at least one container.
+
+    9. check disk space used by docker
+        ```docker system df```
+
+3. force remove docker image: ```docker rmi -f ...```
+
 - see images on your system ```docker images```
   - tag shows either the **version, or latest**
   - ```docker images --no-trunc``` shows sha256, the internal name for the image.

@@ -77,7 +77,7 @@
 
 2. Prospective Projection is just 3D world coords to 2D image coords. **However, this mapping may not exactly match what we see, cuz reference system is different**
     - Image reference coords are different
-    - cm -> pixel
+    - k, l are centimeter -> pixel ratios
       <p align="center">
       <img src="https://user-images.githubusercontent.com/39393023/122293628-d48b3b00-cebc-11eb-838c-53a7d59c2833.jpeg" height="300" width="width"/>
       <figcaption align="center">Perspective Projection Basic Transform</figcaption>
@@ -104,6 +104,8 @@
   <img src="https://user-images.githubusercontent.com/39393023/122302113-4799af00-cec7-11eb-8897-85dbb51ee080.jpeg" height="300" width="width"/>
   <figcaption align="center">Extrinsics: 6 params</figcaption>
   </p>
+  - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags))
+  - Extrinsics: from world coords to camera coords
 
 5. Calibration 
     - **The goal of calibration is to know the 6 extrinsics and 5 intrinsics**
@@ -133,6 +135,9 @@
       <figcaption align="center">Distortion</figcaption>
       </p>
     - requires non-linear optimization
+    - caused by light being bent more near the edges of a lens. 
+    - barrel distortion is "center appears larger than edges"
+    - There's also tangential Distortion. 
 
 
 6. Parallel lines: in real world if two lines have a given slope, camera with given orientation, they will end up at the same point **on image plane with zero skew, zero offset**

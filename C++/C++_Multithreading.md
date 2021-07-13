@@ -58,7 +58,39 @@
         1. Synchronous: you set a timer, cook an egg, wait, then set a timer, boil some water
         2. Asynchronous one thread: you set a timer, cook an egg, and while waiting, you set a timer and boil some water, then wait. 
         3. asynchrouns multi-threaded: one cook set a timer cook an egg, then do something else; another cook boil some water, then do something else. 
-### threads and join
+
+7. Invariant is a statement that's always true about a data structure. 
+    - Like "A node in linked list always points to a different node, and that node will point back to the original node. 
+
+8. race condition means: the outcome of a variable in a thread depends on the ordering of two threads.
+    - Difficult to debug cuz they can totally disappear.
+    - Will cause undefined behavior
+    - **One potential problem is: passing a pointer to mutex-protected variables out to caller functions**
+        - Problematic cuz other functions can modify them later without mutexes
+9. Mutex and lock free methods. There's also "transactions" to modify data, just like a transaction in data base, which will restart if a trasaction is failed.
+
+## Mutexes and Lock
+1. do ```std::lock_guard<T>``` calls ```.lock()``` and ```.unlock()``` methods from a ```mutex```. It was designed for mutex.
+2. ```scoped_lock```: lock two mutexes in a deadlock-free way
+    ```cpp
+    class Employee{
+      public:
+        std::mutex mtx_;
+        int id;
+    };
+
+    int main(){
+      Employee e1, e2;
+      std::scoped_lock lock(e1.mtx_, e2.mtx_);
+      cout<<e1.id<<e2.id;
+    }
+    ```
+    - **deadlock avoidance algorithm is automatically given!**
+    - non-copyable, RAII
+
+========================================================================
+## threads and join
+========================================================================
 - Basics: create a thread, put a callable in there -> the thread is "joinable" -> join the thread if you want to wait for it to finish, or detach it if you want it to run in the background
 
 - std::thread 
@@ -954,6 +986,35 @@
     - This may cause hanging if we have complex destruction order, because only explicitly calling destructor can "unblock this"
       - say we have object A that uses ```threadsafe_queue```. A has to be destructed before ```threadsafe_queue```, because it has an infinite loop which has to be stopped first by A's own signal. If ```threadsafe_queue``` gets destructed, the infinite loop may keep running and hits a segfault. 
       - in that case, we want to have an "stop()" function that the user can use to notify ```threadsafe_queue::pop``` to get out of the wait. 
+
+### Thread-safe Stack
+1. Race Condition Inherent to ```std::stack```
+    - e.g
+        ```cpp
+        #include <iostream>
+        #include <stack>
+        #include <vector>
+        int main()
+        {
+            std::stack<std::vector<int>> s;
+            s.push(std::vector<int>{1,2,3});
+            // race condition may happen here, since we're saving and modifying non-atomically
+            auto vec = s.top();
+            s.pop();
+            return 0;
+        }
+        ```
+    - Rationale: the designers of ```std::stack``` deliberately broke this "top and pop" into two separate operations, cuz copying during ```top()``` may fail, due to memory constraits. (```std::bad_alloc``` exception). So if there's an exception, at least data is still on stack.
+    - **But we need atomic top and pop to avoid race!**
+2. How to save this?
+    1. Not gut: pass in reference: this requires assignment operation, which may not be supported
+        ```cpp
+        stack.pop(vec);     //stores the result in vec.
+        ```
+    2. Not gut: requires no-throw copy ctor or move ctor. This directly requires the user to be responsible, but not ideal.
+        - run time detect if a type is no throw: ```std::is_nothrow_copy_constructible```, ```std::is_nothrow_move_constructible```
+    3. Not gut: Return a pointer:
+        - memory management is tricky: lib will be in full control of the object.
 
 ========================================================================
 ## atomic

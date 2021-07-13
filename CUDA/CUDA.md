@@ -25,13 +25,38 @@
 3. Memory limits
     - global memory (on Device DRAM, 2^31 bytes)
     - Constant memory (65536 bytes)
+
 ## Programming
-1. You cannot print a device inside a __global__function. 
+[Some nice slides](http://users.umiacs.umd.edu/~ramani/cmsc828e_gpusci/lecture4.pdf)
+
+1. You cannot print a device inside a ```__global__```function. 
     ```calling a __host__ function("std::vector<unsigned int, std::allocator<unsigned int> > ::data") from a __global__ function("histogram_gmem_atomics") is not allowed```
 2. Basic compiling:   
   ```nvcc -o out hist.cu -ljpeg```
 
-3. CMake
+3. data types
+    - ```float4``` is a struct with x, y, z, w,```make_float4(a,b,c,d)```
+4. device quantifiers
+    - ```host``` is CPU, host code can
+        1. manage memory on both the device and the host
+        2. launches kernels on the device.
+    - Typical workflow:
+        1. Declare and allocate memory host and device
+        2. Initialize host data
+        3. Transfer data from host to device
+        4. launch kernel
+        5. Transfer data from device back to host
+    - function qualifier:
+        1. ```__global__```: function called from host and executed on device
+        2. ```__device__```: function called on device and executed on device
+        3. ```__host__```: callable from host only. Ordinary C function, but can access device memory
+        4. mix style  ```__host__```, ```__device__```, CPU, gpu code, reduce code-duplication
+            ```cpp
+            __device__ __host__ void init(int _w, int _h, int _subs) {}
+
+            ```
+
+## CMake
   - For cuda, ```.cu``` file is required, so you have to build a static lib with that. (D)
     1. Because NVCC (the cuda compiler) can only recognize ```.cu``` files.
     2. Usually ppl put CUDA kernels into ```.cuh``` (D)
