@@ -11,6 +11,14 @@ namespace geometry_msgs{
 ```
 ## Operators
 1. scope resolution operator :: 
+    - what is :: in C++? this is for global variable
+        ```cpp
+        int global_var; 
+        void Foo(){
+          int global_var; 
+          ::global_var = 3; 
+        }
+        ```
 2. Lexical Scoping {}, good for managing RAII resources (mutex locks), etc. [TODO]
 3. "" is only for string, '' is for a char
 4. precedence
@@ -55,7 +63,6 @@ namespace geometry_msgs{
       std::unique_ptr<std::vector<int>> data = std::make_unique<std::vector<int>>(std::vector<int>(4,2));
       for (auto& i : ((std::vector<int>)*data)) printf("%d", i);
     ```
-
 
 5. sizeof: returns the number of bytes, 
 	- **works with array, but not ptr.** 
@@ -562,6 +569,9 @@ int main()
     static_assert(1>2, "hehe");   //error: static assertion failed: hehe
   ```
   - Pros: better than ```#error```, because ```static_assert``` happens after pre-processing
+2. Can executables compiled in c++11 use a library compiled with c++20? compile using C++20 the whole thing
+  - ```-O3``` is an optimization 
+
 ## STL functions -----------------------------------------------
 ### Arithmatic
 - ```<cmath>```
@@ -666,6 +676,8 @@ int main()
       int result[5]; 
       std::transform(arr_1, arr_1+4, arr_2, result, [](int i1, i2){return i1 - i2; }); 
       ```
+      - ```std::transform(It1 it1_begin, It1, it1_end, It2 it2_end, It3 out_begin, [](const Type1& a, const Type2&b){return something})```
+
 ### Others 
 1. Classic Literals
     ```cpp

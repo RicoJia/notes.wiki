@@ -344,6 +344,13 @@
           new X{2, 3.0}
           ```
       3. the declaration order **must match that in struct**
+      4. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
+        ```cpp
+        std::vector<MyStruct>vec;
+        vec.emplace_back(arg1, arg2);       // don't compile.
+        ```
+        - have to make a ctor, or use ```std::tuple```
+
 
 - Pre C++: constructor + initializer list
 - C++ 11: **in class non-static member initialization**

@@ -69,7 +69,7 @@
     std::thread t2 {func, arg};   //a new "thread of execution"
     t = std::move(t2);
     ```
-
+  - overhead of creating std::threads? - system dependent. So use thread_pool if you can.
 	- basics
 		```c++
 		#include <thread>
@@ -944,6 +944,76 @@
     3. use a condition_variable to wake up the main thread. 
   - If we want to return 100 different values in different points in time, this method is not practical
 - std::future will handle the mutex, condition_variable for u. 
+
+========================================================================
+## Comparisons
+========================================================================
+1. ```std::async``` vs ```pacakged_task``` vs ```std::promise```
+    1. ```packaged_task``` is like ```std::function```, but stores result in a future, with ```shared_state```, so it can be run asynchronously.
+    2. ```std::async``` automatically launches on certain thread, while packaged task can be launched on any thread.
+        ```cpp
+        // async
+        auto as = std::async(std::lauch::deferred, sleep);
+        cout<<"hehe"<<endl;     //even though as is deferred, we can still see this instantly
+        // this will block
+        as.get();
+
+        // packaged_task
+        std::packaged_task<int ()> task(sleep);
+        auto fut = task.get_future();
+        task();      // explicit invokation
+        cout << "heee"<<endl;     // this will have to wait since we launched in main thread.
+        cout<<fut.get();          //this will print the final value.
+        ```
+
+    3. ```std::async``` doesn't need to be invoked, ```std::packaged_task``` does. **Also, invoke the program before calling fut.get()!!**
+    4. ```std::future``` from ```std::async``` destruction will block the main thread. that from ```std::packaged_task``` won't
+        ```cpp
+        bool get_pizza(){
+          std::this_thread::sleep_for(10s);
+          return true;
+        }
+        std::future<bool> get_pizza_as = std::async(get_pizza);
+        if (need to go)
+          return;     // block even tho there's no block!
+        ```
+        - Reason is:
+            1. cpp requires the last reference of shared_state of ```std::promise - std::future``` pair must finish executing before destruction.
+            2. ```std::packaged_task``` needs explicit invokation, like a function, so that's explicit.
+            3. ```std::promise``` just sets a value, ```std::future.get()``` from ```std::promise``` will block, but that's quite explicit. if not called ```std::future.get()```, no blocking.
+                ```cpp
+                std::promise<int> pr;
+                auto fut = pr.get_future();   // if exit here, no blocking.
+                fut.get();
+                ```
+            4. But ```future = std::async()``` will start immediately or a bit later, so it is hidden. Destruction will block even without ```future.get()```
+
+    5. As a summary, ```std::packaged_task``` is a wrapper that calls a function, and "sets" the result to future (thru its internal ```std::promise```). ```std::async``` calls ```std::packaged_task``` automatically on a different thread.
+
+2. ```std::packaged_task()``` converted to ```std::function<void()>```?. There's no explicit conversion, but there's a trick
+      ```cpp
+      #include <vector>
+      #include <functional>
+      #include <future>
+      // #include <>
+      int main () 
+      {
+          std::vector<std::function<void()>> vec;
+          using task_t = std::packaged_task<int()>; 
+          task_t task( [] { return 100; } );
+          auto future = task.get_future();        // will work even after moving. 
+          vec.emplace_back( std::move(task) );       // ERROR: you're still passing packaged_task into std::function, which is non-copy-construstible.
+          vec.emplace_back([t = std::make_shared<task_t>(std::move(task))]{
+            // with a shared ptr, this lambda is copy-constructible. 
+            (*task)();    // calling function inside, this is the trick to make a std::function.
+          })
+      }
+      ```
+      - of course you may want to get the ```std::future``` of ```packaged_task```. 
+          - even though we have moved ```packaged_task```, we can still see the valid result. [See here](http://scottmeyers.blogspot.com/2013/03/stdfutures-from-stdasync-arent-special.html)
+          - ```std::future``` can be moved into a shared_future too, so the data channel cannot store its result in either ```std::future```, or ```std::promise```. **Instead, it's stored in shared state.**. That's the reason why we can still get a valid result back. 
+      - do ```std::bind(std::forward<F>(f), std::forward<Args>(args)...)``` before making the packaged_task, this way we can have empty argument list.
+
 
 ========================================================================
 ## Concurrent Object
