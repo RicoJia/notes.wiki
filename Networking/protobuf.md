@@ -1,4 +1,6 @@
-## Proto Basics----------------------------------------------------------------------
+========================================================================
+## Proto Basics
+========================================================================
 - Motivation: we want to transmit class objects, **by serializing it into binaries**. Protobuf generated serializatble datastructure in different languages 
   - pb.h, pb2.py
   - challenges: receiving & reading code must be with excatly the same memory layout, endianness
@@ -120,7 +122,9 @@
         myData.Date date = 7; 
       }
     ```
-## Installation and compilation ----------------------------------------------------------------------
+========================================================================
+## Installation and compilation 
+========================================================================
 - Installation
   ```
     # Make sure you grab the latest version
@@ -141,7 +145,9 @@
   - --python_out, cpp_output ... this is how to compile proto
   - Then, you can see file.pb2.py
 
-## Encoding, Decoding ----------------------------------------------------------------------
+========================================================================
+## Encoding, Decoding 
+========================================================================
 ### test script 
 - if a field is set to default value, then ```print (msg)``` wouldn't show the field 
 ### Decoding
@@ -172,7 +178,9 @@
     metadata1.node_type = oct_command_pb2.WEIGHT
  ```
 
-## Sample Msgs ----------------------------------------------------------------------
+========================================================================
+## Sample Msgs 
+========================================================================
 - Simple_msg
   - Simple_msg.proto
     ```python
@@ -256,10 +264,14 @@
       print(complex_msg)
     ```
 
-## Protobuf CPP ----------------------------------------------------------------------
+========================================================================
+## Protobuf CPP 
+========================================================================
 - Compilation ```protoc --proto_path=src --cpp_out=build/gen src/foo.proto src/bar/baz.proto```
 
-## Nanopb ----------------------------------------------------------------------
+========================================================================
+## Nanopb 
+========================================================================
 - why nanopb over protobuf?
   - nanopb is ANSI C, American National Standards, a set of successive standards, suitable for microcontrollers
   - nanopb generator is built on top of Google's protoc
@@ -452,7 +464,9 @@ msg.WhichOneof('ONEOF_FIELD_NAME') == "ONEOF_FIELD_TAG"
 - When writing a fixed-size array, you gotta set FIELD_count to a number. 
 
 
-## Protocol Buffer Services and gRPC ----------------------------------------------------------------------
+========================================================================
+## Protocol Buffer Services and gRPC 
+========================================================================
   - A service is a set of endopoints, your application can be accessed from 
   - you can define a service on top of msgs. 
     ```
@@ -493,7 +507,9 @@ msg.WhichOneof('ONEOF_FIELD_NAME') == "ONEOF_FIELD_TAG"
 
           - Fast, low latency, load-balancing, logging, all handled for u
 
+========================================================================
 ## Theory
+========================================================================
 1. Protobuf is universal because **serialization is the same for any language**
   - Serialization and deserialization is built on top of Varint. (variable Integer)
     - VarInt uses an arbitrary num of bytes, to represent arbirarily large values.

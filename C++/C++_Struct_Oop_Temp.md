@@ -1,4 +1,6 @@
-## OOP -----------------------------------------------
+========================================================================
+## OOP 
+========================================================================
 ### Regular Members 
 1. const member functions
     - it can only call other const member functions
@@ -528,7 +530,9 @@
             - deleting a pointer of incomplete type will lead to undefined behaviour. 
 
 
-## Template -----------------------------------------------
+========================================================================
+## Template 
+========================================================================
 - Basics
   - T inside <> is called **template argument**
   - **Always define a template outside of a function (including main, ofc)**
@@ -702,7 +706,9 @@ When you have a primary template, but you want to have something different for a
   - class = TODO? 
 
 
-## Typedef and Struct-----------------------------------------------
+========================================================================
+## Typedef and Struct
+========================================================================
 ### struct
 1. The only difference between struct and class is by default, members in struct are public. 
 2. You can optionally include a constructor: 

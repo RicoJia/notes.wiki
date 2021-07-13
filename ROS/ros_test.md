@@ -1,4 +1,6 @@
-## ROS unit testing---------------------------
+========================================================================
+## ROS unit testing
+========================================================================
 
 1. testing: you have three levels of testing:
     1. rosunit (unit test, same functionality as gtest)
@@ -61,7 +63,9 @@
     Internal Working: Print from rostest node: rostest is running on a randomly assigned port, and you don't know which port they're running.
        A: so after catkin_make run_all_tests, which compiles and launches the rostest. test, you can do $rostest test_file -r, then use rosconsole
 
-## Multi-threading ------------------------------------------
+========================================================================
+## Multi-threading 
+========================================================================
 ### mutex
 1. Basics
   ```

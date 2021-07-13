@@ -1,4 +1,6 @@
-## Basics---------------------------------------------------------------------
+========================================================================
+## Basics
+========================================================================
 - Basic concepts
 1. How to compile: C++, you need to download IterativeMacros
   - ```g++ -std=c++14 -pthread A.cpp -o a.out```
@@ -18,7 +20,9 @@
 - General Cautions
   1. Commands, function, macro names,are case insensitive. **variable names are case sensitive!!**
 	
-## Examples---------------------------------------------------------------------
+========================================================================
+## Examples
+========================================================================
 - Installation```cmake --version``` 
 0. Basic workflow
 	```CMake
@@ -174,7 +178,9 @@
               /srv/ocean/util/imaging/util/util_jpeg_compressor.h:54: undefined reference to `jpeg_std_error'
               ```
 
-## Commands---------------------------------------------------------------------
+========================================================================
+## Commands
+========================================================================
 ### Include Files
 1. add_subdirectory(RELATIVE_PATH)
   - ```build``` sometimes has ```debug``` and ```release```
@@ -249,7 +255,9 @@
       target_link_libraries(MyExe SPDLog::spdlog)
       #no need to do target_include_directories!
     ```
+========================================================================
 ## Misc 
+========================================================================
 - Execute a bash Commands
 	- ```execute_process(COMMAND "echo "holi"")```
 - make a copy with a different name: 
@@ -258,7 +266,9 @@
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/example.cpython* ${CMAKE_BINARY_DIR}/example.so)
     ```
 
-## Cache Variables ---------------------------------------------------------------------
+========================================================================
+## Cache Variables 
+========================================================================
 1. Basics
   - you can store some variables in ```CMakeCache.txt```
   - Use cache variable as kind of a "default value", there are 500+ cache variables!!
@@ -340,7 +350,9 @@
     $ENV{var}
     ```
 
-## Using a package---------------------------------------------------------------------
+========================================================================
+## Using a package
+========================================================================
 ### Background Knowledge: Modules
 - Basics
 	- a module can be seen as a part of a CMakeList.txt, that can be reused. 
@@ -428,7 +440,9 @@
       - **Saving life: If a package is not built by cmake, it still might have Find* or *config.cmake files.** 
         - or if it uses a software called ```pkg-config```, then we might be able to use the pkg. 
 
-## Assistive tools---------------------------------------------------------------------
+========================================================================
+## Assistive tools
+========================================================================
 ### Strings and Texts, Variables
 - Do not use the script mode (-p empty). It doesn't allow **cmake commands**
 	```Cmake
@@ -596,7 +610,9 @@ Also, **you can supply more than args required!**
     print_detail(Bob)
 		```
 
-## Misc ---------------------------------------------------------------------
+========================================================================
+## Misc 
+========================================================================
 - Commenting in Cmake
 	```Cmake
   #Comments
@@ -658,6 +674,8 @@ Also, **you can supply more than args required!**
 
   2. top level CMakeLists.txt     [link](https://bloerg.net/posts/cmake-and-distutils/)
   3. lower level CMakeLists is for your binary
-## Errors---------------------------------------------------------------------
+========================================================================
+## Errors
+========================================================================
 - Undefined reference: you cannot find the function definition. So you need other cpp files. 
 - Your Library file cannot file header file: change ```target_link_libraries``` property to public or something. This can happen in make.  

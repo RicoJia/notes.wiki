@@ -1,4 +1,6 @@
+========================================================================
 ## Namespace
+========================================================================
 1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
 2. rename your namespace with an alias ```namespace on = one::nested;```
 ### Define helper functions for another namespace
@@ -9,7 +11,9 @@ namespace geometry_msgs{
     bool operator== (const Point &p1, const Point& p2)
 }
 ```
+========================================================================
 ## Operators
+========================================================================
 1. scope resolution operator :: 
     - what is :: in C++? this is for global variable
         ```cpp
@@ -100,7 +104,9 @@ namespace geometry_msgs{
     MyList<int> ls;
     ```
     
+========================================================================
 ## iostream
+========================================================================
 - Basics
 	- Structure
 	```
@@ -252,7 +258,9 @@ int main()
 ```
 
 - POD (plain old data, i.e, no ctor or dtors)
-## Functions -----------------------------------------------
+========================================================================
+## Functions 
+========================================================================
 ### Passing a Function
 1. Passing function as argument and having default argument:```func( double another_func = func2)```
   -  **should only be defined once in class declaration or definition, but not at the same time!!**
@@ -305,7 +313,9 @@ int main()
     catch (char param) { cout << "char exception"; }
     ```
 
-## Keywords-----------------------------------------------
+========================================================================
+## Keywords
+========================================================================
 ### Storage Specifiers
 - C keywords
   - static
@@ -563,7 +573,9 @@ int main()
 
 ### Misc
 - ' (C++14) ```int i = 100'000;```
-## non-STL Tool functions -----------------------------------------------
+========================================================================
+## non-STL Tool functions 
+========================================================================
 1. static_cast: your compilation will fail, if bool (**has to be available during compile time**) is false (c++ 11)
   ```cpp
     static_assert(1>2, "hehe");   //error: static assertion failed: hehe
@@ -572,7 +584,9 @@ int main()
 2. Can executables compiled in c++11 use a library compiled with c++20? compile using C++20 the whole thing
   - ```-O3``` is an optimization 
 
-## STL functions -----------------------------------------------
+========================================================================
+## STL functions 
+========================================================================
 ### Arithmatic
 - ```<cmath>```
   - std::ceil() - the next larger int
@@ -864,14 +878,18 @@ bin_num.count();        //# of 1s
   sleep(10);    //sleep for 10 seconds
   ```
 
-## System commands-----------------------------------------------
+========================================================================
+## System commands
+========================================================================
 1. exit
 - exit() exits the whole program, where return just returns to the caller stack. exit(0) means successful, exit(1) means unsuccessful.
 
 2. X86 uses little endian, some ARM uses big Endian
 
 
-## C++20 Features -----------------------------------------------
+========================================================================
+## C++20 Features 
+========================================================================
 1. Designated Initializer
    - Definition
     ```cpp
@@ -892,7 +910,9 @@ bin_num.count();        //# of 1s
    ```
    - 
    
-## Common Error Messages -----------------------------------------------
+========================================================================
+## Common Error Messages 
+========================================================================
 1. segfault 
 	- might caused by infinite loop (stack overflow). **weird thing is step will return segfault even if an infinite loop is not here but behind it** 
 	- You may not have a constructor for your input.
@@ -936,7 +956,9 @@ bin_num.count();        //# of 1s
 
 16. ```invalid declarator before '&' token``` - maybe you forgot namespace in ```namespace::func()```
 
-## Lesson -----------------------------------------------
+========================================================================
+## Lesson 
+========================================================================
 1. check type if you don't get what you want: ```bool a = 10; //ofc you don't get the right thing```
 
 ### LEETCODE tricks
