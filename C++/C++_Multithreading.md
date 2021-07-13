@@ -260,12 +260,12 @@
        std::shared_future<void> fu = p.get_future(); 
        std::thread t1(
         [fu]{
-        fu.wait(); 
+        fu.wait();  // wait not needed, use get()
         react(); 
       }); 
       std::thread t2(   // another thread
         [fu]{
-        fu.wait();
+        fu.wait();    
         react();
       });
     }
@@ -387,7 +387,7 @@
      }
 
      void Bar(){
-        p.get_future().wait();    //?
+        p.get_future().wait();    //wait not needed, use get() instead
         ...
      }
 
