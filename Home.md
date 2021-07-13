@@ -72,10 +72,6 @@
 
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[File System|linux_notes#file-system]] | [[Hardware & Communication|linux_notes#hardware--communication]]
 - [[docker]] | [[Basics|docker#basics]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
-- Bash_Proj
-  - my_work
-  - demos
-  - exercises
 - [[vim]] | [[Intro|vim#intro]] | [[Basic Concepts|vim#basic-concepts]] | [[Basic Operations|vim#basic-operations]] | [[Advanced |vim#advanced-]]
 - [[commands_scripting]] | [[Bash Commands|commands_scripting#bash-commands]] | [[ Scripting|commands_scripting#-scripting]]
 - [[small_applications]] | [[Terminator|small_applications#terminator]]
