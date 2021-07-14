@@ -1,5 +1,4 @@
-## Basics
-### Motivation:
+## Motivation:
 - so many operating systems to update. 
   - docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
 - Container has been around since 2010, but docker is the most popular one
@@ -14,7 +13,7 @@
 - Update Channel: Stable (gives you the latest releases), Test(Pre-releases for testing), Nightly(latest builds of work)
 - Docker Enterprise: not related to Docker at all. It's a container platform that scans container vulnerabilities
 
-### Concepts
+## Concepts
 - **Image**: bundle up all the dependencies. 
   - They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
 - **Container**: an instance of an image? you can execute that container, but not that image.  
@@ -45,7 +44,7 @@
   - cgroups: operating system to make sure resources are not consumed by specific groups only
   - namespace: on kernel level, docker uses namespace for access. 
 
-### Basic Operations:
+## Basic Operations:
 1. layer model: saves space cuz it will keep track of changes we've made.
     - Each layer is a "delta", or changes, compared to the layer underneath it.
     - So these deltas allow us to use caching.
@@ -93,49 +92,51 @@
 
 3. force remove docker image: ```docker rmi -f ...```
 
-- see images on your system ```docker images```
-  - tag shows either the **version, or latest**
-  - ```docker images --no-trunc``` shows sha256, the internal name for the image.
-- tag an image for future use: ```docker tag IMAGE_NAME:tag TARGET_IMAGE_NAME:tag```
-  - You will see the old tag and the new tag. Feel free to delete the old one
-- build an image from Dockerfile
+## Step by Step Guide
+### Build 
+1. build an image from Dockerfile
 ```docker build --tag you_can_name_the_image_here path_to_Dockerfile``` it looks for Dockerfile
-  1. Where do docker containters exist? In /var/lib/docker. **IMPORTANT TO MAKE A BACKUP here!**
-  2. Remove the existing Docker: ```apt remove docker docker-engine docker.io containerd runc```
-- So you can do ```docker run -dit debian``` create a container from an image, and run it. You can create n copies of the container. 
-  - If you do not have ```Image_name```, docker will pull it from docker_hub
-  - Then you can see container ID 
-    - d is how to run docker in detached mode (i.e, background)
-    - i means "you can type commands into it."
-    - t means "you get a sudo tty terminal.", without this one your docker wouldn't have access to terminal
-  - **A good reason for doing so is to open multiple terminal sessions for the same container.** 
-    ```bash
-    docker run -itd IMAGE_NAME --name CONTAINER_NAME
-    #and in every new terminal session:
-    docker exec -ti CONTAINER_NAME bash 
-    ```
-- create a container named "omnid_rico" `docker run --name omnid_rico rico`
-  - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
-  - run an interactive container (where you can execute commands in it) `docker run -it`
-  - Run to set a home directory
-  `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
-- `docker start CONTAINER_ID` launch a container previously created, stopped by `docker stop CONTAINER_ID`. all settings are the same.   
-- `docker stop NAME` is to stop a docker
-  - you can use tab for this
-  - or ```docker stop PART_OF_CONTAINER_ID``` to stop the container.
+    1. Where do docker containters exist? In /var/lib/docker. **IMPORTANT TO MAKE A BACKUP here!**
+    2. Remove the existing Docker: ```apt remove docker docker-engine docker.io containerd runc```
 
-- See Processes    
-  - **common:** `docker ps`: (ps from processes) to see what's running on your docker.
-    ```docker ps -a``` gives you what has exited too. 
-  - `docker rm CONTAINTER_ID` is what removes a container.
- 
-- push to and pull from dockerhub
-  - `docker pull image_name` 
- 
-- Delete container, images
-  - ```docker container rm CONTAINER_NAME```
-  - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
-  - docker container prune: remove all the containers
+### Run 
+1. ```docker run``` 
+    1. once the internal processes have stopped, the container will stop if not detached (and run in the background)?
+        - that's ```-d```
+        - ```-it``` used together to get interactive shell (ttl), where you can execute commands in it
+        - **A good reason for doing so is to open multiple terminal sessions for the same container.** 
+          ```bash
+          docker run -itd IMAGE_NAME --name CONTAINER_NAME
+          #and in every new terminal session:
+          docker exec -ti CONTAINER_NAME bash 
+          ```
+    2. You can give a container a name. ```docker run -dit --name=my_container debian```
+        - ```docker stop my_container```, stopped container
+        - ```docker ps -a```,see all stopped containers
+        - ```docker rm my_container``` to delete the container
+    3. You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
+    4. Run to set a home directory
+    `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
+
+2. `docker start CONTAINER_ID` launch a container previously created, stopped by `docker stop CONTAINER_ID`. all settings are the same.   
+
+3. `docker stop NAME` is to stop a docker
+    - you can use tab for this
+    - or ```docker stop PART_OF_CONTAINER_ID``` to stop the container.
+### Image Management
+1. ```docker search --limit 5 httpd```, show top 5 images with this name for downloading 
+2. ```docker images --no-trunc``` shows sha256, the internal name for the image.
+    - You will see the old tag and the new tag. Feel free to delete the old one
+3. See Processes: **common:** `docker ps`: (ps from processes) to see what's running on your docker.
+    - ```docker ps -l``` ```-l``` means "the latest"
+    - ```docker ps -a``` gives you what has exited too. 
+4. Delete container, images
+    - ```docker container rm CONTAINER_NAME```
+    - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
+    - docker container prune: remove all the containers
+    - ```docker rmi httpd:2-alpine```, you **need the tag cuz you don't have the latest**. 
+
+
 
 ## More advanced operations
 1. Run a command in this running container. ```docker exec -ti my_container sh -c "echo a && echo b"```

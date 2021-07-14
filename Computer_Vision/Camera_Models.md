@@ -86,10 +86,13 @@
     - Mathematically, to not consider the upside-down image, we place the image plane in Front of the camera (like the symmetry)
 ### Homogenous Systems
 1. Homogenous coords is just in the form (x/w,y/w) -> (x,y,w)
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122294338-8f1b3d80-cebd-11eb-8ea8-5b3252cad385.png" height="350" width="width"/>
-  <figcaption align="center">Perspective Projection in Homogenous Transform</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/122294338-8f1b3d80-cebd-11eb-8ea8-5b3252cad385.png" height="350" width="width"/>
+    <figcaption align="center">Perspective Projection in Homogenous Transform</figcaption>
+    </p>
+    1. reason why we use homogeneous coords: because```(u,v) = (-d*x/z, -d*y/z)```, ```1/z``` is non-linear transformation.
+        - ```(x,y,w)``` in homogeneous coords is ```(x/w, y/w)```, then you can use homogeneous transformation, which uses matrix multiplication.
+        - easily converted back to ```(-d*x/z, -d*y/z)```
 
 2. Skewness: Angle between x,y axes of image plane. That's due to camera manufacturing error. 
   <p align="center">
@@ -100,12 +103,15 @@
 3. **There are 5 Intrinsics: focal lengths: fl, fk; 2 offsets; 1 skewness**
 
 4. Extrinsics: 6 - 3 from rotation, 3 from translation
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122302113-4799af00-cec7-11eb-8897-85dbb51ee080.jpeg" height="300" width="width"/>
-  <figcaption align="center">Extrinsics: 6 params</figcaption>
-  </p>
-  - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags))
-  - Extrinsics: from world coords to camera coords
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/122302113-4799af00-cec7-11eb-8897-85dbb51ee080.jpeg" height="300" width="width"/>
+    <figcaption align="center">Extrinsics: 6 params</figcaption>
+    </p>
+
+    - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags))
+    1. Transformations: extrinsics: world frame to camera frame; Intrinsics: camera frame to image plane
+        - Extrinsics i just a regular SE(3) matrix
+    3. alpha, beta are scale factors.
 
 5. Calibration 
     - **The goal of calibration is to know the 6 extrinsics and 5 intrinsics**
