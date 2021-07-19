@@ -625,28 +625,102 @@
         for(std::thread &worker: workers)
             worker.join();
     }
-
     ```
+    - ```thread_pool``` must need you to **catch the future, and wait for things to finish**. Also, **the overhead of thread_pool might be high, compared to GPU**
+        ```cpp
+        // summing over a vector using the "block" method with the threadpool, assuming at least 1 thread is available. Public method for testing. 
+        // CAUTION: it can be slower than std::accumulate, Please do some speed profiling on your machine.
+        double multi_threaded_sum(const std::vector<double>& vec);
 
-  - About destruction with thread_pool
-    1. destruct the objects first, then the thread pool
-    2. when destructing objects, stop the loops first. 
-      - certain tricks are useful: 
-        1. have a stop variable
-        2. if you have another loop internally, make sure it can get out too.
-  - Cautions: 
-    1. You need a while loop in the main function to make sure your objects don't get destructed
-    2. future.get() will wait till when the function gets updated. So if you have a while loop at the end, you might be screwed
-    3. Destruction could be tricky for threadpool 
-      - In a class, destruction order is the order in **declaration**
-      - if your task has a while loop inside, you must know how to terminate it properly. 
-        - throwing an exception if necessary
-      - If your threadpool has tasks from two different objects, then you must terminate the two objects first
-        - **If their destructions are dependent on each others', then don't use threadpool** 
-      -tricks: 
-        - use a std::unique_ptr, if you need to free raw pointers. That will ensure destruction sequence.
-        - **you can explicitly call destructor on unique_ptr** without worrying about double freeing
-        - If you haven't initialized unique_ptr, dtor won't be called 
+        double Particle_Filter::multi_threaded_sum(const std::vector<double>& vec){
+            unsigned int num_threads = thread_pool_ -> get_size(); 
+
+            std::vector<double> results(num_threads);
+            std::vector<std::future<void>> fut_vec;     // why void?
+            for(unsigned int id = 0; id < num_threads; id++){
+                auto func = [&results, &vec, id, num_threads]{
+                        for(auto start = id; start < vec.size(); start += num_threads){
+                            results.at(id) += vec.at(start);
+                            }
+                        };
+                fut_vec.emplace_back(thread_pool_ -> enqueue(func)); 
+            }
+
+            for (auto& fut : fut_vec) fut.get();
+            auto sum = std::accumulate(results.begin(), results.end(), 0.0);
+            return sum;
+        }
+
+        ```
+
+3. About destruction with thread_pool
+  1. destruct the objects first, then the thread pool
+  2. when destructing objects, stop the loops first. 
+    - certain tricks are useful: 
+      1. have a stop variable
+      2. if you have another loop internally, make sure it can get out too.
+4. Cautions: 
+  1. You need a while loop in the main function to make sure your objects don't get destructed
+  2. future.get() will wait till when the function gets updated. So if you have a while loop at the end, you might be screwed
+  3. Destruction could be tricky for threadpool 
+    - In a class, destruction order is the order in **declaration**
+    - if your task has a while loop inside, you must know how to terminate it properly. 
+      - throwing an exception if necessary
+    - If your threadpool has tasks from two different objects, then you must terminate the two objects first
+      - **If their destructions are dependent on each others', then don't use threadpool** 
+    -tricks: 
+      - use a std::unique_ptr, if you need to free raw pointers. That will ensure destruction sequence.
+      - **you can explicitly call destructor on unique_ptr** without worrying about double freeing
+      - If you haven't initialized unique_ptr, dtor won't be called 
+    
+        
+### Segmenting an array into Blocks 
+1. A simple block implementation of threads:
+  ```cpp
+  #include <iostream>
+  #include <thread>
+  #include <vector>
+  #include <algorithm>
+  #include <functional>
+  #include <numeric>
+
+  using namespace std;
+
+  // parallel accumulation: a vector is segmented into blocks, block has n threads.
+  // n = 2 if returned is 0 or 1; or n = length(vec) if we don't have many elements.
+  // Or n = std::thread::hardware_concurrency() - 1 since you already have a thread.
+  // Too many threads = lots of context switching
+  // We store the result of each block, then we sum them up.
+
+  int main()
+  {
+      std::vector<int> test_vec {1,2,3,4,5,6,7,8,9,10};
+      unsigned int num_hardware_threads = std::thread::hardware_concurrency();
+      unsigned int num_threads = std::min((num_hardware_threads == 0 || num_hardware_threads == 1)? 2 : num_hardware_threads - 1, (unsigned int) test_vec.size());
+
+      std::vector<int> results(num_threads);
+      std::vector<std::thread> thread_pool;
+      for(unsigned int id = 0; id < num_threads; id++){
+          thread_pool.emplace_back(
+              std::thread(
+                  [&results, &test_vec, id, num_threads]{
+                      for(auto start = id; start < test_vec.size(); start += num_threads){
+                          results.at(id) += test_vec.at(start);
+                      }
+                  }
+              )
+          );
+      }
+      std::for_each(thread_pool.begin(), thread_pool.end(), std::mem_fn(&std::thread::join));
+
+      auto sum = std::accumulate(results.begin(), results.end(), 0);
+      cout<<sum<<endl;
+      return 0;
+  }
+
+  ```
+
+>>>>>>> 42c2ac6cef0e7ccf45abfd06184d1cb2b2949c8e
 
 ========================================================================
 ## Std::future, Std::Promise makes a "task"

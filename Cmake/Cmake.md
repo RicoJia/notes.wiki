@@ -107,7 +107,8 @@
     # include_directories is not for a specific target! 
     target_include_directories(MyEXE Private ${PROJECT_SOURCE_DIR}/include ${PYBIND11_INCLUDE_DIR})
     target_compile_options(MyEXE PUBLIC -Werror -Wall -Wextra)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -std=c++2a -O3") 
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -std=c++2a -O3")    # doesn't do anything for cmake 3.1>
+    set(CMAKE_CXX_STANDARD 14)        # works for 3.1!!
     add_definitions(${GCC_COMPILE_FLAGS})
 
     # we need these libraries only for the executable

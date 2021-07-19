@@ -86,31 +86,43 @@
     - Mathematically, to not consider the upside-down image, we place the image plane in Front of the camera (like the symmetry)
 ### Homogenous Systems
 1. Homogenous coords is just in the form (x/w,y/w) -> (x,y,w)
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122294338-8f1b3d80-cebd-11eb-8ea8-5b3252cad385.png" height="350" width="width"/>
-  <figcaption align="center">Perspective Projection in Homogenous Transform</figcaption>
-  </p>
+    1. reason why we use homogeneous coords: because```(u,v) = (-d*x/z, -d*y/z)```, ```1/z``` is non-linear transformation.
+        - ```(x,y,w)``` in homogeneous coords is ```(x/w, y/w)```, then you can use homogeneous transformation, which uses matrix multiplication.
+        - easily converted back to ```(-d*x/z, -d*y/z)```
+    2. **There are 5 Intrinsics: focal lengths: fl, fk; 2 offsets; 1 skewness**
+    3. P<sup>camera</sup> = KCP<sup>world</sup> = MP<sup>world</sup>
+2. Intrinsics
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/122294338-8f1b3d80-cebd-11eb-8ea8-5b3252cad385.png" height="350" width="width"/>
+    <figcaption align="center">Perspective Projection in Homogenous Transform</figcaption>
+    </p>
 
-2. Skewness: Angle between x,y axes of image plane. That's due to camera manufacturing error. 
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122299297-6c8c2300-cec3-11eb-99ab-69bda82eaa10.jpeg" height="450" width="width"/>
-  <figcaption align="center">Skewness in homogenous System</figcaption>
-  </p>
+    - Considering skewness: Angle between x,y axes of image plane. That's due to camera manufacturing error. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/122299297-6c8c2300-cec3-11eb-99ab-69bda82eaa10.jpeg" height="450" width="width"/>
+        <figcaption align="center">Skewness in homogenous System</figcaption>
+        </p>
 
-3. **There are 5 Intrinsics: focal lengths: fl, fk; 2 offsets; 1 skewness**
+3. Extrinsics: 6 - 3 from rotation, 3 from translation
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/122302113-4799af00-cec7-11eb-8897-85dbb51ee080.jpeg" height="300" width="width"/>
+    <figcaption align="center">Extrinsics: 6 params</figcaption>
+    </p>
 
-4. Extrinsics: 6 - 3 from rotation, 3 from translation
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122302113-4799af00-cec7-11eb-8897-85dbb51ee080.jpeg" height="300" width="width"/>
-  <figcaption align="center">Extrinsics: 6 params</figcaption>
-  </p>
-  - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags))
-  - Extrinsics: from world coords to camera coords
+    - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags))
+    1. Transformations: extrinsics: world frame to camera frame; Intrinsics: camera frame to image plane
+        - Extrinsics i just a regular SE(3) matrix
+    3. alpha, beta are scale factors.
 
 5. Calibration 
     - **The goal of calibration is to know the 6 extrinsics and 5 intrinsics**
     - Because we don't have enough equations, **we measure multiple points, then use SVD to get an optimal M**
-    - Note the points **Cannot be on the same plane (degenerate case)** (I think one plane should have at most three points? otherwise each P can be represented by a linear combination of other points) 
+    - Calibration: Given a set of known points, find the M matrix. Note the points **Cannot be on the same plane (degenerate case)** (I think one plane should have at most three points? otherwise each P can be represented by a linear combination of other points) 
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/77752418/125646576-fe077b0c-8a5a-4b36-8976-55043114c617.png" height="300" width="width"/>
+      <figcaption align="center">In a Larger Space</figcaption>
+      </p>
+
       <p align="center">
       <img src="https://user-images.githubusercontent.com/39393023/122302125-4b2d3600-cec7-11eb-873d-fe47c73a3a22.png" height="height" width="width"/>
       <figcaption align="center">Calibration Rig</figcaption>
@@ -122,6 +134,23 @@
       <figcaption align="center">Calibration set up and SVD</figcaption>
       </p>
 
+    - Another way to write the camera calibration matrix: ```M```  is 3x4 matrix, representing 5 intrinsics + 6 extrinsics params
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/125645033-5f13f90f-066e-455e-b745-3afb9a719571.jpeg" height="300" width="width"/>
+        <figcaption align="center">caption</figcaption>
+        </p>
+    - To write everything out, technically, if no errors, we have
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/77752418/125650304-5470dbfd-0c19-4cdf-8730-61f68836799a.png" height="400" width="width"/>
+      </p>
+
+    - And this  can be written as
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/125650666-3e1124be-6e9a-4184-8cb3-7729fcaf36d4.jpeg" height="200" width="width"/>
+        </p>
+
+    - But because of errors, we want to minimize the **length of the product** (since it's close to 0). And in that case, m is the eigen vector of ```ATA``` with the smallest eigen value. 
+    
     - Solution
       <p align="center">
       <img src="https://user-images.githubusercontent.com/39393023/122309118-51c1aa80-ced3-11eb-9c81-2277cd3759c0.jpeg" height="800" width="width"/>

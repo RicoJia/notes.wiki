@@ -1,5 +1,4 @@
-## Basics
-### Motivation:
+## Motivation:
 - so many operating systems to update. 
   - docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
 - Container has been around since 2010, but docker is the most popular one
@@ -14,7 +13,7 @@
 - Update Channel: Stable (gives you the latest releases), Test(Pre-releases for testing), Nightly(latest builds of work)
 - Docker Enterprise: not related to Docker at all. It's a container platform that scans container vulnerabilities
 
-### Concepts
+## Concepts
 - **Image**: bundle up all the dependencies. 
   - They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
 - **Container**: an instance of an image? you can execute that container, but not that image.  
@@ -129,6 +128,32 @@
     - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
 
 3. docker container prune: remove all the containers
+### Running a webserver in a container
+- ```docker run -d --name=my_nginx -p 8080:80 nginx```, ```-p``` redirects everything from ```0.0.0.0:8080``` to port 80 of the container. 
+- ```docker ps``` and you will see ```0.0.0.0:8080->80/tcp``` under ports. 
+- ```curl http://localhost:8080``` and you will see the webpage spat out
+- If you want to use web browser, **get the host machine ip address, then put IP:8080** 
+    1. You can use ```127.0.0.1``` (local host) but perfer ```192.168...``` (local network, so you can access it on another computer)
+- ```docker logs -tp my_nginx``` you will see the connection details of the webserver. 
+- ```docker run -d --name=another_nginx -p 8080:80 -v ${PWD}/webpages:/usr/share/nginx/html:ro nginx``` 
+    1. ```-v``` creates a volume for file sharing bw the host and container. 
+    2. the first arg after ```-v``` is the path on the host 
+    3. ```ro``` is an option for read-only, i.e, files can be changed by host, not by container. 
+    4. then inside ```${PWD}/webpages```, you supply an ```index.html```. The content will be pushed to the web-browser.
+
+### Image Management
+1. ```docker search --limit 5 httpd```, show top 5 images with this name for downloading 
+2. ```docker images --no-trunc``` shows sha256, the internal name for the image.
+    - You will see the old tag and the new tag. Feel free to delete the old one
+3. See Processes: **common:** `docker ps`: (ps from processes) to see what's running on your docker.
+    - ```docker ps -l``` ```-l``` means "the latest"
+    - ```docker ps -a``` gives you what has exited too. 
+4. Delete container, images
+    - ```docker container rm CONTAINER_NAME```
+    - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
+    - docker container prune: remove all the containers
+    - ```docker rmi httpd:2-alpine```, you **need the tag cuz you don't have the latest**. 
+
 
 ## More advanced operations
 1. Run a command in this running container. ```docker exec -ti my_container sh -c "echo a && echo b"```
