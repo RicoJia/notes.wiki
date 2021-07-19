@@ -1,4 +1,6 @@
+========================================================================
 ## Comp Sci Basics
+========================================================================
 1. Endianess
 	- Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits or low bits in a register: 
 	```c
@@ -80,7 +82,10 @@
 #### DEBUGGING
 4. reproduce the bug  + locate it (90% of the time)
 5. talk to other ppl will help you find the bug
+
+========================================================================
 ## Basic Functions
+========================================================================
 - printf 
   - %g is for scientific numbers
   - printf loads args like a stack (**same as cout**)
@@ -135,8 +140,29 @@
   - Before computer, there's a tele-typewriter. It takes two unit time to switch lines, where 1 unit time is for typing a char
   - After computer, ASCII chooses to have just one <LINE FEED>. UNIX
 
+- logging 
+    - ```fprintf``` usage, note **you DON't NEED to concatenate strings, just copy and paste!**
+        ```c
+         FILE * pFile;
+         pFile = fopen ("myfile.txt","w");
+         fprintf (pFile, "Name %d [%-10.10s]\n",666,"lol");   // 
+         fprintf (stdout, "Name %ld [%s]""ll""asdfa",666,"lol");    //Name 666 [lol]llasdfa
+        ```
+    - a simple macro for logging: note ```##``` is an old special token that's only valid after ```,``` 
+        ```c
+        #define CYN   "\x1B[96m"
+        #define LOG(fmt, arg...) fprintf(stderr, CYN "haha "fmt,##arg);        
+        LOG("status : %d", 123);
+        ```
+    - [Other ways for variadic](https://gcc.gnu.org/onlinedocs/cpp/Variadic-Macros.html)
+    - macro: 
+        ```c
+        #define BYTE_TO_BINARY(byte) ((byte & 0x02) ? '1' : '0'), ((byte & 0x01) ? '1' : '0')
+        ```
   
+========================================================================
 ## Pointers
+========================================================================
 - Misc
     - pointers are also calledscript callbacks
 - sizeof
@@ -226,7 +252,9 @@
   - int* const* int_double_ptr
     - const here means const ptr, which means the address pointer points to cannot be modified. 
 
+========================================================================
 ## Keywords
+========================================================================
 - Static 
   - static has three meanings:
     - static functions can only be used in the current translation unit
@@ -323,7 +351,9 @@
       }
       ```
   
+========================================================================
 ## Data types
+========================================================================
 ### char
 - Basics
   - char array needs to have '\n'
@@ -351,49 +381,61 @@
     - ```strncmp(char*, char*, size_t)```
         - pretty much the same as strcmp, but we just look at a portion of the string. 
         - **strncmp caution: returns 0 if two strings are the same** 
-- Advanced: 
-	1. string literal is allocated on stack, 
-    - char [] has the copy of the whole string literal as a char array
-      - ```char[] arr = "SOMETHING"```is modifiable,  because it's a copy
-    - ```char* str="something"``` stores the address of the first char of the string literal **(so read-only)** in char\*. 
-      - so you can't directly modify the string literal str points to. 
-        - so ```*str = 'a'```; will fail, since it points to read-only memory. 
-      - But you can change the address of string literal that ```str``` stores. 
-      - The solution: 
-      ```c
-      //void getStr(char* str_copy); //creates a copy that stores the same address to the string literal,but we want to change str itself!
-      void getStr(char** str){
-            *str = "GFG"; 
-      }
-        
-      int main()
-      {
-        char* str = malloc(5);  
-        char* str = "lol";  // This is string literal, but you have a memory leak here. as str now points to something completely different. 
-        getStr(&str); 
-        cout<<str; 
-      }
-      ```
-		- You may succeed with 
-			```c
-			char str[] = "something"; 
-			str[1] = 'a';		// C++ is lenient, and let you pass in the address as non-const\*
-      ```
-  - **The best way to create a string is to use strcpy**
+### array
+1. 2D array initialization
     ```c
-    strcpy(str, "this is a test"); 
+    const char* str_arr[] = {"lol", "hehe"};
     ```
-	2. Passing char* out of a function is safe, but char[] is not, since it contains a copy of the str on stack
+    - or, you can write it this way:
+        ```c
+        int aaa[3][3] = {[0] = {6,2,3}, [1]={2,3,4}};
+        ```
+        What is this syntax for initializing 2D array?
+
+2. string literal is allocated on stack, 
+    - char [] has the copy of the whole string literal as a char array
+        - ```char[] arr = "SOMETHING"```is modifiable,  because it's a copy
+
+3. Change a string: ```char* str="something"``` stores the address of the first char of the string literal **(so read-only)** in char\*. 
+    - so you can't directly modify the string literal str points to. 
+        - so ```*str = 'a'```; will fail, since it points to read-only memory. 
+    - But you can change the address of string literal that ```str``` stores. 
+    - The solution: 
+        ```c
+        //void getStr(char* str_copy); //creates a copy that stores the same address to the string literal,but we want to change str itself!
+        void getStr(char** str){
+              *str = "GFG"; 
+        }
+          
+        int main()
+        {
+          char* str = malloc(5);  
+          char* str = "lol";  // This is string literal, but you have a memory leak here. as str now points to something completely different. 
+          getStr(&str); 
+          cout<<str; 
+        }
+        ```
+    - You may succeed with 
+        ```c
+        char str[] = "something"; 
+        str[1] = 'a';		// C++ is lenient, and let you pass in the address as non-const\*
+        ```
+    - **The best way to create a string is to use strcpy**
       ```c
-      char* getStr(){
-          char* str = "GFG"; 
-          return str;		//Safe
-        }
-      char* getStr2(){
-          char str[] = "GFG"; 
-          return str;		//not safe.
-        }
+      strcpy(str, "this is a test"); 
       ```
+4. Passing char* out of a function is safe, but char[] is not, since it contains a copy of the str on stack
+    ```c
+    char* getStr(){
+        char* str = "GFG"; 
+        return str;		//Safe
+      }
+    char* getStr2(){
+        char str[] = "GFG"; 
+        return str;		//not safe.
+      }
+    ```
+
 ### int
 - printf("%u") is to print unsigned int
   - For int types, 
@@ -424,17 +466,17 @@
   - if you work on x86, ARM, you need to swap the bits as well
   - floats ar stored as magnitude and sign bit, int is **two's compliment**. So need to flipthe non-sign bit. 
 - converting float to string: 
-  ```c
-  #include <stdio.h>
-  int main()
-  {
-     float f = 1.123456789;
-     char c[50]; //size of the number
-      sprintf(c, "%g", f);
-      printf(c);
-      printf("\n");
-  }
-  ```
+    ```c
+    #include <stdio.h>
+    int main()
+    {
+       float f = 1.123456789;
+       char c[50]; //size of the number
+        sprintf(c, "%g", f);
+        printf(c);
+        printf("\n");
+    }
+    ```
 
 
 ### bool
@@ -522,7 +564,9 @@
 	- typedef name and the struct tags are slightly different: this is an old convention, where typedef and the struct names are different.  
   - _t means type, _s means structure
  
+========================================================================
 ## Memory Management
+========================================================================
 - Malloc vs Calloc
     - Difference: 
         - Malloc only allocates memory block, no initialization. Calloc allocates memory block with initialization
@@ -565,7 +609,9 @@
       memset(str, -1, sizeof(string));
       ```
 
+========================================================================
 ## Functions
+========================================================================
 ### Weak Functions
 - Basics: 
   - It's allows user defined function **with the same name**, like overloading. 
@@ -595,7 +641,10 @@
       x + 1;    // This is simply text substitution
     } \       
     ```
+
+========================================================================
 ## Low Level firmware
+========================================================================
 - How malloc works
   - You may have around 6GB physical RAM
   - If you just do malloc and not using it, OS will allow you to ask for as much as possible
@@ -660,8 +709,9 @@
 ### Signal
 - ctrl-c has to do with signal in Unix
 
-
+========================================================================
 ## Common Errors
+========================================================================
 - type don't match (with delctype...): (no return type, ooops)
 - this pointer: not available in constructor? (yes, use it on intialized items. derived class members, nope.)
 -  ```std::function``` needs this pointer? No, we can simply do if (!function_ptr) 	

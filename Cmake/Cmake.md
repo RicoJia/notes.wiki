@@ -55,6 +55,8 @@
         )
         #step3 : run cmake -DCMAKE_BUILD_TYPE=debug or release, then the right lib will be linked. Note that you have to supply -DCMAKE_BUILD_TYPE, otherwise there will be errors.
        ```
+    - ```make -C ANOTHER_DIR install``` is to run ```make install``` in another directory
+
 ### Example with included files 
 1. Simplest Example
 	```Cmake
@@ -265,6 +267,7 @@
     add_custom_command(TARGET PUBLIC example  POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/example.cpython* ${CMAKE_BINARY_DIR}/example.so)
     ```
+- ``` set_target_properties(new_thing PROPERTIES SUFFIX ".so.1")``` change suffix of the object
 
 ========================================================================
 ## Cache Variables 
@@ -336,8 +339,9 @@
         3. Uses relative addressing, whcih is slightly slower, and bigger as well
         4. In the old times, code are non-PIC. So the address space of two different shared libs might be the same.
         5. Your GCC should compile with fpic by default now
+        6. [some good reads](https://lists.debian.org/debian-devel/2016/05/msg00309.html)
       - ```fPIE``` is for executables
-        - use ```fPIE``` only if being used on executable, or astatic library that will eventually linked to position-independent executable
+        - use ```fPIE``` only if being used on executable, or a static library that will eventually linked to position-independent executable
         - use ```fPIC``` only if making a static library
   - Warnings (https://www.foonathan.net/2018/10/cmake-warnings/)
     - ```-Werror```: treat warnings as errors

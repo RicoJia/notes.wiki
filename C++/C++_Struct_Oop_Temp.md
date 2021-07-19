@@ -533,11 +533,30 @@
 ========================================================================
 ## Template 
 ========================================================================
-- Basics
+1. Basics
   - T inside <> is called **template argument**
   - **Always define a template outside of a function (including main, ofc)**
   - template argument is always determined at compile time. 
     - which means it's a constexpr. So use a constexpr function for that. 
+2. member functions of a template class need to be defined in ```.hpp```
+  - Rationale: when compiled, template declaration needs to be known. Also, the template needs to see functions definition during compile time. Compiler don't remember the details of another ```.cpp```, so if defined in a ```.cpp```, the main ```.cpp``` see either the tempate code, or ```Foo<int>```, but not both at the same time. 
+  - Correct way to declare template functions: 
+      ```cpp
+      template <typename T>
+      class Thread_Safe_Stack{
+        template<typename Q>
+        void push(Q&& object); 
+      }; 
+
+      template <typename T>
+      Thread_Safe_Stack<T>::Thread_Safe_Stack(){}
+
+      template <typename T>
+      template <typename Q>
+      void Thread_Safe_Stack<T>::push(Q&& object){
+          stack_.push(std::forward<Q>(object));
+      }
+      ```
 
 1. function template
 	```cpp

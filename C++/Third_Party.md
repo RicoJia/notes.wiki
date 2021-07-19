@@ -128,7 +128,7 @@
 ========================================================================
 ## Pybind 
 ========================================================================
-1. [example_project](https://coderefinery.github.io/mma/03-pybind11/)
+1. [example_project](https://github.com/tdegeus/pybind11_examples)
 ### Build 
 - you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
 - lib.so is what you need
@@ -162,13 +162,109 @@
 
 2. example yields segfault on my computer, but fine in the docker??
 
-### Data type 
+### Containers 
+0. General Notes
+    - Whenever manipulating Python objects (even reference counting, and definitely when destroying it), the GIL needs to be held, also when it's implicit at the end of a scope.
+
 1. py::str to regular string: obj.cast<std::string>();
 2. tuple
   ```cpp
   py::tuple args = py::make_tuple(1234, "hello", some_instance);
   ```
-3. py::dict:
+3. operations
+  1. you need to cast everything, once getting an object from a dictionary
+    ```python
+      py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
+    ```
+  2. common way for copying from py::array_t to a structure:
+    1. get size of the array:
+    ```
+      py::array_t<uint32_t> arr;
+      uint32_t size = arr.shape(0) * arr.ndim();
+      Foo* f = new Foo();
+      memcpy(f, arr.data(), size);
+    ```
+#### Py::array
+1. buffer protocols: many objects satisfies this? 
+  - py::array
+      ```cpp
+      #include <pybind11/numpy.h>
+      void f(py::array_t<double> array);
+      ```
+2. get pyarray
+    ```cpp
+    #include <pybind11/pybind11.h>
+    #include <pybind11/numpy.h>
+    #include <vector>
+    #include <cstring> //memcpy
+
+    #include <iostream>
+
+    using namespace std;
+    namespace py = pybind11;
+
+    //https://github.com/tdegeus/pybind11_examples/tree/master/03_numpy-1D_cpp-vector
+    template <typename T>
+    py::array_t<T> vector1D_to_numpy_array(const std::vector<T>& vec){
+
+        py::array_t<T> arr(vec.size()); 
+        auto arr_buffer = arr.request(); 
+        double* arr_ptr = (T*) arr_buffer.ptr; 
+        
+        std::memcpy(arr_ptr, vec.data(), vec.size() * sizeof(T)); 
+        return arr; 
+    }
+
+    py::array_t<double> pybind_test(){
+        std::vector<double> vec {1.0, 2.0, 3.0};
+        return vector1D_to_numpy_array(vec); 
+    };
+    ```
+3. multi-dimensional array:
+    1. Create a multi-dimensional array
+        ```python
+        py::array_t<double> pybind_test(){
+            py::array_t<double> arr(std::vector<ptrdiff_t>{2, 3, 4});
+            auto arr_buffer = arr.request();
+            double* arr_ptr = (double*) arr_buffer.ptr;
+
+            arr_ptr[0] = 100;
+            arr_ptr[1] = 200;
+            arr_ptr[2] = 300;
+            return arr;
+        }
+        ```
+        - how to specify strides? No need
+        - can work with float
+
+#### Py::list
+1. py::list
+    ```cpp
+    py::list pybind_test(){
+      py::list ls;
+      ls.append(1);
+      ls.append("joj");
+      return ls;
+    }
+    ```
+    - ```std::vector``` and ```py::list``` can convert back and forth as well
+
+#### py dict
+1. put py::arr into py::dict
+    ```cpp
+    py::dict pybind_test(){
+        std::vector<double> vec {1.0, 2.0, 3.0};
+        auto vec_arr =  vector1D_to_numpy_array(vec); 
+
+        py::gil_scoped_acquire acquire;
+        py::dict return_dict;
+        return_dict["hee"] = vec_arr; 
+        py::gil_scoped_release release;
+        return return_dict; 
+    };
+    ```
+
+2. py::dict:
   ```python
   dict.get(key) = dict[key]
   dict.get(non_existent_key, val)   #return val
@@ -193,68 +289,8 @@
     another_dict["foo"]  = "dummy"  #make some modifications
     dict["bar"] = another_dict      #you will see the last modifications only, because copy construction is actually reference.
     ```
-4. operations
-  1. you need to cast everything, once getting an object from a dictionary
-    ```python
-      py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
-    ```
-  2. common way for copying from py::array_t to a structure:
-    1. get size of the array:
-    ```
-      py::array_t<uint32_t> arr;
-      uint32_t size = arr.shape(0) * arr.ndim();
-      Foo* f = new Foo();
-      memcpy(f, arr.data(), size);
-    ```
-5. buffer protocols: many objects satisfies this? 
-  - py::array
-      ```cpp
-      #include <pybind11/numpy>
-      void f(py::array_t<double> array);
-      ```
-  - get pyarray
-      ```cpp
-      #include <pybind11/pybind11.h>
-      #include <pybind11/numpy.h>
-      #include <vector>
-      #include <cstring> //memcpy
 
-      #include <iostream>
-
-      using namespace std;
-      namespace py = pybind11;
-
-      //https://github.com/tdegeus/pybind11_examples/tree/master/03_numpy-1D_cpp-vector
-      template <typename T>
-      py::array_t<T> vector1D_to_numpy_array(const std::vector<T>& vec){
-
-          py::array_t<T> arr(vec.size()); 
-          auto arr_buffer = arr.request(); 
-          double* arr_ptr = (T*) arr_buffer.ptr; 
-          
-          std::memcpy(arr_ptr, vec.data(), vec.size() * sizeof(T)); 
-          return arr; 
-      }
-
-      py::array_t<double> pybind_test(){
-          std::vector<double> vec {1.0, 2.0, 3.0};
-          return vector1D_to_numpy_array(vec); 
-      };
-      ```
-
-  - fill in numpy array: 
-      ```
-      py::dict pybind_test(){
-          std::vector<double> vec {1.0, 2.0, 3.0};
-          auto vec_arr =  vector1D_to_numpy_array(vec); 
-
-          py::gil_scoped_acquire acquire;
-          py::dict return_dict;
-          return_dict["hee"] = vec_arr; 
-          py::gil_scoped_release release;
-          return return_dict; 
-      };
-      ```
+#### Exceptions
 6. wrapping C++ exceptions into python exceptions. 
     ```cpp
     class CppExp : public std::exception{
@@ -278,10 +314,19 @@
     except test.PyExp as ex:
       print("exception error.", ex)
     ```
- 
+7. How to compare / set numpy flags: 
+    ```cpp
+    py::detail::array_proxy(array.ptr())->flags &=~py::detail::npy_api::NPY_ARRAY_OWNDATA_;
+    ```
+    - numpy flags: https://github.com/pybind/pybind11/blob/master/include/pybind11/numpy.h
+    - to see in Python: 
+    ```python
+    arr = np.array([1.0, 2.0])
+    arr.setflags(write=0, align=0)
+    ```
 
 ### Functions
-- callback:
+1. callback:
   ```cpp
     //Python
     def cb (dict):
@@ -304,7 +349,26 @@
     cb_(dict);
     py::gil_scoped_acquire acquire;
   ```
-- Do we need custom deleter for del in python?  - No.
+2. Do we need custom deleter for del in python?  - No.
+3. Error ```undefined reference to `PyExc_RuntimeError'``` is caused by lacking ```target_link_libraries(gtest_util ${PYTHON_LIBRARY})```
+4. For template functions, instantiate them like
+    ```cpp
+    template <typename T> void check_if_array_contiguous(const py::array_t<T>& array) {
+    }
+    m.def("check_if_array_contiguous", check_if_array_contiguous<int>);
+    ```
+    - Enable keyword arg with default args for keyword args: note **the default args don't have to be the last!!**
+        ```cpp
+        .def("create_plane", &MultipleCameraProjector3::create_plane,  py::arg("x0") = 4,
+                                                                       py::arg("y0"),
+                                                                       py::arg("flip_normal")=false
+                                                                       );
+        ```
+        - in python
+        ```python
+        create_plane(y0 = 1)
+        ```
+
 ### Multi-threading
 - Python just is just like a single-core processor doing context switching.
 - GIL is held by ```Python thread```when you go to C++ python and comes back to Python,

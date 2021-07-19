@@ -1,11 +1,15 @@
 Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
+========================================================================
 ## C++ 98
+========================================================================
 1. std::map
   ```cpp
     std::map<std::string, int> map_ = {{"foo", 191}, {"bar", 192}}; 
   ```
 
+========================================================================
 ## C++ 11
+========================================================================
 1. auto's constraints: 
   1. cannot be used for params  
     ```cpp
@@ -283,7 +287,9 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
         }
       ```
 
+========================================================================
 ## C++ 14
+========================================================================
 1. ```decltype(auto)```, for "perfect forwarding" reference of the return type
   ```cpp
     std::string foo(); 
@@ -304,7 +310,9 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
       }
     ```
 
+========================================================================
 ## C++ 17
+========================================================================
 1. you can create a temporary variable inside an if, or switch
   ```cpp
     if (const std::vector<int>::iterator itr = std::find(vec.begin(), vec.end(),3); itr != vec.end()){
@@ -351,16 +359,36 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
     }
   ```
 
-## C++ 20: 
-  - compilation: https://askubuntu.com/questions/1079885/install-g-9-for-c20
+========================================================================
+## C++20 Features 
+========================================================================
+1. Designated Initializer
+   - Definition
+    ```cpp
+    struct bar{int x;};
+    struct foo{int a; char c = 'a'; bar b;}; 
+    foo{.a = 1};    //.a is called a designator. 
+    ```
+   - Wrong examples
+   ```cpp
+    foo f1{.a=1, 'b'}; //mix the designator and the non-designator
+    foo f2{.c = 'b', a = 1} //out of order
+    foo f3{.a = 1, .a = 0};     //duplicate initialization
+    foo f4{.b.x = 42; }     //nested initialization   
+   ```  
+   - Right examples
+   ```cpp
+   foo f1{.a = 1 }      //c will remain 'a', b will be {x=0;}, default initialized. 
+   ```
+2. compilation: https://askubuntu.com/questions/1079885/install-g-9-for-c20
     - might need ```g++-8 -std=c++2a cpp_20.cpp -fconcepts```
     - TODO: Exploring C++20 The Programmer’s Introduction pdf
-  - Summary 
+3. Summary 
     1. : https://www.incredibuild.com/blog/what-you-need-to-do-to-move-on-to-c-20-the-complete-list
     2. https://hackaday.com/2019/07/30/c20-is-feature-complete-heres-what-changes-are-coming/
     3. https://www.modernescpp.com/index.php/thebigfour
-  - jthread: raii thread?
-  - concepts
+4. jthread: raii thread?
+5. concepts
     1. Allows the compiler to check template params during compilation. 
     2. e.g 
       ```cpp
@@ -371,10 +399,10 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
           std::sort(li.begin(), l.end());   // will cause error, cuz sort needs random access iterator, but list doesn't have it
         }
       ```
-      
 
-
+========================================================================
 ## Evolution Examples
+========================================================================
 ### Variadic function and Variadic Template
 - variadic args (C)
   ```c
