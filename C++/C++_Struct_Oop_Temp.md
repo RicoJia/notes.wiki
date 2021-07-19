@@ -400,6 +400,14 @@
 
       } 
   ```
+
+2. Multiple Inheritance: 
+  ```cpp
+  class TA : public Faculty, public Student  {
+
+  }
+  ```
+
 ### Polymorphism 
 1. Vtable 
 	- when you use a virtual function, the derived class function is called using **vtable**. The virtual function is resolved late during runtime.

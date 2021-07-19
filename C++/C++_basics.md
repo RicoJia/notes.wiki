@@ -742,6 +742,16 @@ int main()
     ```
     - only suffix form is supported for UDL (e.g, _kg)
     - UDL is treated as a call to the literal operator ""
+
+4. timing 
+    ```cpp
+    #include <chrono>
+    auto start = std::chrono::system_clock::now();
+    pf_-> multi_threaded_sum(vec);
+    auto end = std::chrono::system_clock::now();
+    cout<< "multi_threaded time: "<< (end - start).count() <<endl;
+    ```
+
 ### macros
 1. What is a macro: it looks a like a function, but processed during compile time (scripted derivative). *Why does it exist: because this is from C.*
 ``` #define square(x) x*x```

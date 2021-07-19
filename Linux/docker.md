@@ -92,6 +92,19 @@
 
 3. force remove docker image: ```docker rmi -f ...```
 
+### Running a webserver in a container
+- ```docker run -d --name=my_nginx -p 8080:80 nginx```, ```-p``` redirects everything from ```0.0.0.0:8080``` to port 80 of the container. 
+- ```docker ps``` and you will see ```0.0.0.0:8080->80/tcp``` under ports. 
+- ```curl http://localhost:8080``` and you will see the webpage spat out
+- If you want to use web browser, **get the host machine ip address, then put IP:8080** 
+    1. You can use ```127.0.0.1``` (local host) but perfer ```192.168...``` (local network, so you can access it on another computer)
+- ```docker logs -tp my_nginx``` you will see the connection details of the webserver. 
+- ```docker run -d --name=another_nginx -p 8080:80 -v ${PWD}/webpages:/usr/share/nginx/html:ro nginx``` 
+    1. ```-v``` creates a volume for file sharing bw the host and container. 
+    2. the first arg after ```-v``` is the path on the host 
+    3. ```ro``` is an option for read-only, i.e, files can be changed by host, not by container. 
+    4. then inside ```${PWD}/webpages```, you supply an ```index.html```. The content will be pushed to the web-browser.
+
 ## Step by Step Guide
 ### Build 
 1. build an image from Dockerfile
