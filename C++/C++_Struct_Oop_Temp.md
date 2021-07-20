@@ -34,6 +34,22 @@
 ### Static Member functions, variables
 1. Accessibility: 
     1. non-static functions can access static members. 
+        - static member variable access by non-static function: no need for class name!
+            ```cpp
+            class Foo{
+                public: 
+                    static int i; 
+                    void foo(){i = 100;}
+            };
+            int Foo::i(1); 
+            int main()
+            {
+                Foo f;
+                f.foo(); 
+                printf("%d", Foo::i);
+                return 0;
+            }
+            ```
     2. **static members can be accessed without any objects** 
 
 2. static member function:

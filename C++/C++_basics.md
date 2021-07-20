@@ -338,64 +338,49 @@ int main()
 ## Keywords
 ========================================================================
 ### Storage Specifiers
-- C keywords
+1. C keywords
   - static
   - auto (automatic, in functions, etc.)
   - register
 
-- mutable
+2. thread_local  
+    - global/static variable but actually has a copy in each thread
+    - example
+        ```cpp
+        thread_local int i;     //global thread_local
+        class Foo{
+          static thread_local int j;    //thread_local class members
+        };
+        static thread_local int Foo::j; 
+        void foo(){
+          thread_local int k;     //thread_local class variables
+        }
+        ```
+        1. k is automatically a "static" variable during the life of a thread. 
+            - k will be initialized the first time ```foo()``` is called. 
+        2. ```i``` and ```j``` will be initialized before they're first used, but we don't know when exactly - if we don't use them, they may not be constructed at all (compiler dependent). 
+        3. ```i, j, k``` are zero initialized, like static variables.
+        4. if ```i,j,k``` throws errors during construction, ```std:;terminate``` will be thrown.
 
-- thread_local  
-  - global/static variable but actually has a copy in each thread
-    - declared using ```thread_local``` keyword
-    - If a thread never touches  a thread_local variable, the variable may not even be initialized. 
-  - Useful in random number generator. 
-    - you need a seed for each thread. It can appear static/global, but actually each thread has a copy
-    - If you use a true global variable, other threads can interfere. 
-    - local variable will get initialized everytime, so you get the same number. 
-    - **Only variable name matters**
-  - Example 
-    ```cpp
-    #include <thread>
-    // thread local variable appears to be static/global
-    thread_local int i=0;   // you don't have to always initialize thread local variable. 
+    - Useful in random number generator. 
+        1. you need a seed for each thread. It can appear static/global, but actually each thread has a copy
+        2. If you use a true global variable, other threads can interfere. 
+        3. local variable will get initialized everytime, so you get the same number. 
+        4. **Only variable name matters**
+    - When you pass in a pointer, it's just a normal pointer 
+      ```cpp
+      thread_local int i=0;
+      void thread_func(int*p){
+          *p=42;
+      }
 
-    void f(int newval){i=newval;}
-    void g(){ std::cout<<i; }
-    void threadfunc(int id){
-        f(id);    // each thread gets its copy of i. 
-        ++i;
-        g();
-    }
-
-    int main(){
-        i=9;    // the main thread copy of i
-        std::thread t1(threadfunc,1);
-        std::thread t2(threadfunc,2);
-        std::thread t3(threadfunc,3);
-
-        t1.join();
-        t2.join();
-        t3.join();
-        std::cout<<i<<std::endl;
-
-        //you may get 2349, 3249...
-    }
-    ```
-  - When you pass in a pointer, it's just a normal pointer 
-    ```cpp
-    thread_local int i=0;
-    void thread_func(int*p){
-        *p=42;
-    }
-
-    int main(){
-        i=9;
-        std::thread t(thread_func,&i);
-        t.join();
-        std::cout<<i<<std::endl;    // now you get 42
-    }
-    ```
+      int main(){
+          i=9;
+          std::thread t(thread_func,&i);
+          t.join();
+          std::cout<<i<<std::endl;    // now you get 42
+      }
+      ```
 
 
 ### explicit

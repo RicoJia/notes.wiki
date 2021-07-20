@@ -382,6 +382,12 @@
         - pretty much the same as strcmp, but we just look at a portion of the string. 
         - **strncmp caution: returns 0 if two strings are the same** 
 ### array
+0. array initialization
+    - Designated Initialization: only in C, not in C++
+        ```c
+        int arr[2] = {[0]=1, [1]=2};
+        ```
+
 1. 2D array initialization
     ```c
     const char* str_arr[] = {"lol", "hehe"};

@@ -652,6 +652,18 @@
 
 3. stride: number of bytes per dimension in 3D array, (bytes_per_page, bytes_per_row, bytes_per_item).
 
+4. Numpy broadcasting: two different shaped arrays may be added together, if the last dimension matches? 
+    ```python
+   [1,2,3] + 
+   [
+     [0,1,2],
+     [2,3,4]
+   ]    // each row is added by [1,2,3]
+
+    # or scalar
+    [1,2,3] + 5
+    ```
+5. vectorized functions is to apply the function on each element of the array. 
 ========================================================================
 ## Tools 
 ========================================================================
