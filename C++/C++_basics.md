@@ -167,7 +167,7 @@ namespace geometry_msgs{
 2. ```std::ifstream``` is also not copyable but movable
 
 ### std::initializer_list
-- initializer_list
+1. initializer_list
   - c++ 11 invented **initializer_list**, which unifies copy construction with ().
   - initializer_list can be used as a template variable as well.
     ```cpp
@@ -177,8 +177,17 @@ namespace geometry_msgs{
             }
         }
     ```
-
-### Enum
+2. why list alone doesn't compile? 
+      ```cpp
+      int main() {
+          {1,2,3};
+          return 0;
+      }
+      ```
+      - a braced-init-list may appear on the right-hand side of assignment
+========================================================================
+## Enum
+========================================================================
 - Basics
   - enum color {black, white} is callled **"unscoped enum (C++98)"** 
   - scoped enum's Default type is int,  unscoped enum doesn't have a default underlying type. But you can specify them for both cases. 
@@ -243,7 +252,9 @@ namespace geometry_msgs{
         enum class Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
         auto val = std::get<static_cast<std::size_t>(Fields::uiname)>(info); 
         ```
-### iomanip
+========================================================================
+## iomanip
+========================================================================
 ```cpp
 #include <iostream>
 #include <iomanip>
@@ -258,6 +269,16 @@ int main()
 ```
 
 - POD (plain old data, i.e, no ctor or dtors)
+
+========================================================================
+## Include
+========================================================================
+1. order of inclusion in hpp: if ```A.hpp``` should include ```B.hpp``` but doesn't, then this in ```c.cpp``` may "cover" this problem, which is not good:
+    ```cpp
+    #include "B.hpp"
+    #include "A.hpp"
+    ```
+
 ========================================================================
 ## Functions 
 ========================================================================
@@ -317,64 +338,49 @@ int main()
 ## Keywords
 ========================================================================
 ### Storage Specifiers
-- C keywords
+1. C keywords
   - static
   - auto (automatic, in functions, etc.)
   - register
 
-- mutable
+2. thread_local  
+    - global/static variable but actually has a copy in each thread
+    - example
+        ```cpp
+        thread_local int i;     //global thread_local
+        class Foo{
+          static thread_local int j;    //thread_local class members
+        };
+        static thread_local int Foo::j; 
+        void foo(){
+          thread_local int k;     //thread_local class variables
+        }
+        ```
+        1. k is automatically a "static" variable during the life of a thread. 
+            - k will be initialized the first time ```foo()``` is called. 
+        2. ```i``` and ```j``` will be initialized before they're first used, but we don't know when exactly - if we don't use them, they may not be constructed at all (compiler dependent). 
+        3. ```i, j, k``` are zero initialized, like static variables.
+        4. if ```i,j,k``` throws errors during construction, ```std:;terminate``` will be thrown.
 
-- thread_local  
-  - global/static variable but actually has a copy in each thread
-    - declared using ```thread_local``` keyword
-    - If a thread never touches  a thread_local variable, the variable may not even be initialized. 
-  - Useful in random number generator. 
-    - you need a seed for each thread. It can appear static/global, but actually each thread has a copy
-    - If you use a true global variable, other threads can interfere. 
-    - local variable will get initialized everytime, so you get the same number. 
-    - **Only variable name matters**
-  - Example 
-    ```cpp
-    #include <thread>
-    // thread local variable appears to be static/global
-    thread_local int i=0;   // you don't have to always initialize thread local variable. 
+    - Useful in random number generator. 
+        1. you need a seed for each thread. It can appear static/global, but actually each thread has a copy
+        2. If you use a true global variable, other threads can interfere. 
+        3. local variable will get initialized everytime, so you get the same number. 
+        4. **Only variable name matters**
+    - When you pass in a pointer, it's just a normal pointer 
+      ```cpp
+      thread_local int i=0;
+      void thread_func(int*p){
+          *p=42;
+      }
 
-    void f(int newval){i=newval;}
-    void g(){ std::cout<<i; }
-    void threadfunc(int id){
-        f(id);    // each thread gets its copy of i. 
-        ++i;
-        g();
-    }
-
-    int main(){
-        i=9;    // the main thread copy of i
-        std::thread t1(threadfunc,1);
-        std::thread t2(threadfunc,2);
-        std::thread t3(threadfunc,3);
-
-        t1.join();
-        t2.join();
-        t3.join();
-        std::cout<<i<<std::endl;
-
-        //you may get 2349, 3249...
-    }
-    ```
-  - When you pass in a pointer, it's just a normal pointer 
-    ```cpp
-    thread_local int i=0;
-    void thread_func(int*p){
-        *p=42;
-    }
-
-    int main(){
-        i=9;
-        std::thread t(thread_func,&i);
-        t.join();
-        std::cout<<i<<std::endl;    // now you get 42
-    }
-    ```
+      int main(){
+          i=9;
+          std::thread t(thread_func,&i);
+          t.join();
+          std::cout<<i<<std::endl;    // now you get 42
+      }
+      ```
 
 
 ### explicit
@@ -584,174 +590,6 @@ int main()
 2. Can executables compiled in c++11 use a library compiled with c++20? compile using C++20 the whole thing
   - ```-O3``` is an optimization 
 
-========================================================================
-## STL functions 
-========================================================================
-### Arithmatic
-- ```<cmath>```
-  - std::ceil() - the next larger int
-  - std::floor() - the next smaller int
-- std::equal()     比较两个vector
-- infinity
-    ```cpp
-    #include \<\limits\>\
-    double a = std::numeric_limits<double>::infinity();
-    \>\ or \<\ both gives you false!
-    != is false, == is true. 
-    (for int you don't have a true infinity std::numeric_limits<int>max(); )
-    b. #include <cmath>
-        isinf(double)
-    ``` 
-- std::abs() in <cstdlib> only takes in integers, but in <cmath> it takes in floats.  you can use std::fabs() for floating point uses. 
-- std::count(beg_itr, end_itr, 'target'); 
-- std::abs vs std::fabs
-  - cmath's abs(-2.5) outputs 2. std::abs will output 2.5, because it has type overload.; 
-  - abs and fabs are there for backward compatibility. **So just use std::abs.** 
-- std::isnan()
-- std::numeric_limits<double>::quiet_NaN();
-- std::plus
-  ```cpp
-  #include <functional>   //std::plus
-  //Definition
-  template <typename T>
-  struct plus{
-      T operator(const T& x, const T& y){
-          return x + y; 
-        }
-    }
-
-  // Example
-  std::transform(arr1, arr1 + 4, arr2, results, std::plus<int>);  //C++ 11
-  std::transform(arr1, arr1 + 4, arr2, results, std::plus<>);  //C++ 14
-  ```
-  - standard operator's type can be omitted in C++14, so ```std::plus<int> -> std::plus<>```
-
-### Algorithm
-1. ```std::accumulate``` acceptable forms: 
-    1. simple summing
-        ```cpp
-        sum = std::accumulate(vec.begin(), vec.end(), 0.0); 
-        ```
-        - Note: sum will be casted to int, even if ```std::vector<double> vec``` : 
-        ```cpp
-        sum = std::accumulate(vec.begin(), vec.end(), 0); 
-        ```
-    2. Other accumulative tasks: 
-        ```cpp
-        T accumulate(Iterator first, Iterator Last, T init, Binary_Operation op){
-          for(; first != last; ++first){
-            init = op(std::move(init), *first); 
-          }
-        }
-        ```
-        - E.g, 
-        ```cpp
-        std::accumulate(vec.begin(), vec.end(), 1, [](int product, int b){return product*b}); 
-        ```
-
-2. max_element
-  ```cpp
-  #include <algorithm>
-  std::max_element(begin_itr, end_itr, policy)
-  **注意， 如果vector 自己是空的话，max_element 本身只是返回vec.end(), 但是你要dereference 的话，那么你就会有error！**
-  ```
-
-3. std::min() 
-    ```cpp
-    // find min between 2 nums
-    #include <algorithm>
-    std::min(a,b, [](A& a, B&b){return a.something \<\ b.something}; ); 
-    // find min in a list
-    std::min({a,b,c...} compare)  // returns the smallest in the initializer list!
-    ```
-    - std::min(unsigned int, int) is not allowed!
-
-4. **在用partition, transform 等时，你的predicate 的argument是\*(itr), 而不是iterator 本身**
-
-5. std::transform
-    1. unary operations
-      ```cpp
-      // Definition
-      transform(Iterator inputBegin, Iterator inputEnd, 
-               Iterator OutputBegin, unary_operation) 
-      // example: increment a number in an array
-      int arr[] = {1,2,3,4}; 
-      n = sizeof(arr)/sizeof(int); 
-      std::transform(arr, arr+n, arr, [](int x){return x+1;})
-      ```
-    2. binary operation
-      ```cpp
-      // Definition
-      transform(Iterator inputBegin1, Iterator inputEnd1, Iterator inputBegin2, 
-                Iterator outputBegin, binary_operation)
-      // Example: arr_1 - arr 2 
-      int arr_1[] = {1,2,3,4}; 
-      int arr_2[] = {1,2,3,4}; 
-      int result[5]; 
-      std::transform(arr_1, arr_1+4, arr_2, result, [](int i1, i2){return i1 - i2; }); 
-      ```
-      - ```std::transform(It1 it1_begin, It1, it1_end, It2 it2_end, It3 out_begin, [](const Type1& a, const Type2&b){return something})```
-
-### Others 
-1. Classic Literals
-    ```cpp
-    42    //int
-    2.4   //double
-    3.2F  //float
-    'w'   //char
-    32ULL //unsigned long long 
-    0xD0  //Hex
-    "cd"  //c-style string 
-    ```
-2. ```std::literals```: **No underscores**
-    - "Hello"s, std::string literal (not c-string literal!, C++14)
-      ```cpp
-      #include <iostream>
-      cout<<"Hello"s; 
-      ```
-    - 0b10: a binary number literal
-      ```cpp
-      cout<<0b10; //you get 2;
-      ```
-    - complex<double> 5i
-      ```cpp
-      using namespace std::complex_literals;
-      std::complex<double> z4 = 1.0 + 2i;   //ONLY double + 2i, no int!!
-      std::cout << z4<< '\n';
-      ```
-    - std::chrono_literals:  (C++14), **Have to have using namespace std::chrono_literals**
-      - 5h, std::chrono::hours
-      - 5min
-      - 5s
-      - E.g
-        ```cpp
-        #include<chrono>
-        int main(){
-          using namespace std::chrono_literals; 
-          cout<<1h/30min;       //you'll get 2
-          std::this_thread::wait_for(40ms);
-        }
-        ```
-    
-3. User Defined Literals: UDL
-    ```cpp
-    long double operator"" _kg(long double x){return 1000*x;} 
-    long double operator"" _g(long double x){return x;} 
-    long double weight = 3.6_kg; 
-    3.6_kg/2_g; 
-    ```
-    - only suffix form is supported for UDL (e.g, _kg)
-    - UDL is treated as a call to the literal operator ""
-
-4. timing 
-    ```cpp
-    #include <chrono>
-    auto start = std::chrono::system_clock::now();
-    pf_-> multi_threaded_sum(vec);
-    auto end = std::chrono::system_clock::now();
-    cout<< "multi_threaded time: "<< (end - start).count() <<endl;
-    ```
-
 ### macros
 1. What is a macro: it looks a like a function, but processed during compile time (scripted derivative). *Why does it exist: because this is from C.*
 ``` #define square(x) x*x```
@@ -777,27 +615,6 @@ square(a+2);        // you think it will be (3+2) * (3+2), but actually it will 
 - Inline can access all members in a class, macros do not. 
 - Short class member functions will automatically go onto inline.  
 
-### For each
-- std::for_each
-```cpp
-#include<algorithm>
-std::for_each(begin(numbers), end(numbers), [](int num){do stuff});
-```
-- for each loop:  **array will also return a reference/copy!**
-  ```cpp
-    int arr[] {1,2,3}; 
-    for (int x : arr) cout<<x; 
-  ```
-- ```std::for_each```  
-  ```cpp
-  #include <algorithm> 
-  void func (const int& i){};
-  int main(){
-    std::vector<int> vec {1,2,3}; 
-    std::for_each(vec.begin(), vec.end(), &func); 
-  }
-  ```
-
 ### Bit manipulation 
 1. basic 
 ```
@@ -822,29 +639,6 @@ bin_num.count();        //# of 1s
   Age A; 
   A.age ... 
   ```
-### Sort and Iteration
-1. ```std::for_each()```: 给每个ｅｌｅｍｅｎｔ　做东西, 按照顺序来。
-    (begin, end, my_func)
-2. nth_element: using introsort.
-
-3. std::transform 
-    ```cpp
-    #include <algorithm>    
-    (s1.begin(),s1.end(),to_append_iterator,func): 这个时在s1中iterate, 把每个iterator。
-    ```
-4. std::advance
-    1. iterator only? yes.
-    ```cpp
-    #include <iterator>
-    std::advance(it, distance);
-    ```
-    2. what if out of limits?
-      - if distance < 0, decrement
-      - If distance out of bounds,**undefined behavior**
-  - increment for loop not by ++
-    ```cpp
-    for(auto start = id; start < test_vec.size(); start += num_threads){}
-    ```
 
 ### c functions
 - memset
@@ -896,30 +690,6 @@ bin_num.count();        //# of 1s
 
 2. X86 uses little endian, some ARM uses big Endian
 
-
-========================================================================
-## C++20 Features 
-========================================================================
-1. Designated Initializer
-   - Definition
-    ```cpp
-    struct bar{int x;};
-    struct foo{int a; char c = 'a'; bar b;}; 
-    foo{.a = 1};    //.a is called a designator. 
-    ```
-   - Wrong examples
-   ```cpp
-    foo f1{.a=1, 'b'}; //mix the designator and the non-designator
-    foo f2{.c = 'b', a = 1} //out of order
-    foo f3{.a = 1, .a = 0};     //duplicate initialization
-    foo f4{.b.x = 42; }     //nested initialization   
-   ```  
-   - Right examples
-   ```cpp
-   foo f1{.a = 1 }      //c will remain 'a', b will be {x=0;}, default initialized. 
-   ```
-   - 
-   
 ========================================================================
 ## Common Error Messages 
 ========================================================================

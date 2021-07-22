@@ -128,7 +128,7 @@
 ========================================================================
 ## Pybind 
 ========================================================================
-1. [example_project](https://coderefinery.github.io/mma/03-pybind11/)
+1. [example_project](https://github.com/tdegeus/pybind11_examples)
 ### Build 
 - you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
 - lib.so is what you need
@@ -162,42 +162,29 @@
 
 2. example yields segfault on my computer, but fine in the docker??
 
-### Data type 
+### Containers 
+0. General Notes
+    - Whenever manipulating Python objects (even reference counting, and definitely when destroying it), the GIL needs to be held, also when it's implicit at the end of a scope.
+    - one principle: **py:object can be casted!**
+    - Everything extracted from ```py::object``` is a reference
+        ```python
+        void pybind_test(py::list& ls){
+              ls.append(py::array_t<int>({2,3}));
+              auto arr = ls[ls.size()-1].cast<py::array_t<int>>();
+              int* ptr = (int*) arr.request().ptr;
+              ptr[0] = 999; 
+              ptr[3] = 666;
+        }
+        //python will see 999 and 666.
+        ```
+
+#### Small data types
 1. py::str to regular string: obj.cast<std::string>();
 2. tuple
   ```cpp
   py::tuple args = py::make_tuple(1234, "hello", some_instance);
   ```
-3. py::dict:
-  ```python
-  dict.get(key) = dict[key]
-  dict.get(non_existent_key, val)   #return val
-  ```
-  - operations
-    1. iterate
-      ```cpp
-      void print_dict(py::dict dict) {
-          /* Easily interact with Python types */
-          for (auto item : dict)
-              std::cout << "key=" << std::string(py::str(item.first)) << ", "
-                        << "value=" << std::string(py::str(item.second)) << std::endl;
-      }
-      ```
-    2. read directly
-      ```cpp
-      bool yes = dict["yes"].cast<bool>()
-      ```
-  - Pybind quirk: copy construction is never real "copy construction" - **always pushes a reference to it**
-    ```cpp
-    dict["lol"] = another_dict
-    another_dict["foo"]  = "dummy"  #make some modifications
-    dict["bar"] = another_dict      #you will see the last modifications only, because copy construction is actually reference.
-    ```
-4. operations
-  1. you need to cast everything, once getting an object from a dictionary
-    ```python
-      py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
-    ```
+3. operations
   2. common way for copying from py::array_t to a structure:
     1. get size of the array:
     ```
@@ -206,55 +193,154 @@
       Foo* f = new Foo();
       memcpy(f, arr.data(), size);
     ```
-5. buffer protocols: many objects satisfies this? 
+#### Py::array
+1. buffer protocols: many objects satisfies this? 
   - py::array
       ```cpp
-      #include <pybind11/numpy>
+      #include <pybind11/numpy.h>
       void f(py::array_t<double> array);
       ```
-  - get pyarray
+  - check ```py::array``` dim, shape:
       ```cpp
-      #include <pybind11/pybind11.h>
-      #include <pybind11/numpy.h>
-      #include <vector>
-      #include <cstring> //memcpy
+      py::buffer_info buf = array.request();
+      buf.ndim
+      ```
+  - vectorize: easier operation on an element (but it's for interfacing with python only, not internal uses)
+      ```cpp
+      double my_func(int x, float y, double z);
+      m.def("vectorized_func", py::vectorize(my_func));
 
-      #include <iostream>
-
-      using namespace std;
-      namespace py = pybind11;
-
-      //https://github.com/tdegeus/pybind11_examples/tree/master/03_numpy-1D_cpp-vector
-      template <typename T>
-      py::array_t<T> vector1D_to_numpy_array(const std::vector<T>& vec){
-
-          py::array_t<T> arr(vec.size()); 
-          auto arr_buffer = arr.request(); 
-          double* arr_ptr = (T*) arr_buffer.ptr; 
-          
-          std::memcpy(arr_ptr, vec.data(), vec.size() * sizeof(T)); 
-          return arr; 
-      }
-
-      py::array_t<double> pybind_test(){
-          std::vector<double> vec {1.0, 2.0, 3.0};
-          return vector1D_to_numpy_array(vec); 
-      };
+      // python
+      x = np.array([[1, 3],[5, 7]])
+      y = np.array([[2, 4],[6, 8]])
+      z = 3
+      result = vectorized_func(x, y, z)
       ```
 
-  - fill in numpy array: 
-      ```
-      py::dict pybind_test(){
-          std::vector<double> vec {1.0, 2.0, 3.0};
-          auto vec_arr =  vector1D_to_numpy_array(vec); 
+2. ```std::vector``` to pyarray
+    ```cpp
+    template <typename T>
+    py::array_t<T> vector1D_to_numpy_array(const std::vector<T>& vec){
+        py::array_t<T> arr(vec.size()); 
+        auto arr_buffer = arr.request(); 
+        double* arr_ptr = (T*) arr_buffer.ptr; 
+        
+        std::memcpy(arr_ptr, vec.data(), vec.size() * sizeof(T)); 
+        return arr; 
+    }
+    ```
+3. multi-dimensional array:
+    1. Create a multi-dimensional array
+        ```python
+        py::array_t<double> pybind_test(){
+            py::array_t<double> arr(std::vector<ptrdiff_t>{2, 3, 4});
+            auto arr_buffer = arr.request();
+            double* arr_ptr = (double*) arr_buffer.ptr;
 
-          py::gil_scoped_acquire acquire;
-          py::dict return_dict;
-          return_dict["hee"] = vec_arr; 
-          py::gil_scoped_release release;
-          return return_dict; 
-      };
-      ```
+            arr_ptr[0] = 100;
+            arr_ptr[1] = 200;
+            arr_ptr[2] = 300;
+            return arr;
+        }
+        ```
+        - how to specify strides? No need
+        - can work with float
+    2. How to print out a ```2d py::array```, when you can't vectorize
+        ```cpp
+        void pybind_test(const py::dict& dict){
+           auto P = dict["surf_points"].cast<py::array_t<float>>();  
+           py::buffer_info buf = P.request(); 
+          int X = buf.shape[0];
+          int Y = buf.shape[1];
+          float *ptr = static_cast<float *>(buf.ptr);
+          cout<<X<<" | "<<Y<<endl;
+          for(int i = 0; i < X; ++i)
+            for(int j = 0; j < Y; ++j)
+              cout<<ptr[i * Y + j]<<endl;
+        }
+        ```
+
+
+#### Py::list
+1. py::list
+    ```cpp
+    py::list pybind_test(){
+      py::list ls;
+      ls.append(1);
+      ls.append("joj");
+      return ls;
+    }
+    ```
+    - ```std::vector``` and ```py::list``` can convert back and forth as well
+    - py::list doesn't support ```list[-1]```
+2.  ```py::list::size```
+    ```cpp
+    void test(py::list l) {
+        l.attr("pop")();
+        std::cout << "List has length " << l.size() << std::endl;
+    ```
+3. read a 2d ```py::list```
+    ```cpp
+    void pybind_test(const py::list& ls){
+          cout<<ls.size()<<endl;
+          for (const auto& item : ls){
+              auto sub_list  = item.cast<py::list>();
+              for (const auto& it : sub_list){
+                cout<<it.cast<int>()<<endl;
+              }
+          }
+    }
+    ```
+
+#### py dict
+1. py::dict:
+    ```python
+    dict.get(key) = dict[key]
+    dict.get(non_existent_key, val)   #return val
+    ```
+    - operations
+        1. iterate
+          ```cpp
+          void print_dict(py::dict dict) {
+              /* Easily interact with Python types */
+              for (auto item : dict)
+                  std::cout << "key=" << std::string(py::str(item.first)) << ", "
+                            << "value=" << std::string(py::str(item.second)) << std::endl;
+          }
+          ```
+        2. read directly
+          ```cpp
+          bool yes = dict["yes"].cast<bool>()
+          ```
+    - ```py::dict``` to ```std::map<std::string, float>```
+        ```cpp
+        void load_map_python_dict(const py::dict& python_dict, std::map<std::string, float> &outMap) {
+            for(const std::pair<py::handle, py::handle>& item: python_dict){
+                auto key = item.first.cast<std::string>();
+                auto value = item.second.cast<float>();
+                outMap.at(key) = value;
+            }
+        }
+        ```
+2. put py::arr into py::dict
+    ```cpp
+    py::dict pybind_test(){
+        std::vector<double> vec {1.0, 2.0, 3.0};
+        auto vec_arr =  vector1D_to_numpy_array(vec); 
+
+        py::gil_scoped_acquire acquire;
+        py::dict return_dict;
+        return_dict["hee"] = vec_arr; 
+        py::gil_scoped_release release;
+        return return_dict; 
+    };
+    ```
+3. Get stuff out of py::dict:  you need to cast everything, once getting an object from a dictionary
+    ```cpp
+      py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
+    ```
+
+### Exceptions
 6. wrapping C++ exceptions into python exceptions. 
     ```cpp
     class CppExp : public std::exception{
@@ -278,10 +364,19 @@
     except test.PyExp as ex:
       print("exception error.", ex)
     ```
- 
+7. How to compare / set numpy flags: 
+    ```cpp
+    py::detail::array_proxy(array.ptr())->flags &=~py::detail::npy_api::NPY_ARRAY_OWNDATA_;
+    ```
+    - numpy flags: https://github.com/pybind/pybind11/blob/master/include/pybind11/numpy.h
+    - to see in Python: 
+    ```python
+    arr = np.array([1.0, 2.0])
+    arr.setflags(write=0, align=0)
+    ```
 
 ### Functions
-- callback:
+1. callback:
   ```cpp
     //Python
     def cb (dict):
@@ -304,7 +399,26 @@
     cb_(dict);
     py::gil_scoped_acquire acquire;
   ```
-- Do we need custom deleter for del in python?  - No.
+2. Do we need custom deleter for del in python?  - No.
+3. Error ```undefined reference to `PyExc_RuntimeError'``` is caused by lacking ```target_link_libraries(gtest_util ${PYTHON_LIBRARY})```
+4. For template functions, instantiate them like
+    ```cpp
+    template <typename T> void check_if_array_contiguous(const py::array_t<T>& array) {
+    }
+    m.def("check_if_array_contiguous", check_if_array_contiguous<int>);
+    ```
+    - Enable keyword arg with default args for keyword args: note **the default args don't have to be the last!!**
+        ```cpp
+        .def("create_plane", &MultipleCameraProjector3::create_plane,  py::arg("x0") = 4,
+                                                                       py::arg("y0"),
+                                                                       py::arg("flip_normal")=false
+                                                                       );
+        ```
+        - in python
+        ```python
+        create_plane(y0 = 1)
+        ```
+
 ### Multi-threading
 - Python just is just like a single-core processor doing context switching.
 - GIL is held by ```Python thread```when you go to C++ python and comes back to Python,
@@ -332,10 +446,17 @@
 
 
 ### Quirks
-    - how to pass an argument by reference? no workaround (as some inputs are immutable in python)
-    - How to generate a reference and use it properly?
-      - for string, a new py::string (so it's a copy) is created, 
-      - for STL containers, you should ```make_opaque``` before passing the reference.
+1. how to pass an argument by reference? no workaround (as some inputs are immutable in python)
+2. How to generate a reference and use it properly?
+    - for string, a new py::string (so it's a copy) is created, 
+    - for STL containers, you should ```make_opaque``` before passing the reference.
+3. Pybind quirk: copy construction is never real "copy construction" - **always pushes a reference to it**
+    ```cpp
+    dict["lol"] = another_dict
+    another_dict["foo"]  = "dummy"  #make some modifications
+    dict["bar"] = another_dict      #you will see the last modifications only, because copy construction is actually reference.
+    ```
+
 
 ========================================================================
 ## YAML

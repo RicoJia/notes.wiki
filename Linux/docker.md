@@ -44,7 +44,7 @@
   - cgroups: operating system to make sure resources are not consumed by specific groups only
   - namespace: on kernel level, docker uses namespace for access. 
 
-## Basic Operations:
+### Building an Image:
 1. layer model: saves space cuz it will keep track of changes we've made.
     - Each layer is a "delta", or changes, compared to the layer underneath it.
     - So these deltas allow us to use caching.
@@ -77,10 +77,11 @@
         docker build -t my_nginx_tag .    #-t allows tag, . means to use the Dockerfile in the current directory
         ```
         - You may see other images as they are required to build the current image.
+        - Where do docker containters exist? In /var/lib/docker. **IMPORTANT TO MAKE A BACKUP here!**
 
     6. Run the image
         ```shell script
-        docker run -dit my_nginx_tag
+        docker run -dit --name=my_nginx_tag
         ```
     7. ```--help```
         - **Find help, their help is very well-written!!**: ```docker run --help```
@@ -92,6 +93,41 @@
 
 3. force remove docker image: ```docker rmi -f ...```
 
+### Run A Container
+1. Basic Management workflow
+    - ```docker run -dit --name tag_name IMAGE_NAME```
+      - will keep running even tho the terminal is closed.
+      - by default, docker starts a container **on the foreground.**  -d is to detach and make it run in the background
+    - ```docker stop tag_name```
+    - ```docker ps -a```: see all containers.
+    - ```docker rm tag_name```: remove a container
+    - ```docker start Stopped_Container_Name```
+    - ```docker inspect my_container ``` see restart, and other info about a container.
+    - ```docker kill my_container``` like ```docker stop```, both terminates process, and both needs ```docker rm```
+        1. ```docker kill``` sends ```SIGKILL``` directly.
+        2. ```docker stop``` sends ```SIGTERM```, then after a grace period, ```SIGKILL```
+        3. ```SIGTERM ``` is graceful, as it can be interpreted and ignored, which can be used to save state. ```SIGKILL``` will just kill the process.
+        4. ```SIGTERM``` almost the same as ```SIGINT```
+    - ```docker run -dit IMAGE_NAME --restart=always```: regardless of connection issues, unless there's ```docker stop/kill```, it always tries to restart.
+        - the host may get rebooted
+    - ```docker run UNKNOWN_IMAGE``` will pull the image
+    - ```docker run --rm IMAGE_NAME``` automatically deletes container after stop
+    - ```docker logs container``` shows all output from a container
+        - ```docker logs -t tag_name``` shows each output with a time stamp
+        - ```docker logs -f tag_name```, f means follow, that's to print outputs real time. You can see this on a running container!!
+
+2. ```docker run specifics```
+    - get into a running container
+        ```bash
+        docker run -itd IMAGE_NAME --name CONTAINER_NAME
+        #and in every new terminal session:
+        docker exec -ti CONTAINER_NAME bash 
+        ```
+    - Run to set a home directory
+    `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
+    - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
+
+3. docker container prune: remove all the containers
 ### Running a webserver in a container
 - ```docker run -d --name=my_nginx -p 8080:80 nginx```, ```-p``` redirects everything from ```0.0.0.0:8080``` to port 80 of the container. 
 - ```docker ps``` and you will see ```0.0.0.0:8080->80/tcp``` under ports. 
@@ -118,38 +154,6 @@
     2. ```journalctl --no_pager``` will squish everything on one page.
     3. ```journalctl``` to see all logs from systemd, ```journalctl -n 25``` shows the last 25 lines. 
         - ```journalctl -u docker.service``` shows logs only containing "docker.service"
-
-## Step by Step Guide
-### Build 
-1. build an image from Dockerfile
-```docker build --tag you_can_name_the_image_here path_to_Dockerfile``` it looks for Dockerfile
-    1. Where do docker containters exist? In /var/lib/docker. **IMPORTANT TO MAKE A BACKUP here!**
-    2. Remove the existing Docker: ```apt remove docker docker-engine docker.io containerd runc```
-
-### Run 
-1. ```docker run``` 
-    1. once the internal processes have stopped, the container will stop if not detached (and run in the background)?
-        - that's ```-d```
-        - ```-it``` used together to get interactive shell (ttl), where you can execute commands in it
-        - **A good reason for doing so is to open multiple terminal sessions for the same container.** 
-          ```bash
-          docker run -itd IMAGE_NAME --name CONTAINER_NAME
-          #and in every new terminal session:
-          docker exec -ti CONTAINER_NAME bash 
-          ```
-    2. You can give a container a name. ```docker run -dit --name=my_container debian```
-        - ```docker stop my_container```, stopped container
-        - ```docker ps -a```,see all stopped containers
-        - ```docker rm my_container``` to delete the container
-    3. You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
-    4. Run to set a home directory
-    `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
-
-2. `docker start CONTAINER_ID` launch a container previously created, stopped by `docker stop CONTAINER_ID`. all settings are the same.   
-
-3. `docker stop NAME` is to stop a docker
-    - you can use tab for this
-    - or ```docker stop PART_OF_CONTAINER_ID``` to stop the container.
 
 ### Image Management
 1. ```docker search --limit 5 httpd```, show top 5 images with this name for downloading 

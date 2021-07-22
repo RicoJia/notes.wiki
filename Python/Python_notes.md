@@ -634,20 +634,36 @@
           ```
     3. Good practice: 
       - try to use assert() for exit
-
+    4. pytest: to enable printing: ```pytest myfile -s```
 
 ========================================================================
 ## Numpy
 ========================================================================
 ### numpy array
-- dimensions:
+1. dimensions:
   ```python
   import numpy as np
   arr = np.array([1,2,3,4])
   print(arr.shape)    #see (4,)
   print(arr.ndim)     #see 1
   ```
-  - **ndim a smart way, because arr doesn't necessarily have a row number**
+  - **ndim a smart way, because arr doesn't necessarily have a row number**, int type
+2. c-contiguous array: array's rows are contiguous. f-contiguous (fortran) is columns are contiguous.
+
+3. stride: number of bytes per dimension in 3D array, (bytes_per_page, bytes_per_row, bytes_per_item).
+
+4. Numpy broadcasting: two different shaped arrays may be added together, if the last dimension matches? 
+    ```python
+   [1,2,3] + 
+   [
+     [0,1,2],
+     [2,3,4]
+   ]    // each row is added by [1,2,3]
+
+    # or scalar
+    [1,2,3] + 5
+    ```
+5. vectorized functions is to apply the function on each element of the array. 
 ========================================================================
 ## Tools 
 ========================================================================

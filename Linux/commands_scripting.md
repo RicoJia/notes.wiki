@@ -273,6 +273,9 @@
     - t$ means line ends with t
     - extended regex: 
         ```grep -E 'SOMETHING|Or_Anotherthing'```
+    - ```grep -A3 some_word```: 3 lines after the matching line of grep.  
+    - ```grep -i``` case insensitive. By default grep is case sensitive
+    - for docs, pipe them into less, aka a (pager): can do searches, etc. 
         
 ### Word Processing
  - **Basic concept**: cut, awk both separates a file line by line, according to delimiters
