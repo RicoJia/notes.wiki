@@ -260,13 +260,14 @@
    - In some other languages, you may use let or expr 
    
 ### Find
-- grep, vim can use regex. **when you search in vim, DO NOT enter space, if there's no spacing.**. When using grep, do grep -E, so we're making sure to use extended regex.  
+1. grep, vim can use regex. **when you search in vim, DO NOT enter space, if there's no spacing.**. When using grep, do grep -E, so we're making sure to use extended regex.  
     - grep 'asdf dsfa', if you have space, there must be ' '
     - grep '134 asd' will still give you a match like '134 asd asdfas'
     - if you want to find an exact match, use ```grep '^134 asd$'``` 
     - ```grep -v 'SOMETHING YOU DON"T WANT TO SEE' ```  #-v is to print everything but
     - The line is the basic unit here: line matches the pattern will be displayed here.  
-- regex commands
+    - ```grep KEYWORD file```: searches KEYWORD in file
+2. regex commands
     - ^a means line begin with a.  
     - a\{3} means 3 consecutive a.
     - t$ means line ends with t
