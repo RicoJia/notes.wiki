@@ -136,7 +136,10 @@
   ```cpp
   #include <pybind11/pybind11.h>
 
+  #pragma GCC visibility push(hidden)
   namespace py = pybind11;
+
+  #pragma GCC visibility pop
 
   PYBIND11_MODULE(example, m) {
       // optional module docstring
