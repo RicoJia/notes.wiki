@@ -161,6 +161,7 @@
     assert 'codec' in packet
     assert 'buf' in packet
     ```
+  - [cmake](https://github.com/RicoJia/notes/blob/main/Fun_Projects/face_tracker/CMakeLists.txt)
   - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
   - segfault when importing, and there's no ```.cpython.so``` - compiled against python2
         - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` 
