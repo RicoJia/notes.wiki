@@ -138,6 +138,52 @@
         };
         int Hierarchical_Mutex::this_thread_hierarchy_val = INT_MAX;  // initially any thread can lock this. 
         ```
+6. ```adopt_lock``` vs ```defer_lock```
+    - ```std::lock_guard<std::mutex>(mtx, std::adopt_lock)``` on construction, assuming it's been locked by the thread. (so you can't lock it later either)
+    - ```std::unique_lock<std::mutex>(mtx, std::defer_lock)``` doesn't lock on contruction, assuming later it will be locked
+        ```cpp
+        std::unique_lock<std::mutex> ul1(o1.mtx, defer_lock);
+        std::unique_lock<std::mutex> ul2(o2.mtx, defer_lock);
+        std::lock(ul1.mtx, ul2.mtx);    // putting ul1, ul2 into lock, since std::unique_lock has lock(), try_lock(), etc. 
+        ```
+    - ```std::unique_lock``` is a bit slower than ```std::lock_guard```, but you can lock it at a later time. 
+        1. Internally it has a flag indicating whether the mutex is being locked by itself: ```try_lock``` and ```unlock``` may set this flag to false.
+        2. Flag important for the RAII-ness
+        3. ```owns_lock()``` can check. 
+        4. Because of the flag_check, ```std::unique_lock``` is a bit slower, 
+    - Flexiblity of **std::unique_lock** - ownership can be transferred: when you have one generic function to prepare some data, this function can transfer its unique_lock to a custom function
+        ```cpp
+        std::mutex mtx; 
+        std::unique_lock<std::mutex> prepare_data(){
+          std::unique_lock<std::mutex> ul(mtx); 
+          //do_stuff;
+          return ul;
+        }
+
+        void custom_func(){
+          std::unique_lock<std::mutex> ul2(prepare_data());     // chaining the two funcs together; don't need std::move for NRVO
+          // custom process
+        }
+        ```
+    - ```std::unique_lock``` can help reducing the time to hold two mutexes together. 
+        ```cpp
+        class Foo{
+            std::mutex mtx_; 
+            int i; 
+          public: 
+            int get_data(){
+              std::unique_lock<std::mutex> ul(mtx_); 
+              return i;       // this may be a copy 
+            }
+        }; 
+
+        bool operator ==(const Y& lhs, const Y& rhs){
+            if (&rhs == &lhs) return true; 
+            int i = lhs.get_data();       
+            int j = rhs.get_data();       // technically, i and j may change right before this line, so that's a race condition
+            return i==j; 
+        }
+        ```
 
 ========================================================================
 ## Segmenting an array into Blocks 

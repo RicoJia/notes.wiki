@@ -3,34 +3,34 @@
 ========================================================================
 0. An anonymous function object (or functor).
 1. Basic structure is
-  ```cpp
-  [capture](inputs)->return_type`{
-      return something
-  }
-  //Capture is capturing a variable in the current scope (inside a vector is not a scope). capture a copy[=], a reference[&], a specific variable [var]
-  // return type is optional.
-  ```
-  - An example is
     ```cpp
-    auto get_point = [range_vec](unsigned int index)-> rigid2d::Vector2D {
-      double theta = rigid2d::PI*2.0* static_cast<double>(index)/360.0;
-      double range = range_vec[index];
-      double x = range * sin(theta);
-      double y = range * cos(theta);
-      rigid2d::Vector2D point (x,y);
-      return point;
-    };          // you only get a functor here
+    [capture](inputs)->return_type`{
+        return something
+    }
+    //Capture is capturing a variable in the current scope (inside a vector is not a scope). capture a copy[=], a reference[&], a specific variable [var]
+    // return type is optional.
     ```
-  - capture by value:
-    ```cpp
-    double data;
-    auto func = [=](int i){};     //default
-    auto func = [data](){}
-    ```
-  - Capture by reference
-    ```cpp
-    [=, &i]{};      // OK: by-copy capture, except i is captured by reference
-    ```
+    - An example is
+      ```cpp
+      auto get_point = [range_vec](unsigned int index)-> rigid2d::Vector2D {
+        double theta = rigid2d::PI*2.0* static_cast<double>(index)/360.0;
+        double range = range_vec[index];
+        double x = range * sin(theta);
+        double y = range * cos(theta);
+        rigid2d::Vector2D point (x,y);
+        return point;
+      };          // you only get a functor here
+      ```
+    - capture by value:
+      ```cpp
+      double data;
+      auto func = [=](int i){};     //default
+      auto func = [data](){}
+      ```
+    - Capture by reference
+      ```cpp
+      [=, &i]{};      // OK: by-copy capture, except i is captured by reference
+      ```
 
 2. lambda expression can be used as predicate for std::find
     ```cpp
@@ -39,79 +39,79 @@
     ```
 
 3. **Lambda expression's return type is required when you have recursive calls within itself**.
-  - You also need
-  ```cpp
-  #include <functional>
-  std::function <bool (args)>
-  ```
+    - You also need
+        ```cpp
+        #include <functional>
+        std::function <bool (args)>
+        ```
 4. Lambda Expression Theory
-  - In compilation, closure class is created from an lambda expression
-  - In runtime, a closure object is created as an instance of closure class. It can be copied
-  - **Empty parameter list () can be omitted, if there's no mutable, constexpr, noexcept, trailing types**
-    ```cpp
-    auto func = [vec]{return 1;};   //OK
-    auto func = [vec]mutable{return 1;};    //wrong
-    ```
-  - **Mutable Lambdas: the closure by default, sets capture-by-copy params reference-to-const, i.e, they're not modifiable**
-    - Because operator () inside the closure class is const, so the params are consts
-    ```cpp
-    std::vector<int> vec= {1,2,3};
-    auto func = [vec]{vec[1]=1000;};      //Wrong, vec is automatically const
-    auto func = [vec]()mutable{vec[1]=1000;};      //compiles
-    ```
-    - Code from the body will be transferred into the operator() function.
-    - **Mutable Lambdas are "stateful" if you copy a lambda, i.e, the params are stored as a member variable, and change everytime we call it**
+    - In compilation, closure class is created from an lambda expression
+    - In runtime, a closure object is created as an instance of closure class. It can be copied
+    - **Empty parameter list () can be omitted, if there's no mutable, constexpr, noexcept, trailing types**
       ```cpp
-      int x = 0;
-      auto foo = [x] () mutable {
-       /* "x" cannot be modified without keyword mutable. */
-       x++; //OK
-       return x;
-      };
-       // call foo
-      std::cout << foo() << " ";    //get 1
-      // assign foo to bar, they are both objects!!
-      auto bar = foo;               //copied 1
-      // call foo again
-      std::cout << foo() << " ";    // get 2
-      // call bar
-      std::cout << bar() << " ";    //get 2
+      auto func = [vec]{return 1;};   //OK
+      auto func = [vec]mutable{return 1;};    //wrong
       ```
+    - **Mutable Lambdas: the closure by default, sets capture-by-copy params reference-to-const, i.e, they're not modifiable**
+      - Because operator () inside the closure class is const, so the params are consts
+      ```cpp
+      std::vector<int> vec= {1,2,3};
+      auto func = [vec]{vec[1]=1000;};      //Wrong, vec is automatically const
+      auto func = [vec]()mutable{vec[1]=1000;};      //compiles
+      ```
+      - Code from the body will be transferred into the operator() function.
+      - **Mutable Lambdas are "stateful" if you copy a lambda, i.e, the params are stored as a member variable, and change everytime we call it**
+        ```cpp
+        int x = 0;
+        auto foo = [x] () mutable {
+         /* "x" cannot be modified without keyword mutable. */
+         x++; //OK
+         return x;
+        };
+         // call foo
+        std::cout << foo() << " ";    //get 1
+        // assign foo to bar, they are both objects!!
+        auto bar = foo;               //copied 1
+        // call foo again
+        std::cout << foo() << " ";    // get 2
+        // call bar
+        std::cout << bar() << " ";    //get 2
+        ```
 5. Move an object into a closure
-  - In C++14, there's an easy way to do it
-    - Because in C++11, you cannot capture the result of an expression, but in C++14 you can, it's now called "generalized lambda capture"
-    ```cpp
-      auto func = [pw = std::make_unique<Widget>()]{pw -> foo = 100; };    //OK, pw is a move-constructed copy
-      auto func = [pw = std::move(widget_ptr)]{};    //OK
-    ```
-  - In C++11, you have to find substitutes
-    1. Functor
+    - In C++14, there's an easy way to do it
+      - Because in C++11, you cannot capture the result of an expression, but in C++14 you can, it's now called "generalized lambda capture"
       ```cpp
-      class Functor{
-        public:
-          using Ptr = std::unique_ptr<Widget>;
-          explicit Functor(Ptr&& ptr) : ptr_(std::move(ptr)){}    //you need std::move to transfer ownership
-          bool operator() ()const{return true;}
+        auto func = [pw = std::make_unique<Widget>()]{pw -> foo = 100; };    //OK, pw is a move-constructed copy
+        auto func = [pw = std::move(widget_ptr)]{};    //OK
+      ```
+    - In C++11, you have to find substitutes
+      1. Functor
+        ```cpp
+        class Functor{
+          public:
+            using Ptr = std::unique_ptr<Widget>;
+            explicit Functor(Ptr&& ptr) : ptr_(std::move(ptr)){}    //you need std::move to transfer ownership
+            bool operator() ()const{return true;}
 
-        private:
-          Ptr ptr_;
-      };
-      auto func = Functor(std::make_unique<Widget>());
-      ```
-    2. std::bind objects
-      ```cpp
-      std::vector<int> data;
-      // 1. the second argument of std::bind is std::move
-      // 2. Because internally, std::bind will create a copy of all arguments, and that object will be created using its move ctor
-      // 3. That object is an lvalue inside std::bind, so use const std::vector<int>&, or std::vector<int>&
-      auto func = std::bind([](const std::vector<int>& data){......}, std::move(data));
-      ```
+          private:
+            Ptr ptr_;
+        };
+        auto func = Functor(std::make_unique<Widget>());
+        ```
+      2. std::bind objects
+        ```cpp
+        std::vector<int> data;
+        // 1. the second argument of std::bind is std::move
+        // 2. Because internally, std::bind will create a copy of all arguments, and that object will be created using its move ctor
+        // 3. That object is an lvalue inside std::bind, so use const std::vector<int>&, or std::vector<int>&
+        auto func = std::bind([](const std::vector<int>& data){......}, std::move(data));
+        ```
 6. C++14 has "generic lambda" (I think this is the only place you can see auto as an argument)
-  - Basics
-    ```cpp
-    auto some_func = [&](auto a, auto b){};     //valid
-    auto some_func = [](auto a, int b){};       //params don't have to be all auto
-    ```
+    - Basics
+      ```cpp
+      auto some_func = [&](auto a, auto b){};     //valid
+      auto some_func = [](auto a, int b){};       //params don't have to be all auto
+      ```
     - Internally, some_func becomes
       ```cpp
       class CompilerGeneratedLambda{
@@ -142,14 +142,14 @@
       }
     ```
 7. Lambda vs std::bind
-  - Lambda is more concise (see [cautions in std::bind](./C++_design.md) )
-    - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in.
-  - You need type casting to disambiguate overloaded functions
-  - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
-  - **std::bind by default creates copies to params passed by it**
+    - Lambda is more concise (see [cautions in std::bind](./C++_design.md) )
+      - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in.
+    - You need type casting to disambiguate overloaded functions
+    - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
+    - **std::bind by default creates copies to params passed by it**
 
-8. Cautions:
-  - Pass by reference: You gotta make sure the reference will live longer than the closure
+### Cautions:
+1. Pass by reference: You gotta make sure the reference will live longer than the closure
     ```cpp
       std::vector<std::function<int(int)>>;
       void addDivisor(){
@@ -163,107 +163,106 @@
       std::all_of(vec.begin(), vec.end(), [](int i){return i > 0;});
       std::all_of(vec.begin(), vec.end(), [](const auto& i){return i > 0;})
       ```
-  - Pass by value:
+1. Pass by value:
     1. You should not copy raw pointer, use a unique ptr. Otherwise, there might be double freeing/dangling ptr
     2. static/global variables are accessible to any lambdas
-      - static/global variables are known during compile time, so their memory is known and won't change
-      - pass by reference/copy means "to put the reference/copy into the function".
-        - So there's no need to put a reference/copy to static/global variables
-      - So pass by value is not immuned to accessing static variables
-        ```cpp
-        void addDivisor(){
-            static int divisor
-            std::vector<std::function<int(int)>> lambda_vec;
-            lambda_vec.emplace_back(){
-                [=](int value){return value/divisor;}
-              }
-            ++divisor;    // You think you've passed a copy of divisor? Wrong!
-          }
-        ```
-    3. You cannot copy a member variable directly
-      ```cpp
-        class Foo{
-          int divisor;
+        - static/global variables are known during compile time, so their memory is known and won't change
+        - pass by reference/copy means "to put the reference/copy into the function".
+          - So there's no need to put a reference/copy to static/global variables
+        - So pass by value is not immuned to accessing static variables
+          ```cpp
           void addDivisor(){
+              static int divisor
               std::vector<std::function<int(int)>> lambda_vec;
               lambda_vec.emplace_back(){
-                  [divisor](int i){return value/divisor;}   //ERROR: divisor is not a local variable
-                  [=](int i){return value/divisor;}   //This works, because = will copy this pointer, then divisor is implicitly
-                  expanded as this -> divisor
+                  [=](int value){return value/divisor;}
                 }
+              ++divisor;    // You think you've passed a copy of divisor? Wrong!
             }
-        };
-      ```
-      - but even using = can possibly put a dangling pointer into the vector.
+          ```
+    3. You cannot copy a member variable directly
         ```cpp
-            std::vector<std::function<int(int)>> lambda_vec;
-            int main(){
-              Foo* foo_ptr = new Foo();
-              foo_ptr -> addDivisor();
-              delete foo_ptr;
-              //From now on, lambda_vec has dangling ptr in it!
-            }
+          class Foo{
+            int divisor;
+            void addDivisor(){
+                std::vector<std::function<int(int)>> lambda_vec;
+                lambda_vec.emplace_back(){
+                    [divisor](int i){return value/divisor;}   //ERROR: divisor is not a local variable
+                    [=](int i){return value/divisor;}   //This works, because = will copy this pointer, then divisor is implicitly
+                    expanded as this -> divisor
+                  }
+              }
+          };
         ```
-      - **The simplest and safest thing to do, is to make a copy of the member variable, then push it into the function**
-        ```cpp
-        std::vector<std::function<int(int)>> lambda_vec;
-        void Foo::addDivisor(){
-          auto divisor_copy = divisor;
-          lambda_vec.emplace_back(
-              [divisor_copy](int value){return value/divisor;}   //ERROR: divisor is not a local variable
-            });       //C++11 way
+        - but even using = can possibly put a dangling pointer into the vector.
+          ```cpp
+              std::vector<std::function<int(int)>> lambda_vec;
+              int main(){
+                Foo* foo_ptr = new Foo();
+                foo_ptr -> addDivisor();
+                delete foo_ptr;
+                //From now on, lambda_vec has dangling ptr in it!
+              }
+          ```
+        - **The simplest and safest thing to do, is to make a copy of the member variable, then push it into the function**
+          ```cpp
+          std::vector<std::function<int(int)>> lambda_vec;
+          void Foo::addDivisor(){
+            auto divisor_copy = divisor;
+            lambda_vec.emplace_back(
+                [divisor_copy](int value){return value/divisor;}   //ERROR: divisor is not a local variable
+              });       //C++11 way
 
-          lambda_vec.emplace_back(
-            [divisor = divisor](int value){return value/divisor}
-          );
+            lambda_vec.emplace_back(
+              [divisor = divisor](int value){return value/divisor}
+            );
+          }
+          ```
+3. Pass by value might be better than pass by reference
+    - Scenario: two functions for lvalue, rvalue std::string are kinda redundant.
+        - If they're inlined, that's fine, because inline functions are eventually **not actual function calls in machine code**
+        - If they're not inlined, they will be two functions in object code, that'd be kinda redundant!!
+    - Solution 1: universal reference
+        ```cpp
+        template <typename T>
+        class Foo{
+            void Bar(T&& b);      // here T should either be std::string&& or std::string&&
         }
         ```
-  - Pass by value might be better than pass by reference
-    - Scenario: two functions for lvalue, rvalue std::string are kinda redundant.
-      - If they're inlined, that's fine, because inline functions are eventually **not actual function calls in machine code**
-      - If they're not inlined, they will be two functions in object code, that'd be kinda redundant!!
-    - Solution 1: universal reference
-      ```cpp
-      template <typename T>
-      class Foo{
-          void Bar(T&& b);      // here T should either be std::string&& or std::string&&
-      }
-      ```
-      - Cons:
-        1. **May stay only in header file because of the template**
-        2. When you pass in a string literal, a temp obj will be created for std::string, then you move the temp obj, and finally you destroy it.
+    - Cons:
+      1. **May stay only in header file because of the template**
+      2. When you pass in a string literal, a temp obj will be created for std::string, then you move the temp obj, and finally you destroy it.
           - **So functions taking in universal reference will be more expensive with input args**
-        3. Perfect forwarding can fail:
-          1. Passing in bitfields, cuz bits cannot be referenced
-            - On hardware level, ref and pointer are the samething.
+      3. Perfect forwarding can fail:
+          1. Passing in bitfields, cuz bits cannot be referenced. On hardware level, ref and pointer are the samething.
           2. Passing in Templated function without casting its type.
           3. 0 or NULL as they will be deduced to int instead of ptr type
-            - if type deduction fails, perfect fowarding fails.
+              - if type deduction fails, perfect fowarding fails.
           4. Braced Initializer
-            - you can explicitly create such an object using auto
+              - you can explicitly create such an object using auto
           5. Specific to ```std::string```
-            - ```char 16_t[]``` cannot be directly converted to std::string
-            - If ```char　16_t[]``` is passed in as an argument and perfect-forwarded to std::string, error msg is ugly
+              - ```char 16_t[]``` cannot be directly converted to std::string
+              - If ```char　16_t[]``` is passed in as an argument and perfect-forwarded to std::string, error msg is ugly
     - Solution 2: pass by value
-      ```cpp
-      Foo::Bar(std::string new_name);
-      Bar(std::move(some_name));
-      ```
-      - Pros:
-        1. new_name is completely independent
-        2. You can use std::move for a name that's not used any more.
-      - Cons:
-        1. **One more move if we pass in ```std::move``` (but if this move is not expensive, we can totally use it!!)**
-          - the cost is: move-construct temp obj, use it just as passing in lvalue ref and rvalue ref, finally destroy it
-          - cost for lvalue ref, rvalue ref: 0.
-        2. Consider this only for copyable objects. **Non-copyable objects will likely be movable only, which is better for rvalue-refeence + std::move**
-      - Cautions:
-        1. You construct object by 1. ctor, 2. assignemnt =
-        2. ```std::string``` move assignment (like ```std::vector```) will steal the ptr to the underlying char[]
-        3. copy ctor won't steal the ptr, instead it will copy chars.
-           - the old char[] will be deallocated, if it's shorter than the new string.
-        4. **This can add up, so by default DO NOT USE PASS BY VALUE**
-        5. You might have some "slicing issues" with pass-by reference (no inheritance enabled)
+        ```cpp
+        Foo::Bar(std::string new_name);
+        Bar(std::move(some_name));
+        ```
+        - Pros:
+          1. new_name is completely independent
+          2. You can use std::move for a name that's not used any more.
+        - Cons:
+          1. **One more move if we pass in ```std::move``` (but if this move is not expensive, we can totally use it!!)**
+              - the cost is: move-construct temp obj, use it just as passing in lvalue ref and rvalue ref, finally destroy it
+              - cost for lvalue ref, rvalue ref: 0.
+          2. Consider this only for copyable objects. **Non-copyable objects will likely be movable only, which is better for rvalue-refeence + std::move**
+        - Cautions:
+          1. You construct object by 1. ctor, 2. assignemnt =
+          2. ```std::string``` move assignment (like ```std::vector```) will steal the ptr to the underlying char[]
+          3. copy ctor won't steal the ptr, instead it will copy chars.
+             - the old char[] will be deallocated, if it's shorter than the new string.
+          4. **This can add up, so by default DO NOT USE PASS BY VALUE**
+          5. You might have some "slicing issues" with pass-by reference (no inheritance enabled)
 
 
 

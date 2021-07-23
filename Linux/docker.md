@@ -6,8 +6,8 @@
 - Technology: emulates CPU usage, RAM of an operating system, by taking slices of the existing operating system. Then, you install software in designated places. 
   - The area of the docker is called **"sandbox"**. 
 - Docker vs Virtualization: 
-  1. Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
-  2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   
+    1. Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
+    2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   
 - Versions: Docker EE: (enterprise) and CE (Community Edition)
   - EE: verify if an image is legit
 - Update Channel: Stable (gives you the latest releases), Test(Pre-releases for testing), Nightly(latest builds of work)
@@ -15,21 +15,21 @@
 
 ## Concepts
 - **Image**: bundle up all the dependencies. 
-  - They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
+    - They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
 - **Container**: an instance of an image? you can execute that container, but not that image.  
 - Ephemeral: means short-lived things, like an application, server
 - How Dockerfile works: docker engine reads Dockerfile to build the image 
-  ```
-  FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
-  WORKDIR   /code   #make a new directory for all subsequent commands
-  ENV ENV_NAME val  # make an environment variable for all your processes. 
-  COPY FILE1.json /code/FILE2.json    #copy in application dependencies (.json) to the image
-  RUN npm install   #run this command, which is a package manager that install all dependencies .json has
-  COPY EVERYTHING inside the current directory to the code directory 
-  CMD ["node", ".json"]    #default command for the docker to run  upon booting up. Run node upon booting up 
-  ```
-  - there's also a docker_ignore file to ignore what not to go into docker
-  - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
+    ```
+    FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
+    WORKDIR   /code   #make a new directory for all subsequent commands
+    ENV ENV_NAME val  # make an environment variable for all your processes. 
+    COPY FILE1.json /code/FILE2.json    #copy in application dependencies (.json) to the image
+    RUN npm install   #run this command, which is a package manager that install all dependencies .json has
+    COPY EVERYTHING inside the current directory to the code directory 
+    CMD ["node", ".json"]    #default command for the docker to run  upon booting up. Run node upon booting up 
+    ```
+    - there's also a docker_ignore file to ignore what not to go into docker
+    - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
 
 ### Some Interesting facts
 - Images are stored in "Docker hub"
@@ -126,20 +126,35 @@
     - Run to set a home directory
     `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
     - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
-
+    - a container **will automatically run some processes**, and comes with a file system
 3. docker container prune: remove all the containers
 ### Running a webserver in a container
-- ```docker run -d --name=my_nginx -p 8080:80 nginx```, ```-p``` redirects everything from ```0.0.0.0:8080``` to port 80 of the container. 
-- ```docker ps``` and you will see ```0.0.0.0:8080->80/tcp``` under ports. 
-- ```curl http://localhost:8080``` and you will see the webpage spat out
-- If you want to use web browser, **get the host machine ip address, then put IP:8080** 
+1. ```docker run -d --name=my_nginx -p 8080:80 nginx```, ```-p``` redirects everything from ```0.0.0.0:8080``` to port 80 of the container. 
+2. ```docker ps``` and you will see ```0.0.0.0:8080->80/tcp``` under ports. 
+3. ```curl http://localhost:8080``` and you will see the webpage spat out
+4. If you want to use web browser, **get the host machine ip address, then put IP:8080** 
     1. You can use ```127.0.0.1``` (local host) but perfer ```192.168...``` (local network, so you can access it on another computer)
-- ```docker logs -tp my_nginx``` you will see the connection details of the webserver. 
-- ```docker run -d --name=another_nginx -p 8080:80 -v ${PWD}/webpages:/usr/share/nginx/html:ro nginx``` 
+5. ```docker logs -tp my_nginx``` you will see the connection details of the webserver. 
+6. ```docker run -d --name=another_nginx -p 8080:80 -v ${PWD}/webpages:/usr/share/nginx/html:ro nginx``` 
     1. ```-v``` creates a volume for file sharing bw the host and container. 
     2. the first arg after ```-v``` is the path on the host 
     3. ```ro``` is an option for read-only, i.e, files can be changed by host, not by container. 
     4. then inside ```${PWD}/webpages```, you supply an ```index.html```. The content will be pushed to the web-browser.
+
+### Execute a command in a container
+1. launch a container real time:
+    - ```docker run -it --name=my_apache httpd /bin/bash```: 
+        - no ```-d``` cuz it will be detached; 
+        - ```/bin/bash``` means to run the bash binary, so you can use bash. Some ppl will just put ```bash```, 
+        - Some images based on a minimal Linux Distro - Alpine Linux. That doesn't have ```/bin/bash```, it has ```/bin/sh```, older style, no auto completion, etc. 
+        - so you can do ```sh``` as well
+2. ```docker exec -it SHA bash```: this will enter a running container. 
+    - without ```-it``` docker will immediately stop
+    - **If the container is already running with -d, exiting docker would NOT terminate the container!**
+3.   ```docker exec -d SHA touch hello_world``` will create ```hello_world```, so **exec can execute any command**
+    - but **an image is not the full distribution, so some commands are missing**, such as ```ps```, ```vim```...
+4. ```docker run -it --name my_redis redis bash``` enters the container, while without the ```bash``` it just launches the processes. ```Ctrl-D``` is to quit the container.
+5. ```docker top SHA```: see some processes running in the container.
 
 ### Image Management
 1. ```docker search --limit 5 httpd```, show top 5 images with this name for downloading 

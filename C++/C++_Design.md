@@ -175,16 +175,17 @@ int main(){
             void setData(int d){data = data; }
             
         private: 
-			~Omnid_Group_Planner(){	//prevent unwanted freeing 
-				 delete object_ptr;//TRAP: this will cause an infinite loop, as delete will call this destructor again.  
-				object_ptr = NULL; 
-				}
-			Omnid_Group_Planner(const Omnid_Group_Planner&); // prevent copying it. 
-			Omnid_Group_Planner& operator=(const Singleton&);	//prevent assigning it.  
-            Omnid_Group_Planner(){data = 0; }
-            ros::NodeHandle nh; 
-            int data; 
-            static Omnid_Group_Planner* object_ptr; 
+          static Omnid_Group_Planner* object_ptr;
+          ros::NodeHandle nh; 
+          int data; 
+
+          ~Omnid_Group_Planner(){	//prevent unwanted freeing 
+             delete object_ptr;//TRAP: this will cause an infinite loop, as delete will call this destructor again.  
+            object_ptr = NULL; 
+            }
+          Omnid_Group_Planner(const Omnid_Group_Planner&); // prevent copying it. C++03. In C++11, use delete
+          Omnid_Group_Planner& operator=(const Singleton&);	//prevent assigning it.  C++03. In C++11, use delete
+          Omnid_Group_Planner(){data = 0; }
     }
     
     //In main.cpp

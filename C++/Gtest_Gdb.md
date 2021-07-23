@@ -124,3 +124,20 @@
 1. gdb can work with python, but not so well with other imported modules
 2. gdb can work with running process, but if you have a docker, be careful
 
+========================================================================
+## Memory Leaks
+========================================================================
+### Htop
+1. ```htop``` can be used for memory leaks
+    - ```top``` is old but generic
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/126373042-f930def5-76b4-4422-a371-9b05d2b747a9.png" height="100" width="width"/>
+    </p>
+
+    - mem is the physical memory, 32G in total!
+    - swap files/
+    - tasks: some processes are sleeping
+    - ```F3``` to search for a process, ```F4``` is string match, ```F5``` is to have a tree structure, good for seeing which process has what sub-processes
+    - **Nice means "being nice to other processes**, which means to slow down your process time (like might be useful for rendering a vid). If you want to speed something up, you can decrease the nice value.
+    - ```F8``` is  to +nice, ```F7``` is to - nice. use ```Space``` to select multiple processes
+
