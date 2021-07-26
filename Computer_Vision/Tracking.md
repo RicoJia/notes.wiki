@@ -319,23 +319,29 @@
     - Opencv2 runs cpp underneath
 2. Program:
     - Initialization:
-        1. Select ROI: Select a rectangular region,
+        1. Select ROI: Select a rectangular region, (D)
         2. State (x,y,vx,vy,hx,hy, at_dot),
           - vx actually delta x to the next frame, pretty much
           - vx is 0 initially
           - at_dot is the scale change rate.
-        3. Count ROI weighted histogram.
-        4. Initial control:
-          - Assume velocity to be 0? **see implementation**
-    - Apply Control: initial control
+        3. Count ROI weighted histogram. 
+          - need ROI center and sides
+          - calculate ROI
+        4. Initial control: (D)
+          - Assume velocity to be 0? yes
+    - Apply Control: initial control (D)
         1. State Transition: add gaussian noise
+        2. Notes: 
+            - without correction, this will be simply random noisy additions.
     - Update observation
-        1. wait for a new frame
-        2. Weighted Histogram Count
+        1. wait for a new frame 
+        2. Weighted Histogram Count, each pixel's BGR value will be squished into 8x8x8
             - Histogram Count: C++ lib, Python interface.
             - Cases:
                 1. x0, w0 is outside of the image (safety)
                 2. We just count in a box. If the box is outside the boundary, crop it.
+            - k value: ```b = sqrt(hx^2 + hy^2)```, ```r = dist(pixel-center)/b```,  ```k = 1-r^2 ( r<1) or 0```, and finally, ```f = sum(1/k)```
+            
             - normalize it at the end.
         3. B. Distance Calc: C++ Implementation
             - then bhatacharya is piped into e <sup>(p-1)/sigma</sup>
