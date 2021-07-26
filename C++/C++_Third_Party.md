@@ -461,7 +461,8 @@
     another_dict["foo"]  = "dummy"  #make some modifications
     dict["bar"] = another_dict      #you will see the last modifications only, because copy construction is actually reference.
     ```
-
+4. pybind 11
+    - **Do not initialize a pybind object during cpp module ctor initializer**, I think the GIL is not available in ctor initializer
 
 ========================================================================
 ## YAML

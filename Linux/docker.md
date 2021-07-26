@@ -14,22 +14,25 @@
 - Docker Enterprise: not related to Docker at all. It's a container platform that scans container vulnerabilities
 
 ## Concepts
-- **Image**: bundle up all the dependencies. 
+1. Registry
+    1. registry is the docker hub, repo is a collection of images.
+    2. each image is stored as a tag
+    3. ```docker pull docker.io/ubuntu:bionic```
+        - ```docker.io``` is the DNS name of the registry
+        - full name: ```docker.io/library/ubuntu:bionic```, where ```library``` is the name of the repo ("namespace")
+        - **Official images don't show repo name, but for others, you must include it**
+        - **Because it's not latest, you must delete it with tag.**
+    4. ```docker pull registry.hub.docker.com/library/ubuntu:bionic```
+        - Has same  sha, so it was built on the same image. But registry is different.
+        - **BUT with a different registry name, the image is still a different image!!**
+    5. Pulling non-official latest image: ```docker pull mysql/mysql-server```
+        - ```namespace/repo```, this is a common pattern for image naming
+    6. Pulling images from the internet may pose a security threat. Set up your own repository
+
+2. **Image**: bundle up all the dependencies. 
     - They're just copies of each other. You want to build images. You can give it a "name" as well. You can build an image using docker build     
-- **Container**: an instance of an image? you can execute that container, but not that image.  
-- Ephemeral: means short-lived things, like an application, server
-- How Dockerfile works: docker engine reads Dockerfile to build the image 
-    ```
-    FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
-    WORKDIR   /code   #make a new directory for all subsequent commands
-    ENV ENV_NAME val  # make an environment variable for all your processes. 
-    COPY FILE1.json /code/FILE2.json    #copy in application dependencies (.json) to the image
-    RUN npm install   #run this command, which is a package manager that install all dependencies .json has
-    COPY EVERYTHING inside the current directory to the code directory 
-    CMD ["node", ".json"]    #default command for the docker to run  upon booting up. Run node upon booting up 
-    ```
-    - there's also a docker_ignore file to ignore what not to go into docker
-    - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
+3. **Container**: an instance of an image? you can execute that container, but not that image.  
+4. Ephemeral: means short-lived things, like an application, server
 
 ### Some Interesting facts
 - Images are stored in "Docker hub"
@@ -194,6 +197,19 @@ docker exec -it --user root omnid_dockint /bin/bash
     docker commit CONTAINER_ID  svendowideit/testimage:version3
     docker images
     ```
+## Docker File
+5. How Dockerfile works: docker engine reads Dockerfile to build the image 
+    ```
+    FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
+    WORKDIR   /code   #make a new directory for all subsequent commands
+    ENV ENV_NAME val  # make an environment variable for all your processes. 
+    COPY FILE1.json /code/FILE2.json    #copy in application dependencies (.json) to the image
+    RUN npm install   #run this command, which is a package manager that install all dependencies .json has
+    COPY EVERYTHING inside the current directory to the code directory 
+    CMD ["node", ".json"]    #default command for the docker to run  upon booting up. Run node upon booting up 
+    ```
+    - there's also a docker_ignore file to ignore what not to go into docker
+    - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
 
 ## Docker interactive
 The goal is to do ROS development on non-Ubuntu machines with minimal differences, so we can

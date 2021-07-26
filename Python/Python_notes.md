@@ -664,6 +664,9 @@
     [1,2,3] + 5
     ```
 5. vectorized functions is to apply the function on each element of the array. 
+6. data type: 
+    - convert np array to int: .astype(np.int)
+
 ========================================================================
 ## Tools 
 ========================================================================
