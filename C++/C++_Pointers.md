@@ -143,7 +143,7 @@
     - auto_ptr is C++ 98's unique_ptr
     - const shared_ptr is equivalent to T*const, where p itself is const, not the pointee. (also if you want pointer to const, do shared_ptr<const T>).
         - must be initialized in initializer_list!
-    - after ```std::move```, an unique_ptr will be nullptr. 
+    - after move ```std::move```, an unique_ptr will be nullptr. 
 
 3. Common things to notice 
     1. to initialize smart pointer reference:
@@ -227,6 +227,11 @@
           std::unique_ptr<int> u_ptr (new int{1});
           std::shared_ptr<void> ptr = u_ptr;
           ```
+5. Destruction
+    1. if ```unique_ptr.get() == nullptr```, the destructor has no effect.
+    2. but if you have custom deleter, **you have to call delete on the pointer!**
+
+
 ### Uses
 1. Typical use is factory method.
     ```cpp
@@ -372,13 +377,14 @@
     - **don't use reference to smart pointer either**. Bad.
 
 3. unique_ptr is meant to replace new, delete.
-    - so **it doesn't work with ptrs to stack allocated objects.** 
+    - so **it doesn't work with ptrs to stack allocated objects.** Otherwise if unique_ptr takes in a pointer not created by ```new```, there'd be double-freeing issues.
+
 
 4. **Clearly distinguish pointer to a single obj, or to an array**
-  ```cpp
-    std::unique_ptr<int[]> arr_ptr (new int[10] {1,2,3});
-    cout<<arr_ptr[2];
-  ```
+    ```cpp
+      std::unique_ptr<int[]> arr_ptr (new int[10] {1,2,3});
+      cout<<arr_ptr[2];
+    ```
 
 ========================================================================
 ## Shared_pointer

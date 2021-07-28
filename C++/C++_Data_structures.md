@@ -102,7 +102,7 @@
           typedef node_itr<const T> const_iterator;
     ```
 
-### Misc
+### Common Member functions
 0. find: in set, map, you can do set.find(key). However, for vector and list, you need to do #include <algorithm>, std::find(vec.begin(). vec.end(), something), which returns end() if nothing is found.
 1. iniliaze using iterator. Many containers (vector, map) can be initialized by another container's iterator.
     do vector<int> b(a.begin(), a.end());       // 【注意】： 不要做 auto b(a.begin(), a.end());
@@ -116,6 +116,9 @@
                 vec.front().get().data_member       //when you use member accessor on a reference wrapper, it s operating on the wrapper, not the object being wrapped. So you need get().
           3. 之后，你可以直接用& 来代表一个reference wrapper variable
 
+3. ```erase()``` in ```std::deque```, ```std::vector``` **does not work with reverse_iterator directly! (e.g, rbegin())**
+    - use ```rbegin().base()``` which returns the base iterator. 
+4. ```std::deque``` and ```std::vector``` have pop_back()
 
 ========================================================================
 ## Simple Data Strucutures 

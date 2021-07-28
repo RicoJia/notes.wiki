@@ -1,18 +1,20 @@
 ### const -----------------------------------------------
-- const  (run-time constant)
-	- const in a function is a promise for not changing the value of a variable. 
-		```cpp
-		void foo(int i); 
-		const int j = 1; 
-		foo(j);			//error: you're violating the promise to keep foo constant, but use const_cast instead. 
-		```
-	- **const can be located in read-only memory.**
-- An expression (series of operands and operators, that can be evaluated directly) that can be evaluated at compilation time. It can be used as a constant.**Essentially, it's equivalent to copying code**
+1. const  (run-time constant)
+    - const in a function is a promise for not changing the value of a variable. 
+      ```cpp
+      void foo(int i); 
+      const int j = 1; 
+      foo(j);			//error: you're violating the promise to keep foo constant, but use const_cast instead. 
+      ```
+    - **const can be located in read-only memory.**
+2. An expression (series of operands and operators, that can be evaluated directly) that can be evaluated at compilation time. It can be used as a constant.**Essentially, it's equivalent to copying code**
 	- motivation: it's possible for it to be evaluated during compile time or runtime. A pure runtime value is not allowed here. 	 
-- So you need to make sure your value needs to be know during compile time, before run time for sure. Otherwise, they are evaluated at runtime. 
+3. So you need to make sure your value needs to be know during compile time, before run time for sure. Otherwise, they are evaluated at runtime. 
 
-- Benefits: you can get more code compiled before run time (ex, int x = 3)!
-
+4. Benefits: you can get more code compiled before run time (ex, int x = 3)!
+5. **const vs constexpr:** 
+    - const members can be initialized during compile time or run time, while constexpr is available during compile time.
+    - sometimes ```const``` may be converted to compile time constant.
 ### Constexpr (compile-time constant)
 1. Basics
     - Motivation: for optimization. So expressions can be embedded directly into code

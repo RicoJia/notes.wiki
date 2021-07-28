@@ -141,3 +141,12 @@
     - **Nice means "being nice to other processes**, which means to slow down your process time (like might be useful for rendering a vid). If you want to speed something up, you can decrease the nice value.
     - ```F8``` is  to +nice, ```F7``` is to - nice. use ```Space``` to select multiple processes
 
+### Valgrind
+1. valgrind test:
+    - ```g++ -ggdb3 file```
+    - ```valgrind --leak-check=yes --track-origins=yes --log-file=pub.out --leak-check=full EXECUTABLE```
+    - ```EXECUTABLE``` can be ```python something.py``` too.
+    - valgrind may complain: ```ERROR:...``` even though you're all clear with "All heap blocks were freed"
+        - you have unused memory
+        - Write to uninitialized data
+

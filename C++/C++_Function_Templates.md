@@ -10,7 +10,7 @@
     //Capture is capturing a variable in the current scope (inside a vector is not a scope). capture a copy[=], a reference[&], a specific variable [var]
     // return type is optional.
     ```
-    - An example is
+    1. An example is
       ```cpp
       auto get_point = [range_vec](unsigned int index)-> rigid2d::Vector2D {
         double theta = rigid2d::PI*2.0* static_cast<double>(index)/360.0;
@@ -21,16 +21,22 @@
         return point;
       };          // you only get a functor here
       ```
-    - capture by value:
+    2. capture by value:
       ```cpp
       double data;
       auto func = [=](int i){};     //default
       auto func = [data](){}
       ```
-    - Capture by reference
-      ```cpp
-      [=, &i]{};      // OK: by-copy capture, except i is captured by reference
-      ```
+    3. Capture by reference
+        ```cpp
+        [=, &i]{};      // OK: by-copy capture, except i is captured by reference
+        ```
+        - lambda reference capture: the reference will be copied inside the closure. 
+            ```cpp
+            auto lam = [&]{}; 
+            std::thread th1 (lam);    // the reference is copied over too. 
+            ```
+        - capture by reference is non-const. 
 
 2. lambda expression can be used as predicate for std::find
     ```cpp
@@ -121,7 +127,6 @@
         // Don't forget the const, by default operator () of lambdas are const functions
       }
       ```
-
   - Universal reference
     ```cpp
     auto some_func1 = [](int&& x){};
@@ -147,6 +152,19 @@
     - You need type casting to disambiguate overloaded functions
     - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
     - **std::bind by default creates copies to params passed by it**
+8. lambda doesn't need to capture static member variables
+    ```cpp
+    class Foo{
+        public: 
+            static void foo(){
+                auto func = []{f = 666;}; 
+                func();
+            }
+        static int f; 
+    };
+
+    int Foo::f(999); 
+    ```
 
 ### Cautions:
 1. Pass by reference: You gotta make sure the reference will live longer than the closure

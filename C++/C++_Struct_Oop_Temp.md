@@ -14,7 +14,7 @@
       - 或者用const_cast
     - const member variable: must be initialized in ctor.
 
-2.. Inner class: define a class inside a class
+2. Inner class: define a class inside a class
   ```cpp
     class Enclosing {
        private:
@@ -30,7 +30,7 @@
        }; // declaration Nested class ends here
     }; // declaration Enclosing class ends here
   ```
-
+3. deleted functions generally are declared as public, to generate better error messages.
 ### Static Member functions, variables
 1. Accessibility: 
     1. non-static functions can access static members. 
@@ -51,19 +51,24 @@
             }
             ```
     2. **static members can be accessed without any objects** 
+    3. private static member variable: initialized in cpp file, still
+        ```cpp
+        // foo.cpp, not in .hpp, cuz there will be multiple instances.
+        int foo::i = 0;
+        ```
 
 2. static member function:
     - 用作整个class 的通用function， 这个function 只和class 相关，和object 无关。 他的目的仅仅是access static member variable， 无法access 其他variables
     - **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
     - static function 可以这样define 【注意】： **没有static in definition!**
-    ```cpp
-    //hpp
-    class A{
-      static bool F2front (student_info& stu);
-    };
-    cpp
-    bool student_info::F2front (student_info& stu) { return (stu.get_letter_grade()=='F'); }
-    ```
+        ```cpp
+        //hpp
+        class A{
+          static bool F2front (student_info& stu);
+        };
+        cpp
+        bool student_info::F2front (student_info& stu) { return (stu.get_letter_grade()=='F'); }
+        ```
 3. static member variable:  
     ```cpp
     //foo.hpp
@@ -219,66 +224,66 @@
 			- Your base class doesn't have an **accessible copy ctor**
 
 4. move constructor and assignment 
-  - move assignment reminder
-    ```cpp
-    Obj& operator=(Obj&&){
-      std::cout<<__FUNCTION__<<"RICO TODO "<<std::endl;
-      return *this;
-    }
-    ```
+    - move assignment reminder
+      ```cpp
+      Obj& operator=(Obj&&){
+        std::cout<<__FUNCTION__<<"RICO TODO "<<std::endl;
+        return *this;
+      }
+      ```
 
-  - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
-  - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**
-    - So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
-  - Cautions: 
-    - If you have a move constructor, then these are not going to be generated: 
-      - assignment operator
-      - copy constructor
-    - You may need a move constructor for ```std::vector``` resizing.
-	  - default move ctor can be ill-formed, if one of your members is not movable
-      - Store smart pointers to that instead
+    - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
+    - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**
+      - So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
+    - Cautions: 
+      - If you have a move constructor, then these are not going to be generated: 
+        - assignment operator
+        - copy constructor
+      - You may need a move constructor for ```std::vector``` resizing.
+      - default move ctor can be ill-formed, if one of your members is not movable
+        - Store smart pointers to that instead
 
 5. Inheritance: **object slicing ** from up-casting (references, or pointers, derive -> base)
-  - Base part is built first, then the derived part
-    - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
-      ```cpp
-        class Foo{}; 
-        class Bar : public Foo{
-            Bar(const Bar& b) : Foo(b){}
-            Bar(Bar&& b) : Foo(std::move(b)){}
-          };
-      ```
-  - when passed by value, the object gets sliced off
-  ```cpp
-    class Foo{
-        virtual void eat(); 
-      }; 
-    class Bar:public Foo{
-        void eat override{}; 
-      }; 
+    - Base part is built first, then the derived part
+      - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
+        ```cpp
+          class Foo{}; 
+          class Bar : public Foo{
+              Bar(const Bar& b) : Foo(b){}
+              Bar(Bar&& b) : Foo(std::move(b)){}
+            };
+        ```
+    - when passed by value, the object gets sliced off
+        ```cpp
+          class Foo{
+              virtual void eat(); 
+            }; 
+          class Bar:public Foo{
+              void eat override{}; 
+            }; 
 
-    Eat_value(Foo f){f.eat()};  //calls Foo::eat()
-    Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
-  ```
+          Eat_value(Foo f){f.eat()};  //calls Foo::eat()
+          Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
+        ```
 6. Use another ctor (delegation)
     ```cpp
-      ctor(int i) : ctor(i, 1,2,3)    //always have the longer ctor here
-      { }
+    ctor(int i) : ctor(i, 1,2,3)    //always have the longer ctor here
+    {}
     ```
 
 #### Destructor
 1. Virtual destructor: only needed when you have 
-		1. inheritance 
-		2. use a base class reference or pointer to delete child class object. 
-		- Pure Virtual Destructor is only useful when: we want to "forcibly" make a class**abstract**, see abstract class
-			- Pure virtual destructor is **the only pure fucntion that needs a function body**, because a base destructor is really not overriden, but called after all child class destructors
-			```cpp
-			class Foo{
-					virtual func1();	//it has a concrete base class definition
-					virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class. 
-				}
-			Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
-			```
+    1. inheritance 
+    2. use a base class reference or pointer to delete child class object. 
+    3. Pure Virtual Destructor is only useful when: we want to "forcibly" make a class **abstract**, see abstract class
+        - Pure virtual destructor is **the only pure fucntion that needs a function body**, because a base destructor is really not overriden, but called after all child class destructors
+        ```cpp
+        class Foo{
+            virtual func1();	//it has a concrete base class definition
+            virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class. 
+          }
+        Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
+        ```
 2. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
   ```
     Obj obj; 

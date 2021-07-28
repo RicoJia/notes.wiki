@@ -2,64 +2,64 @@
 ## Comp Sci Basics
 ========================================================================
 1. Endianess
-	- Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits or low bits in a register: 
-	```c
-	int 123 -> 1-2-3 or 3-2-1? 
-	```
-2. Style
-  - contains: Author, Purpose, Usage, References, 
-  - You spend more than half of your time maintaining your code, so be clear
-  - OOP, structured programming, goto-less programming.... These are "cults"
-    - goto is useful for breaking out of nested for loops, without using too many flags
-  - avoid side effects, use ++ or -- on separate lines
-  - the law of least astonishment: no surprise = the best
-  - surround macros with {}
+    - Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits or low bits in a register: 
     ```c
-      #define DIE(msg) {printf("eheh"); }
+    int 123 -> 1-2-3 or 3-2-1? 
     ```
-  - use ```#ifdef, #undef``` at the top of the program
+2. Style
+    - contains: Author, Purpose, Usage, References, 
+    - You spend more than half of your time maintaining your code, so be clear
+    - OOP, structured programming, goto-less programming.... These are "cults"
+      - goto is useful for breaking out of nested for loops, without using too many flags
+    - avoid side effects, use ++ or -- on separate lines
+    - the law of least astonishment: no surprise = the best
+    - surround macros with {}
+      ```c
+        #define DIE(msg) {printf("eheh"); }
+      ```
+    - use ```#ifdef, #undef``` at the top of the program
 3. A program can launch multiple processes
-  - In Unix systems, each program has an initial process
-  - Then you can launch "clone" of the original process
+    - In Unix systems, each program has an initial process
+    - Then you can launch "clone" of the original process
 4. C comes from Free Software Foundation, distributing it to computers
 5. software has a life cycle, it dies, and gets replaced by a younger product
-  1. **write a project description, then show it to your boss and colleague** (like a google doc)
-  2. build a minimal prototype
-  3. Understanding someone else's work is the hard part.
-    - Initial meeting: which files, what they do on a high level, how to build and launch, how to test (if there's a recommendation)
-    - cross reference, indenters are great tools.
-    - TODO: any other tool?
-  4. taking notes is very important.
-  5. need to learn some debugger
-  6. When you work on new functions, start from the new functions, understand how it works, then work your way up
-  7. actually starts processor commands, can be used to edit something other than c.
+    1. **write a project description, then show it to your boss and colleague** (like a google doc)
+    2. build a minimal prototype
+    3. Understanding someone else's work is the hard part.
+        - Initial meeting: which files, what they do on a high level, how to build and launch, how to test (if there's a recommendation)
+        - cross reference, indenters are great tools.
+        - TODO: any other tool?
+    4. taking notes is very important.
+    5. need to learn some debugger
+    6. When you work on new functions, start from the new functions, understand how it works, then work your way up
+    7. actually starts processor commands, can be used to edit something other than c.
 6. Floating point 
-  - floating addition requires floating nums to shift. floating numbers' multiplication do not require them to shift. So they take about the same amount of time
-  - **Don't use floating point nums with money**
-  - storage and calculations may have different accuracies. 
-  - floating pointer arithmatic is required to be in double by c
-  - sine values might have bad precision at some angles.
+    - floating addition requires floating nums to shift. floating numbers' multiplication do not require them to shift. So they take about the same amount of time
+    - **Don't use floating point nums with money**
+    - storage and calculations may have different accuracies. 
+    - floating pointer arithmatic is required to be in double by c
+    - sine values might have bad precision at some angles.
 
 7. Files
-  - printer, terminals are files too. 
-  - each file is treated as a series of bytes
+    - printer, terminals are files too. 
+    - each file is treated as a series of bytes
 8. expose: add an interface to manipulate objects.
 
 9. optimization might be expensive: and can bring only 10-20% speed up.
-  - register: for fast access. Unit has 12 registers. 
-    ```c
-      register int i;     
-    ```
-  - shift instead of multiply
-    ```c
-      a <<2;
-    ```
-  - for nested loops, have the simple function in the inner loop
-  - the ultimate optimizations: floating pointer acclerator -> high speed RISC computer -> macros -> assembly directly.
-  - instead of having ascii files, have binary files
-     - Ascii is like web pages. binary files: images
+    - register: for fast access. Unit has 12 registers. 
+      ```c
+        register int i;     
+      ```
+    - shift instead of multiply
+      ```c
+        a <<2;
+      ```
+    - for nested loops, have the simple function in the inner loop
+    - the ultimate optimizations: floating pointer acclerator -> high speed RISC computer -> macros -> assembly directly.
+    - instead of having ascii files, have binary files
+       - Ascii is like web pages. binary files: images
 10. Compiler
-  - compiler first has a lexical analyzer, spitting out tokens and operators for words. 
+    - compiler first has a lexical analyzer, spitting out tokens and operators for words. 
 
 11. OS will free all memory used by a program, even there's memory leak
 ### Development Philosophy: 
@@ -86,61 +86,61 @@
 ========================================================================
 ## Basic Functions
 ========================================================================
-- printf 
-  - %g is for scientific numbers
-  - printf loads args like a stack (**same as cout**)
-    ```cpp
-    int i = 1; 
-    printf("%d, %d", i, i++);       // see 2,1
-    ```
-  - printf does not check if args are supplied, and it will make one up if nothing is supplied
-    ```c
-    printf("%d, %d");       // see garbage values
-    ```
-  - printf("%p", ptr), print address stored in a pointer
-    
-- argc (num of args), argv (args themselves, the first arg is the name of the program); 
-  ```c
-
-  while ((argc > 1) && (argv[1][0] == '-')){
-    switch(argv[1][1]){
-      case 'v': 
-        //DO_STUFF
-        break; 
-      case '0': 
-        //do stuff
-        break; 
-      default: 
-          break; 
-    }
-    --argc; 
-    ++argv;     // move onto the next arg
-  }
-  ```
-- fgets + sscanf
-  - read in an array and parse an array using scanf
-    ```c
-    char arr[15]; 
-    fgets(arr, 15, stdin);    //stdin is the keyboard 
-    int count, total; 
-    sscanf(arr, "%d %d", &count, &total);     //sscanf just parses the arr
-    ```
-    - don't use scanf cuz it's fussy about '\n'
-    - Initialize char arr: 
-      ```c
-      char arr[] = "123";     //method 1
-      char arr2[12]; 
-      #include <string.h>
-      strcpy(arr, "lol"); 
+### IO
+1. printf 
+    - %g is for scientific numbers
+    - printf loads args like a stack (**same as cout**)
+      ```cpp
+      int i = 1; 
+      printf("%d, %d", i, i++);       // see 2,1
       ```
-    - fgets automatically has a '\n' at the end, so **STRIP OFF \n if you need to**
-    - sscanf has a sister function: fscanf, just scans thru files.
-- '\n' vs '\n\n'
+    - printf does not check if args are supplied, and it will make one up if nothing is supplied
+      ```c
+      printf("%d, %d");       // see garbage values
+      ```
+    - printf("%p", ptr), print address stored in a pointer
+    
+2. argc (num of args), argv (args themselves, the first arg is the name of the program); 
+    ```c
+    while ((argc > 1) && (argv[1][0] == '-')){
+      switch(argv[1][1]){
+        case 'v': 
+          //DO_STUFF
+          break; 
+        case '0': 
+          //do stuff
+          break; 
+        default: 
+            break; 
+      }
+      --argc; 
+      ++argv;     // move onto the next arg
+    }
+    ```
+3. fgets + sscanf
+    - read in an array and parse an array using scanf
+      ```c
+      char arr[15]; 
+      fgets(arr, 15, stdin);    //stdin is the keyboard 
+      int count, total; 
+      sscanf(arr, "%d %d", &count, &total);     //sscanf just parses the arr
+      ```
+      - don't use scanf cuz it's fussy about '\n'
+      - Initialize char arr: 
+        ```c
+        char arr[] = "123";     //method 1
+        char arr2[12]; 
+        #include <string.h>
+        strcpy(arr, "lol"); 
+        ```
+      - fgets automatically has a '\n' at the end, so **STRIP OFF \n if you need to**
+      - sscanf has a sister function: fscanf, just scans thru files.
+4. '\n' vs '\n\n'
   - UNIX uses ```'\n'```(called <LINE FEED>), where MS-DOS uses ```'\n\r'```  (<LINE FEED> <RETURN>), apple uses ```<RETURN>```
   - Before computer, there's a tele-typewriter. It takes two unit time to switch lines, where 1 unit time is for typing a char
   - After computer, ASCII chooses to have just one <LINE FEED>. UNIX
 
-- logging 
+5. logging 
     - ```fprintf``` usage, note **you DON't NEED to concatenate strings, just copy and paste!**
         ```c
          FILE * pFile;
@@ -159,37 +159,41 @@
         ```c
         #define BYTE_TO_BINARY(byte) ((byte & 0x02) ? '1' : '0'), ((byte & 0x01) ? '1' : '0')
         ```
+6. File IO 
+    1.```fopen()``` flags: 
+        - ```w```: create file if not there; will overwrite
+        - ```b``` means open the file as a binary file
   
 ========================================================================
 ## Pointers
 ========================================================================
-- Misc
+1. Misc
     - pointers are also calledscript callbacks
-- sizeof
-	- sizeof(ptr) gives the number of bytes of each datatype
-	- pointer arithmatics
-    ```c
-    int *p = arr + 2; //second element of the array
-    p - 2		//returns 2. 
-    ```	
-- Null pointer (C and C++)
+    - sizeof
+      - sizeof(ptr) gives the number of bytes of each datatype
+      - pointer arithmatics
+        ```c
+        int *p = arr + 2; //second element of the array
+        p - 2		//returns 2. 
+        ```	
+2. Null pointer (C and C++)
     - (int*)0 is a **constant expression whose value is a null pointer**
     - 0 or (void*)0 in C are **null pointer constant.**
 		- Null pointer constant can be assigned to any data type lvalue, but the constant expression with a null pointer can only be assigined to compatible types. 
-	- NULL is a macro
-    ```C
-    long *a = 0;           // ok, 0 is a null pointer constant
-    long *b = (long *)0;   // ok, (long *)0 is a null pointer with appropriate type
-    long *c = (void *)0;   // ok in C, invalid conversion in C++
-    long *d = (int *)0;    // invalid conversion in both C and C++, long and int, different types!!
-    ```
-- Pointer Casting: 
+    - NULL is a macro
+      ```C
+      long *a = 0;           // ok, 0 is a null pointer constant
+      long *b = (long *)0;   // ok, (long *)0 is a null pointer with appropriate type
+      long *c = (void *)0;   // ok in C, invalid conversion in C++
+      long *d = (int *)0;    // invalid conversion in both C and C++, long and int, different types!!
+      ```
+3. Pointer Casting: 
   ```c
   char i = 1; 
   int *p = &i; 
   printf("%d", %p);     // We're forcing the compiler to read i as an int!
   ```
-- Void Pointers
+4. Void Pointers
     - Motivation: **void pointer can hold address of any type of pointer.** However, they must be used after type-casting
         ```c
         int a = 1; 
@@ -206,6 +210,12 @@
         int* x = malloc(sizeof(int)*5); //array of 5 elements, but won't compile in C++. Malloc returns void*
         int* x = (int*) malloc(sizeof(int)*5);
         ```
+    - good practice for malloc: 
+        ```cpp
+        b.ptr_ = nullptr;
+        b.ptr_ = malloc(sz);
+        if(!b.ptr_) { 
+        ```
     - Limitations
         - pointer arithmatic is not possible because we don't know its concrete size. 
         - Cannot be dereferenced
@@ -220,13 +230,13 @@
         void* data = student_1;  
         data -> id;
         ```
-- Function pointers
+5. Function pointers
     - Basics
-    ```c
-    void (*fun_ptr)(int) = &FUNC; //we need () for *fun_ptr, else it will become a function
-    void (*fun_ptr)(int) = FUNC;  //also works
-    void (*fun_ptr[])(int) = {func_1, func2};
-    ```    
+      ```c
+      void (*fun_ptr)(int) = &FUNC; //we need () for *fun_ptr, else it will become a function
+      void (*fun_ptr)(int) = FUNC;  //also works
+      void (*fun_ptr[])(int) = {func_1, func2};
+      ```    
     - No need to allocate/deallocate function pointer.     
     - ```void*``` is used for **generic programming** in C. It can provide a callback signature to upper level applications, 
     to avoid code redundancy. This is called "responsibility delegation" 
@@ -243,14 +253,14 @@
         qsort(arr, n, sizeof(int), compare);  //generic programming
     }
     ```    
-- Double Pointers
-  ```c
-  int i = 1;
-  int * const p = &i; 
-  int * const *pp = &p;
-  ```
-  - int* const* int_double_ptr
-    - const here means const ptr, which means the address pointer points to cannot be modified. 
+6. Double Pointers
+    ```c
+    int i = 1;
+    int * const p = &i; 
+    int * const *pp = &p;
+    ```
+    - int* const* int_double_ptr
+      - const here means const ptr, which means the address pointer points to cannot be modified. 
 
 ========================================================================
 ## Keywords
@@ -651,42 +661,41 @@
 ========================================================================
 ## Low Level firmware
 ========================================================================
-- How malloc works
-  - You may have around 6GB physical RAM
-  - If you just do malloc and not using it, OS will allow you to ask for as much as possible
-  - But if you use it, memset, then you can only use around 6GB, (or a bit more as virtual memory can use some disk space)
-- Memory Mapped IO
-  - On uC, there're two ways to interface with registers:
-    1. Port mapped (use special CPU instructions)
-    2. Memory Mapped
-      - More convenient
-      - each device register is assigned to an address in virtual memory
-  - Illustration
-    1. Memory Map of STM32
-    <p align="center">
-    <img src="imgs/memory_map.png" height="300" width="300"/>
-    <figcaption align="center">Memory Map of STM32</figcaption>
-    </p>
+1. How malloc works
+    - You may have around 6GB physical RAM
+    - If you just do malloc and not using it, OS will allow you to ask for as much as possible
+    - But if you use it, memset, then you can only use around 6GB, (or a bit more as virtual memory can use some disk space)
+2. Memory Mapped IO
+    - On uC, there're two ways to interface with registers:
+      1. Port mapped (use special CPU instructions)
+      2. Memory Mapped
+        - More convenient
+        - each device register is assigned to an address in virtual memory
+    - Illustration
+      1. Memory Map of STM32
+      <p align="center">
+      <img src="imgs/memory_map.png" height="300" width="300"/>
+      <figcaption align="center">Memory Map of STM32</figcaption>
+      </p>
  
-    2. Memory Map of Linux
+2. Memory Map of Linux
     - Heap starts from the bottom, till **program break**
     - When you do malloc, top of heap goes up. 
     - When you do free, top of heap goes down
     - Two functions that change the program break: 
       - **not recommented for personal use, cuz they're for implementing malloc**
-      ```c
-      #include <unistd.h>
-      brk(void *addr);   #push program break to a location
-      void *sbrk(intprt_t increment)    // specify by how much you want program break to move up, returns the address of the previous break.
-      ```
-      - sbrk may effectively move by 4096 bytes, Cuz virtual memory using paging, size of one page is 4096 
-      - 
-    <p align="center">
-    <img src="imgs/linux_memory_map.png" height="300" width="200"/>
-    <figcaption align="center">Linux Memory Map</figcaption>
-    </p>
-  
-  - mmap 
+          ```c
+          #include <unistd.h>
+          brk(void *addr);   #push program break to a location
+          void *sbrk(intprt_t increment)    // specify by how much you want program break to move up, returns the address of the previous break.
+          ```
+    - sbrk may effectively move by 4096 bytes, Cuz virtual memory using paging, size of one page is 4096 
+        <p align="center">
+        <img src="imgs/linux_memory_map.png" height="300" width="200"/>
+        <figcaption align="center">Linux Memory Map</figcaption>
+        </p>
+
+3. mmap 
     ```c 
     #include <stdio.h>
     #include <unistd.h>
@@ -706,11 +715,11 @@
         printf("Address %p", first);
     }
     ```
-- open a file
-  ```c
-  fd_ = open(loc_.c_str(), O_RDWR | O_CREAT, (mode_t)0600)
-  ```
-  - If fails, make sure you have the directory created already
+4. open a file
+    ```c
+    fd_ = open(loc_.c_str(), O_RDWR | O_CREAT, (mode_t)0600)
+    ```
+    - If fails, make sure you have the directory created already
 
 ### Signal
 - ctrl-c has to do with signal in Unix

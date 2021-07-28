@@ -1,5 +1,5 @@
 ========================================================================
-## Namespace
+## Namespace and Basic Cpp
 ========================================================================
 1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
 2. rename your namespace with an alias ```namespace on = one::nested;```
@@ -11,6 +11,8 @@ namespace geometry_msgs{
     bool operator== (const Point &p1, const Point& p2)
 }
 ```
+3. C++ 11 aka ```c++0x```
+
 ========================================================================
 ## Operators
 ========================================================================
@@ -131,22 +133,44 @@ namespace geometry_msgs{
     write << "Scores " << 85 << " " << 73 << " " << 99 << endl;
     write.close();
 	```
+2. ```std::setw```: set output stream width
+    ```cpp
+    #include <iostream>
+    #include <iomanip>
+    std::cout <<"setw(6): [" << std::setw(6) << 42 << "]\n"   // see setw(6): [    42]
+    ```
+3. ```std::setfill```, sets the default char to something
+    ```cpp
+    #include <iostream>
+    #include <iomanip>
+    int main()
+    {
+        std::cout << "default fill: [" << std::setw(10) << 42 << "]\n"    // see default fill: [        42]
+                  << "setfill('*'): [" << std::setfill('*')               // setfill('*'): [********42]
+                                       << std::setw(10) << 42 << "]\n";
+    }
+    ```
+4. print stuff in hex using ```std::hex```
+    ```cpp
+    std::cout << "The number 42 in octal:   " << std::oct << 42 << '\n'
+              << "The number 42 in decimal: " << std::dec << 42 << '\n'
+              << "The number 42 in hex:     " << std::hex << 42 << '\n';
+    ```
 ### ifstream 
 1. Basic Example
 	```cpp
-    //read from file
-	ifstream; 
-	string s; 
-	int score1;  
-    read.open("test3.txt)
-    read >> s >> score1; //This reads the first line 
-    
-	// This is how you read the whole file
-	std::stringstream strStream
-    strStream << inFile.rdbuf(); //read the file, .rdbuf() returns std::filebuf*
-    std::string str = strStream.str(); //str holds the content of the file
-
-    read.close();
+    #include <iostream>
+    #include <fstream>
+    #include <string>
+    using std::cout; using std::endl; 
+    std::ifstream read("hehe.txt");
+    std::string line;
+    if (read.is_open()){
+        while(getline(read, line)){
+            cout<<line<<endl;
+        }
+        read.close();
+    }
 	```
 
 2. read chars into vector
@@ -161,7 +185,6 @@ namespace geometry_msgs{
     std::istream_iterator<double> start(is), end;
     std::vector<double> numbers(start, end);
     ```
-
 ### other streams
 1. ```cout<<uint8_t will print a char! ```
 2. ```std::ifstream``` is also not copyable but movable
@@ -252,6 +275,16 @@ namespace geometry_msgs{
         enum class Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
         auto val = std::get<static_cast<std::size_t>(Fields::uiname)>(info); 
         ```
+- frequently-changed enum can have a reference
+    ```cpp
+    enum Foo{
+      Field_One = 1; 
+      Field_Two = 2; 
+      __First__ = Field_One;      // in the future you may have a different field
+    }; 
+
+    vec.at(__First__) is a good practice
+    ```
 ========================================================================
 ## iomanip
 ========================================================================
@@ -579,6 +612,9 @@ int main()
 
 ### Misc
 - ' (C++14) ```int i = 100'000;```
+- automatic variable: allocates and deallocates automatically when flows in/out of a scope.
+    - other types include static and dynamic
+    - with optimization, "stack variables" may not live on the stack. Instead they're in registers.
 ========================================================================
 ## non-STL Tool functions 
 ========================================================================

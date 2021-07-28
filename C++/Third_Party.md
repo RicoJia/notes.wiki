@@ -130,9 +130,9 @@
 ========================================================================
 1. [example_project](https://github.com/tdegeus/pybind11_examples)
 ### Build 
-- you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
-- lib.so is what you need
-- key elements
+1. you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
+    - lib.so is what you need
+2. key elements
   ```cpp
   #include <pybind11/pybind11.h>
 
@@ -158,10 +158,18 @@
     assert 'codec' in packet
     assert 'buf' in packet
     ```
-  - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
-  - segfault when importing, and there's no ```.cpython.so``` - compiled against python2
-        - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` 
-2. example yields segfault on my computer, but fine in the docker??
+3. Mixed interface, keyword based but also partial list? Pattern:
+    - can specify default values at will, and partial args can be passed into the list. 
+    - Without keywords, the args will be matched to the first param that can be converted 
+    - With, keywords then the corresponding param will take the arg
+    - If any param is left with no value, then there's error
+    - Mixed keywords with positional args: 
+        - positional args **CANNOT** follow keyworded args
+        - Positional args can go before the keyworded args
+4. Errors
+    - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
+    - segfault when importing, and there's no ```.cpython.so``` - compiled against python2
+          - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` 
 
 ### Containers 
 0. General Notes

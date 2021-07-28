@@ -536,4 +536,5 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
       return std::make_unique<connection_thread>(std::move(connection), std::thread(&some_connection::Handle, connection.get()))
     }
   ```
+6. Pretty common to use a queue to transfer data. 
 

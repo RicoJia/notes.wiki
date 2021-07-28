@@ -3,7 +3,7 @@
 ========================================================================
 ## Condition Variable
 ========================================================================
-  - Say you have two functions, that one function depends on another
+1. Say you have two functions, that one function depends on another
     - You need an mtx, one lock guard, **at least one unique_lock**, and one condition variable
       - unique_lock so condition_variable can do ul.unlock(); 
       - You check the condition because of **spurious wakeups**, not just C++ has this problem!
@@ -44,7 +44,7 @@
       1. you need a mutex
       2. there're spurious wakeups
       3. the Foo might finish before cv.wait even gets executed.
-  - Solution to the drawbacks of pure cond var
+2. Solution to the drawbacks of pure cond var
     1. std::atomic is better than the one before
       ```cpp
       std::atomic<bool> flag = false; 
@@ -79,11 +79,7 @@
         1. Bar may not aquire the lock! 
         2. you set a bool, but also do notifying! Not clean
 
-
-  - access to POSIX threads (pthreads)
-    ```cpp
-    pthread_getschedparam(t1.native_handle(), &policy, &sch);
-    ```
+3. ```conditional_variable_any``` can work with any mutex (while ```conditional_variable``` just with ```std::mutex```), it's larger, and may be slower as well
 
 ========================================================================
 ## Conditional Variable Alternative: Promise & Future
@@ -476,7 +472,7 @@
   2. ```std::atomic``` restrictions: 
     1. cannot be copied (ctor, =), or moved (ctor, =)
       - Because on hardware it's very difficult to read the value and write to another register atomically. 
-    2. needs special load and store because of the above restriction
+    2. needs special load and store because of the above restriction. Also, since ```=``` means copy construction by default, initialization needs direct-initialization () or list initialization {}.
       ```cpp
       std::atomic<int> x(1); 
       std::atomic<int> y(x.load()); 
@@ -545,27 +541,50 @@
 ========================================================================
 ## Memory Model
 ========================================================================
-0. Motivation: 
-    1. Shared memory has to be accessed in a certain order.
-    2. Before C++11, primarily everything is on single-threaded apps.
-    3. Pthreads lib assume no data race. Also, it's faster because **it has more relaxed rules**. However, pthreads are **not** guraranteed to work on every single compiler in the same way. Therefore, ```std::thread``` should be implemented as a non-third-party lib
+1. Motivation: 
+    1. Before C++11, primarily everything is on single-threaded apps.
+    2. Pthreads lib assume no data race. Also, it's faster because **it has more relaxed rules**. However, pthreads are **not** guraranteed to work on every single compiler in the same way. Therefore, ```std::thread``` should be implemented as a non-third-party lib
         - C++ 11 added memory model, threading, atomics,mutexes Before, it could be only done in POSIX, BOOST, or Windows Thread API
-    4. reordering of operations can happen during compilation stage. Or, because writing to memory takes longer than reading from shared memory, there's a store buffer for writing which writes to memory altogether. This is due to **optimization**
+    3. reordering of operations can happen during compilation stage. Or, because writing to memory takes longer than reading from shared memory, there's a store buffer for writing which writes to memory altogether. This is due to **optimization**
+        - Memory Ordering: "Thou shalt not modify the behavior of a single-threaded program.", so as long as the behavior of a single threaded program is not broken, the compiler achieves its goal. 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/122623940-eacaff80-d052-11eb-9cae-e71d56cb5101.png" height="400" width="width"/>
         <figcaption align="center">Simplified Modern Chip Architecture</figcaption>
         </p>
-
-        ```
-          X=5;
-          Y = "go go go";
-          X= 9;
-
-          ->
-          Y = "go go go";
-          x = 9;
-        ```
-        - Therefore, it's possible that Y (which may be atomic) can be ready before X (which may/may not be atomic)
+    - Memory Ordering by compiler, [source](https://preshing.com/20120625/memory-ordering-at-compile-time/)
+        - cpp code
+            ```cpp
+            int A, B;
+            void foo()
+            {
+                A = B + 1;
+                B = 0;
+            }
+            ```
+        - without optimization: 
+            ```assembly
+            $ gcc -S -masm=intel foo.c
+            $ cat foo.s
+            ...
+            mov     eax, DWORD PTR _B  (redo this at home...)
+            add     eax, 1
+            mov     DWORD PTR _A, eax
+            mov     DWORD PTR _B, 0
+            ...
+            ```
+        - With Optimization: 
+            ```cpp
+            $ gcc -O2 -S -masm=intel foo.c
+            $ cat foo.s
+            ...
+            mov     eax, DWORD PTR B
+            mov     DWORD PTR B, 0
+            add     eax, 1
+            mov     DWORD PTR A, eax
+            ...
+            ```
+        - Therefore, it's possible that B (which may be atomic) can be ready before A (which may/may not be atomic)
+        - To prevent, ```std::atomic``` or functions are automatically compiler fences.
 
 1. ensuring sequential consistency across multiple threads are costly. (or just on one thread?)
     1. code optimization by compiler
@@ -673,6 +692,17 @@
       std::atomic<int> val; 
     ```
 
+========================================================================
+## More Tools
+========================================================================
+1. C++17: synchronized pool: each pool has chunks of contiguous arrays, when you request it, it will return a pointer to the smallest memory to u. [see here](https://blog.feabhas.com/2019/03/thanks-for-the-memory-allocator/)
+========================================================================
+## POSIX Threads
+========================================================================
+1. access to POSIX threads (pthreads)
+    ```cpp
+    pthread_getschedparam(t1.native_handle(), &policy, &sch);
+    ```
 
 
 

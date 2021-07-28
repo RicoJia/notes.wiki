@@ -186,6 +186,67 @@
         ```
 
 ========================================================================
+## Reducing CPU usage by reducing the use of mutexes
+========================================================================
+1. Read-only data that needs initialization only once: 
+    - ```std::mutex``` to check is CPU consuming
+    - ```std::atomic``` may be used. 
+    - **std::once_flag** may be the best choice, cuz it's designed **just for initialization** 
+        - it has 3 states: execution-not-started, in-progress, started. Once it's finished, the flag is stored on L1 cache. 
+        - ```std::atomic``` CAS is more expensive than this "load and acquire"
+        - movable but not copyable
+    - lazy initialization: YAGNI - "You ain't gonna need it", will only initialize resource when we need it. 
+2. ```std::once_flag``` and ```std::call_once```
+    ```cpp
+    #include <mutex>
+    class Foo{
+        private: 
+          // std::mutex mtx_;       //No need for mutex!
+          std::once_flag flag_; 
+          std::vector<int> long_vec_; 
+          void init_long_vec(){long_vec_ = std::vector<int>(100000,666); }; 
+        public: 
+          void do_stuff_on_vec(){
+              std::call_once(flag_, &Foo::init_long_vec, this); 
+          }
+    };
+    ```
+3. initialization of ```static variables``` in function is already **thread_safe!**
+    - whoever gets to initialize the static variable will "temporarily" block other threads. 
+        ```cpp
+        void multi_threaded_func(){
+            static std::vector<int> vec(10000, 0);    
+        }
+        ```
+4. Multi-threaded singleton
+    - use ```std::once_flag``` if necessary
+        ```cpp
+        class Foo{
+            ...
+            static *Foo get_instance(){
+               std::call_once(flag_, []{instance_ = new Foo();}); 
+               return instance_; 
+            }
+        private: 
+          static std::once_flag flag_; 
+          static Foo* instance_; 
+        }; 
+        ```
+    - alternative: create a static instance inside the fucntion, instead of storing it as class member
+        ```cpp
+        class Foo{
+            public: 
+              static *Foo get_instance(){
+                static Foo f;     // thread-safe lazy initialization in C++11
+                return *f; 
+              }
+              Foo(const Foo&) = delete; 
+              Foo& operator=(const Foo&) = delete; 
+            private: 
+              Foo(){}
+        }; 
+        ```
+========================================================================
 ## Segmenting an array into Blocks 
 ========================================================================
 1. A simple block implementation of threads:
