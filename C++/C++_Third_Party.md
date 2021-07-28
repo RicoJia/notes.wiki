@@ -136,7 +136,10 @@
   ```cpp
   #include <pybind11/pybind11.h>
 
+  #pragma GCC visibility push(hidden)
   namespace py = pybind11;
+
+  #pragma GCC visibility pop
 
   PYBIND11_MODULE(example, m) {
       // optional module docstring
@@ -170,6 +173,7 @@
     - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
     - segfault when importing, and there's no ```.cpython.so``` - compiled against python2
           - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` 
+
 
 ### Containers 
 0. General Notes
@@ -465,7 +469,8 @@
     another_dict["foo"]  = "dummy"  #make some modifications
     dict["bar"] = another_dict      #you will see the last modifications only, because copy construction is actually reference.
     ```
-
+4. pybind 11
+    - **Do not initialize a pybind object during cpp module ctor initializer**, I think the GIL is not available in ctor initializer
 
 ========================================================================
 ## YAML
