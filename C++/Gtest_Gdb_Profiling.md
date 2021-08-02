@@ -2,8 +2,9 @@
 ## Gtest
 ========================================================================
 - Basic Features: 
-	- Run_all_tests is simple, in CppUnit, you have to define test classes? 
-	- assertions are built in, and can be deployed in softwares where exceptions are disabled. 
+    1. works with a header file 2. If you have Pybind 11, then you have to link it to it, also passing args might be a pain. 3. You may choose to make a child class with the gtest testsuite, but filling up the base ctor is necessary. 
+    2. Run_all_tests is simple, in CppUnit, you have to define test classes? 
+    3. assertions are built in, and can be deployed in softwares where exceptions are disabled. 
 - Basic Usage
 	- workflow
 	```c++
@@ -114,6 +115,12 @@
     include_directories(../include/)
     target_link_libraries(filter_test gtest pthread)  #must have pthread no matter what your project is!!
     ```
+### Errors 
+1. ```error: expected class-name before ‘{’ token```: this may be because you didn't follow the convention: 
+    ```cpp
+    class TestSuite : public ::testing::Test{}; 
+    TEST_F(TestSuite, TestName){}
+    ```
 ========================================================================
 ## GDB
 ========================================================================
@@ -149,4 +156,23 @@
     - valgrind may complain: ```ERROR:...``` even though you're all clear with "All heap blocks were freed"
         - you have unused memory
         - Write to uninitialized data
+
+### CPU Performance Profiling
+1. perf, context switch (user space to kernel space)
+    - malloc_freeze
+    - sudo perf top -a, see hot functions
+      - Red
+    - running on "performance monitoring unit"
+    - ```sudo perf stat COMMAND``` see the performance
+2. glances
+
+3. dstat
+    - ```dstat``` will go on and on
+    - ```dstat 10 3``` shows 3 lines: first is the system performance since boot up, second and third are the other 2 lines, 10 s interval.
+       <p align="center">
+       <img src="https://user-images.githubusercontent.com/77752418/127361719-2d19528f-c652-45f4-81ea-5b7b73c2aa6f.png" height="100" width="width"/>
+       </p>
+    - Under system, int is for interrupts, csw is for context switching
+    - system is network traffic
+    - see different CPU: ```dstat -C 0,1,2,total```: see CPU 0,1,2,and total
 

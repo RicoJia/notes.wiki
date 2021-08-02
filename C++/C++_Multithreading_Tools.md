@@ -84,40 +84,46 @@
 ========================================================================
 ## Conditional Variable Alternative: Promise & Future
 ========================================================================
+### Definitions
 1. A data channel, promise sets a value, future catches it. Data Channel: two end points, pass in ```std::promise``` and read from ```std::future```
     - **Each promise has one associated future**
-      - A promise is meant to be used only once. So we cannot pass the same promise into multiple functions
+2. A promise is meant to be used only once. So we cannot pass the same promise into multiple functions
     - each promise has a reference to a shared state, and result. The shared state can be:
       - make_ready: the result has been stored in result, or exception has been stored in shared state. Then, unblocks thread that's waiting on the future.
       - release: the promise gives up reference to the shared state. The reference might be destroyed, if this was the last reference.
       - Abandon: promise stores and error code as exception. The state will be first make_ready, then release
-    - Where is the shared state stored? In a place shared by ```std::promise```, last instance of ```std::shared_future```
-      - Sometimes it's implemented on heap
-    - std::promise sets a value / **exception**.
-      - std::future gets value from std::promise, if the value is not ready, it will wait.
-      - aim to replace condition variables
-      - So this is a **setter-getter model** 
-    - basic example E.g
-      ```cpp
-      #include <future>
-      using ull = unsigned long long;
+3. ```std::future``` was designed for "one-off" events. 
+    - ```std::thread``` doesn't provide a mechanism to directly transfer result back.
+    - ```std::future<void>``` specialization when there's no associated data. 
+    - ```std::shared_future``` should be accessed by multiple threads by mutexes?
 
-      void Foo(std::promise<ull>&& sumPromise){
-        ull sum = 100000000;
-        sumPromise.set_value(sum);
-      }
+4. Where is the shared state stored? In a place shared by ```std::promise```, last instance of ```std::shared_future```
+    - Sometimes it's implemented on heap
+5. std::promise sets a value / **exception**.
+    - std::future gets value from std::promise, if the value is not ready, it will wait.
+    - aim to replace condition variables
+    - So this is a **setter-getter model** 
+### Examples
+1. basic example E.g
+    ```cpp
+    #include <future>
+    using ull = unsigned long long;
 
-      int main(){
-      std::promise<ull> sumPromise;
-      std::future<ull> sumFuture = sumPromise.get_future(); //(set up the setter-getter data channel)
+    void Foo(std::promise<ull>&& sumPromise){
+      ull sum = 100000000;
+      sumPromise.set_value(sum);
+    }
 
-      std::thread t1 (Foo, std::move(sumPromise));
-      // You can do other stuff while waiting for Foo to finish.
-      sumFuture.get(); // get the value from future in
-      t1.join();
-      }
-      ```
+    int main(){
+    std::promise<ull> sumPromise;
+    std::future<ull> sumFuture = sumPromise.get_future(); //(set up the setter-getter data channel)
 
+    std::thread t1 (Foo, std::move(sumPromise));
+    // You can do other stuff while waiting for Foo to finish.
+    sumFuture.get(); // get the value from future in
+    t1.join();
+    }
+    ```
 2. Suspend a thread only once:
     - Use ```std::promise and std::future```
     ```cpp
@@ -164,7 +170,8 @@
   - Cons: 
     - promise can be used only once, so this is for one-shot applications. 
 
-3. Multiple ways to get std::future
+### std::future
+1. Multiple ways to get std::future
     - you can get only one std::future/std::shared_future from std::promise
       ```cpp
       std::promise<ull> sumPromise;
@@ -178,11 +185,11 @@
       auto fut=std::async([]{return 3+4;});     // async is a promise
       std::cout << fut.get() << std::endl;
       ```
-4. Cautions of ```std::future```
+2. Cautions of ```std::future```
     - std::shared_future: not working with void Foo(const auto sf)??
     - **If promise is destroyed before setting a value, future will throw exception**
 
-5. Destructor of futures: 
+3. Destructor of futures: 
     - if it's the last future for a shared state, non-deferred task, launched via ```std::async```,
     **dtor will block until the task finishes**
     - In all other futures (e.g, don't have shared state, or deferred task, or launched by std::packaged_tasks)
@@ -191,7 +198,7 @@
     - so future that's 1. moved, 2. shared_future 3. copied shared_future might point to the same shared state.
     - **therefore, we basically don't know if the dtor will block, because it depends on other threads.**
 
-6. Wait (std::future)
+4. Wait (std::future)
     1. future::wait(): blocks until result becomes available
         - ```valid() == true``` (shared_state)
     2. wait_for
@@ -209,7 +216,6 @@
       ```
     3. wait_until (TODO)
 
-    
 ========================================================================
 ## Std::packaged_tasks(C++11)
 ========================================================================
@@ -288,22 +294,24 @@
 ========================================================================
 ## Std::async
 ========================================================================
-- See above for basic usage of ```std::async```
-  - std::async takes in lambda, functor, and std::function/function
-  - std::async by default will randomly start running the function immediately / defer its start. 
-    - You're truly starting a thread
-    - You have control over it. 
-    ```cpp
-    int main(){
-      auto asyncLazy=std::async(std::launch::deferred,[]{ return  std::chrono::system_clock::now();});
-      auto asyncEager=std::async( std::launch::async,[]{ return  std::chrono::system_clock::now();});
-      std::this_thread::sleep_for(std::chrono::seconds(1));
+1. See above for basic usage of ```std::async```
+    1. std::async takes in lambda, functor, and std::function/function
+    2. std::async by default will randomly start running the function immediately / defer its start. 
+      - You're truly starting a thread
+      - You have control over it. 
+      ```cpp
+      int main(){
+        auto asyncLazy=std::async(std::launch::deferred,[]{ return  std::chrono::system_clock::now();});
+        auto asyncEager=std::async( std::launch::async,[]{ return  std::chrono::system_clock::now();});
+        std::this_thread::sleep_for(std::chrono::seconds(1));
 
-      auto lazyStart= asyncLazy.get();      // start when you call .get(), or wait() 
-      auto eagerStart= asyncEager.get();    // already done
-    }
-    ```
-      - ```std::launch::deferred``` and ```std::launch::async``` are in the enum ```launch```
+        auto lazyStart= asyncLazy.get();      // start when you call .get(), or wait() 
+        auto eagerStart= asyncEager.get();    // already done
+      }
+      ```
+        - ```std::launch::deferred``` and ```std::launch::async``` are in the enum ```launch```
+    3. ```std::async(&Foo::bar, std::ref(obj))``` also works
+        - if args are passed in as rvalues, the copies are created by**moving**, just like std::thread. 
 
 - **Advantages of async**
   1. you can return an exception from ```std::async```

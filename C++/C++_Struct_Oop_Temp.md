@@ -415,13 +415,11 @@
       }
   ```
 ### Inheritance
-1. access specifier: by default, for child and parent, struct is public, class is private ??
-  ```cpp
-    struct child : parent{    
-
-      } 
-  ```
-
+1. inheritance access specifier
+    <p align="center">
+    <img src="https://www.bogotobogo.com/cplusplus/images/Inheritance/class_inheritance_diagram.png" height="300" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
 2. Multiple Inheritance: 
   ```cpp
   class TA : public Faculty, public Student  {

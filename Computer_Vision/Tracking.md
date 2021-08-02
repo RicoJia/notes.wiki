@@ -336,12 +336,11 @@
     - Update observation
         1. wait for a new frame 
         2. Weighted Histogram Count, each pixel's BGR value will be squished into 8x8x8
-            - Histogram Count: C++ lib, Python interface.
+            - find adjusted region? see code? TODO
             - Cases:
                 1. x0, w0 is outside of the image (safety)
                 2. We just count in a box. If the box is outside the boundary, crop it.
-            - k value: ```b = sqrt(hx^2 + hy^2)```, ```r = dist(pixel-center)/b```,  ```k = 1-r^2 ( r<1) or 0```, and finally, ```f = sum(1/k)```
-            
+                - k value: ```b = sqrt(hx^2 + hy^2)```, ```r = dist(pixel-center)/b```,  ```k = 1-r^2 ( r<1) or 0```, and finally, ```f = sum(k)```
             - normalize it at the end.
         3. B. Distance Calc: C++ Implementation
             - then bhatacharya is piped into e <sup>(p-1)/sigma</sup>
@@ -357,3 +356,22 @@
         - visualize particles
         - visualize boxes
 
+### Notes - To Delete
+(July 15)
+0. framework:
+  - make filters part of face_tracker (D)
+  - add Gaussian noise util D
+  - print out values. D
+1. Test:
+  - initialization: print out
+  - resamping
+2. Add callback functions
+  - control   D
+  - observation
+3. Add visualization
+  - what if a target is lost? what do we do?
+  - cv uses BGR
+
+
+- background learning rate?
+- Either delete gtest or use it with pybind

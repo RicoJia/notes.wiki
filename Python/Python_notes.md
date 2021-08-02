@@ -1,10 +1,13 @@
 ========================================================================
 ## Basics 
 ========================================================================
-1. Nice way to print: 
-  ```python
-  print(f'{var} is not a valid variable')
-  ```
+1. ways to print: 
+    1. ```%``` is ugly: "Hello %s, you're %s" % (first, last)
+    2. format (TODO)
+    3. f-string
+      ```python
+      print(f'{var} is not a valid variable')
+      ```
 2. Scope
   1. Function and local scopes are the same as cpp
   2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
@@ -168,52 +171,56 @@
     func1.__closure__   # returns a closure attribute object
     func1.__closure__[0].cell_contents   # see "hola"
     ```
- 4. decorators: 
-  - a function that takes in a function, do some stuff with it, and return another
-  - Without decorator, it'd look like this: 
-    ```python
-    def func(): 
-      print("hehe")
-    def outer_func(func)
-      def inner_func(): 
-        print("lol")
-        func()
-      return inner_func
+4. decorators: 
+    1. a function that takes in a function, do some stuff with it, and return another. That's a "format" to follow, but a basic understanding is it will run the function with a wrapper. 
+      - Without decorator, it'd look like this: 
+        ```python
+        def func(): 
+          print("hehe")
+        def outer_func(func)
+          def inner_func(): 
+            print("lol")
+            func()
+          return inner_func
 
-    another_func = outer_func(func)
-    another_func()
-    ```
-  - with decorator
-    ```python
-    #Note that the order of functions also changes quite a bit
-    def outer_func(func):
-        def inner_func(): 
-          print("lol")
-          func()
-        return inner_func
+        another_func = outer_func(func)
+        another_func()
+        ```
+      - with decorator
+        ```python
+        #Note that the order of functions also changes quite a bit
+        def outer_func(func):
+            def inner_func(): 
+              print("lol")
+              func()
+            return inner_func
 
-    @outer_func     #this plugs func into outer_func
-    def func(): 
-        print("hehe")
-        
-    func()      # you call the same exact function
-    ```
-  - Python is smart: it can relay the input args for you automatically: 
-   ```python
-    def outer_func(func):
-        def inner_func(a, b): 
-          print("lol")
-          func(a,b)
-        return inner_func
+        @outer_func     #this plugs func into outer_func
+        def func(): 
+            print("hehe")
+            
+        func()      # you call the same exact function
+        ```
+      - Python is smart: it can relay the input args for you automatically: 
+       ```python
+        def outer_func(func):
+            def inner_func(a, b): 
+              print("lol")
+              func(a,b)
+            return inner_func
 
-    @outer_func     #this plugs func into outer_func
-    def func(msg_a, msg_b): 
-        print(msg_a)
-        print(msg_b)
-        
-    func("holi", "hola")      # python will relay the two args to the inner_func
-   ``` 
-  - chaining decorators
+        @outer_func     #this plugs func into outer_func
+        def func(msg_a, msg_b): 
+            print(msg_a)
+            print(msg_b)
+            
+        func("holi", "hola")      # python will relay the two args to the inner_func
+       ``` 
+      - decorators heavily use closures and returns a callable
+        - **in python, an object with __call__() is a callable**
+      - **functions that take in other funcs as arguments are called higher order functions**
+        - so map is also a higher-order function
+  2. chaining decorators
     ```python 
     def func1(func): 
       def inner(arg): 
@@ -234,11 +241,6 @@
       
     func("holi")
     ```
-  - decorators heavily use closures
-  - decorator returns a callable
-    - **in python, an object with __call__() is a callable**
-  - **functions that take in other funcs as arguments are called higher order functions**
-    - so map is also a higher-order function
 ========================================================================
 ## OOP 
 ========================================================================
@@ -281,7 +283,7 @@
     print(human.to_fahrenheit())  #calling set_temperature
     human.temperature = -300    #calling set_temperature, then there's an error
     ```
-  - if you want to use the ```@property decorator```, 
+  - if you want to use the ```@property```, (@ is called a decorator)
     - we can reuse the same function name as the variable, so property can create the property object accordingly
     ```python
     # Making Getters and Setter methods
@@ -311,6 +313,12 @@
     # print(human.to_fahrenheit())  #calling set_temperature
     human.temperature = -12    #calling set_temperature
     ```
+3. super is the ctor of childclass
+    ```cpp
+    class BagWriter01(BagWriter):
+        def __init__(self, stream):
+            super(BagWriter01, self).__init__(stream)       #ctor of BagWriter
+    ```
 
 ### Misc 
 1. Helper functions: 
@@ -327,6 +335,44 @@
   #if Bday is an iterable, you will see __iter__ and __next__
   ```
 
+========================================================================
+## Resource Management
+========================================================================
+1. context manager:
+    1. motivation: we want to open a file and close the file automatically. File is a resource, you can't open so many files at the same time.
+        - can be used for opening/closing a connection as well.
+    2. contextmanager can manage that:
+        ```python
+        class ContextManager():
+          def __init__(self):
+            #initialize the context manager
+          def __enter__(self):
+            #open a file
+          def __exit__(self):
+            #exit a file
+
+        with ContextManager as manager:   #this will create context manager, then trigger __enter__()
+          # stuff AFTER __enter__()
+        ```
+    3. use contextmanager decorator so any function following the following pattern will act as a context manager:
+        ```python
+        from contextlib import contextmanager
+        @contextmanager
+        def some_func():
+          #stuff you'd put into __enter__
+          yield     #this is like a separator
+          #stuff you'd put into __exit__
+        with some_func() as manager:
+          #stuff
+        ```
+        - seems like you can return another object from yield:
+          ```python
+          def some_func():
+            #...
+            yield SOME_OBJ
+            #...
+          with some_func() as manager:  will get SOME_OBJ
+          ```
 
 ========================================================================
 ## Data Types 
@@ -435,13 +481,19 @@
 
 ### Dictionary 
 1. Creation: dict is slower than literal syntax
-  - dict 
+    - dict 
+      ```python
+      dict(name = "john", age = 13)
+      ```
+    - literal syntax: 
+      ```python
+      {"name": "john", "age":13}
+      ```
+2. ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
     ```python
-    dict(name = "john", age = 13)
-    ```
-  - literal syntax: 
-    ```python
-    {"name": "john", "age":13}
+    person = {}
+    person.get("key")   #get None
+    person["key"]   # get KeyError
     ```
 ### String
 1. str::split

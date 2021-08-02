@@ -347,3 +347,58 @@
       - **you can explicitly call destructor on unique_ptr** without worrying about double freeing
       - If you haven't initialized unique_ptr, dtor won't be called 
 
+========================================================================
+## Concurrent Object
+========================================================================
+### Thread safe queue
+1. queue never pops (mutex not acquired) - wait condition
+    - why? conditional variable not waken up? - because if queue push happens before queue_pop (on a different thread), then push's notify_one has no effect on pop. 
+    - This may cause hanging if we have complex destruction order, because only explicitly calling destructor can "unblock this"
+      - say we have object A that uses ```threadsafe_queue```. A has to be destructed before ```threadsafe_queue```, because it has an infinite loop which has to be stopped first by A's own signal. If ```threadsafe_queue``` gets destructed, the infinite loop may keep running and hits a segfault. 
+      - in that case, we want to have an "stop()" function that the user can use to notify ```threadsafe_queue::pop``` to get out of the wait. 
+
+### Thread-safe Stack
+1. Race Condition Inherent to ```std::stack```
+    - e.g
+        ```cpp
+        #include <iostream>
+        #include <stack>
+        #include <vector>
+        int main()
+        {
+            std::stack<std::vector<int>> s;
+            s.push(std::vector<int>{1,2,3});
+            // race condition may happen here, since we're saving and modifying non-atomically
+            auto vec = s.top();
+            s.pop();
+            return 0;
+        }
+        ```
+    - Rationale: the designers of ```std::stack``` deliberately broke this "top and pop" into two separate operations, cuz copying during ```top()``` may fail, due to memory constraits. (```std::bad_alloc``` exception). So if there's an exception, at least data is still on stack.
+    - **But we need atomic top and pop to avoid race!**
+2. How to save this?
+    1. Not gut: pass in reference: this requires assignment operation, which may not be supported
+        ```cpp
+        stack.pop(vec);     //stores the result in vec.
+        ```
+    2. Not gut: requires no-throw copy ctor or move ctor. This directly requires the user to be responsible, but not ideal.
+        - run time detect if a type is no throw: ```std::is_nothrow_copy_constructible```, ```std::is_nothrow_move_constructible```
+    3. Not gut: Return a pointer:
+        - memory management is tricky: lib will be in full control of the object.
+        - return a shared_ptr, so the user can decide whether to make it unique... Not gut cuz needs copy ctor. 
+3. mutable mutex: 
+    ```cpp
+    template <typename T>
+    class ThreadSafeStack{
+        public: 
+            bool empty() const{
+                std::lock_guard<std::mutex> lg(mtx_);     // need mutable cuz locking changes its internal state. 
+                return data_stack.empty();
+            }
+        private: 
+            mutable std::mutex mtx_; 
+            std::stack<T> data_stack_; 
+    };
+    ```
+
+

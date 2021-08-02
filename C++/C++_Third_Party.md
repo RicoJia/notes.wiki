@@ -272,7 +272,7 @@
               cout<<ptr[i * Y + j]<<endl;
         }
         ```
-
+4. ```<uint8_t*> array.request().ptr``` requires that <uint8_t*>, because even though array's type has been deduced, pybind will still return void* due to C constraints
 
 #### Py::list
 1. py::list
@@ -471,6 +471,9 @@
     ```
 4. pybind 11
     - **Do not initialize a pybind object during cpp module ctor initializer**, I think the GIL is not available in ctor initializer
+5. Testing Tips
+    1. pybind 11 - best test with python
+    2. pybind 11 - for ctor, dictionary is better than list, etc. when developing, especially you don't know what eventually things will be.
 
 ========================================================================
 ## YAML

@@ -185,6 +185,8 @@ namespace geometry_msgs{
     std::istream_iterator<double> start(is), end;
     std::vector<double> numbers(start, end);
     ```
+3. ```fopen(file_name, "wb")``` will erase the old content, then appending new content onto it.
+
 ### other streams
 1. ```cout<<uint8_t will print a char! ```
 2. ```std::ifstream``` is also not copyable but movable
@@ -771,6 +773,18 @@ bin_num.count();        //# of 1s
     - Correction will be ```  Camera_Streamer::~Camera_Streamer() {}```
 
 16. ```invalid declarator before '&' token``` - maybe you forgot namespace in ```namespace::func()```
+
+========================================================================
+## Reminders
+========================================================================
+1. reminder: pass in ```this->member``` in to a function object, like
+    ```cpp
+    auto future = std::async(&File_Writer::async_file_write, this, std::reference_wrapper<Buf_Ptr>(this->buffer_), true);
+    ```
+    - ```std::async(func)``` needs func to be copyable - therefore if you have a moveable-only object, store it as reference
+2. ```std::accumulate(beg, end, init)```, defined in ```<numeric>```
+3. ```remove(file)``` in ```<cstdio>```
+4. if ```std::istream``` is not closed, next time ```open()``` will not succeed!!
 
 ========================================================================
 ## Lesson 
