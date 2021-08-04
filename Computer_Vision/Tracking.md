@@ -344,17 +344,22 @@
             - normalize it at the end.
         3. B. Distance Calc: C++ Implementation
             - then bhatacharya is piped into e <sup>(p-1)/sigma</sup>
-    - Update State
+    - Update State (Aug 3)
         1. callback to python
         2. Visualize the state.
-
-
-    - Python Interface
-        -**```initialize(ROI, frame)```, pybind**
-        - state = run_one_iteration(frame)
-    - Python functions
+    - Python functions (D)
         - visualize particles
         - visualize boxes
+        - Python Interface (D)
+            -**```initialize(ROI, frame)```, pybind**
+            - state = run_one_iteration(frame)
+3. Post program (Aug 3)
+    - add a camera check
+    - make an illustration of this framework.
+
+4. Debug
+    - BC is zero?? - totally legit to have 0 for some bins. And we're calculating the sum of products here. 
+        - We need to initialize with the states. 
 
 ### Notes - To Delete
 (July 15)

@@ -87,22 +87,29 @@
 ### Definitions
 1. A data channel, promise sets a value, future catches it. Data Channel: two end points, pass in ```std::promise``` and read from ```std::future```
     - **Each promise has one associated future**
-2. A promise is meant to be used only once. So we cannot pass the same promise into multiple functions
-    - each promise has a reference to a shared state, and result. The shared state can be:
-      - make_ready: the result has been stored in result, or exception has been stored in shared state. Then, unblocks thread that's waiting on the future.
-      - release: the promise gives up reference to the shared state. The reference might be destroyed, if this was the last reference.
-      - Abandon: promise stores and error code as exception. The state will be first make_ready, then release
-3. ```std::future``` was designed for "one-off" events. 
-    - ```std::thread``` doesn't provide a mechanism to directly transfer result back.
-    - ```std::future<void>``` specialization when there's no associated data. 
-    - ```std::shared_future``` should be accessed by multiple threads by mutexes?
+
+### std::promise
+1. Uses: 
+    1. A promise is meant to be used only once. So we cannot pass the same promise into multiple functions
+    2. ```std::promise```: good for handling a lot of small tasks that launch std::thread. E.g, TCP connections
+    3. ```std::future``` was designed for "one-off" events.
+        - ```std::thread``` doesn't provide a mechanism to directly transfer result back.
+        - ```std::future<void>``` specialization when there's no associated data.
+        - ```std::shared_future``` should be accessed by multiple threads by mutexes?
+
+2. each promise has a reference to a shared state, and result. The shared state can be:
+    - make_ready: the result has been stored in result, or exception has been stored in shared state. Then, unblocks thread that's waiting on the future.
+    - release: the promise gives up reference to the shared state. The reference might be destroyed, if this was the last reference.
+    - Abandon: promise stores and error code as exception. The state will be first make_ready, then release
 
 4. Where is the shared state stored? In a place shared by ```std::promise```, last instance of ```std::shared_future```
     - Sometimes it's implemented on heap
+
 5. std::promise sets a value / **exception**.
     - std::future gets value from std::promise, if the value is not ready, it will wait.
     - aim to replace condition variables
     - So this is a **setter-getter model** 
+
 ### Examples
 1. basic example E.g
     ```cpp
@@ -172,6 +179,7 @@
 
 ### std::future
 1. Multiple ways to get std::future
+    - 3 ways to get ```std::future```: ```std::async```, ```std::packaged_task```, ```std::promise```. 
     - you can get only one std::future/std::shared_future from std::promise
       ```cpp
       std::promise<ull> sumPromise;
@@ -223,9 +231,9 @@
     1. packaged_task can wrap around a callable, i,e, a lambda, a regular function
         - **you must start it on a thread**
         - **movable, not copyable, just like promise**
-    2. ```std::packaged_task``` and ```std::promise``` both can return a future.
+    2. ```std::packaged_task``` is a high level abstraction of ```std::promise```
     3. ```std::packaged_task``` will store the result in an internal shared state, so ```std::future``` can read it.
-    4. Canonical use of packaged_task with a regular function
+    4. Canonical use of packaged_task with a regular function - so it can be pushed to a **thread pool**
       ```cpp
       #include <iostream>
       #include <thread>
@@ -259,7 +267,7 @@
           std::cout << "The result is: " << fut.get() << "\n";
         }
       ```
-- Usage: have a queue, and let another thread process these tasks
+2. Usage: have a queue, and let another thread process these tasks
   - can be created with std::bind, lambda, or use ```std::thread(pt, 1, 2)```
   ```cpp
     #include <future>
@@ -297,39 +305,48 @@
 1. See above for basic usage of ```std::async```
     1. std::async takes in lambda, functor, and std::function/function
     2. std::async by default will randomly start running the function immediately / defer its start. 
-      - You're truly starting a thread
-      - You have control over it. 
-      ```cpp
-      int main(){
-        auto asyncLazy=std::async(std::launch::deferred,[]{ return  std::chrono::system_clock::now();});
-        auto asyncEager=std::async( std::launch::async,[]{ return  std::chrono::system_clock::now();});
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+        - You're truly starting a thread
+        - You have control over it. 
+          ```cpp
+          int main(){
+            auto asyncLazy=std::async(std::launch::deferred,[]{ return  std::chrono::system_clock::now();});
+            auto asyncEager=std::async( std::launch::async,[]{ return  std::chrono::system_clock::now();});
+            std::this_thread::sleep_for(std::chrono::seconds(1));
 
-        auto lazyStart= asyncLazy.get();      // start when you call .get(), or wait() 
-        auto eagerStart= asyncEager.get();    // already done
-      }
-      ```
+            auto lazyStart= asyncLazy.get();      // start when you call .get(), or wait() 
+            auto eagerStart= asyncEager.get();    // already done
+          }
+          ```
         - ```std::launch::deferred``` and ```std::launch::async``` are in the enum ```launch```
+        - ```std::launch::deferred``` may never get executed. 
     3. ```std::async(&Foo::bar, std::ref(obj))``` also works
-        - if args are passed in as rvalues, the copies are created by**moving**, just like std::thread. 
+        - if args are passed in as rvalues, the copies are created by **moving**, just like std::thread. 
 
-- **Advantages of async**
-  1. you can return an exception from ```std::async```
+2. ```std::async``` can take in an move-constructed, copy-constructed, pointer, or reference
+    ```cpp
+    auto f1 = std::async(&X::bar, x);   // going to create a copy of x inside async, copy twice because of internal implementation
+    auto f1 = std::async(&X::bar, &x);    // pointer
+    auto f1 = std::async(&X::bar, std::ref(x));     //reference
+    auto f1 = std::async(&X::bar, X());     // tries to find move ctor, but it's not there - needs to be explicitly defined. Copy ctor is used instead
+
+    X::X (X&&){cout<<"move ctor"<<endl;}   //move ctor
+    auto f1 = std::async(&X::bar, X());     // uses copy ctor.
+    ```
+### Advantages of async
+1. you can return an exception from ```std::async```
     - So you can do try catch
     - ```std::thread``` cannot handle exceptions from the function. you will get ```std::terminate```
     - If you create too many ```std::threads```, you'll get ```std::system_error```, even tho the function is **noexcept**
-  2. No Over-subscription
+2. No Over-subscription
     - when there're more software threads than hardware threads, the scheduler creates "time-slice" for each thread
       - When one time-slice is finished, a "context switch" is performed. 
-      - If you switch from one hardware thread to another hardware thread for a software thread, 
-        - CPU caches for that software thread contains little data & instructions. 
-        - Pollutes CPU caches for other threads. 
+      - If you switch from one hardware thread to another hardware thread for a software thread, CPU caches for that software thread contains little data & instructions. which pollutes CPU caches for other threads. 
     - ```std::async``` used cutting-edge scheduler. 
-  3. Less load-balancing issue? 
+3. Less load-balancing issue? 
     - Default is no guarantee for ```std::launch::async```, because that's running on a different thread immediately
     - So we're letting the scheduler to defer some executions. 
-- Cons of Async
-  1. Does not work well with TLS (thread local storage)
+### Cons of Async
+1. Does not work well with TLS (thread local storage)
     ```cpp
     #include <future>
     thread_local int i = 0; 
@@ -340,29 +357,27 @@
       int new_i = fut.get();  // you may get 1 as you create an independent thread, or 2 from main()'s i
     }
     ```
-  2. The default async mode cannot: 
+2. The default async mode cannot: 
     - Predict whether f is concurrently
     - f runs at all. 
-  3. If we the launch policy is ```std::launch::deferred```, or we have the default launch that chooses to defer, 
-    future::wait_for == ```std::future_status::ready```
+3. If we the launch policy is ```std::launch::deferred```, or we have the default launch that chooses to defer, future::wait_for == ```std::future_status::ready```
     - **very tricky, cuz sometimes it does work!** 
-      ```cpp
-      #include <chrono>
-      #include <future>   //std::async
-      #include <thread>   //std::this_thread
-      using namespace std::chrono_literals; 
-      void f(){std::this_thread::sleep_for(1s);}
-      int main(){
-          auto fut = std::async(f); 
-          //auto fut = std::async(std::launch::deferred,f); 
-          while (fut.wait_for(1s) != std::future_status::ready){}
-        }
-      ```
+        ```cpp
+        #include <chrono>
+        #include <future>   //std::async
+        #include <thread>   //std::this_thread
+        using namespace std::chrono_literals; 
+        void f(){std::this_thread::sleep_for(1s);}
+        int main(){
+            auto fut = std::async(f); 
+            //auto fut = std::async(std::launch::deferred,f); 
+            while (fut.wait_for(1s) != std::future_status::ready){}
+          }
+        ```
     - So you should check if the ```std::future_status::deferred```
       ```cpp
       if (fut.wait_for(0s) == std::future_status::deferred) ...
       ```
-
 
 ### Task vs threads
 - Motivation: Imagine we want to compress a file in a separate thread, then return file name and size once we're done. 

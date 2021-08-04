@@ -163,7 +163,17 @@
     1.```fopen()``` flags: 
         - ```w```: create file if not there; will overwrite
         - ```b``` means open the file as a binary file
-  
+7. format a string using ```std::sprintf```: 
+    ```c
+    int main(){
+      // sprintf for string formatting. Restriction: preallocate arr!
+      char arr[10]; 
+      float num = 1.2345; 
+      sprintf(arr, "he:%06.3f", num);
+      printf("%s", arr); 
+    }
+    ```
+
 ========================================================================
 ## Pointers
 ========================================================================
