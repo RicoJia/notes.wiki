@@ -342,16 +342,24 @@
                 2. We just count in a box. If the box is outside the boundary, crop it.
                 - k value: ```b = sqrt(hx^2 + hy^2)```, ```r = dist(pixel-center)/b```,  ```k = 1-r^2 ( r<1) or 0```, and finally, ```f = sum(k)```
             - normalize it at the end.
-        3. B. Distance Calc: C++ Implementation(TODO)
-            - calculate the bhattacharya_coeefient ```BC = sum(sqrt(p(u) * q(u)))```
-              - the **Hellinger Distance**: ```d = sqrt(1 - BC)```
-            - then BC is piped into e <sup>(BC-1)/sigma</sup>
-        4. Normalize All particles, then those are the new weights (remember we have done the p(z|x) * p(x)/yita)
-    - Update State
+        3. B. Distance Calc: C++ Implementation
+            - then bhatacharya is piped into e <sup>(p-1)/sigma</sup>
+    - Update State (Aug 3)
         1. callback to python
         2. Visualize the state.
+    - Python functions (D)
+        - visualize particles
+        - visualize boxes
+        - Python Interface (D)
+            -**```initialize(ROI, frame)```, pybind**
+            - state = run_one_iteration(frame)
+3. Post program (Aug 3)
+    - add a camera check
+    - make an illustration of this framework.
 
-
+4. Debug
+    - BC is zero?? - totally legit to have 0 for some bins. And we're calculating the sum of products here. 
+        - We need to initialize with the states. 
 
 ### Notes - To Delete
 3. Add visualization

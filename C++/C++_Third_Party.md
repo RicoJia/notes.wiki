@@ -178,6 +178,7 @@
 ### Containers 
 0. General Notes
     - Whenever manipulating Python objects (even reference counting, and definitely when destroying it), the GIL needs to be held, also when it's implicit at the end of a scope.
+    - [someone said gil must be acquired](https://github.com/pybind/pybind11/issues/1782)
     - one principle: **py:object can be casted!**
     - Everything extracted from ```py::object``` is a reference
         ```python

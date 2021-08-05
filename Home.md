@@ -11,21 +11,24 @@
 - error_pics
 - [[C++_Coding_Style]] | [[Cosing Style|C++_Coding_Style#cosing-style]]
 - [[C++_application]] | [[Basic Utils|C++_application#basic-utils]] | [[Operating System|C++_application#operating-system]] | [[Random Numbers|C++_application#random-numbers]]
-- [[C++_Multithreading]] | [[Concurrency|C++_Multithreading#concurrency]] | [[Mutexes and Lock|C++_Multithreading#mutexes-and-lock]] | [[threads and join|C++_Multithreading#threads-and-join]] | [[Condition Variable|C++_Multithreading#condition-variable]] | [[Thread Pool |C++_Multithreading#thread-pool-]] | [[Std::future, Std::Promise makes a "task"|C++_Multithreading#stdfuture-stdpromise-makes-a-task]] | [[Std::packaged_tasks(C++11)|C++_Multithreading#stdpackaged_tasksc11]] | [[Std::async|C++_Multithreading#stdasync]] | [[Comparisons|C++_Multithreading#comparisons]] | [[Concurrent Object|C++_Multithreading#concurrent-object]] | [[atomic|C++_Multithreading#atomic]] | [[Memory Model|C++_Multithreading#memory-model]] | [[Make const function thread-safe |C++_Multithreading#make-const-function-thread-safe-]] | [[Common Errors & Cautions|C++_Multithreading#common-errors--cautions]]
 - [[C++_Move_Reference]] | [[Move_semantics & Reference |C++_Move_Reference#move_semantics--reference-]]
+- [[C++_Multithreading_Tools]] | [[Condition Variable|C++_Multithreading_Tools#condition-variable]] | [[Conditional Variable Alternative: Promise & Future|C++_Multithreading_Tools#conditional-variable-alternative-promise--future]] | [[Std::packaged_tasks(C++11)|C++_Multithreading_Tools#stdpackaged_tasksc11]] | [[Std::async|C++_Multithreading_Tools#stdasync]] | [[Comparisons|C++_Multithreading_Tools#comparisons]] | [[atomic|C++_Multithreading_Tools#atomic]] | [[Memory Model|C++_Multithreading_Tools#memory-model]] | [[Make const function thread-safe |C++_Multithreading_Tools#make-const-function-thread-safe-]] | [[More Tools|C++_Multithreading_Tools#more-tools]] | [[POSIX Threads|C++_Multithreading_Tools#posix-threads]]
 - [[C++_Struct_Oop_Temp]] | [[OOP |C++_Struct_Oop_Temp#oop-]] | [[Template |C++_Struct_Oop_Temp#template-]] | [[Typedef and Struct|C++_Struct_Oop_Temp#typedef-and-struct]]
-- [[Gtest_Gdb]] | [[Gtest|Gtest_Gdb#gtest]] | [[GDB|Gtest_Gdb#gdb]]
+- [[C++_Multithreading_thread_mutex]] | [[Concurrency|C++_Multithreading_thread_mutex#concurrency]] | [[threads and join|C++_Multithreading_thread_mutex#threads-and-join]] | [[Common Errors & Cautions|C++_Multithreading_thread_mutex#common-errors--cautions]] | [[RAII_THREAD|C++_Multithreading_thread_mutex#raii_thread]] | [[Thread Related|C++_Multithreading_thread_mutex#thread-related]] | [[Mutexes and Lock|C++_Multithreading_thread_mutex#mutexes-and-lock]]
 - [[C++_Type_Auto]] | [[Types|C++_Type_Auto#types]]
 - [[C++_Data_structures]] | [[Universal Tools for Data Structures |C++_Data_structures#universal-tools-for-data-structures-]] | [[Simple Data Strucutures |C++_Data_structures#simple-data-strucutures-]] | [[Unordered_Map & map |C++_Data_structures#unordered_map--map-]] | [[Set |C++_Data_structures#set-]] | [[array |C++_Data_structures#array-]] | [[Vector |C++_Data_structures#vector-]] | [[Stack |C++_Data_structures#stack-]] | [[Function & functors |C++_Data_structures#function--functors-]] | [[Advanced Data Structures |C++_Data_structures#advanced-data-structures-]] | [[Common Mistakes|C++_Data_structures#common-mistakes]]
+- [[C++_Third_Party]] | [[ffmpeg |C++_Third_Party#ffmpeg-]] | [[libJpeg|C++_Third_Party#libjpeg]] | [[Pybind |C++_Third_Party#pybind-]] | [[YAML|C++_Third_Party#yaml]]
 - [[C++_Compilation_Linking]] | [[Basic Components|C++_Compilation_Linking#basic-components]] | [[Code|C++_Compilation_Linking#code]]
+- [[Gtest_Gdb_Profiling]] | [[Gtest|Gtest_Gdb_Profiling#gtest]] | [[GDB|Gtest_Gdb_Profiling#gdb]] | [[Memory Leaks|Gtest_Gdb_Profiling#memory-leaks]]
 - [[C++_Regex]]
 - [[C++_Design]] | [[Idioms |C++_Design#idioms-]]
-- [[Third_Party]] | [[ffmpeg |Third_Party#ffmpeg-]] | [[libJpeg|Third_Party#libjpeg]] | [[Pybind |Third_Party#pybind-]] | [[YAML|Third_Party#yaml]]
+- [[C++_STL_Tools]] | [[Arithmatic|C++_STL_Tools#arithmatic]] | [[Algorithm|C++_STL_Tools#algorithm]] | [[Iterator|C++_STL_Tools#iterator]] | [[chrono|C++_STL_Tools#chrono]] | [[Literals |C++_STL_Tools#literals-]]
 - [[C++_Pointers]] | [[raw pointers |C++_Pointers#raw-pointers-]] | [[Smart Pointers Summary |C++_Pointers#smart-pointers-summary-]] | [[Unique Pointer |C++_Pointers#unique-pointer-]] | [[Shared_pointer|C++_Pointers#shared_pointer]] | [[Weak_pointer|C++_Pointers#weak_pointer]]
-- [[Version_Summary]] | [[C++ 98|Version_Summary#c-98]] | [[C++ 11|Version_Summary#c-11]] | [[C++ 14|Version_Summary#c-14]] | [[C++ 17|Version_Summary#c-17]] | [[C++ 20: |Version_Summary#c-20-]] | [[Evolution Examples|Version_Summary#evolution-examples]]
+- [[Version_Summary]] | [[C++ 98|Version_Summary#c-98]] | [[C++ 11|Version_Summary#c-11]] | [[C++ 14|Version_Summary#c-14]] | [[C++ 17|Version_Summary#c-17]] | [[C++20 Features |Version_Summary#c20-features-]] | [[Evolution Examples|Version_Summary#evolution-examples]]
 - [[C++_Function_Templates]] | [[Lambda Expression |C++_Function_Templates#lambda-expression-]] | [[std::function|C++_Function_Templates#stdfunction]] | [[std::function vs function pointer|C++_Function_Templates#stdfunction-vs-function-pointer]] | [[Function pointer|C++_Function_Templates#function-pointer]] | [[std::bind |C++_Function_Templates#stdbind-]]
+- [[C++_Multithreading_Design]] | [[Deadlocks|C++_Multithreading_Design#deadlocks]] | [[Reducing CPU usage by reducing the use of mutexes|C++_Multithreading_Design#reducing-cpu-usage-by-reducing-the-use-of-mutexes]] | [[Segmenting an array into Blocks |C++_Multithreading_Design#segmenting-an-array-into-blocks-]] | [[Thread Pool |C++_Multithreading_Design#thread-pool-]] | [[Concurrent Object|C++_Multithreading_Design#concurrent-object]]
 - [[C++_Constness]]
-- [[C++_basics]] | [[Namespace|C++_basics#namespace]] | [[Operators|C++_basics#operators]] | [[iostream|C++_basics#iostream]] | [[Functions |C++_basics#functions-]] | [[Keywords|C++_basics#keywords]] | [[non-STL Tool functions |C++_basics#non-stl-tool-functions-]] | [[STL functions |C++_basics#stl-functions-]] | [[System commands|C++_basics#system-commands]] | [[C++20 Features |C++_basics#c20-features-]] | [[Common Error Messages |C++_basics#common-error-messages-]] | [[Lesson |C++_basics#lesson-]]
+- [[C++_basics]] | [[Namespace and Basic Cpp|C++_basics#namespace-and-basic-cpp]] | [[Operators|C++_basics#operators]] | [[iostream|C++_basics#iostream]] | [[Enum|C++_basics#enum]] | [[iomanip|C++_basics#iomanip]] | [[Include|C++_basics#include]] | [[Functions |C++_basics#functions-]] | [[Keywords|C++_basics#keywords]] | [[non-STL Tool functions |C++_basics#non-stl-tool-functions-]] | [[System commands|C++_basics#system-commands]] | [[Common Error Messages |C++_basics#common-error-messages-]] | [[Reminders|C++_basics#reminders]] | [[Lesson |C++_basics#lesson-]]
 
 ## CUDA
 
@@ -63,6 +66,7 @@
 
 ## Life
 
+- [[Stock_Market]] | [[Basics|Stock_Market#basics]]
 - [[career]] | [[First 90 days by Michael Watkins|career#first-90-days-by-michael-watkins]] | [[Career Thoughts|career#career-thoughts]]
 - [[athletics]] | [[Squats |athletics#squats-]]
 - [[recipes]] | [[Vegeterian|recipes#vegeterian]] | [[Non-Vegeterian|recipes#non-vegeterian]]
@@ -71,7 +75,7 @@
 ## Linux
 
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[File System|linux_notes#file-system]] | [[Hardware & Communication|linux_notes#hardware--communication]]
-- [[docker]] | [[Basics|docker#basics]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
+- [[docker]] | [[Motivation:|docker#motivation]] | [[Concepts|docker#concepts]] | [[More advanced operations|docker#more-advanced-operations]] | [[Docker File|docker#docker-file]] | [[Docker interactive|docker#docker-interactive]] | [[Docker file|docker#docker-file]]
 - [[vim]] | [[Intro|vim#intro]] | [[Basic Concepts|vim#basic-concepts]] | [[Basic Operations|vim#basic-operations]] | [[Advanced |vim#advanced-]]
 - [[commands_scripting]] | [[Bash Commands|commands_scripting#bash-commands]] | [[ Scripting|commands_scripting#-scripting]]
 - [[small_applications]] | [[Terminator|small_applications#terminator]]
@@ -88,7 +92,9 @@
 
 ## Python
 
-- [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[OOP |Python_notes#oop-]] | [[Data Types |Python_notes#data-types-]] | [[Threading|Python_notes#threading]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Numpy|Python_notes#numpy]] | [[Tools |Python_notes#tools-]]
+- [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[OOP |Python_notes#oop-]] | [[Resource Management|Python_notes#resource-management]] | [[Data Types |Python_notes#data-types-]] | [[Threading|Python_notes#threading]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Numpy|Python_notes#numpy]] | [[Tools |Python_notes#tools-]]
+- helper_scripts
+- [[Python_Third_Party]] | [[OpenCV|Python_Third_Party#opencv]]
 
 ## ROS
 

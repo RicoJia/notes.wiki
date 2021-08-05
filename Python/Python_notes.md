@@ -378,7 +378,8 @@
 ## Data Types 
 ========================================================================
 ### Basic Types
-- msg_buf = b''  this is bytes.
+1. msg_buf = b''  this is bytes.
+    - ```'A' != b'A'```, cuz in Python3, byte is not the same as char. ```b''``` is byte array, used to present low level stuff.
 ### Iterator
 - "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
   - Use next() on iterables
@@ -576,7 +577,13 @@
 3. simulate key strokes
   1. https://nitratine.net/blog/post/simulate-keypresses-in-python/
 
-
+4. remove a file: 
+    ```python
+    import os
+    os.remove(file)
+    ```
+### time
+1. time.time(), float, seconds, since epoch
 ========================================================================
 ## Applications
 ========================================================================

@@ -271,59 +271,6 @@
     {}
     ```
 
-#### Destructor
-1. Virtual destructor: only needed when you have 
-    1. inheritance 
-    2. use a base class reference or pointer to delete child class object. 
-    3. Pure Virtual Destructor is only useful when: we want to "forcibly" make a class **abstract**, see abstract class
-        - Pure virtual destructor is **the only pure fucntion that needs a function body**, because a base destructor is really not overriden, but called after all child class destructors
-        ```cpp
-        class Foo{
-            virtual func1();	//it has a concrete base class definition
-            virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class. 
-          }
-        Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
-        ```
-2. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
-  ```
-    Obj obj; 
-    obj.~Obj();   //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
-    obj.~Obj(); 
-    obj.~Obj(); 
-  ```
-			
-3. Private Destructor
-		- will not affect constructor`
-		- will not let main() or other non-child functions delete the object. 
-4. To destruct object properly: 
-  - If you have a while loop running: have something like this: 
-    ```cpp
-      //params for destruction
-      std::atomic<bool> stop_requested_;
-      std::atomic<bool> run_stopped_;
-
-       ~Foo() {
-        // stop the main loop
-        stop_requested_ = true;
-        while(!run_stopped_.load());
-       }
-
-      void run(){
-        while(!stop_request_.load()){
-            ...
-        }
-        run_stopped_ = true;
-      }
-    ```
-  - **Be EXTREAMLY CAREFUL about the destruction sequence**: main dtor (body), members in reverse order in initializer list.
-    So certain items may already be destructed when your main loop might be destructed, which causes crashes
-    - if you have a thread pool, destruct it after your object
-    - but we almost never explicitly call the dtor
-      - else, there'd be double-freeing at the end of the dtor
-    - So place thread pool as the last item in member declaration, so the task in thread pool can be terminated properly
-      - Caveat: if you have another thread loop the major task loop, this will still get stuck
-      - solution: an atomic<bool> that signals that. 
-
 #### Initialization
 - [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
 - Initializer List (**Not to be confused with std::initializer_list**)
@@ -469,9 +416,8 @@
 
 3. Abstract function (or pure function)
     - if an implementation of a fucntion is not known in base class declaration, then we have an abstract function, which is virtual ... = 0 in .h file. 
-			- The purpose is to enforce every child class to define it. 
-			- An abstract class has an abstract function   
-				- if an abstract class has no implementation for ANY function, and (it can have member variables), then it's called **interface class**
+        - An abstract class has AT LEAST one abstract function. The purpose is to serve as a base, enforce every child class to define it. 
+        - if an abstract class has no implementation for ANY function, and (it can have member variables), then it's called **interface class**
 					```cpp
 					class MyInterface
 					{
@@ -501,6 +447,63 @@
 		```
 	- It's an **reserved keyword**, only effective in the form ```void func() override{}```
 
+#### Destructor
+1. Virtual destructor: only needed when you have 
+    1. inheritance 
+    2. use a base class reference or pointer to delete child class object. 
+    3. virtual destructor [good example](https://www.studytonight.com/cpp/virtual-destructors.php)
+        - without **virtual destructor**, only the base class destructor will be called. 
+        - the only difference bw a virtual dtor and a pure virtual dtor is pure virtual dtor makes the class uninstantiable. 
+
+2. Pure Virtual Destructor is 
+    - only useful when: we want to "forcibly" make a class **abstract**, when no other functions are virtual. see abstract class
+    - Pure virtual destructor is **the only pure fucntion that needs a function definition**, because unlike other functions, a base destructor is not overriden, but called after all child class destructors
+    ```cpp
+    class Foo{
+        virtual func1();	//it has a concrete base class definition
+        virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class (so user cannot make an object off of it.). Child class must define it too. 
+      }
+    Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
+    ```
+3. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
+  ```
+    Obj obj; 
+    obj.~Obj();   //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
+    obj.~Obj(); 
+    obj.~Obj(); 
+  ```
+			
+4. Private Destructor
+		- will not affect constructor`
+		- will not let main() or other non-child functions delete the object. 
+5. To destruct object properly: 
+  - If you have a while loop running: have something like this: 
+    ```cpp
+      //params for destruction
+      std::atomic<bool> stop_requested_;
+      std::atomic<bool> run_stopped_;
+
+       ~Foo() {
+        // stop the main loop
+        stop_requested_ = true;
+        while(!run_stopped_.load());
+       }
+
+      void run(){
+        while(!stop_request_.load()){
+            ...
+        }
+        run_stopped_ = true;
+      }
+    ```
+  - **Be EXTREAMLY CAREFUL about the destruction sequence**: main dtor (body), members in reverse order in initializer list.
+    So certain items may already be destructed when your main loop might be destructed, which causes crashes
+    - if you have a thread pool, destruct it after your object
+    - but we almost never explicitly call the dtor
+      - else, there'd be double-freeing at the end of the dtor
+    - So place thread pool as the last item in member declaration, so the task in thread pool can be terminated properly
+      - Caveat: if you have another thread loop the major task loop, this will still get stuck
+      - solution: an atomic<bool> that signals that. 
 	
 ### Friend Class and Function
 - friend functions: 有时，你有一个outside function， 要对一个Private member 有read write access. 但是你又不想把这个member 变public。 这样你需要把这个function declare 成为friend function. 这个
