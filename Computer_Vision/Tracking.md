@@ -342,32 +342,18 @@
                 2. We just count in a box. If the box is outside the boundary, crop it.
                 - k value: ```b = sqrt(hx^2 + hy^2)```, ```r = dist(pixel-center)/b```,  ```k = 1-r^2 ( r<1) or 0```, and finally, ```f = sum(k)```
             - normalize it at the end.
-        3. B. Distance Calc: C++ Implementation
-            - then bhatacharya is piped into e <sup>(p-1)/sigma</sup>
+        3. B. Distance Calc: C++ Implementation(TODO)
+            - calculate the bhattacharya_coeefient ```BC = sum(sqrt(p(u) * q(u)))```
+              - the **Hellinger Distance**: ```d = sqrt(1 - BC)```
+            - then BC is piped into e <sup>(BC-1)/sigma</sup>
+        4. Normalize All particles, then those are the new weights (remember we have done the p(z|x) * p(x)/yita)
     - Update State
         1. callback to python
         2. Visualize the state.
 
 
-    - Python Interface
-        -**```initialize(ROI, frame)```, pybind**
-        - state = run_one_iteration(frame)
-    - Python functions
-        - visualize particles
-        - visualize boxes
 
 ### Notes - To Delete
-(July 15)
-0. framework:
-  - make filters part of face_tracker (D)
-  - add Gaussian noise util D
-  - print out values. D
-1. Test:
-  - initialization: print out
-  - resamping
-2. Add callback functions
-  - control   D
-  - observation
 3. Add visualization
   - what if a target is lost? what do we do?
   - cv uses BGR

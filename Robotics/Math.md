@@ -41,6 +41,7 @@
 
 ## Misc
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
+    = ```-ln(bhattacharya_distance)```
 2. Bhattacharya Coefficient: 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/124863635-4dd1f700-df6c-11eb-8ebb-7cc36d24a536.jpeg" height="400" width="width"/>
