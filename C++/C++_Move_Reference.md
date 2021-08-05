@@ -517,4 +517,13 @@ i.e, **if a lvalue universal reference is bound to a lvalue, then this variable 
       reference_wrapper<int> arr[] {x,y,z};
       ```
 2. std::reference_wrapper TODO
-  - ```std::reference_wrapper::get()```
+    - ```std::reference_wrapper::get()```
+
+3. ```std::ref``` vs ```std::reference_wrapper```
+    - ```std::reference_wrapper``` wraps around a ptr, copyable and movable. Not working with rvalue references.
+    - ```std::ref``` returns an ```std::reference_wrapper``` object
+    - ```template <typename T>``` will usually be by-value, except this case
+        ```cpp
+        foo<int&>(f);
+        ```
+

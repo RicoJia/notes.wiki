@@ -110,7 +110,7 @@
     - aim to replace condition variables
     - So this is a **setter-getter model** 
 
-### Examples
+#### Examples
 1. basic example E.g
     ```cpp
     #include <future>
@@ -148,34 +148,32 @@
     }
     ```
     - Cons: in ..., p might not be able to set value if there's an exception. Then, t1 will hang
-3. If you have multiple threads, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all** 
+
+#### Cautions of std::promise
+1. ```std::promise``` if not set, **and its future has called get()**, upon destruction, it will issue ```std::future_errc::broken_promise```
     ```cpp
-    std::promise<void> p; 
-    void react(); 
-    void detect(){
-       std::shared_future<void> fu = p.get_future();    // can be passed into different functions
-       std::thread t1(
-        [fu]{
-        fu.wait();  // wait not needed, use get()
-        react(); 
-      }); 
-      std::thread t2(   // another thread
-        [fu]{
-        fu.wait();    
-        react();
-      });
+    int main(){
+      std::future<int> fut;
+      {
+        std::promise<int> p;
+        fut = p.get_future();
+      }
+      fut.get();
     }
-    ...     // Here you may get an exceptions, but fu will be destroyed, and other threads can read it!
-    p.set_value(); 
     ```
-  - Pros: 
-    - No spurious wakeups, only condition_variables have it. 
-    - Bar always knows when Foo finishes, even if Foo finishes before Bar starts! (not like condition_variable)
-    - No mutex needed. 
-    - No polling!
-    - Just one variable for the "notification", very clean!
-  - Cons: 
-    - promise can be used only once, so this is for one-shot applications. 
+2. ```std::promise::set_exception(std::exception_ptr p)``` can set an exception as well. 
+    ```cpp
+    p.set_exception(std::make_exception_ptr(std::runtime_error("mine"))); 
+
+    // but a canonical use is: 
+    try{
+      throw std::runtime_error("hehe"); 
+    } 
+    catch(...)    //... in C++ will tell compiler NOT to check arg number and types
+    {
+      p.set_exception(std::current_exception());    // returns the current exception_ptr
+    }
+    ```
 
 ### std::future
 1. Multiple ways to get std::future
@@ -223,6 +221,73 @@
       future.get(); 
       ```
     3. wait_until (TODO)
+
+#### ```std::shared_future```
+1. If you have multiple threads, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all**
+    ```cpp
+    std::promise<void> p;
+    void react();
+    void detect(){
+       std::shared_future<void> fu = p.get_future();    // can be passed into different functions
+       std::thread t1(
+        [fu]{
+        fu.wait();  // wait not needed, use get()
+        react();
+      });
+      std::thread t2(   // another thread
+        [fu]{
+        fu.wait();
+        react();
+      });
+    }
+    ...     // Here you may get an exceptions, but fu will be destroyed, and other threads can read it!
+    p.set_value();
+    ```
+  - Pros:
+    - No spurious wakeups, only condition_variables have it.
+    - Bar always knows when Foo finishes, even if Foo finishes before Bar starts! (not like condition_variable)
+    - No mutex needed.
+    - No polling!
+    - Just one variable for the "notification", very clean!
+  - Cons:
+    - promise can be used only once, so this is for one-shot applications.
+
+2. ```std::shared_future``` is created by moving a future: then ```std::future``` will have ```std::future::valid() == false```
+    ```cpp
+    // 2 - shared_future creation
+    std::promise<int> p;
+    std::future<int> fut = p.get_future();
+
+    // method 1 - std::move
+    std::shared_future<int> sf1 = std::move(fut);
+    cout<<fut.valid() <<endl;   // see 0
+
+    // method 2 - make a copy, the only way to make multiple copies
+    auto sf2 = sf1;
+
+    // method 3 - constructed by rvalue equivalent to std::move
+    std::promise<int> p2;
+    std::shared_future<int> sf3(p2.get_future());
+    // std::shared_future<int> sf4(p2.get_future());    // illegal, says future already retrieved. get_future() should be called only once!
+
+    // Method 4, future::share()
+    std::promise<int> p3;
+    std::future<int> fut3 = p3.get_future();
+    std::shared_future<int> sf4 = (fut3.share());
+    ```
+    - one application of shared_future is excel sheet, where multiple cells using formulas depend on a cell input. Once that becomes available, it should be notified. 
+
+3. we must use multiple instances of ```std::shared_future``` to **safely access shared_future**
+    ```cpp
+    // one single std::shared_future accessed by different threads will have data race
+    std::shared_future<int> sf (p.get_future()); 
+    foo(){
+      // ERROR: RACE CONDITION, need to get its local copy!
+      sf.get(); 
+    }
+    std::thread th1(&foo);
+    std::thread th2(&foo);
+    ```
 
 ========================================================================
 ## Std::packaged_tasks(C++11)
@@ -387,6 +452,10 @@
     3. use a condition_variable to wake up the main thread. 
   - If we want to return 100 different values in different points in time, this method is not practical
 - std::future will handle the mutex, condition_variable for u. 
+
+### Cautions of std::async
+1. ```std::async(func)``` when func throws an exception, the exception will be stored in the stored value, the future becomes ready. A ```.get()``` will rethrow that exception.
+    - Same thing with ```std::packaged_task```
 
 ========================================================================
 ## Comparisons
