@@ -31,7 +31,13 @@
 
 5. exit(0)
 
-### Keywords
+### Philosophy
+1. flaws of the python repo: 
+    1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
+
+========================================================================
+## Keywords
+========================================================================
 1. del
   ```python
   # case 1: delete an element from dictionary/list
@@ -93,7 +99,11 @@
     def func():
       global x = 1
     ```
-### Functions
+6. ```is``` is to check if the two objects have the **same memory address**, ```==``` is to check deep copies
+
+========================================================================
+## Functions
+========================================================================
 1. args
   - (arg:type)
     - called "type hints", won't be enforced. 
@@ -380,6 +390,19 @@
 ### Basic Types
 1. msg_buf = b''  this is bytes.
     - ```'A' != b'A'```, cuz in Python3, byte is not the same as char. ```b''``` is byte array, used to present low level stuff.
+2. the ptr of the same object may change
+    - id: each python object has an id. When a variable is assigned a new value, it becomes a different object.
+      ```python
+      >>> x = 888
+      >>> hex(id(x))
+      '0x107550050'
+      >>> x = 888
+      >>> hex(id(x))
+      '0x10736aef0'
+      ```
+    - exception: small ints, in [0, 50] are singletons, so their ids won't change. None is a singleton too.
+    - python tries to abstract away pointer as it's against the zen of python. Also Python focuses on usability of speed.
+    - modules in Python is singletons
 ### Iterator
 - "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
   - Use next() on iterables
@@ -503,6 +526,10 @@
     str_ = "lol, lol"
     print(str_.split(','))    # see['lol', ' lol']
     ```
+2. Read pickled string: 
+    ```python
+    input_dict = pickle.loads(payload)
+    ```
 
 ========================================================================
 ## Threading
@@ -561,27 +588,32 @@
 
 ### OS
 1. list all files
-  - iterative 
-      ```python
-      for root, subdir, files in os.walk(input_dir): #subdir is a list of sub dirs under the current dir
-          for item in files: 
-              input_file = str(os.path.join(root, item))
-              print(input_file)
-      ```
-  - ```os.listdir(path)```: list all immediate files in the path
+    - iterative 
+        ```python
+        for root, subdir, files in os.walk(input_dir): #subdir is a list of sub dirs under the current dir
+            for item in files: 
+                input_file = str(os.path.join(root, item))
+                print(input_file)
+        ```
+    - ```os.listdir(path)```: list all immediate files in the path
 2. Command line argument
-  ```python
-  import sys
-  print(sys.argv[1])   #will see -t, or something like that, be careful with -
-  ```
-3. simulate key strokes
-  1. https://nitratine.net/blog/post/simulate-keypresses-in-python/
+    ```python
+    import sys
+    print(sys.argv[1])   #will see -t, or something like that, be careful with -
+    ```
+3. [simulate key strokes](https://nitratine.net/blog/post/simulate-keypresses-in-python/)
 
 4. remove a file: 
     ```python
     import os
     os.remove(file)
     ```
+5. Get file path
+    ```python3
+    path = os.path.dirname(os.path.abspath(__file__)) + "/test.png"
+    ```
+6. remove a file: ```os.remove(pickled_bag)```
+
 ### time
 1. time.time(), float, seconds, since epoch
 ========================================================================
@@ -671,12 +703,12 @@
             self.patcher.stop()
         ```
 2. Pytest
-    1. Pytest by default 
+    1. Pytest by default. **Not recommend pytest ... -s, since it may run with python2**
       - runs files that start with ```test_``` 
       - or end in ```_test```. Test method will start with ```test```, not necessarily ```test_``` 
       - run pytest: 
           1. ```py.test``` will run all tests in the current directory
-          2. ```py.test test_blah.py```
+          2. ```py.test test_blah.py``` 
           3. ```python3 -m module_name```, ```module_name``` is on the python module path
             - ```python3 -m pytest test_blah.py```
     2. pytest fixture

@@ -261,14 +261,35 @@
 ========================================================================
 ## Misc 
 ========================================================================
-- Execute a bash Commands
-	- ```execute_process(COMMAND "echo "holi"")```
-- make a copy with a different name: 
+1. Execute a bash Commands
+    - ```execute_process(COMMAND "echo "holi"")```
+2. make a copy with a different name: 
     ```cmake
     add_custom_command(TARGET PUBLIC example  POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/example.cpython* ${CMAKE_BINARY_DIR}/example.so)
     ```
-- ``` set_target_properties(new_thing PROPERTIES SUFFIX ".so.1")``` change suffix of the object
+3. ``` set_target_properties(new_thing PROPERTIES SUFFIX ".so.1")``` change suffix of the object
+4. Change compile flags: 
+    1. this is [appending to the existing flags.](https://cmake.org/cmake/help/v2.8.12/cmake.html#prop_sf:COMPILE_FLAGS)
+        ```cpp
+        set_source_files_properties(
+          ${list_of_your_files}
+          PROPERTIES
+          COMPILE_FLAGS "-Wall"
+        )
+        ```
+    2. to unset and set:
+        ```cpp
+        #TODO
+        UNSET(GCC_COMPILE_FLAGS) #TODO
+        SET(GCC_COMPILE_FLAGS "-Wall")   #TODO
+        ```
+    3. ```target_compile_options()``` will change the compile options, but some flags may not be grouped into compile_options!
+        - ```COMPILE_DEFINITIONS``` do not have ```GCC_COMPILE_FLAGS```. So ```GCC_COMPILE_FLAGS``` is still in a set of flags.
+    4. make verbose=1 may not show flags
+    5. ```add_definition(GCC_COMPILE_FLAGS)``` actually add GCC_COMPILE_FLAGS. ```set(GCC_COMPILE_FLAGS)``` simply sets the variable, but not effective. Also, ```add_definition``` works for sub_directory as well.
+        - remove definition is effective, where? 
+
 
 ========================================================================
 ## Cache Variables 

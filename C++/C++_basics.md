@@ -13,6 +13,9 @@ namespace geometry_msgs{
 ```
 3. C++ 11 aka ```c++0x```
 
+4. If we know there's +, and - on an unsigned int, allocate larger uint data type for + , or make it int and do a minimal value check for -
+    - double to uint causes problems!
+
 ========================================================================
 ## Operators
 ========================================================================
@@ -78,6 +81,12 @@ namespace geometry_msgs{
     cout<<sizeof(arr)<<endl;		//works
     cout<<sizeof(arr_ptr)<<endl;		//doesn't work
 		```
+
+6. ```=```:**doesn't** have a defined order of evaluation! 
+    ```cpp
+    individual_camera_feeders_[params->rtsp_url_] = std::make_unique<IndividualCameraFeeder>(std::move(params), bag_mode_);     //params may be moved before params -> rtsp_url_!
+    ```
+
 ### Assert
 1. assert
     ```cpp

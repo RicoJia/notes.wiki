@@ -129,10 +129,14 @@
         std::for_each(vec.begin(), vec.end(), &func);
       }
       ```
+8. ```std::find_if```
+    ```cpp
+    std::vector<int>::iterator it = std::find_if(vec.begin(), vec.end(), if_true); 
+    ```
 ========================================================================
 ## Iterator
 ========================================================================
-4. std::advance
+1. std::advance
     1. iterator only? yes.
     ```cpp
     #include <iterator>
@@ -146,6 +150,7 @@
     for(auto start = id; start < test_vec.size(); start += num_threads){}
     ```
 
+2. reminder: for(auto i: map) returns a ```std::pair```, not iterator! If returning iterator, then you need ```*it```. 
 ========================================================================
 ## chrono
 ========================================================================

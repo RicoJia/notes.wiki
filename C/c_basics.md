@@ -2,7 +2,7 @@
 ## Comp Sci Basics
 ========================================================================
 1. Endianess
-    - Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits or low bits in a register: 
+    - Origin: Gulliver's Travels（格列夫游记）whether should we put the large digits to high bits (Big endian) or low bits in a register: 
     ```c
     int 123 -> 1-2-3 or 3-2-1? 
     ```
@@ -28,14 +28,12 @@
     3. Understanding someone else's work is the hard part.
         - Initial meeting: which files, what they do on a high level, how to build and launch, how to test (if there's a recommendation)
         - cross reference, indenters are great tools.
-        - TODO: any other tool?
     4. taking notes is very important.
     5. need to learn some debugger
     6. When you work on new functions, start from the new functions, understand how it works, then work your way up
     7. actually starts processor commands, can be used to edit something other than c.
 6. Floating point 
     - floating addition requires floating nums to shift. floating numbers' multiplication do not require them to shift. So they take about the same amount of time
-    - **Don't use floating point nums with money**
     - storage and calculations may have different accuracies. 
     - floating pointer arithmatic is required to be in double by c
     - sine values might have bad precision at some angles.
@@ -65,23 +63,24 @@
 ### Development Philosophy: 
 #### Before you start 
 1. ALWAYS KNOW WHAT THE REQUIREMENTS ARE
-  - ask boss what the final form is. 
-  - Ask him what other potential features they'd like to add, to reduce the amount of "oh could you please add this? could you please change this" etc. 
-  - Know what matters to development, what doesn matter
+    - ask boss what the final form is. 
+    - Ask him what other potential features they'd like to add, to reduce the amount of "oh could you please add this? could you please change this" etc. 
+    - Know what matters to development, what doesn matter
 2. Design a minimalist development track
-  - Know how to benchmark it? 
-  - Make your input & output exactly like the benchmarks, very easy to benchmark
-    - like the histogram count cuda project, libjpeg doesn't yield the same result as np.histogram(), and we can just output the same array as libjpeg.
+    - Know how to benchmark it? 
+    - Make your input & output exactly like the benchmarks, very easy to benchmark
+      - like the histogram count cuda project, libjpeg doesn't yield the same result as np.histogram(), and we can just output the same array as libjpeg.
 3. Always fast prototype for something small:  
-  1. Try using ```gcc, nvcc``` for compilation (instead of cmake)
-  2. Use existing library to avoid complex libs (may install them)
+    1. Try using ```gcc, nvcc``` for compilation (instead of cmake)
+    2. Use existing library to avoid complex libs (may install them)
 
 #### Development
 1. Experience: for large project, **it's important to have a struct with all params!**
+2. Copying and pasting can be detrimental: if there's something haven't changed, it can be long to debug, like the cmake command for copying: target has been copied will yield another empty copy, strange to debug.
 
 #### DEBUGGING
-4. reproduce the bug  + locate it (90% of the time)
-5. talk to other ppl will help you find the bug
+1. reproduce the bug  + locate it (90% of the time)
+2. talk to other ppl will help you find the bug
 
 ========================================================================
 ## Basic Functions
@@ -136,9 +135,9 @@
       - fgets automatically has a '\n' at the end, so **STRIP OFF \n if you need to**
       - sscanf has a sister function: fscanf, just scans thru files.
 4. '\n' vs '\n\n'
-  - UNIX uses ```'\n'```(called <LINE FEED>), where MS-DOS uses ```'\n\r'```  (<LINE FEED> <RETURN>), apple uses ```<RETURN>```
-  - Before computer, there's a tele-typewriter. It takes two unit time to switch lines, where 1 unit time is for typing a char
-  - After computer, ASCII chooses to have just one <LINE FEED>. UNIX
+    - UNIX uses ```'\n'```(called <LINE FEED>), where MS-DOS uses ```'\n\r'```  (<LINE FEED> <RETURN>), apple uses ```<RETURN>```
+    - Before computer, there's a tele-typewriter. It takes two unit time to switch lines, where 1 unit time is for typing a char
+    - After computer, ASCII chooses to have just one <LINE FEED>. UNIX
 
 5. logging 
     - ```fprintf``` usage, note **you DON't NEED to concatenate strings, just copy and paste!**

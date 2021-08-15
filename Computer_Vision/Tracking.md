@@ -147,7 +147,8 @@
         - Step 3 is sampling from the previous belief set ```S_t-1```, **How do we sample - Bins?**  
         - Step 4 is to apply control model: we can use a gaussian with gaussian noise. So that is, for every ```<x_t, w_t>``` , do determinstic shift + noise. 
         - Then apply control, and get an observation
-        - Step 5 is: for the current ```<x_t, w_t>```, what's the probability to observe a given ```z_t```? Note, we use this weight directly as the belief, since we **simplify the weight of the resampled point to 1.**  
+        - Step 5 is: for the current ```<x_t, w_t>```, what's the probability to observe a given ```z_t```? Note, we use this weight directly as the belief, since we **simplify the weight of the resampled point to 1/n**  Resampling is a "computational trick" that goes well with the states: the states may duplicate, but with resampling their distributions are lossly reserved. 
+
         - Step 6 is to calculate that ```eta```, the scalar. 
         - Step 7 is to insert the point into the set. 
         - Finally, we normalize the weight. 
@@ -311,12 +312,10 @@
     - Interface:
         1. Initial Distribution (Prediction)
         2. resampling
-          - Normalization: eigen? cv2? amarillo?
         4. update control (shift states)
         5. calc_observation_likelihood: takes time to get observation.
         6. send belief
 
-    - Opencv2 runs cpp underneath
 2. Program:
     - Initialization:
         1. Select ROI: Select a rectangular region, (D)
@@ -357,15 +356,25 @@
     - add a camera check
     - make an illustration of this framework.
 
-4. Debug
-    - BC is zero?? - totally legit to have 0 for some bins. And we're calculating the sum of products here. 
-        - We need to initialize with the states. 
+
+### Actual Notes
+1. Future work  
+    - find a way to represent weight better: 0 for bhatacharya, and larger weight for matches. 
+
+2. Particle filter may be confused by certain parts of the background, if they're similar to the targets. 
+    - One solution is background subtraction. 
+
+3. If a target is lost for a long while, and there is not enough randomness introduced by control updates, since all states have had very low weights and they're constantly resampled, it is likely that most states will get filtered out, and only few states are left. In that case, **the particle filter is stuck in "local minimums"**
+    - Resetting states randomly when target is lost is very helpful, but it needs to be triggered at the right time. Otherwise we might never/always reset states!
 
 ### Notes - To Delete
-3. Add visualization
-  - what if a target is lost? what do we do?
-  - cv uses BGR
+1. We need to initialize with the states.
+2. BC is zero?? - totally legit to have 0 for some bins. And we're calculating the sum of products here. 
+3. Add visualization, cv uses BGR
+4. sometimes it gets stuck at one place. Maybe need the pi_threashold
+    - need to tell when we lose track (to think about particle filter's restrictions)
+    - Also, for each particle, if the guess is outside of the valid range, we should set its histogram to all zero
+    - TODO: if max_weight is too low, generate random states at each particle and reset weight to 1/n.
+5. background learning rate? for merging
 
 
-- background learning rate?
-- Either delete gtest or use it with pybind

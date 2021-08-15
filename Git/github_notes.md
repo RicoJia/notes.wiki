@@ -2,7 +2,7 @@ Resources:
 1. [Mando](https://www.liaoxuefeng.com/wiki/896043488029600/896954074659008)
 ## Basic concepts
 - HEAD: where am I right now in the repo, or "the last commit in the current branch"
-  - detached head means: now HEAD is pointing to a commit, instead of a branch
+  - detached head means: now HEAD is pointing to a commit, instead of a branch works for sub_directory as well.
     - In detached state, you can make experimental changes, without affecting any branches. 
   - [good read](https://www.cloudbees.com/blog/git-detached-head)
 

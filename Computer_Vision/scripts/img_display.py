@@ -17,7 +17,7 @@ def open_img():
     return Image.open(PIC_FILE_PATH)
 
 def to_np_array(p): #p is Image object
-   return np.array(p) 
+   return np.array(p) #.shape will return height, width
 
 def resize_img(p, percent : float = 1): 
     #p is an Image object

@@ -172,7 +172,8 @@
 4. Errors
     - ImportError: dynamic module does not define init function, [see here](https://pybind11.readthedocs.io/en/stable/faq.html). Make sure the names match in pybind11_module!!
     - segfault when importing, and there's no ```.cpython.so``` - compiled against python2
-          - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` 
+          - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` . 
+          - If you see ```Could NOT find PythonInterp: Found unsuitable version "2.7.17"```, delete build and rebuild
 
 
 ### Containers 
@@ -391,28 +392,37 @@
 
 ### Functions
 1. callback:
-  ```cpp
-    //Python
-    def cb (dict):
-        print(dict)
-    foo.registerCallback(batch_reporter_callback)
+    - recommended version [good example](https://github.com/pybind/pybind11/blob/master/tests/test_callbacks.cpp)
+      ```cpp
+      m.def("test_unpacking_error1", [](const py::function &f) {
+          auto kwargs = py::dict("x"_a=3);
+          return f("x"_a=1, "y"_a=2, **kwargs); // duplicate ** after keyword
+      });
+      ```
+    - longer version
+      ```cpp
+      //Python
+      def cb (dict):
+          print(dict)
+      foo.registerCallback(batch_reporter_callback)
 
-    // cpp
-    using Callback = std::function<void(py::dict)>;
-    void registerCallback(Callback cb){
-      cb_ = cb;
-    }
-    PYBIND11_MODULE(Foo, m)
-    {
-      py::class_<Foo>(m, "Foo")
-        .def("registerCallback", &Foo::registerCallback, "doc");
-    };
-    // call the python callback
-    // release gil_scoped_lock held by python so we can call the callback, then let python reacquire it
-    py::gil_scoped_release release;
-    cb_(dict);
-    py::gil_scoped_acquire acquire;
-  ```
+      // cpp
+      using Callback = std::function<void(py::dict)>;
+      void registerCallback(Callback cb){
+        cb_ = cb;
+      }
+      PYBIND11_MODULE(Foo, m)
+      {
+        py::class_<Foo>(m, "Foo")
+          .def("registerCallback", &Foo::registerCallback, "doc");
+      };
+      // call the python callback
+      // release gil_scoped_lock held by python so we can call the callback, then let python reacquire it
+      py::gil_scoped_release release;
+      cb_(dict);
+      py::gil_scoped_acquire acquire;
+      ```
+
 2. Do we need custom deleter for del in python?  - No.
 3. Error ```undefined reference to `PyExc_RuntimeError'``` is caused by lacking ```target_link_libraries(gtest_util ${PYTHON_LIBRARY})```
 4. For template functions, instantiate them like
@@ -434,30 +444,47 @@
         ```
 
 ### Multi-threading
-- Python just is just like a single-core processor doing context switching.
-- GIL is held by ```Python thread```when you go to C++ python and comes back to Python,
-  1. do ```py::gil_scoped_release release;``` to release the lock into cpp space
-     - check source code, this is **RAII**, so it's valid only for that space
-  2. execute the C++ function
-- check GIL held status
-  ```python
-  auto report_gil_status = []() {
-      auto is_gil_held = false;
-      if (auto tstate = py::detail::get_thread_state_unchecked())
-          is_gil_held = (tstate == PyGILState_GetThisThreadState());
+1. Python just is just like a single-core processor doing context switching.
+2. GIL is held by ```Python thread```when you go to C++ python and comes back to Python,
+    1. do ```py::gil_scoped_release release;``` to release the lock into cpp space
+       - check source code, this is **RAII**, so it's valid only for that space
+    2. execute the C++ function
+    3. check GIL held status
+      ```python
+      auto report_gil_status = []() {
+          auto is_gil_held = false;
+          if (auto tstate = py::detail::get_thread_state_unchecked())
+              is_gil_held = (tstate == PyGILState_GetThisThreadState());
 
-      return is_gil_held ? "GIL held" : "GIL released";
-  };
-  std::cout<<__FUNCTION__<<"gil held: "<<report_gil_status()<<std::endl;
-  ```
-- You need to use gil for creating ```py::dict```
-  ```cpp
-    py::gil_scoped_acquire acquire; 
-    py::dict di; 
-    di["he"] = 1; 
-    py::gil_scoped_release release; 
-  ```
+          return is_gil_held ? "GIL held" : "GIL released";
+      };
+      std::cout<<__FUNCTION__<<"gil held: "<<report_gil_status()<<std::endl;
+      ```
+2. You need to use gil for creating ```py::dict```
+    ```cpp
+      py::gil_scoped_acquire acquire; 
+      py::dict di; 
+      di["he"] = 1; 
+      py::gil_scoped_release release; 
+    ```
+3. running pybind in cpp main, not initiated by python willr require ```py::scoped_interpreter```: 
+    ```cpp
+    #include <pybind11/embed.h>
+    namespace py = pybind11;
+    using namespace py::literals;
+    int main() {
+        py::scoped_interpreter guard{};
 
+        auto locals = py::dict("name"_a="World", "number"_a=42);
+        }
+    ```
+    - problem: having trouble launching ```py::module::import``` on a different thread.  ```py::dict``` is fine
+
+4. ```pickle_ = py::module::import("pickle");``` module is a singleton, so when created by multiple cpp, there'd be a segfault.
+    - When GIL is held by one thread, while the other thread is trying to access py::object. Then you'll see ```fatal-error-gc-object-already-tracked```.
+    - You can create multiple ```py::module```, but they're references to the same thing. 
+
+5. GIL is needed cuz CPython's memory management is not thread-safe.  
 
 ### Quirks
 1. how to pass an argument by reference? no workaround (as some inputs are immutable in python)
@@ -475,6 +502,8 @@
 5. Testing Tips
     1. pybind 11 - best test with python
     2. pybind 11 - for ctor, dictionary is better than list, etc. when developing, especially you don't know what eventually things will be.
+6. Reminders 
+    1. ```m.def("write_pickle_to_bag_multithreaded", write_pickle_to_bag_multithreaded);```: ```m.def(Function_name, func_in_cpp)```, not documentation!!
 
 ========================================================================
 ## YAML
@@ -499,3 +528,9 @@
     out << YAML::Key << "shelf_id" << YAML::Value << cfi.shelf_id;
     out << YAML::EndMap;
     ```
+========================================================================
+## Pickling Tools:
+========================================================================
+1. make will not compile, and spits out: ```cannot open shared object file: No such file or directory```. The problem is the space after "load" at line 61. Change "load :" to "load:"
+2. CMakeLists.txt: add_compile_options(-DOC_NEW_STYLE_INCLUDES)  #for include<iostream.h>
+

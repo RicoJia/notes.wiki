@@ -37,7 +37,7 @@
           void f(shared_ptr<widget>& w){use (*w);}
           // because if another shared_ptr may also be pointing to the same thing (which you don't know), and you do w.reset(new something ()), you do not modify that pointer's object. 
         ``` 
-    4. after free a pointer, always set it to nullptr
+    4. after freeing a pointer, always set it to nullptr
         ```cpp
           free(ptr_);
           ...
@@ -53,6 +53,8 @@
     - missing one of the poitner's occurances?
 
 5. int* const is a const ptr, const* int is ptr to const 
+6. ```arr[1] = 10``` will not throw error even if arr doesn't own the array.
+    - but will throw segfault when reading arr[1]
 
 ### Other functionalities for pointers
 1. ```std::nothrow```: **disable exceptions during new or new[]**, and get nullptr for return instead. 
