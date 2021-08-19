@@ -30,3 +30,42 @@
     2. limit order: will be executed only hitting the price. 
     3. if everybody tries to "get out", i.e, selling their shares, the market value of that stock will go down.
 
+========================================================================
+## Trading
+========================================================================
+1. Angel Invest, then ABCD, usually not focused on the return, opposite of venture capitalist
+    - "portfolio company": to be invested in, held by private equity, like Accel Robotics. **Portfolio** showcases their products, etc.
+2. Shareholder structure: 20%
+3. Stock chart price chart:
+   - candle sticK:
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/129494704-cc7f6ef5-2eca-4adb-ae92-53bcd25a22b5.png" height="200" width="width"/>
+    </p>
+
+   - Red candles means the closing price is lower than the opening price.
+      <p align="center">
+      <img src="https://user-images.githubusercontent.com/39393023/129494765-81ee6666-892e-4161-b833-826fd7805af8.png" height="200" width="width"/>
+      </p>
+
+      - the opening price is the price of the first transaction. So may not be the same as the closing price of the previous day
+      - smallest time unit is 1 min.
+      - In real life, some ppl may set an automatic buying value on Tesla
+
+   - Usual chart, just the closing points
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/129494702-02145d89-9652-41a2-98c2-ca9e379766b6.png" height="200" width="width"/>
+    </p>
+
+4. When to buy: simple technique: draw a "channel" where the stock fluctuates in.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/129495163-55692b0a-317d-45bb-b58e-0d44fb81c60e.png" height="300" width="width"/>
+    </p>
+
+    - it may get stuck in one region if the industry is moving slow. It's called "consolidation"
+    - the upper line is called **Resistance**, lower line called **Support**
+
+5. Liquidity
+    - volume is how many shares are being traded over a period of time.
+    - liquidity means **How easy to cash your stock out**. So if the volume of a stock is too small, you can't sell a large number of stocks all at once. Real estate: you have to wait, bid, etc. to sell at your price. so **Iliquid**
+    - Volume is an important indicator of **How many ppl believe the current trend is gonna continue**. If there's a 5% drop, the volume may stay the same, that means ppl believe this trend is temprorary. If volume goes up, the current trend may go up. Else, will go down.
+
