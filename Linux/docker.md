@@ -126,7 +126,7 @@
         #and in every new terminal session:
         docker exec -ti CONTAINER_NAME bash 
         ```
-    - Run to set a home directory
+    - Run to mount a home directory
     `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
     - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
     - a container **will automatically run some processes**, and comes with a file system
@@ -178,7 +178,7 @@
 2. ```docker images --no-trunc``` shows sha256, the internal name for the image.
     - You will see the old tag and the new tag. Feel free to delete the old one
 3. See Processes: **common:** `docker ps`: (ps from processes) to see what's running on your docker.
-    - ```docker ps -l``` ```-l``` means "the latest"
+    - ```docker ps -l``` ```-l``` means "the latest launched"
     - ```docker ps -a``` gives you what has exited too. 
 4. Delete container, images
     - ```docker container rm CONTAINER_NAME```
