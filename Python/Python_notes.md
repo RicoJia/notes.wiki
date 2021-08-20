@@ -532,14 +532,21 @@
     ```
 
 ========================================================================
-## Threading
+## Multithreading
 ========================================================================
-- you actually just have one thread
+1. you actually just have one thread
   ```python
     # foo_thread = threading.Thread(target=start_foo, args=())
     # foo_thread.start()
     foo_thread.join()
   ```
+
+2. you can install a package locally: 
+    ```
+    pip3 install --no-deps -e .   
+    // need makfile? 
+    ```
+
 ========================================================================
 ## Low level 
 ========================================================================

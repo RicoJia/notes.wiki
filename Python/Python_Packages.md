@@ -1,0 +1,38 @@
+## Package Management
+1. package structure
+    - package = module
+        - every package and subpackage needs ```__init__.py```
+        - Importing searches on ```sys.path```. The directory of the script will be put at the very front, so modules with the same name in the dir is preferred over the ones in lib directory. **So Subpackages don't need absolute path**
+        - **Convention: __main__.py** always contains the main py file
+        - ```from ... import var, class, Func```
+    - Files included automatically: ```setup.py, README.md```
+        - ```setup.py``` contains metadata needed during installation time. 
+        - It can even read stuff from **README.md and changelog**, but they need to be included. That's where **MANIFEST.in comes into play.**
+    - sdist (source distribution) and wheel: wheel is faster cuz it's prebuilt distribution. If both are present, wheel is preferred. [doc](https://packaging.python.org/tutorials/installing-packages/)
+    - python interpreter:
+      - ```.pyc```: python compiles ```.py``` into **byte code**, then store them in ```.pyc```. Platform dependent
+      -  python_runtime takes in byte code, then python_virtual_machine (PVM) will run the runtime binaries
+      - because of this process, Python is slower than C++. But pyc files are saved, so subsequent runs will be faster.
+
+2. virtual environment: you can install pkgs in a separate space.  https://packaging.python.org/tutorials/installing-packages/
+3. makefile in python: avoid a bunch of bash scripts to get stuff working on different machines. [source](https://medium.com/aigent/makefiles-for-python-and-beyond-5cf28349bf05)
+    - creating a virtual env is kinda hassle / make packages. run ```make```. 
+    - makefile uses dependency graph (otherwise bash scripts may have complex dependency). Also it uses timestamp. 
+        ```makefile
+        target: dependency 1    #target is a file to be built, dependency are files needed
+          shell_command_1_for_building
+          shell_command_2_for_building
+        ```
+    - example: copy a file: 
+        ```makefile
+        dist/config.yaml: src/config.yaml
+            cp -f src/config.yaml dist/config.yaml
+        ```
+
+## Pip
+1. ```pip``` 
+    - ```--no-dependencies``` means to force install and ignore all dependencies
+    - -e edible mode, to install locally, linking to the package. 
+    - [nice read](https://medium.com/ochrona/understanding-python-package-distribution-types-25d53308a9a) 
+        - ```python setup.py sdist bdist_wheel``` creates wheel and source dist both.
+        - ```	python3 setup.py sdist upload -r arpypi``` uploads to arpypi
