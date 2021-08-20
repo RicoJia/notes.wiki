@@ -516,7 +516,7 @@ access a map element in const member function:
         int c_inc[] = (r_inc == 0)? (int[2]){-1, 1}: (int[1]){0};
         ```
        This is wrong because ternary needs an expression (6+7 is an expression, a= 6+7 can be executed, hence it's a statement)
-       but initializer list is neither a statement nor a statement. 
+       but initializer list is neither an expression nor a statement. 
        **Instead, you can use a compound literal, which is just for initializing a temprorary struct using initializer list**
        eg., (const char []){"abc"}
        

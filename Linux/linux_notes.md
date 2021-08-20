@@ -244,11 +244,15 @@
         aptitude search vlc
         #c means config files, p means not existing on system, i means installed.  
         ```     
-   - Install using apt
-      ```shell
-      apt update #updates list of available packages and versions. 
-      apt upgrade -y  # update the list of software
-      ```
+   - apt is newer than apt-get, came out in Ubuntu 16.04. Debian uses ```APT (Advanced Packaging Tool)``` to manage packages, ```apt-get``` was one tool for interacting with ```APT```. ```apt``` only has the widely used features from ```apt-get``` and ```apt-cache```
+        - ```apt``` will enable default features, such as progress bar, number of pkgs installed.
+        - have a few non ```apt-get``` commands: 
+            - ```apt search = apt-cache search```
+            - ```apt list```
+        - ```apt install -y``` means yes to all questions. ```-q``` means quiet
+        - ```apt clean``` removes ```/var/cache/apt/archives/```
+        - ``` apt update #updates list of available packages and versions.```
+
    - install using Deb
        ```shell
        sudo apt install path_to_deb_file      

@@ -197,8 +197,9 @@ docker exec -it --user root omnid_dockint /bin/bash
     docker commit CONTAINER_ID  svendowideit/testimage:version3
     docker images
     ```
+
 ## Docker File
-5. How Dockerfile works: docker engine reads Dockerfile to build the image 
+1. How Dockerfile works: docker engine reads Dockerfile to build the image 
     ```
     FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
     WORKDIR   /code   #make a new directory for all subsequent commands
@@ -210,6 +211,51 @@ docker exec -it --user root omnid_dockint /bin/bash
     ```
     - there's also a docker_ignore file to ignore what not to go into docker
     - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
+
+2. each command creates a new layer. [Another Example](https://github.com/RicoJia/notes/blob/main/examples/docker_examples/Dockerfile_1)
+    1. FROM: sets the base image
+    2. CMD: a command and more
+    3. RUN: execute a command
+    4. EXPOSE: expose a network port
+    5. VOLUME: sets a disk share
+    6. COPY: creates files from disk into image
+    7. LABEL: maintainer of the image. old way is "MAINTAINER"
+    8. ENV: environment variable to a container.
+    9. ENTRYPOINT: decides what executable to run when container starts. 
+        - should be at the end of the docker files
+        - CMD will follow it to **specify the args to the executable**
+        - CMD arg can be overriden by command linearg : ```docker run ricojia/test arg```. 
+        - If arg is missing in CMD in dockerfile, we can even **use command line to add args to it**
+        - the ```ENTRYPOINT``` command itself is overridable. 
+            ```bash
+            #Dockerfile
+            ENTRYPOINT["bin/bash"]
+            # execute curl instead of "bin bash", then have google.com as arg.
+            docker run --entrypoint /usr/bin/curl -it ricojia/test google.com
+            ```
+            - or If you want to execute a command that wish to be overriden, change it to CMD
+                ```bash
+                #instead of this: 
+                ENTRYPOINT ["bin/bash"]
+                #try this: 
+                CMD["bin/bash"] 
+                #then on commandline we can execute curl instead of ```bin/bash```, then google.com is the arg.
+                docker run -it ricojia/test curl google.com
+                ```
+    10. RUN: ```&&``` will execute one by one, if one fails, the subsequent ones won't get executed.
+
+3. build by ```docker build -t ricojia/ping_repo:latest .```
+    - if no tag, then latest is assumed
+    - ```.``` means to use the Dockerfile in current directory. Else, supply the dir path
+    - will download the base image separately.
+    - push to docker hub: 
+        ```bash
+        docker login 
+        docker push ricojia/test:latest
+        ```
+        - **Image name must be Docker_ID/repo:latest for successful pushes**
+    - add missing libs to dockerfile and rebuild
+    - ```docker build -t ricojia/ping_repo:allow_ocerride -f Dockerfile_test .```, where we're using ```Dockerfile_test```, and we need ```-f```
 
 ## Docker interactive
 The goal is to do ROS development on non-Ubuntu machines with minimal differences, so we can
