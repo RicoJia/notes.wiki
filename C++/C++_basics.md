@@ -200,25 +200,6 @@ namespace geometry_msgs{
 1. ```cout<<uint8_t will print a char! ```
 2. ```std::ifstream``` is also not copyable but movable
 
-### std::initializer_list
-1. initializer_list
-  - c++ 11 invented **initializer_list**, which unifies copy construction with ().
-  - initializer_list can be used as a template variable as well.
-    ```cpp
-      void foo(std::initializer_list<int> li){
-          for (std::initializer_list<int> it = list.begin(); it != list.end(); it++){
-              vec.push_back(*it);
-            }
-        }
-    ```
-2. why list alone doesn't compile? 
-      ```cpp
-      int main() {
-          {1,2,3};
-          return 0;
-      }
-      ```
-      - a braced-init-list may appear on the right-hand side of assignment
 ========================================================================
 ## Enum
 ========================================================================
