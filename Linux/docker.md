@@ -212,7 +212,7 @@ docker exec -it --user root omnid_dockint /bin/bash
     - there's also a docker_ignore file to ignore what not to go into docker
     - There's also docker-compose file, which can create multiple containers at once (whatever you put on the docker-run).   
 
-2. each command creates a new layer
+2. each command creates a new layer. [Another Example](https://github.com/RicoJia/notes/blob/main/examples/docker_examples/Dockerfile_1)
     1. FROM: sets the base image
     2. CMD: a command and more
     3. RUN: execute a command
