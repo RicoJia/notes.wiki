@@ -319,6 +319,9 @@ mirror push to your own repo:
  
 4. semantic versioning: V 0.1.2 - the first major version, with 1st generation features, and 2 bug fixes 
 5. if you see ``` insufficient permission for adding an object```, go change the file permission
+6. Github.io: 
+    1. website: go to the root directory with "_site" directory, first ```jekyll build```, then ```jekyll serve```
+
 
 ## References
 - [render latex](https://www.codecogs.com/latex/eqneditor.php):
