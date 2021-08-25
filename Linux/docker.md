@@ -1,4 +1,6 @@
+========================================================================
 ## Motivation:
+========================================================================
 - so many operating systems to update. 
   - docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
 - Container has been around since 2010, but docker is the most popular one
@@ -13,7 +15,9 @@
 - Update Channel: Stable (gives you the latest releases), Test(Pre-releases for testing), Nightly(latest builds of work)
 - Docker Enterprise: not related to Docker at all. It's a container platform that scans container vulnerabilities
 
+========================================================================
 ## Concepts
+========================================================================
 1. Registry
     1. registry is the docker hub, repo is a collection of images.
     2. each image is stored as a tag
@@ -47,7 +51,21 @@
   - cgroups: operating system to make sure resources are not consumed by specific groups only
   - namespace: on kernel level, docker uses namespace for access. 
 
-### Building an Image:
+### Image Management
+1. ```docker search --limit 5 httpd```, show top 5 images with this name for downloading 
+2. ```docker images --no-trunc``` shows sha256, the internal name for the image.
+    - You will see the old tag and the new tag. Feel free to delete the old one
+3. See Processes: **common:** `docker ps`: (ps from processes) to see what's running on your docker.
+    - ```docker ps -l``` ```-l``` means "the latest launched"
+    - ```docker ps -a``` gives you what has exited too. 
+4. Delete container, images
+    - ```docker container rm CONTAINER_NAME```
+    - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
+    - docker container prune: remove all the containers
+    - ```docker rmi httpd:2-alpine```, you **need the tag cuz you don't have the latest**. 
+========================================================================
+## Building an Image:
+========================================================================
 1. layer model: saves space cuz it will keep track of changes we've made.
     - Each layer is a "delta", or changes, compared to the layer underneath it.
     - So these deltas allow us to use caching.
@@ -96,7 +114,9 @@
 
 3. force remove docker image: ```docker rmi -f ...```
 
-### Run A Container
+========================================================================
+## Run A Container
+========================================================================
 1. Basic Management workflow
     - ```docker run -dit --name tag_name IMAGE_NAME```
       - will keep running even tho the terminal is closed.
@@ -173,32 +193,85 @@
     3. ```journalctl``` to see all logs from systemd, ```journalctl -n 25``` shows the last 25 lines. 
         - ```journalctl -u docker.service``` shows logs only containing "docker.service"
 
-### Image Management
-1. ```docker search --limit 5 httpd```, show top 5 images with this name for downloading 
-2. ```docker images --no-trunc``` shows sha256, the internal name for the image.
-    - You will see the old tag and the new tag. Feel free to delete the old one
-3. See Processes: **common:** `docker ps`: (ps from processes) to see what's running on your docker.
-    - ```docker ps -l``` ```-l``` means "the latest launched"
-    - ```docker ps -a``` gives you what has exited too. 
-4. Delete container, images
-    - ```docker container rm CONTAINER_NAME```
-    - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
-    - docker container prune: remove all the containers
-    - ```docker rmi httpd:2-alpine```, you **need the tag cuz you don't have the latest**. 
+========================================================================
+## Docker Volume
+========================================================================
+1. docker volumes: used to save data in host filesystems from a running container, so data will persisit
+    1. ```-v``` is ```--mount```, but ```--mount``` is easier to use. 
+    2. Create volume
+        ```bash
+        docker volume create test_volume
+        docker volume list
+        docker volume rm test_volume
+        ```
+    3. inspect volume
+        1. if it's a permanent volume
+          ```bash
+          docker inspect test_volume    # see "Mountpoint": "/var/lib/..." that's its position on the host machine
+          ```
+        2. To see tmp volume:
+          ```bash
+          docker inspect CONTAINER_NAME | grep Mounts -A 10   #grep "Mounts", show the following 10 lines
+          ```
 
+    4. run a container with volume
+        ```bash
+        docker run -d --name my_container --mount source=test_volume,destination=/root/volume ros_image   #VERY IMPORTANT: no space before/after = and ,
+        docker run -d --name my_container --mount src=test_volume,dst=/root/volume
+        ```
+        - start volume with "ephemeral" container: 
+            ```bash
+            docker run -d --name my_container --mount type=tmpfs,dst=/root/volume ros_image
+            docker run -d --name my_container --mount type=tmpfs,tmptf-size=256M,dst=/root/volume ros_image  #restrict volume size to 256M
+            ```
+        - **Short way, use -v and , becomes :**
+            ```bash
+            docker run -d --name my_container -v /root/webpages:/usr/share/nginx/html:ro -p 8080:80 nginx   #src:dst. Whatever that dst is, container will create it for you :)
+            ```
+            - this is not being managed by docker, so less flexible than ```--mount```
+    5. Interacting with volume: add to ```.../_data/```
+        ```bash
+        #use docker inspect volume_name to see mount point 
+        [
+            {
+                "CreatedAt": "2021-08-22T22:10:48-05:00",
+                "Driver": "local",
+                "Labels": {},
+                "Mountpoint": "/var/lib/docker/volumes/rico_v1/_data",
+                "Name": "rico_v1",
+                "Options": {},
+                "Scope": "local"
+            }
+        ]
+
+        echo 'Hello world' > /var/lib/docker/volumes/test_volume/_data/index.html
+        ```
+        - You can **mount the same volume multiple containers**
+        
+    6. Making container have read-only access to the volume: 
+        ```bash
+        docker run -d --name read_only_container --mount src=test_volume,dst=/root/volume,ro ros_image
+        # ro can be replaced by readonly 
+        ```
+        - **Good security practice if the container gets hacked in!**
+    7. Deleting a volume after use: after a container is destroyed, the volume is **STILL INTACT!** This is a feature. So delete the volume separately 
+        - ```docker volume prune```, deletes unused volumes
+
+========================================================================
 ## More advanced operations
+========================================================================
 1. Run a command in this running container. ```docker exec -ti my_container sh -c "echo a && echo b"```
 2. login to a container as root: 
 docker exec -it --user root omnid_dockint /bin/bash
-3. docker volumes: used to save data in host filesystems from a running container, so data will persisit
-    - stored in ```/var/lib/docker/volumes/```
 4. Docker commit: save a container into a new image. 
     ```bash
     docker commit CONTAINER_ID  svendowideit/testimage:version3
     docker images
     ```
 
+========================================================================
 ## Docker File
+========================================================================
 1. How Dockerfile works: docker engine reads Dockerfile to build the image 
     ```
     FROM ros:noetic-ros-core-focal     #start building on top of a verified image on dockerhub, 12.6.3 is the tag of the image. 
@@ -257,14 +330,24 @@ docker exec -it --user root omnid_dockint /bin/bash
     - add missing libs to dockerfile and rebuild
     - ```docker build -t ricojia/ping_repo:allow_ocerride -f Dockerfile_test .```, where we're using ```Dockerfile_test```, and we need ```-f```
 
+========================================================================
 ## Docker interactive
+========================================================================
 The goal is to do ROS development on non-Ubuntu machines with minimal differences, so we can
 make running programs in the docker container be as close to the host user experience as possible: this means operating with the same user and group ids as the host user, seeing all devices on the host machine, and being accessible via the host’s network settings.
 
+========================================================================
 ## Docker file
+========================================================================
 1. If your previous docker image is not successfully built, there's a cache if it's the same name
 2. Docker files are not meant to do rosdep, etc. they are only meant for setting up the environment. 
 
+========================================================================
+## Reminders
+========================================================================
+1. ```docker exec -it container_name bash``` is to enter a running container
+    - ```docker exec container COMMAND```: COMMAND should be an executable, quoted or chained command WON'T work
+    - ```docker exec -t container_name df -h``` see disk space of container, **useful for seeing the usage of volumes**
 
 
 

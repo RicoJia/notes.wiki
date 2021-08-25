@@ -125,8 +125,9 @@
 ## GDB
 ========================================================================
 ### Basic Operations
-- Backtrace (top is the last function) bt full? 
-- execute a cpp command
+1. Backtrace (top is the last function) bt full? 
+2. execute a cpp command
+3. break filename:line_num
 ### With Python
 1. gdb can work with python, but not so well with other imported modules
 2. gdb can work with running process, but if you have a docker, be careful

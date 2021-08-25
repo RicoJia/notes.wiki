@@ -574,6 +574,24 @@ access a map element in const member function:
 
         
 ========================================================================
+## std::list
+========================================================================
+1. list::splice: inserting one list into another list
+    ```cpp
+    // ls2 is needed so elements will be removed. 
+    ls.splice(ls.end(), ls2, ls2.begin());    //Trap: this only moves single element ls2.begin() to list. 
+    ls.splice(ls.end(), ls2);       //move the entire ls2 here
+    ls.splice(ls.end(), ls2, ls2.begin(), ls2.end());     // insert ls2 at the endl
+
+    //NOTE: 
+    ls.splice(ls.begin(), ls2, ls2.begin(), ls2.end())    // make ls2.begin() AT ls.begin()
+    ```
+    - two threads splicing at the same time guess is fine, but iterating through them will cause a race condition.
+2. ```list.begin()``` is a **bi-directional iterator**, only supports ```++a```, not ```a+n```
+    - **good thing about this bi-directional iterator is IT POINT TO THE SAME LOCATION in the container.**
+
+
+========================================================================
 ## Vector 
 ========================================================================
 

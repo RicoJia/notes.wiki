@@ -222,6 +222,31 @@
       ```
     3. wait_until (TODO)
 
+5.```std::future::wait_for```
+    ```cpp
+    std::future<int> fut = std::async(some_task);
+    if (fut.wait_for(std::chrono::milliseconds(35)) == std::future_status::ready){}
+    ```
+    - there are 3 states: ```std::future_status::ready```, ```std::future_status::timeout```, ```std::future_status::deferred```(if the task was deferred)
+    - uses ```std::chrono::steady_clock```, which cannot be adjusted, so it might drift, due to scheduling, and maybe OS precision.
+
+6. **Recommended way to wait on a conditional variable with time limit, if you're not passing in a predicate**:
+    ```cpp
+    auto const timeout = std::chrono::steady_clock::now() + std::chrono::milliseconds(60);
+    std::unique_lock<std::mutex> ul(m);
+    while (!done){
+        //it's okay if you don't pass in the predicate.
+        if(cv.wait_until(lk, timeout) == std::cv_status::timeout)
+          break;
+
+        // if you use this, once you get a spurious wake up, you will start waiting again!
+        if(cv.wait_for(lk, time) == std::cv_status::timeout) break;
+    }
+    return done
+    ```
+    - another one is ```std::cv_status::no_timeout```
+
+
 #### ```std::shared_future```
 1. If you have multiple threads, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all**
     ```cpp
@@ -462,6 +487,8 @@
 ========================================================================
 1. ```std::async``` vs ```pacakged_task``` vs ```std::promise```
     1. ```packaged_task``` is like ```std::function```, but stores result in a future, with ```shared_state```, so it can be run asynchronously.
+        - Task based programming using ```std::async``` assumes no access to the same data by threads. Haskell uses this
+        - Erlang uses "Communicating Sequential Processes", which creates channels for communication between threads.
     2. ```std::async``` automatically launches on certain thread, while packaged task can be launched on any thread.
         ```cpp
         // async
@@ -783,6 +810,11 @@
       std::atomic<bool> cacheValid = false; 
       std::atomic<int> val; 
     ```
+
+========================================================================
+## Reminders
+========================================================================
+1. ```std::future::valid()``` checks if the future has a shared_state.
 
 ========================================================================
 ## More Tools

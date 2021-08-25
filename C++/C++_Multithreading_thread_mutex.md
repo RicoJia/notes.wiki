@@ -290,4 +290,8 @@
     - non-copyable, RAII
 3. spinlock vs mutex: mutex will have thread scheduling, when going out of a quantum, other threads will execute on the core. spin lock: always waits in a loop, good when wait time is shorter than the quantum
 
+4. ```std::timed_mutex``` and ```std::timed_recursive_mutex``` supports ```try_lock_for()``` and ```try_lock_until()```
+    - similarly, ```std::unique_lock``` has these: 
+        - ```std::unique_lock::try_lock_for(duration)```, ```std::try_lock_until(time_point)```
+        - ```std::unique_lock(TimeLockable, duration)```, ```std::unique_lock(TimeLockable, time_point)```
 
