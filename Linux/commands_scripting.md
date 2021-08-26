@@ -266,6 +266,7 @@
     - ```grep -v 'SOMETHING YOU DON"T WANT TO SEE' ```  #-v is to print everything but
     - The line is the basic unit here: line matches the pattern will be displayed here.  
     - ```grep KEYWORD file```: searches KEYWORD in file
+    - ```grep -A 10``` is to show the following 10 lines 
 2. regex commands
     - ^a means line begin with a.  
     - a\{3} means 3 consecutive a.

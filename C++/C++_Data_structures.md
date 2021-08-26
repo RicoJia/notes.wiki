@@ -123,8 +123,7 @@
 ========================================================================
 ## Simple Data Strucutures 
 ========================================================================
-
-4. std::pair:
+1. std::pair:
     **Before you use pair: can you use a 2d vector or 2d array?** 
     1. c++ 11 beyond can use std::pair{a,b} to initialize
     2. pair.first, second
@@ -143,7 +142,7 @@
       }
       ```
 
-5. std::tuple
+2. std::tuple
   - Basics: 
       ```cpp
       #include <iostream>
@@ -184,7 +183,7 @@
       }
     ```
 
-6. std::reference_wrapper
+3. std::reference_wrapper
     makes a struct copyable, assignable references
     a. since c++ 17, the iterator is the same as S&. otherwise, you have to manually unwrap the reference wrapper
     b. you can directly use it as a reference. 
@@ -253,7 +252,128 @@
 1. stringstream.c_str() returns a **copy of** char*, stringstream.str() returns string. 
     -. Therefore they are temp objects, rvalue. 
 2. ss.str("") - sets s as the contents of the stream, discarding any previous contents
-    
+
+========================================================================
+## Initializer_List
+========================================================================
+1. Motivation
+    1. c++ 11 invented **initializer_list**, which unifies copy construction with ().
+      - = or () both have restrictions. {} is meant to be uniform. 
+      - Also called list initalization, or uniform initialization
+    2. ```std::initialize_list``` is a **temprorary array of const T**
+    3. ```{}``` is neither an expresion, nor a statement, it's for ```auto``` only.
+2. Uses
+    ```cpp
+    #include <initializer_list>
+    // 1
+    for (auto i : {1,2,3})  cout<<i<<endl; //{} will be automatically converted
+
+    // 2
+    void foo(const std::initializer_list<int>& ls){
+      std::vector<int> vec;
+      vec.insert(vec.end(), ls.begin(), ls.end());
+      cout<<ls.size()<<endl;
+    }
+    ```
+
+3. why list alone doesn't compile? 
+      ```cpp
+      int main() {
+          {1,2,3};
+          return 0;
+      }
+      ```
+      - ```{}``` is not an expression, and a braced-init-list may appear on the right-hand side of assignment
+
+4. Most vexing parse is: if anything can be interpreted as a function, it will be. Examples:
+    ```cpp
+    A a();
+    A a(B(x)); // this will be interpreted as a function, returning A object, and takes in type B param called x
+    class Foo{
+        int i(3);
+      }
+    ```
+  - avoid most vexing parse
+    ```cpp
+    Foo foo(1);   //You're creating a class
+    Bar bar();    //Doesn't compile, because compiler thinks you're calling a funciton, this is called the Most-vexing parse, 
+    Bar bar{};    //Avoiding the most-vexing parse!!
+    ```
+
+5. Cautions
+    1. List initialization doesn't like "narrowing conversions" among built-in types.  This is a design choice
+        - narrowing conversions means "not all values of datatype can be stored", such as int to uint8_t
+          ```cpp
+          // 1
+          double x,y; 
+          int z{x,y};     //not allowed
+
+          //2
+          class Foo{
+            ...
+            Foo (std::initializer_list<int> l);
+          };
+          Foo f3{3.0};    //narrow-conversion is prevented, won't compile
+          ```
+    2. pay attention to auto, which can be deduced into initializer_list. 
+    3. **There's a strong preference on ctor with initializer_list**
+        - **Most regular cases, without ctor with initializer_list, {} and () calls the same ctor** 
+          ```cpp
+          #include <initializer_list> 
+          class Foo{
+            public: 
+              Foo(int, bool); 
+              Foo(int, double); 
+            }
+
+          int main(){
+              Foo f{3,true};  //same as Foo f()
+            }
+          ```
+        - Once you add ctor with initializer_list, the compiler will choose the initializer_list ctor. 
+          - **Add initializer_list ctor CAREFULLY**. If cannot be used directly, conversions are made
+            ```cpp
+            class Foo{
+                ...
+                Foo (std::initializer_list<long double> l );
+                operator float(){}
+              }
+
+            Foo f1(); 
+            Foo f2(f1);     //copy ctor
+            Foo f3{f1};     //f1 will convert to float, float convert to long double, then calls default ctor.
+            Foo f4{std::move(f1)};    //since operator float does specify & or &&, it can be used to convert to float, then long double, then default ctor
+            ```
+        - If no coversion is available, then it tries to find another suitable ctor.**Narrowing-conversion is not considered "cannot be converted"** 
+        - **Empty initializer_list will call default ctor**    
+        - **std::vector is not a great design, as () and {} has very different meanings**
+    4. **Exception** The only difference between auto and template is in initializer list (C++11 & 14): auto will be deduced into ```std::initializer_list<int>```, but template won't and gives you an error
+      ```cpp
+      //ok
+      auto a = {1,2,3};
+      //compiler error! 
+      template <typename T> void templated_fn(T) {}
+      templated_fn({1, 2, 3}); // "{1, 2, 3}" is not an expression. It has no type, so T cannot be deduced
+      templated_fn<std::vector<int>>({1,2,3});    //this works
+      templated_fn<std::initializer_list>({1,2,3});    //this works
+      ```
+#### Initialization
+1. 3 ways to initialize: 
+    ```cpp
+    int i(27); 
+    int i = 27; 
+    int i{27}; 
+    ```
+2. Restrictions:
+    - std::atomic doesn't support = 
+    - default initialization  of non-static members in class doesn't support ()
+        ```cpp
+        class Foo{
+            int(3);   // doesn't compile
+          }; 
+        std::atomic<int> i = 3;     //doesn't allow, atomic = invokes copy constructor here, but std::atomic is non-copyable!!
+        ```
+
 ========================================================================
 ## Unordered_Map & map 
 ========================================================================
@@ -453,6 +573,24 @@ access a map element in const member function:
   - predicate tells whether the first arg passed should go before the second passed arg, e,g ```[](int a, int b){return b < a; } //makes the second element go first, resulting in a descending arr```
 
         
+========================================================================
+## std::list
+========================================================================
+1. list::splice: inserting one list into another list
+    ```cpp
+    // ls2 is needed so elements will be removed. 
+    ls.splice(ls.end(), ls2, ls2.begin());    //Trap: this only moves single element ls2.begin() to list. 
+    ls.splice(ls.end(), ls2);       //move the entire ls2 here
+    ls.splice(ls.end(), ls2, ls2.begin(), ls2.end());     // insert ls2 at the endl
+
+    //NOTE: 
+    ls.splice(ls.begin(), ls2, ls2.begin(), ls2.end())    // make ls2.begin() AT ls.begin()
+    ```
+    - two threads splicing at the same time guess is fine, but iterating through them will cause a race condition.
+2. ```list.begin()``` is a **bi-directional iterator**, only supports ```++a```, not ```a+n```
+    - **good thing about this bi-directional iterator is IT POINT TO THE SAME LOCATION in the container.**
+
+
 ========================================================================
 ## Vector 
 ========================================================================

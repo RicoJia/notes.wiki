@@ -133,6 +133,14 @@
     ```cpp
     std::vector<int>::iterator it = std::find_if(vec.begin(), vec.end(), if_true); 
     ```
+9. std::partition: reorder elements [beg, end), elements satify the predicate will be put left (inside order NOT preserved). returns the first element of the second group. 
+    ```cpp
+    #include <algorithm>
+    // Bad Example: 
+    auto first_it = std::partition(ls.begin(), ls.end(), [&pivot](const int& i){return i < pivot; }); // is first_it the pivot? Not necessarily, because the order of the right-hand side might be screwed up!
+    ```
+    1. ```std::partition```: all members in that range [) wil be modified, so don't change that range. Internally, it's also blocking.
+
 ========================================================================
 ## Iterator
 ========================================================================
@@ -154,15 +162,98 @@
 ========================================================================
 ## chrono
 ========================================================================
-1. get python's ```time.time()```: seconds from epoch in double
+1. Chrono lib addresses different systems have different clocks, and precision might be different. So it separates duration, and point of time from specific clocks. 
+    - is both the header file and the **namespace**
+    - Contains **all time-handling facilities used by thread library**
+2. clock: 
+    1. has: 
+        - ```std::chrono::steady_clock```: cannot be adjusted? ticks at mono-rate
+        - ```std::chrono::system_clock```: same as the one in tool bar
+        - ```std::chrono::high_resolution_clock```: smallest possible tick period
+        - except for steady_clock, adjustments are applied to accomodate local clock drift. So a call ```now()``` may return a value earlier than a previous ```now()```.  (think about multi-threaded case)
+    2. class members: 
+        - now (time_point):``` time_point <system_clock> start = system_clock::now();```, a static function
+        - ```period```: a ratio, tick period
+            ```cpp
+            cout<<std::chrono::system_clock::period::num<<" | "<<std::chrono::system_clock::period::den<<endl;    // see 1 | 1000000000, 
+            // std::ratio must be printed this way
+            ```
+            - Except for ```std::chrono::steady_clock```, this period **is not guaranteed to be the steady period!**
+        - ```is_steady```
+            ```cpp
+            cout<<std::chrono::system_clock::is_steady<<endl;
+            ```
+3. duration: 
+    1. ```std::chrono::duration<double>```
+    2. ```std::chrono::milliseconds```, ```std::chrono::seconds```, ```std::chrono::hours```
+        - are ```duration</*signed integer type of at least 45 bits*/, std::milli>```
+    3. Define your own type: 
+        ```cpp
+        using short_min = std::chrono::duration<short, std::ratio<60,1>>    // a min in short int
+        using double_ms = std::chrono::duration<double, std::ratio<1,1000>>    // a millisecond in double
+
+        short_min sm(2);
+        cout <<"sm count "<<sm.count()<<endl;     // see 2
+        ```
+    4. class members: 
+        1. ```count()```: double for duration<double>, int for milliseconds and others
+            ```cpp
+            milliseconds m(30); 
+            cout<<m.count()<<endl;    //30
+            ```
+        2. ```period```, which is a ```std::ratio```, can be used for conversion
+            ```cpp
+            m.count() * std::chrono::milliseconds::period::num / std::chrono::milliseconds::period::den   //(num for numerator, den for denominator, ALL IN INT, here this ratio is 1:1000, so RELATIVE TO SECONDS)
+            ```
+        3. arithmatic: 
+            ```cpp
+            30*std::chrono::seconds(1);  //equivalent to std::chrono::seconds(30)
+            minutes(1) - seconds(55);     // get seconds(5)
+            ```
+    5. conversion: 
+        - from hours to seconds, implicit, no explicit conversion required. 
+        - From seconds to hours, needs explicit conversion using ```duration_cast```, and will be truncated
+            ```cpp
+            std::chrono::milliseconds ms(54802); 
+            std::chrono::seconds s = std::chrono::duration_cast<std::chrono::seconds>(ms);
+            cout<<s.count()<<endl;      //see 54
+            ```
+        - get python's ```time.time()```: seconds from epoch in double
+            ```cpp
+            cout<<std::chrono::duration_cast<seconds>(system_clock::now().time_since_epoch()).count() / 1.0 <<endl;
+            ```
+4. ```std::chrono::time_point<std::chrono::system_clock>```
+    - difference must be ```std::duration<double>```
+        ```cpp
+        std::chrono::time_point<std::chrono::system_clock> start, end; 
+        start = std::chrono::system_clock::now(); 
+        end = std::chrono::system_clock::now(); 
+        std::chrono::duration<double> diff1 = end - start; 
+        std::chrono::duration<int> diff2 = end - start;     //ERROR: not defined
+        cout<<"elapsed time in seconds: "<<diff1.count()<<endl;
+        ```
+    - ```std::chrono::duration<int> = time_point::time_since_epoch()```
+    - ```std::chrono::time_point<std::chrono::system_clock, std::chrono::minutes>``` returns duration in minutes
+    - can do ```std::chrono::high_resolution_clock::now() + std::chrono::seconds(500)```
+
+5. ```std::time_t```: almost (not guaranteed) that will hold number of seconds since epoch
     ```cpp
-    std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count() / 1000000.0;
+    std::time_t end_time = std::chrono::system_clock::to_time_t(end);     // see 1629678991
     ```
 2. chrono: get time in double: 
     ```cpp
     duration<double> time_stamp = system_clock::now().time_since_epoch(); 
     payload["timestamp"] = time_stamp.count(); 
     ```
+
+6. ```std::ctime(std::time_t*)```
+    ```cpp
+    cout<<std::ctime(&end_time)<<endl;  //Mon Aug 23 00:53:41 2021
+    ```
+
+7. there are SI ratios: 
+    - ```std::atto``` 10^-18
+    - ```std::exa``` 10^18
 
 ========================================================================
 ## Literals 
