@@ -410,6 +410,8 @@
 3. Less load-balancing issue? 
     - Default is no guarantee for ```std::launch::async```, because that's running on a different thread immediately
     - So we're letting the scheduler to defer some executions. 
+4. ```std::async``` internally uses an optimized threadpool. Tested, around the same performance as a ```threadpool```
+
 ### Cons of Async
 1. Does not work well with TLS (thread local storage)
     ```cpp
@@ -633,6 +635,8 @@
 ========================================================================
 ## Memory Model
 ========================================================================
+0. **IMPORTANT:** std::atomic with ```std::memory_order_seq_cst``` does ensure order, even though change may not become immediately visible. [Great answer](https://stackoverflow.com/questions/8819095/concurrency-atomic-and-volatile-in-c11-memory-model/8833218#8833218)
+
 1. Motivation: 
     1. Before C++11, primarily everything is on single-threaded apps.
     2. Pthreads lib assume no data race. Also, it's faster because **it has more relaxed rules**. However, pthreads are **not** guraranteed to work on every single compiler in the same way. Therefore, ```std::thread``` should be implemented as a non-third-party lib

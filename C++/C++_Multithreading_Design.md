@@ -401,4 +401,13 @@
     };
     ```
 
+## Small Design Paradigms
+1. A main function, with long-running sockets, threads: 
+    1. ```pause()``` will put the thread into sleep. ```#include <unistd.h>```
+        - ```while(1){}``` will be interrupted, but after that will keep running. **So use pause()**
+    2. destruction on exit (```ctrl-c```)
+        - local variables don't get destructed, cuz stack unwinding doesn't do shit on it.
+        - static variable **WILL be destructed**
+        - global variables **WILL BE destructed too**
+    3. ```kill -15``` or ```kill -9``` are sending SIGTERM. ```ctrl-c``` sends **SIGINT**
 

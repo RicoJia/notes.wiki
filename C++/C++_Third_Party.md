@@ -499,10 +499,19 @@
     ```
 4. pybind 11
     - **Do not initialize a pybind object during cpp module ctor initializer**, I think the GIL is not available in ctor initializer
-5. Testing Tips
+
+5. Not linking all the libs is the root cause of ```ImportError: /srv/ocean/server/test/feeder_test/multi_streamer.so: undefined symbol: _ZN4util11PacketSaverD1Ev```
+    ```cpp
+    class Foo{
+      UtilClass; 
+    };
+    // UtilClass.hpp is there, but UtilClass.cpp is Not defined, or not linked to hpp!!
+    ```
+
+6. Testing Tips
     1. pybind 11 - best test with python
     2. pybind 11 - for ctor, dictionary is better than list, etc. when developing, especially you don't know what eventually things will be.
-6. Reminders 
+7. Reminders 
     1. ```m.def("write_pickle_to_bag_multithreaded", write_pickle_to_bag_multithreaded);```: ```m.def(Function_name, func_in_cpp)```, not documentation!!
 
 ========================================================================
@@ -529,8 +538,55 @@
     out << YAML::EndMap;
     ```
 ========================================================================
-## Pickling Tools:
+## Picklingtool
 ========================================================================
 1. make will not compile, and spits out: ```cannot open shared object file: No such file or directory```. The problem is the space after "load" at line 61. Change "load :" to "load:"
 2. CMakeLists.txt: add_compile_options(-DOC_NEW_STYLE_INCLUDES)  #for include<iostream.h>
+3.  What versions of Python does PicklingTools support?  3.x has not been tested. 
+4.  Pickled arrays in python2 uses a different encoding than in Python 3. In Python3, the receiving end's encoding should be like:
+    ```pickle.load(file, encoding='latin1')```
+### Data types 
+#### Array
+1.  array: ALWAYS constructed empty, with an initial capacity. need to either fill the Array , or append to the Array.
+    - Will automatically doubles the capacity and copies all the old data into the resized memory if file size exceeded.
+        ```cpp
+        Array<real_8> demod_data(10); // Initial empty: Reserve space for 10 elements
+        demod_data.fill(0.0);         // Fill to capacity (10) with 0.0
+        for (int ii=0; ii<demod_data.length(); ii++) {
+           demod_data[ii] = demod_data[ii] + ii;
+        }
+        ```
+    - contiguous memory
+        ```cpp
+        Array<char> a(5);
+        a.fill('\0');
+        char* data = a.data();  // Returns &a[0]
+        strcpy(data, "hi");     // expect contiguous piece of memory
+        ```
+2. fill an array: it's dynamic array
+    ```cpp
+    //the slower way: 
+    Array<uint8_t> arr; 
+    arr.append(128);
+
+    // the faster way: 
+    Array<uint8_t> arr(3); 
+    uint8_t temp[] = {128, 255, 230};
+    arr.fill(0);    //initialize memory
+    std::memcpy(arr.data(), temp, 3*sizeof(uint8_t)); 
+
+    // a list: 
+    Arr attachment_keys = "['h264']";
+    dict.insertKeyAndValue("attachment_keys", attachment_keys);
+    ```
+#### Tab
+1. A Tab is python dictionary
+    - create and iterator:
+        ```cpp
+        Tab t;                                // Empty table
+        Tab t = "{ 'a': 1, 0:'something'}";   // Table with 2 key-value pairs
+        for (It ii(t); ii(); ) {              // Iterate through table
+           cout << ii.key() << ii.value();
+        }
+        ```
 

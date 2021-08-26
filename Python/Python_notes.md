@@ -509,6 +509,17 @@
       ```python
       dict(name = "john", age = 13)
       ```
+    - ```**dict``` will expand dictionaries keys and values. **But they keys must be strings**
+        ```python
+        dict = {1:2, 3:4}
+        dict_2 = {"1":2, "3":4}
+        def func(x,y):
+          pass
+        func(**dict)    #not working cuz keys are not string
+        func(**dict2)
+
+        dict(**dict_2)    #create a dict
+        ```
     - literal syntax: 
       ```python
       {"name": "john", "age":13}
@@ -545,6 +556,29 @@
     ```
     pip3 install --no-deps -e .   
     // need makfile? 
+    ```
+3. concurrent.features
+    - ```ThreadPoolExecutor``` and ```ProcessPoolExecutor``` (launch some processes)
+    - still needs ```GIL```
+    - example: 
+        ```python
+        from concurrent.futures import ThreadPoolExecutor
+        from time import sleep
+
+        def return_after_5_secs():
+            sleep(2)
+            return "holi"
+
+        pool = ThreadPoolExecutor(3)
+        fut = pool.submit(return_after_5_secs)
+        print(fut.done())       # see false
+        print(fut.result())     # returning "holi"
+        ```
+6. RLock- reentrant lock, or recursive lock. Can be locked by the same thread without block, but also need to be unlocked by the same thread. 
+    ```python
+    import threading 
+    lk = RLock()
+    with lk: 
     ```
 
 ========================================================================
@@ -657,7 +691,7 @@
     except BaseException as error:
       print(error)
     ```
-
+    - Exception before Python 3.11 is kinda expensive if no exception is raised.
 
 
 ========================================================================
@@ -764,9 +798,37 @@
 5. vectorized functions is to apply the function on each element of the array. 
 6. data type: 
     - convert np array to int: .astype(np.int)
+7. axis: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/130526518-afb3589d-8636-4687-b23c-cbfd25f6ccc3.jpeg" height="200" width="width"/>
+    </p>
 
 ========================================================================
 ## Tools 
 ========================================================================
 ### Ipython
 - breakpoint: ```b file:line```
+
+
+========================================================================
+## Lessons Learned 
+========================================================================
+## Bad Design of Python - Reduced Visibility!
+1. ```stage.bags_port.connect_to(bags)``` - names are not consistent
+2. conditions can be combined:
+    ```python
+    // example 1 - uploading.py
+    if feed_id in self.__config.witness_feeds:
+        self.__executor.submit(self.__upload, bag_unit)
+    elif not safe_to_discard:
+        self.__executor.submit(self.__upload, bag_unit)
+
+    // example 2 -uploading.py
+    if len(self.__relevance_score_history) < self.__relevance_score_history.maxlen:
+        logging.debug("can't discard bag since relevance history is not full")
+        return False
+    has_any_relevance = any(self.__relevance_score_history)
+    if has_any_relevance:
+        logging.debug("can't discard bag, there's relevance in history")
+        return False
+      ```

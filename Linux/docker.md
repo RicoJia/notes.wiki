@@ -266,5 +266,8 @@ make running programs in the docker container be as close to the host user exper
 2. Docker files are not meant to do rosdep, etc. they are only meant for setting up the environment. 
 
 
+## Docker Registry
+1. docker private registry: it's on a local machine, and can be pushed to and pulled from by other machines.
+
 
 

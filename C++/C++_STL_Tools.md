@@ -158,6 +158,11 @@
     ```cpp
     std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count() / 1000000.0;
     ```
+2. chrono: get time in double: 
+    ```cpp
+    duration<double> time_stamp = system_clock::now().time_since_epoch(); 
+    payload["timestamp"] = time_stamp.count(); 
+    ```
 
 ========================================================================
 ## Literals 

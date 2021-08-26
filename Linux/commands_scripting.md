@@ -1,4 +1,3 @@
-
 ## Bash Commands
  1. Intro
     - text editors are not word processors, like word, because word will introduce additional formatting, e.g, "" turned into curly
@@ -418,6 +417,8 @@
         COMMAND
       done 
     ```
+    - for loop in one line: ```for i in 1; do (); done```
+
 - while loop
     ```shell script
       while CONTROL_COMMAND   #CONTROL_COMMAND can be anything that returns true/false, 

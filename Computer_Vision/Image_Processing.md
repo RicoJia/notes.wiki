@@ -1,4 +1,9 @@
-- motion vector: we want to minimize the number of bits for representing a pixel in a given frame
+## Related Topics
+1. motion vector: we want to minimize the number of bits for representing a pixel in a given frame. found by minimizing this: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/130527388-751e7aa2-79b1-45be-ae35-4eb6238f6146.png" height="50" width="width"/>
+    </p>
+    - invented for video encoding. Each intensity is [0,255], but if you can find pixel correspondences, you just need to specify the vector, and delta Intensity.
   - frame is an image at a given time
   - If this is the first frame, don't do anything
   - For second frame
@@ -7,6 +12,7 @@
       the average pixel-by-pixel intensitity difference is minimum
     3. The displacement between the two blocks is "motion vector"
   - Search algorithm will quickly find that displacement
+
 
 - Intro to computer vision (free course on Coursera)
   1. https://classroom.udacity.com/courses/ud810
