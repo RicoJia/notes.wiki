@@ -39,6 +39,30 @@
     <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
     </p>
 
+## Eigen Vectors
+### Eigen Vectors are Major and Minor Axes of an Ellipse
+1. ```Ax2+Bxy+Cy2=1``` is the generic ellipse, centered at origin. You may get parabolas, if A,B,C doesn't satisfy the "positive definite" condition: for all x,y, Ax2+By2+Cy2 > 0. It can be written as a matrix, M.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/131083161-4170aa79-2853-412d-a26e-5e37580c5f3b.jpeg" height="600" width="width"/>
+    </p>
+
+2. Lemma: M's eigen vectors must be perpendicular to each other, if the two eigen vectors are distinct
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/131083694-35c57871-fc9e-4a05-b245-d9283fd099da.jpeg" height="400" width="width"/>
+    </p>
+
+3. Can show the smaller eigen vector corresponds to **the major axis**, because it's yields the shortest possible vector in the ellipse.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/131083698-d425b3ec-f5b1-4f3e-b180-851720d344b9.jpeg" height="400" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
+
+4. Can also show **the product of an ellipse's two eigen values is det(M)**
+<p align="center">
+<img src="https://user-images.githubusercontent.com/39393023/131087753-e5367026-f4f3-43fd-929d-f6765f6ed34c.jpeg" height="400" width="width"/>
+</p>
+
+
 ## Misc
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
     = ```-ln(bhattacharya_distance)```

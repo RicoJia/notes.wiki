@@ -538,3 +538,21 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
   ```
 6. Pretty common to use a queue to transfer data. 
 
+## Small Paradigms
+1. function chaining paradigm:
+    ```cpp
+    class Foo{
+      Foo& do_thing_1(){
+        //...
+        return *this;
+      }
+
+      Foo& do_thing_2(){
+        //...
+        return *this;
+      }
+    };
+    ```
+    - advantages: ```cout<<a<<endl```, ```<<``` returns a cout object, so it's chaining.
+    - disadvantage: make sure the object doesn't get destroyed during chaining.
+
