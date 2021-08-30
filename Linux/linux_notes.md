@@ -1,11 +1,15 @@
+========================================================================
 ## Philosophy
+========================================================================
 1. small programs, each prgram is very good at tis job.
 2. (input -> process -> output)
 3. Good ways to learn
     - customization is a good way to learn
     - sometimes documentation is bad. you need to read the source code. 
 
+========================================================================
 ## Basics 
+========================================================================
  1. Operating System: designed in 1956
     - MS is poppular because **it's pre-installed before coming out of factory**. Also, the eco-system is big: 1. most repair shops deal with Windows 2. So many software developed on Windows 3
     - **Linux is small and software is installed in pre-designated places, so during reboot, /temp will be cleaned. Windows is huge and software is installed anywhere.**   
@@ -107,6 +111,15 @@
 
 7. max number of threads on linux: ```cat /proc/sys/kernel/threads-max```
 
+8. Process
+  - ctrl + z: put process in sleep, and it's still in memory. **ctrl + c kills foreground processes** 	ctrl+c, to kill a processes, quit. it sends a signal to kernel. 
+  - foreground, background:  1. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 2. fg %PID - foreground a job 3. bg % 
+  - kill a process
+     1. check a list of processes that contain a specific name:
+          ps aux | grep something
+     2. do either 
+          kill pid
+          killall process_name
 ### Linux Distro
 - Linux Structure 
  1. Application User Interface (AUI)
@@ -142,7 +155,9 @@
      5. Suse: 1994. IBM Watson OS. IBM is a huge fan of it. 
 
 
+========================================================================
 ## File System
+========================================================================
 1. Basic structure of **UBUNTU**: This is called the tree program. 
    - home file systems, private for each user
    - root file system
@@ -278,7 +293,9 @@
         alias foxit='/home/luigi/Foxit/FoxitReader'
    ```
          
+========================================================================
 ## Hardware & Communication
+========================================================================
 ### USB
 1. check if something has been mounted
  

@@ -84,7 +84,7 @@
         - hub.docker.com
         - a docker image on ```hub.docker.com``` links to a dockerfile on github, very common pattern.
     4. Find the docker file on dockerhub, then start building your own:
-        ```shell script
+        ```bash
         ENV my_env 1.1.7    #like linux environment variables
         COPY my_config.yam /var/www/config    # Copying a local file onto a docker image.
         EXPOSE 80     #exposing port 80 for TCP communication
@@ -94,7 +94,7 @@
           && apt-get clean    # this will remove the source code of the installed packages.
         ```
     5. build the image
-        ```shell script
+        ```bash
         docker build -t my_nginx_tag .    #-t allows tag, . means to use the Dockerfile in the current directory
         ```
         - You may see other images as they are required to build the current image.
