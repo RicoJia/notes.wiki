@@ -551,6 +551,8 @@
     # foo_thread.start()
     foo_thread.join()
   ```
+    - **Python multithreading is still better than single-threaded**, because for optimizable functions such as sleep(), you can wait while executing another one!!
+
 
 2. you can install a package locally: 
     ```

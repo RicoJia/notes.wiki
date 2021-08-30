@@ -63,6 +63,7 @@
     - ```docker image rm IMAGE_NAME     #this has to come after removing the container```
     - docker container prune: remove all the containers
     - ```docker rmi httpd:2-alpine```, you **need the tag cuz you don't have the latest**. 
+
 ========================================================================
 ## Building an Image:
 ========================================================================
@@ -112,6 +113,8 @@
     9. check disk space used by docker
         ```docker system df```
 
+    10. Another option: ```docker build - < Dockerfile```, ```-``` is used to take a docker file from ```stdin```
+
 3. force remove docker image: ```docker rmi -f ...```
 
 ========================================================================
@@ -150,8 +153,11 @@
     `docker run -itd --name CONTAINER_NAME -v $homedir:/home/$USER IMAGE_NAME ` 
     - You can append other options to this too `docker run -p Your_value:docker_env_value`  map Your_value to env variable in docker
     - a container **will automatically run some processes**, and comes with a file system
+
 3. docker container prune: remove all the containers
+
 ### Running a webserver in a container
+
 1. ```docker run -d --name=my_nginx -p 8080:80 nginx```, ```-p``` redirects everything from ```0.0.0.0:8080``` to port 80 of the container. 
 2. ```docker ps``` and you will see ```0.0.0.0:8080->80/tcp``` under ports. 
 3. ```curl http://localhost:8080``` and you will see the webpage spat out
@@ -330,17 +336,47 @@ docker exec -it --user root omnid_dockint /bin/bash
     - add missing libs to dockerfile and rebuild
     - ```docker build -t ricojia/ping_repo:allow_ocerride -f Dockerfile_test .```, where we're using ```Dockerfile_test```, and we need ```-f```
 
+4. How to run a container as the same user? 
+    1. ```uid```: without uid, container will run as root. ```uid``` and ```gid``` of a process is examined by the **kernel** for privileges when it asks to modify a file
+        - A container shares the same kernel as the host, which is an advantage of Docker.
+        - so the same UID, GID space is shared.
+        - so to run container as the current user, you can: [see here](https://faun.pub/set-current-host-user-for-docker-container-4e521cef9ffc)
+    2. Methods2
+        1. use ```export UID=$(id -u); export GID=$(id -g); docker run --user ${UID}:${GID} my_image```
+            - There's no easy way to share user name with the container, so you will see ```I have no name!```
+            - you may see ```bash: UID: readonly variable```, then ignore it
+        2. Build another image from the supplied image, with UNAME, UID, GID, etc.
+            ```bash
+            # new image
+            'ARG BASE=ubuntu:focal
+            FROM $BASE
+
+            # Make Xwindows work with the native x server and qt
+            ENV DISPLAY=:0
+            ENV QT_X11_NO_MITSHM=1
+
+            # Create env variables for user information with placeholder values. The real args are passed at build time, and set up the docker container to have the same users as the host system
+            ARG UNAME=robot
+            ARG UID=1000
+            ARG GID=1000
+
+            # create a normal user called "$USER"
+            RUN groupadd -f -g $GID $UNAME
+            RUN id -u $UNAME || useradd -m -u $UID -g $GID -s /bin/bash $UNAME
+
+            # change to the desired user
+            USER $UNAME
+            WORKDIR /home/$UNAME'
+            ```
+            - then plug in the variable names
+                ```docker build --build-arg UID=$(id -u) --build-arg GID=$(id -g) --build-arg UNAME=$USER --build-arg BASE=$base_image_tag --tag "$new_image_tag" - <Dockerfile```
+
 ========================================================================
 ## Docker interactive
 ========================================================================
 The goal is to do ROS development on non-Ubuntu machines with minimal differences, so we can
 make running programs in the docker container be as close to the host user experience as possible: this means operating with the same user and group ids as the host user, seeing all devices on the host machine, and being accessible via the host’s network settings.
 
-========================================================================
-## Docker file
-========================================================================
-1. If your previous docker image is not successfully built, there's a cache if it's the same name
-2. Docker files are not meant to do rosdep, etc. they are only meant for setting up the environment. 
 
 ========================================================================
 ## Reminders

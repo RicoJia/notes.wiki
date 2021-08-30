@@ -85,4 +85,20 @@
 
 10. Other corners: shi-tomasi, 1994, basically using the same M matrix, but cornerness is to find min(lambda1, lambda2), find local maximums. called **Good Features to Track**
 
+11. Properties
+    1. Invariant to rotation: 
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/131229240-8aea8978-70c6-438b-b360-46c095605c87.JPEG" height="200" width="width"/>
+        </p>
+
+    2. Invariant to additive intensity changes, but not multiplicative changes: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/131229243-280c198a-35e2-4f17-b882-8710a147c173.JPEG" height="300" width="width"/>
+        </p>
+
+    3. Not Invariant to scale changes!
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/131229244-2cc542fa-1d6a-4695-8de5-7dbed5bc936d.JPEG" height="300" width="width"/>
+        </p>
 

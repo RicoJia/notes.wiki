@@ -388,6 +388,16 @@
         - **each line must terminated by newline or semi-colon**
         - then, else do not need ```;```. 
     6. elif also needs ```[[ ]]```
+    7. Inside function we can't read args from the command line directly, because they're reserved for function args
+        ```bash
+        function print_param_value(){
+            value1="${1}" # $1 represent first argument
+            value2="${2}" # $2 represent second argument
+        }
+        print_param_value "6" "4" # Space-separated value
+        # You can also pass parameters during executing the script
+        print_param_value "$1" "$2" # Parameter $1 and $2 during execution
+        ```
       
 3. Conditional, if  
     1. Basic
@@ -473,3 +483,9 @@
 - Map out all the direcotries, avoid using relative paths. ls
 - Avoid hard code the version numbers. major, minor, patch
          
+========================================================================
+## Reminders
+========================================================================
+1. condition: ```if [-n "$NULL_STRING"]```: returns true if string is NOT null.  ```if [-z $NULL_STRING]``` returns true if string is Null 
+2. condition truly is: ```if return_value```: ```if groups $USER | grep -q docker; then ...``` is totally valid. ```grep -q docker``` returns 1 if keyword is found. ```-q``` means quiet
+
