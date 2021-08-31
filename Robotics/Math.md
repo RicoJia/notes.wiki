@@ -39,7 +39,8 @@
     <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
     </p>
 
-## Eigen Vectors
+## Linear Algebra
+### Convolution
 ### Eigen Vectors are Major and Minor Axes of an Ellipse
 1. ```Ax2+Bxy+Cy2=1``` is the generic ellipse, centered at origin. You may get parabolas, if A,B,C doesn't satisfy the "positive definite" condition: for all x,y, Ax2+By2+Cy2 > 0. It can be written as a matrix, M.
     <p align="center">

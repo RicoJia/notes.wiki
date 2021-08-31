@@ -11,7 +11,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # open image
-def open_img():
+def open_img(PIC_FILE_PATH):
     # you will see 4 channels, the 4th channel is "trasparency" from png.
     #return an Image object
     return Image.open(PIC_FILE_PATH)
@@ -104,13 +104,14 @@ def hough_transform_inifite_line(edges):
     return lines
 
 
-## make sure you have done pip install opencv-python
-import numpy as np
-import cv2 
-from matplotlib import pyplot as plt
-PIC_FILE_PATH = "whyhard.png"
-img = cv2.imread(PIC_FILE_PATH)
-edges = edge_detection_canny(img)
+if __name__ == "__main__":
+    ## make sure you have done pip install opencv-python
+    import numpy as np
+    import cv2 
+    from matplotlib import pyplot as plt
+    PIC_FILE_PATH = "imgs/whyhard.png"
+    img = cv2.imread(PIC_FILE_PATH)
+    edges = edge_detection_canny(img)
 
 
 
