@@ -41,6 +41,16 @@
 
 ## Linear Algebra
 ### Convolution
+1. 1D convolution: just flip the kernel, then slide it one by one.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/131443294-92ccecce-3f36-43f3-a78e-0adcd5a1fb06.jpeg" height="400" width="width"/>
+    </p>
+
+2. 2D convolution: Same. But if you got two vectors like these
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/131443295-5022b129-4398-42fe-9517-4c80130bf3e1.jpeg" height="400" width="width"/>
+    </p>
+
 ### Eigen Vectors are Major and Minor Axes of an Ellipse
 1. ```Ax2+Bxy+Cy2=1``` is the generic ellipse, centered at origin. You may get parabolas, if A,B,C doesn't satisfy the "positive definite" condition: for all x,y, Ax2+By2+Cy2 > 0. It can be written as a matrix, M.
     <p align="center">
