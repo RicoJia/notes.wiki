@@ -385,6 +385,16 @@ make running programs in the docker container be as close to the host user exper
     - ```docker exec container COMMAND```: COMMAND should be an executable, quoted or chained command WON'T work
     - ```docker exec -t container_name df -h``` see disk space of container, **useful for seeing the usage of volumes**
 
+2. docker entrypoint, exit immediately even with -it - need /bin/bash
+    ```CMD /bin/bash -c "source /opt/ros/noetic/setup.bash && /bin/bash"```
+3. docker exec - start a new bash session, which is NOT a child session of the current container.
+4. If there's an error in the middle, then the rest of the docker file will fail. CMD will be omitted. You can choose to omit errors:
+    ```bash
+    RUN make; exit 0
+    #or
+    RUN make \
+    ; exit 0
+    ```
 ## Docker Registry
 1. docker private registry: it's on a local machine, and can be pushed to and pulled from by other machines.
 

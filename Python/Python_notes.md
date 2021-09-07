@@ -805,6 +805,13 @@
     <img src="https://user-images.githubusercontent.com/39393023/130526518-afb3589d-8636-4687-b23c-cbfd25f6ccc3.jpeg" height="200" width="width"/>
     </p>
 
+### numpy matrix
+1. transpose: ```arr.transpose()```
+2. ```np.zeros((row_num, cln_num))``` - **default is float, need np.zeros((row_num, cln_num), dtype=int)** so no distorted colors.
+3. ```max_dim = np.max([3, img.ndim])``` works on a whole array
+4. ```mat1 * mat 2``` applies element-wise multiplication
+5. ```np.flip(mat, axis=0)```
+
 ========================================================================
 ## Tools 
 ========================================================================

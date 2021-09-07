@@ -634,3 +634,11 @@
     4. Spatial Compression: Compare the pixel values block by block, and find matching pixels. Say if a blob moves from position A to B, h264 should be able to find it.
     - Question: how does this work?
 
+### cv2
+1. depth - number of bits to represent a pixel
+2. Practice Experience:
+    - convolution is just flipping the kernel, pad the image on both sides, and
+        - the output size should be ```n = (img + 2*padding_size_one_side - kernel_size +1)```, so we can make the output image the same size as the input image!
+    - ```cv2.filter2D``` applies correlation, not the real convolution.
+        - **also, it doesn't work with RGBA**, only RGB!
+

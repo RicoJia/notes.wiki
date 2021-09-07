@@ -5,26 +5,128 @@
 
 ========================================================================
 ## URDF
+### STL
+- https://www.youtube.com/watch?v=r-
+- note mesh has to be in this way:
+    ```
+    meshfile="package://rjje_arm/meshes/box.stl"
+    ```
+    - mesh
+        ```xml
+        <xacro:macro name="m_link_mesh" params="name origin_xyz origin_rpy meshfile meshscale mass ixx ixy ixz iyy iyz izz">
+          <link name="${name}">
+            <inertial>
+              <mass value="${mass}" />
+              <origin rpy="${origin_rpy}" xyz="${origin_xyz}" />
+              <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}" />
+            </inertial>
+            <collision>
+              <origin rpy="${origin_rpy}" xyz="${origin_xyz}" />
+              <geometry>
+                <mesh filename="${meshfile}" scale="${meshscale}"/>
+              </geometry>
+            </collision>
+            <visual>
+              <origin rpy="${origin_rpy}" xyz="${origin_xyz}" />
+              <geometry>
+                <mesh filename="${meshfile}" scale="${meshscale}"/>
+              </geometry>
+              <material name="light_black"/>
+            </visual>
+          </link>
+        </xacro:macro>
+        ```
+
 ========================================================================
+1. [Example](https://github.com/m-elwin/me495_urdf.git)
+2. Joint origin, by default is the same as child frame, **and its origin is relative to the last joint!!**. You can move the child frame away from the joint frame, but that doesn't change the next joint's relative position to the parent one. 
+3. urdf does not have variables
 
 ========================================================================
 ## Xacro
 ========================================================================
 ### Basics
 1. Xacro file:
-    1. it's an xml file that **automates writing URDF file** (most robots use Xacro, not URDF directly). 
+    1. it's an xml file that **automates writing URDF file** (most robots use Xacro, not URDF directly). (most robots use Xacro, not URDF directly)
     2. **It can use simple math** (read using python and that library is already loaded.).
-    3. It **has Xacro Macro (functions)**, which allows you to create instances instead of writing everything out in URDF (Create two identical arms) 
+    3. It **has Xacro Macro (functions)**, which allows you to create instances instead of writing everything out in URDF (Create two identical arms)
     4. Then, **it can be converted to URDF**, and **can be loaded onto robot_description in launch file**. This conversion is automatic.
+
+### Read a xacro file
+1. read xacro file for rvizLaunch file you need:
+    ```xml
+    <param name="robot_description"
+    command="$(find xacro)/xacro $(find mypackage)/urdf/myrobot.urdf.xacro"/>
+    ```
+
+2. Convert Xacro in CMakelist.txt at compile time:
+   1. find package:  find_package(xacro REQUIRED)
+   2. xacro_add_files(myxacrofiles TARGET xacro_files)
+   3. modify URDF if you need to. 
+
+3. load URDF into Rviz
+   ```xml
+   <!-- load the urdf into the parameter server -->
+   <param name="robot_description" textfile="$(find turtle_circle)/urdf/urdf_arm.urdf" />
+   <!-- <node name="rviz" pkg="rviz" type="rviz" args="-d $(find urdf_arm)/rviz/view_robot.rviz"/>    -->
+   <node name="rviz" pkg="rviz" type="rviz"/>
+   ```
     
-2. [Example](https://github.com/m-elwin/me495_urdf.git)
+4. visualizing xacro in Rviz thru URDF:
+    - We need a base link in the URDF. However if we have a mobile robot, what's the relationship between base link and the robot? 
+    - Answer: just use odom frame. the plug in does that for you: transform b/w fixed frame and base link
+
+5. for gazebo: ```xacro -> URDF -> SDF -> Spawn``` 
+   - Convert xacro to urdf: ```xacro robot.urdf.xacro > robot.urdf``` 
+   - ```gz sdf -p myrobot.urdf > myrobot.sdf``` 
+   - in SDF, your fixed joint connected links will be merged into one. 
+      use ```preserveFixedJoint>true</preserveFixedJoint>``` 
+   - gazebo tags in urdf are like decorating.??
+      ```<gazebo reference = "name">     to associate sdf specific tags with joints, links, or globally in the URDF file?```
+
+6. mimic_joint: mimic_joint: value = multiplier * other_joint_value + offset.  
+
+### Write a xacro file
+1. How to write xacro file
+   - macro language for XML, you need to chmod 755 a xacro file to make it an executable. Xacro property can be inserted anywhere
+   - include yaml file:```<xacro:property name="yaml_file" value="$(find ddrive)/config/ddrive_params.yaml" />```
+   - Replace a variable in Xacro ```<xacro:property name = "name" value = "value"> to define a constant in xacro```
+   - Basic constants (like pi) are already defined, You can use any python expression anywhere using the ${} syntax
+   - It often makes sense to load non-changeable robot parameters directly from a yaml file
+    ```xml
+    <xacro:property name="yaml_file"    value="$(find package)/config/config.yaml" />
+    <xacro:property name="properties"   value="${load_yaml(yaml_file)}" />
+
+    <xacro:property name="property"  value="${properties['property']}" /> 
+    <xacro:property name="synergy_weight" value="${synergies[finger][joint]}"/>
+    ```
+
+    - ```radius="${2*radius}" #you can use math here.```     
+    - **大坑**　it's ```${2*radius}```, not ```${radius}*2```
+ - Debugging: **macros can be nested. add macros slowly. view them in URDF step by step** 
+ - **大坑** xacro file 中若要用不同的if condition, 你一定要改掉相应的tag。 比如material tag 要用不同的name。 不然会出问题！！ 
+ - **大坑** xacro 中， 你的macro Name 不能是joint或者link！
+
+2. conditional block
+    ```xml
+    <xacro:if value="<expression>">
+    <... some xml code here ...>
+    </xacro:if>
+    <xacro:unless value="<expression>">
+    <... some xml code here ...>
+    </xacro:unless>
+    ```
 
 ========================================================================
 ## Rviz
 ========================================================================
 ### Basics
 1. rviz by default will give you x,y,z view
-2. joint_state_publisher:
+    ```bash
+    rosrun rviz rviz
+    ```
+2. joint_state_publisher: should run JSP, with ~use_gui = true, so you can change JSP to see how it moves!
+
     1. information flow: 
         ```
         message topics on the source list (different sensors), or robot_description from URDF file
@@ -53,12 +155,17 @@
     effort: []
     ```
 
-3. ```robot_state_publisher```:  apply forward kinematics. 
+3. ```robot_state_publisher```:  apply forward kinematics. should run RSP, to read URDF. 
+
     - **You gotta have: ** a launch file for 
         1. launching urdf in rviz, 
         2. robot_state_publisher
         3. joint_state_publisher.
 
+4. launch rviz, and optionally .rviz file
+    1. rviz should have proper fixed frames. 
+    2. add "RobotModel" view to see the links on your robot
+    3. add "tf" to see configuration
 
 
 ### Markers
@@ -253,6 +360,9 @@
 
 ### Tips and Errors for TF
 1. if you see a white blob, you may need **base_link**, [see here](https://answers.ros.org/question/207947/how-do-you-use-externally-defined-materials-in-a-urdfxacro-file/)
+
+### Joint_state_publisher 
+In ROS noetic, we should install ros-noetic-joint-state-publisher-gui package. The old joint-state-publisher still exists, though. 
 
 ========================================================================
 ## Gazebo

@@ -560,6 +560,26 @@
             - deleting a pointer of incomplete type will lead to undefined behaviour. 
 
 
+2. Reminders
+    - Reminder: class functions are like: 
+        ```cpp
+        template<typename T>
+        class ThreadSafeQueue{
+          ThreadSafeQueue ();
+        }; 
+
+        template<typename T>
+        ThreadSafeQueue<T>::ThreadSafeQueue(){}
+        ```
+    - Reminder: ```noexcept``` needs to be in both the declaration and the definition: 
+        ```cpp
+        class Foo{
+          void f()noexcept;
+        }; 
+        void Foo::f() noexcept{}
+        ```
+    - **Expensive: delete (calls destructor)**
+
 ========================================================================
 ## Template 
 ========================================================================

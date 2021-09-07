@@ -1,5 +1,6 @@
-## Features
-### General Goal 
+========================================================================
+## General Goal 
+========================================================================
 1. Features are there to find matching points. 
 2. We need: 
     1. Interest points identification 
@@ -8,7 +9,9 @@
         - Much fewer features than pixels
     2. a descriptor. **so that each corner, edge is unique!**
         
-### Harris Corner Detection
+========================================================================
+## Harris Corner Detection
+========================================================================
 
 1. When you have a **window, a region that may lie the corner**, if there's truly a corner, **the "Summed Square Error" of an image should be large, along all 8 directions of shifting.** 
     <p align="center">
@@ -102,3 +105,28 @@
         <img src="https://user-images.githubusercontent.com/39393023/131229244-2cc542fa-1d6a-4695-8de5-7dbed5bc936d.JPEG" height="300" width="width"/>
         </p>
 
+### CV2
+1. CV2 Harris Corner: ```R=det(M)−k(trace(M))2```, when R<0, one lambda is much larger than the other. when R>0 and R is large, that's a corner.
+    - ksize means the size of sobel operator kernel
+    - If you need gaussian kernel, use
+        ```python
+        def get_gaussian_kernel(size:int): 
+            """
+            size needs to be odd
+            We're not sure the padding rule of cv2.GaussianBlur - Technically applying the identity image with 
+            the same kernel size should yield the Kernel, But it doesn't
+            """
+            #identity image here
+            image = np.zeros((size+2, size+2))
+            image[int(size/2) + 1, int(size/2) + 1] = 1
+            kernel = cv2.GaussianBlur(image, (size, size), 0)[1:1+size, 1:1+size]
+            return kernel
+          ```
+    - copy an image: ```output_img = cv2.cvtColor(input_img.copy(), cv2.COLOR_GRAY2RGB)```
+    - reverse an array on a single dimension: 
+        ```python
+        arr = np.array([1,2,3,4])
+        arr[::-1]
+        ```
+2. Error: 
+    - ```Unsupported combination of source format (=4), and buffer format (=5) in function 'getLinearRowFilter'``` means the input type needs to be changed (e.g., int -> float)

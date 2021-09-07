@@ -1,4 +1,6 @@
+========================================================================
 ## ROS 2
+========================================================================
 1. On windows docker might be easier. WSL: windows Subsystem for Linux
 2. foxy is long term release, 2020 -2023, Galactic, like a new features are rolling out into it. Foxy 
 3. New features

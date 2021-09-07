@@ -5,6 +5,7 @@
 ========================================================================
 ## Create and Build Packages
 ========================================================================
+0. [Good read on Basics](https://linklab-uva.github.io/autonomousracing/assets/files/L04.pdf)
 1. Create Packages
     1. before catkin build, catkin make, source /opt/ros/noetic/setup.bash
     2. catkin_cretae_pkg pkg_name dependencies (like rospy, roscpp).
@@ -35,6 +36,22 @@
     2. check current workspace: ```$echo $ROS_PACKAGE_PATH``` needs to be current_workspace:root workspace
     3. Workspace overlaying: using dependencies from multiple workspaces. **Useful when making a newer version of a package. Just source setup.bash** 
 
+2. Basic Structure: 
+    - build: CMake is invoked with cached info. 
+    - devel: built targets. 
+    - ```catkin clean``` cleans the entire build and devel space. 
+    - src
+        - config
+        - include/package_name
+        - launch
+        - src
+        - test (unit/ROS tests)
+        - package.xml (**MUST INCLUDE IN catkin-compliant packages**)
+        - CMakeLists.txt - to be put into CMake Build System
+        - package_name_msgs
+            - action
+            - msg
+            - srv
 ========================================================================
 ## Nodes 
 ========================================================================
@@ -51,8 +68,6 @@
     2. ```shbang #!/usr/bin/env python``` 
     3. ```chmod 775 node``` 
 
-### Code
-2. ros::Nodehandle n: the first nodehandle will fully initialize the node, last nodehandle will destruct the node. 
 
 ========================================================================
 ## Publisher,  Publisher, Topic
@@ -71,6 +86,10 @@
         std::cout<<landmark.range;
     }
     ```
+
+### Publisher
+1. queue_size: if in a burst, choose large number; if just one message at a time, queue size should be small
+
 
 ### Topic
 1. Command line tools
@@ -182,6 +201,7 @@
 ### Common Errors and Tips for Messages 
 1. ```Vector3``` does not use ```[]```. you should do msg.property
 
+2. latched msg will be saved and sent to any subscriber that connects in the future. 
 
 
 ========================================================================
@@ -369,8 +389,6 @@
     ```
 
 
-
-
 ========================================================================
 ## Launch Files
 ========================================================================
@@ -395,7 +413,11 @@
     4. **Always use relative names in your code, so you can have two nodes with the same code, but different parameters.** 
 
 
+6. launch file should have ```<?xml version="1.0"?>``` so vim will recognize this
+
 ### Launch File Fields
+0. Launch file ```roslaunch rjje_arm rjje_arm.launch```
+
 1. You need to source the workspace before using $find$ in launch files
     - ```$(find pkg)```: useful for finding a package, but again you need to source it!
 
@@ -627,6 +649,44 @@
 2.  press E stop. then run script toreboot
 3.  5 - 10 min to reboot
 4. Manual mode: (zero-g ) ```rosrun baxter_tools enable_robot.py -e``` 
+
+### rjje_arm
+1. [servo testing](https://www.youtube.com/watch?v=Rp6VvvjSGSs)
+    - [Raspberry Pi I2C config](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c)
+    - I2C Tool can scan I2C devices. Or SMBus devices (protocal based on I2C, a two wire communication) 
+    - 
+2. try to find the STL files, or make some STL files.
+3. Jack plug
+4. Vcc is positive for signal, V+ is the positive supply. 
+    - switching directions will cause a lot of noise on the supply. 
+    - may need a cap, like 470 uF for many motors.  
+5. https://www.youtube.com/watch?v=1sSmTWue2Sw&t=2281s&ab_channel=HomeBrewRoboticsClub
+6. upgrade Python 3.5 to python 3.7: 
+    ```python
+    wget https://www.python.org/ftp/python/3.7.0/Python-3.7.0.tgz
+    tar -xf Python-3.7.0.tgz
+    apt-get update
+    apt-get install -y build-essential tk-dev libncurses5-dev libncursesw5-dev libreadline6-dev libdb5.3-dev libgdbm-dev libsqlite3-dev libssl-dev libbz2-dev libexpat1-dev liblzma-dev zlib1g-dev libffi-dev
+    cd Python-3.7.0
+    ./configure --enable-optimizations
+    make
+    sudo make install
+    
+    # creates a soft link, points to another file, like a shortcut in windows
+    sudo ln -sf /usr/local/bin/python3.7 /usr/local/bin/python3
+
+    sudo reboot
+    python3 --version
+    ```
+    - https://samx18.io/blog/2018/09/05/python3_raspberrypi.html
+    - https://www.raspberrypi.org/forums/viewtopic.php?t=291310
+
+### Project Ideas
+1. sambot for ros2
+2. v4l2 driver
+3. slamtec: has package: 
+object detection: Tiny yolo v4: 60 objects. Open veno: intel's visual surface. Movidia chips.
+4. carla: reinforcement learning environment. Coach is another one
 
 ========================================================================
 ## General Errors

@@ -79,7 +79,7 @@
  
  5. environment variables 
      - when a shell session starts, a process will gather these variables. 
-        1. environment variables will be inherited from child processes and shell sessions, shell variables do not.
+        1. environment variables will be inherited from child processes (like gedit from the current session), shell variables do not.
      - env, printenv. they can be accessed by processes. ```printenv PATH```
      - go 
          ``` shell script
@@ -88,8 +88,9 @@
                # multiple values: KEY=value1:value2:...
             printenv nombre. #or you go echo $home ($HOME is global environment variable)
        ```
-	- export VAR=something
-	- unset env variable: clear an environment variable
+    - export VAR=something
+    - unset env variable: clear an environment variable
+6. reminder: ```var=1``` sets a **shell variable**, which can be become a **env variable by** ```export var```. **Only env variables can eb inherited, and only by child process, not by other shell sessions.**
 
        
 6. Shell: an interface, Common ones are sh (Bourne Shell, created by Steve Bourne), Bash(Bourne Again Shell) less common ones are Tcsh (TC shell), Zsh (Z Shell, bash compatible, with extra oh-my-zsh commands). They run on the same kernel. **All these shell languages run on different shell interpreters, so they are interpreted languages**  

@@ -39,6 +39,7 @@
     - netstat: shows ports, like TCP, UDP ports . Use netstat -nutl | grep -Ev "FIRST LINE"
 8. Reloading a bash file
     -  . ~/.bashrc
+
 ### Misc Commands            
 1. zip & unzip
     - tar.gz: tar -xf archive.tar.gz (tar means "tape archive"). 
@@ -78,6 +79,11 @@
     - ```cat file1 >> file2 (file direction)``` will append to file2
     - ```cat file1 > file2 (file direction)``` will overwrite to file2
 
+8. It's possible to run sudo in one command: 
+    ```bash
+    IP=$(sudo arp-scan -l | grep Raspberry | cut -f 1)
+    ssh -YC "pi@${IP}"
+    ```
 ========================================================================
 ## Basic Scripting
 ========================================================================
