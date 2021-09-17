@@ -31,6 +31,20 @@
 
 5. exit(0)
 
+6. Naming: ```__var``` introduces "name-mangling"
+    - externally, ```__var``` will adopt a different name, to avoid child class's naming conflicts
+        ```python
+        class Foo:
+            def __init__(self): 
+                self.__bar = 23
+            def print_bar(self):
+                print(self.__bar)
+                
+        f = Foo()
+        f.print_bar()  #fine
+        print(f.__bar)  #Error, cuz it's now _Foo_bar_ from dir(f)
+        ```
+
 ### Philosophy
 1. flaws of the python repo: 
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
@@ -86,6 +100,7 @@
     () == ()
     () is ()      # tuple is immutable as well
     ```
+
 5. global makes a local variable global
   - Create a global variable inside a function
     ```python
@@ -99,7 +114,22 @@
     def func():
       global x = 1
     ```
+
 6. ```is``` is to check if the two objects have the **same memory address**, ```==``` is to check deep copies
+
+7. Keyword ```in```: 
+    1. test if a contaienr has a value: 
+        ```python
+        a = [1,2,3]
+        3 in a
+        ```
+    2. Traverse thru a loop: ```for i in ls```
+
+8. ```any``` see if anything in an iterable is true
+    ```python
+    ls = [1,2,3,4,5,5,4]
+    any(num>10 for num in ls)
+    ```
 
 ========================================================================
 ## Functions
@@ -131,8 +161,10 @@
           print(key, value)  #see ashwin, lal; sree: lal; 
       func(1,ashwin="lal", sree="lal")
       ```
+2. Style 
+    1. ```def func() -> int: ``` this is a function annotation, with return type
 
-2. nested function and ```non-local```
+3. nested function and ```non-local```
   ```python
   def outer_func(z):
     a = 5
@@ -154,7 +186,7 @@
     3. if you declare a variable locally, then that will be a local variable, nothing to do with the outer one
     4. If you declare a variable nonlocal, then you can modify the original copy.
 
-3. closure
+4. closure
   - once a tmp data is passed into an function object, its value gets saved. Three conditions must be met: 
     1. you have a nested function in an outer func
     2. the outer func returns the nested function as an object
@@ -181,7 +213,7 @@
     func1.__closure__   # returns a closure attribute object
     func1.__closure__[0].cell_contents   # see "hola"
     ```
-4. decorators: 
+5. decorators: 
     1. a function that takes in a function, do some stuff with it, and return another. That's a "format" to follow, but a basic understanding is it will run the function with a wrapper. 
       - Without decorator, it'd look like this: 
         ```python
@@ -251,6 +283,7 @@
       
     func("holi")
     ```
+
 ========================================================================
 ## OOP 
 ========================================================================
@@ -541,6 +574,8 @@
     ```python
     input_dict = pickle.loads(payload)
     ```
+### List 
+1. create a list with n elements: ```ls = ["ls1"]*10```
 
 ========================================================================
 ## Multithreading
@@ -552,7 +587,6 @@
     foo_thread.join()
   ```
     - **Python multithreading is still better than single-threaded**, because for optimizable functions such as sleep(), you can wait while executing another one!!
-
 
 2. you can install a package locally: 
     ```
@@ -583,6 +617,11 @@
     with lk: 
     ```
 
+========================================================================
+## Data Structures
+========================================================================
+1. JoinableQueue vs Queue
+put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
 ========================================================================
 ## Low level 
 ========================================================================
@@ -759,6 +798,7 @@
         - marked as fixture: ```@pytest.fixture```
         - e.g,
           ```python
+          import pytest
           @pytest.fixture
           def input_value(): 
             input = 39

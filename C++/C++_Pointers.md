@@ -53,8 +53,12 @@
     - missing one of the poitner's occurances?
 
 5. int* const is a const ptr, const* int is ptr to const 
-6. ```arr[1] = 10``` will not throw error even if arr doesn't own the array.
+
+### Array
+1. ```arr[1] = 10``` will not throw error even if arr doesn't own the array.
     - but will throw segfault when reading arr[1]
+
+2. ```arr[1][2]``` array requires ```arr``` to be ```int**```, not just int.
 
 ### Other functionalities for pointers
 1. ```std::nothrow```: **disable exceptions during new or new[]**, and get nullptr for return instead. 
@@ -387,6 +391,9 @@
       std::unique_ptr<int[]> arr_ptr (new int[10] {1,2,3});
       cout<<arr_ptr[2];
     ```
+
+5. unique_ptr: wouldn't make sense to use unique_ptr<const T>, as it is not gonna be freed.
+
 
 ========================================================================
 ## Shared_pointer

@@ -152,11 +152,12 @@
 ### Valgrind
 1. valgrind test:
     - ```g++ -ggdb3 file```
-    - ```valgrind --leak-check=yes --track-origins=yes --log-file=pub.out --leak-check=full EXECUTABLE```
+    - ```valgrind --leak-check=yes --track-origins=yes --log-file=rico_valgrind.out --leak-check=full EXECUTABLE```
     - ```EXECUTABLE``` can be ```python something.py``` too.
     - valgrind may complain: ```ERROR:...``` even though you're all clear with "All heap blocks were freed"
         - you have unused memory
-        - Write to uninitialized data
+        - Write to uninitialized data  
+        - or if you used ctrl-C, there's still memory in use
 
 ### CPU Performance Profiling
 1. perf, context switch (user space to kernel space)

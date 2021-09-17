@@ -363,11 +363,25 @@
 ## Concurrent Object
 ========================================================================
 ### Thread safe queue
+#### Coarse-grained Using Locks
 1. queue never pops (mutex not acquired) - wait condition
     - why? conditional variable not waken up? - because if queue push happens before queue_pop (on a different thread), then push's notify_one has no effect on pop. 
     - This may cause hanging if we have complex destruction order, because only explicitly calling destructor can "unblock this"
       - say we have object A that uses ```threadsafe_queue```. A has to be destructed before ```threadsafe_queue```, because it has an infinite loop which has to be stopped first by A's own signal. If ```threadsafe_queue``` gets destructed, the infinite loop may keep running and hits a segfault. 
       - in that case, we want to have an "stop()" function that the user can use to notify ```threadsafe_queue::pop``` to get out of the wait. 
+
+#### Fine-Grained Using Locks
+1. Set up
+    1. A singly linked list is good, with head and tail
+    2. Use unique_ptr for head, and next, so objects can be properly destructed
+2. Design Choices
+    1. two mutexes for head and tail - corner case: one node in list: ```push``` and ```pop``` are pushing and popping to the same node. This means both functions need to lock both mutexes so we are not modifying the same node at the same time!
+    2. add dummy node to tail. When head == tail, we don't pop, but can only push.
+        - So when there's only the dummy node, we never modify it at the same time.
+        - When there's one valid node & the dummy node, we can push and pop as usual.
+        - So push doesn't need head - pop is the only one that accesses head. So push and pop just fights for one mutex.
+        - However 2 pops still need to fight for a another mutex.
+
 
 ### Thread-safe Stack
 1. Race Condition Inherent to ```std::stack```
