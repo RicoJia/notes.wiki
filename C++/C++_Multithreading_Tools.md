@@ -277,7 +277,8 @@
   - Cons:
     - promise can be used only once, so this is for one-shot applications.
 
-2. ```std::shared_future``` is created by moving a future: then ```std::future``` will have ```std::future::valid() == false```
+2. ```std::shared_future``` is created by moving a future: then ```std::future``` will have ```std::future::valid() == false```. 
+**Calling .get() on invalid future will yield undefined behaviour.**
     ```cpp
     // 2 - shared_future creation
     std::promise<int> p;

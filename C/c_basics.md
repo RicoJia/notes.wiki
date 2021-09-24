@@ -60,26 +60,32 @@
     - compiler first has a lexical analyzer, spitting out tokens and operators for words. 
 
 11. OS will free all memory used by a program, even there's memory leak
+
+12. To see files in hex, use xxd, or hexedit
 ### Development Philosophy: 
 #### Before you start 
 1. ALWAYS KNOW WHAT THE REQUIREMENTS ARE
     - ask boss what the final form is. 
     - Ask him what other potential features they'd like to add, to reduce the amount of "oh could you please add this? could you please change this" etc. 
     - Know what matters to development, what doesn matter
+
 2. Design a minimalist development track
     - Know how to benchmark it? 
     - Make your input & output exactly like the benchmarks, very easy to benchmark
       - like the histogram count cuda project, libjpeg doesn't yield the same result as np.histogram(), and we can just output the same array as libjpeg.
+
 3. Always fast prototype for something small:  
     1. Try using ```gcc, nvcc``` for compilation (instead of cmake)
     2. Use existing library to avoid complex libs (may install them)
 
 #### Development
 1. Experience: for large project, **it's important to have a struct with all params!**
+
 2. Copying and pasting can be detrimental: if there's something haven't changed, it can be long to debug, like the cmake command for copying: target has been copied will yield another empty copy, strange to debug.
 
 #### DEBUGGING
 1. reproduce the bug  + locate it (90% of the time)
+
 2. talk to other ppl will help you find the bug
 
 ========================================================================
@@ -746,12 +752,21 @@
 ========================================================================
 ## Common Errors
 ========================================================================
-- type don't match (with delctype...): (no return type, ooops)
-- this pointer: not available in constructor? (yes, use it on intialized items. derived class members, nope.)
--  ```std::function``` needs this pointer? No, we can simply do if (!function_ptr) 	
-- std::bad_alloc 
-  - For emplace_back, If reallocation fails bad_alloc exception is thrown.
-  - check if the list itself is valid. if there's type casting, vec.size() doesn't really solve the problem
-- segfault
-  - ```printf(1);  //print a number in printf, unlike in C++, it gives you segfault ```
-- ```!2 = 0 ``` because this is a bool
+1. type don't match (with delctype...): (no return type, ooops)
+2. this pointer: not available in constructor? (yes, use it on intialized items. derived class members, nope.)
+3.  ```std::function``` needs this pointer? No, we can simply do if (!function_ptr) 	
+4. std::bad_alloc 
+    - For emplace_back, If reallocation fails bad_alloc exception is thrown.
+    - check if the list itself is valid. if there's type casting, vec.size() doesn't really solve the problem
+5. segfault
+    - ```printf(1);  //print a number in printf, unlike in C++, it gives you segfault ```
+6. ```!2 = 0 ``` because this is a bool
+7. don't modify global variables outside ```main```, the program is not running yet, and no variables are actually created. so you can only declare them.
+    ```c
+    int i = 3;
+    i = 4;
+
+    int main(){
+    }
+    ```
+

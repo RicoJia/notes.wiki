@@ -118,7 +118,7 @@ Resources:
       ```
     - If you want to keep the changes, then make a branch
        ```
-          git checkout -b NEW_BRANCH
+       git checkout -b NEW_BRANCH
        ``` 
 
 7. **Start a new account:** 
@@ -167,6 +167,7 @@ Resources:
 		- Make sure you remove all the conflict markers ```<<<<<<```, else there will be problems. 
     - ```git fetch```
         - Get update from remote to local branch, including all commits, but this doesn't update anything
+
 2. ```git merge```
     1. ```git merge``` 
         - will merge try to merge the newest local commit, and the newest remote commit, and you gotta solve merging conflicts. Then, a new commit is created
@@ -233,6 +234,8 @@ Resources:
     ```
     git submodule add <remote_url> <destination_folder>
     ```
+
+9. To download a concrete branch, first ```git checkout -b```, then git pull
 
 ### Status & Diff
 - ```git status```

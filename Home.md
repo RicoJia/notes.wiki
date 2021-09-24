@@ -27,7 +27,7 @@
 - [[C++_Constness]]
 - [[Gtest_Gdb_Profiling]] | [[Gtest|Gtest_Gdb_Profiling#gtest]] | [[GDB|Gtest_Gdb_Profiling#gdb]] | [[Memory Leaks|Gtest_Gdb_Profiling#memory-leaks]]
 - [[C++_application]] | [[Basic Utils|C++_application#basic-utils]] | [[Operating System|C++_application#operating-system]] | [[Random Numbers|C++_application#random-numbers]]
-- [[C++_STL_Tools]] | [[Numeric & Math|C++_STL_Tools#numeric--math]] | [[Algorithm|C++_STL_Tools#algorithm]] | [[Iterator|C++_STL_Tools#iterator]] | [[Functional|C++_STL_Tools#functional]] | [[chrono|C++_STL_Tools#chrono]] | [[Literals |C++_STL_Tools#literals-]]
+- [[C++_STL_Tools]] | [[Numeric & Math|C++_STL_Tools#numeric--math]] | [[Algorithm|C++_STL_Tools#algorithm]] | [[Algorithm|C++_STL_Tools#algorithm]] | [[Iterator|C++_STL_Tools#iterator]] | [[Functional|C++_STL_Tools#functional]] | [[chrono|C++_STL_Tools#chrono]] | [[Literals |C++_STL_Tools#literals-]]
 - [[C++_Leetcode]] | [[Leetcode Experience|C++_Leetcode#leetcode-experience]]
 - [[C++_basics]] | [[Namespace and Basic Cpp|C++_basics#namespace-and-basic-cpp]] | [[Operators|C++_basics#operators]] | [[iostream|C++_basics#iostream]] | [[Enum|C++_basics#enum]] | [[iomanip|C++_basics#iomanip]] | [[Include|C++_basics#include]] | [[Functions |C++_basics#functions-]] | [[Keywords|C++_basics#keywords]] | [[non-STL Tool functions |C++_basics#non-stl-tool-functions-]] | [[System commands|C++_basics#system-commands]] | [[Common Error Messages |C++_basics#common-error-messages-]] | [[Reminders|C++_basics#reminders]] | [[Lesson |C++_basics#lesson-]]
 - [[C++_Functions]] | [[Lambda Expression |C++_Functions#lambda-expression-]] | [[std::function|C++_Functions#stdfunction]] | [[std::function vs function pointer|C++_Functions#stdfunction-vs-function-pointer]] | [[Function pointer|C++_Functions#function-pointer]] | [[std::bind |C++_Functions#stdbind-]]
@@ -97,7 +97,7 @@
 
 ## Python
 
-- [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[Keywords|Python_notes#keywords]] | [[Functions|Python_notes#functions]] | [[OOP |Python_notes#oop-]] | [[Resource Management|Python_notes#resource-management]] | [[Data Types |Python_notes#data-types-]] | [[Multithreading|Python_notes#multithreading]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Numpy|Python_notes#numpy]] | [[Tools |Python_notes#tools-]] | [[Lessons Learned |Python_notes#lessons-learned-]] | [[Bad Design of Python - Reduced Visibility!|Python_notes#bad-design-of-python---reduced-visibility]]
+- [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[Keywords|Python_notes#keywords]] | [[Functions|Python_notes#functions]] | [[OOP |Python_notes#oop-]] | [[Resource Management|Python_notes#resource-management]] | [[Data Types |Python_notes#data-types-]] | [[Multithreading|Python_notes#multithreading]] | [[Data Structures|Python_notes#data-structures]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Numpy|Python_notes#numpy]] | [[Tools |Python_notes#tools-]] | [[Lessons Learned |Python_notes#lessons-learned-]] | [[Bad Design of Python - Reduced Visibility!|Python_notes#bad-design-of-python---reduced-visibility]]
 - [[Python_Packages]] | [[Package Management|Python_Packages#package-management]] | [[Pip|Python_Packages#pip]]
 - helper_scripts
 - [[Python_Third_Party]] | [[OpenCV|Python_Third_Party#opencv]] | [[boto3|Python_Third_Party#boto3]]

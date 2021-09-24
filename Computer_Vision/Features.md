@@ -24,6 +24,7 @@
         <figcaption align="center"></figcaption>
         </p>
 
+    - **Note:** For corner detection, need smoothing prior to taking derivative to reduce noise 
 
 2. Since we're doing small shifts (like by one pixel), we can approximate the SSD difference in this small window. The Summed Square Error in Taylor Expansion
     <p align="center">
@@ -69,7 +70,6 @@
 
         - For all the summed terms of ```M```, if you plot ```(Ix, Iy)``` distribution of pixels in the window, find an enclosing ellipse around it, you may find it ROUGHLY (I haven't found its relationship with the summed error term yet) the same ellipse as well
 
-
 7. So, the "Harris Corner Response Function", or R, measures if both eigen values are large: 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/131086384-5695ad54-a693-46f7-bd16-5cf01d92e8ac.png" height="50" width="width"/>
@@ -110,6 +110,16 @@
     b = lambda x:x+1	#input is x, return x+1
     print b(1)
     ```
+### Non-Maximal-Suppression
+1. non-maximal-suppresion: **select non-overloapping objects**. Algorithm:
+    1. Come up with a bunch of windows and evaluate score
+    2. Select the window with the highest score 
+    3. Remove windows with high IOU (Overlapping Union) scores with the selected window
+    4. Put the window into the final set, so it becomes part of the output
+    5. Repeat 2
+    6. In Harris Corner Detection, you parse thru the corner list, and keep the one corner within any given window. This way, it looks more sparse. [Link to Example](https://github.com/chandnii7/Corner-Detection/blob/main/src/Program_A2_Chandni_Patel.ipynb)
+
+2. YOLO (You Only Look Once) also uses this
 
 ### CV2
 1. CV2 Harris Corner: ```R=det(M)−k(trace(M))2```, when R<0, one lambda is much larger than the other. when R>0 and R is large, that's a corner.

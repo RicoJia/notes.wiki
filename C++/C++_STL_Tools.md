@@ -46,6 +46,13 @@
   ```
   - standard operator's type can be omitted in C++14, so ```std::plus<int> -> std::plus<>```
 
+### Complex
+1. ```std::norm(complex<double>{motion_vector.at(i), motion_vector.at(i+1)}); ``` finding **squared** norm.
+
+
+========================================================================
+## Algorithm
+========================================================================
 1. ```std::accumulate``` acceptable forms: 
     1. simple summing
         ```cpp
@@ -200,11 +207,12 @@
             ```cpp
             cout<<std::chrono::system_clock::is_steady<<endl;
             ```
+
 3. duration: 
     1. ```std::chrono::duration<double>```
     2. ```std::chrono::milliseconds```, ```std::chrono::seconds```, ```std::chrono::hours```
         - are ```duration</*signed integer type of at least 45 bits*/, std::milli>```
-    3. Define your own type: 
+    3. Define your own type: - ratio is respective to second
         ```cpp
         using short_min = std::chrono::duration<short, std::ratio<60,1>>    // a min in short int
         using double_ms = std::chrono::duration<double, std::ratio<1,1000>>    // a millisecond in double
@@ -218,6 +226,13 @@
             milliseconds m(30); 
             cout<<m.count()<<endl;    //30
             ```
+            - ```time_since_epoch.count()```: returns the number of periods passed, not in seconds!
+                ```cpp
+                std::cout << "periods: " << dtn.count() << std::endl;
+                std::cout << "seconds: " << dtn.count() * system_clock::period::num / system_clock::period::den;
+                // periods: 1338280396212871
+                // seconds: 1338280396
+                ```
         2. ```period```, which is a ```std::ratio```, can be used for conversion
             ```cpp
             m.count() * std::chrono::milliseconds::period::num / std::chrono::milliseconds::period::den   //(num for numerator, den for denominator, ALL IN INT, here this ratio is 1:1000, so RELATIVE TO SECONDS)
@@ -227,19 +242,27 @@
             30*std::chrono::seconds(1);  //equivalent to std::chrono::seconds(30)
             minutes(1) - seconds(55);     // get seconds(5)
             ```
-    5. conversion: 
-        - from hours to seconds, implicit, no explicit conversion required. 
-        - From seconds to hours, needs explicit conversion using ```duration_cast```, and will be truncated
-            ```cpp
-            std::chrono::milliseconds ms(54802); 
-            std::chrono::seconds s = std::chrono::duration_cast<std::chrono::seconds>(ms);
-            cout<<s.count()<<endl;      //see 54
-            ```
-        - get python's ```time.time()```: seconds from epoch in double
-            ```cpp
-            cout<<std::chrono::duration_cast<seconds>(system_clock::now().time_since_epoch()).count() / 1.0 <<endl;
-            ```
-4. ```std::chrono::time_point<std::chrono::system_clock>```
+
+4. conversions: 
+    - seconds -> timepoint: ```std::chrono::system_clock::time_point tp{std::chrono::seconds{timeSeconds}};```
+    - hours -> seconds, implicit, no explicit conversion required. 
+    - From seconds to hours, needs explicit conversion using ```duration_cast```, and will be truncated
+        ```cpp
+        std::chrono::milliseconds ms(54802); 
+        std::chrono::seconds s = std::chrono::duration_cast<std::chrono::seconds>(ms);
+        cout<<s.count()<<endl;      //see 54
+        ```
+    - time_since_epoch -> time in seconds (python's ```time.time()```): seconds from epoch in double
+        ```cpp
+        cout<<std::chrono::duration_cast<seconds>(system_clock::now().time_since_epoch()).count() / 1.0 <<endl;
+        ```
+    - duration -> time in double: 
+    ```cpp
+    duration<double> time_stamp = system_clock::now().time_since_epoch(); 
+    payload["timestamp"] = time_stamp.count(); 
+    ```
+
+5. ```std::chrono::time_point<std::chrono::system_clock>```
     - difference must be ```std::duration<double>```
         ```cpp
         std::chrono::time_point<std::chrono::system_clock> start, end; 
@@ -253,14 +276,21 @@
     - ```std::chrono::time_point<std::chrono::system_clock, std::chrono::minutes>``` returns duration in minutes
     - can do ```std::chrono::high_resolution_clock::now() + std::chrono::seconds(500)```
 
+### Older time formats
 5. ```std::time_t```: almost (not guaranteed) that will hold number of seconds since epoch
     ```cpp
     std::time_t end_time = std::chrono::system_clock::to_time_t(end);     // see 1629678991
     ```
-2. chrono: get time in double: 
+    - get formatted time: 
     ```cpp
-    duration<double> time_stamp = system_clock::now().time_since_epoch(); 
-    payload["timestamp"] = time_stamp.count(); 
+    std::string get_formatted_time(const time_point<system_clock>& t) {
+        // the format is like 23-Aug-2021-22-41-10
+        time_t int_time = system_clock::to_time_t(t);
+        tm* local_time = localtime(&int_time);
+        char buffer[80];
+        strftime(buffer, 80, "%d-%b-%Y-%H-%M-%S", local_time);
+        return buffer;
+    }
     ```
 
 6. ```std::ctime(std::time_t*)```

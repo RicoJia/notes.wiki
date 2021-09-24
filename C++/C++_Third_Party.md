@@ -13,6 +13,8 @@
            - MP4, WEBM... they're "containers" that contain audio and video, and subtitles. And they're compressed into that container (mux).
            - Your media player will decompress them (demux)
 
+    - ```ffplay -flags2 +export_mvs input.mp4 -vf codecview=mv=pf+bf+bb```
+
 2. Initialization: 
     1. formats
         ```
@@ -103,11 +105,15 @@
       // dts if for bframe, d is to decode
       AVPacket pkt; 
     ```
+
 2. ```av_packet_free(&packet);```
   - If you don't use this packet, free it. This is an old function
   - ```av_packet_unref``` is to "unreference the packet", and ffmpeg will free the packet automatically when ref is 0. 
 
 3. rtsp protocol: like rtmp, but used in surveillance. RTMP used in internet streaming. 
+
+4. ```decoding time stamp (DTS) and a presentation time stamp (PTS)```
+    - PTS is which frame the current frame should be from the initial frame. For example, if a stream has 24 frames per second, a PTS of 42 is going to indicate that the frame should go where the 42nd frame would be if there we had a frame every 1/24 of a second 
 
 ### Decoding 
 1. this error just means it hasn't seen a keyframe yet:
@@ -125,6 +131,7 @@
 	1. <stdio.h> and <stdlib.h> must be included, and must before "jpeglib.h"
 	2. in CMakeLists.txt, must have target_link_libraries(util -ljpeg) 
 	3. after having a .c file, have set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fpic -DBUILD_JPEG=ON")
+
 ========================================================================
 ## Pybind 
 ========================================================================
@@ -446,6 +453,7 @@
 ### Multi-threading
 1. Python just is just like a single-core processor doing context switching.
 2. GIL is held by ```Python thread```when you go to C++ python and comes back to Python,
+    0. Before cpp calls python callbacks, the gil has to be released. (either you release it or just call it.) Then, each callback will automatically try to acquire the gil. 
     1. do ```py::gil_scoped_release release;``` to release the lock into cpp space
        - check source code, this is **RAII**, so it's valid only for that space
     2. execute the C++ function
@@ -513,6 +521,17 @@
     2. pybind 11 - for ctor, dictionary is better than list, etc. when developing, especially you don't know what eventually things will be.
 7. Reminders 
     1. ```m.def("write_pickle_to_bag_multithreaded", write_pickle_to_bag_multithreaded);```: ```m.def(Function_name, func_in_cpp)```, not documentation!!
+
+8. Common Errors:
+    - error: see ```AttributeError: module 'build.example' has no attribute 'start'```, check if we have a mismatch: ```m.def("pybind_test", &start, "A function which adds two numbers");```
+    - error 
+        ```
+        TypeError: register_cb(): incompatible function arguments. The following argument types are supported:
+        1. (self: build.example.Foo) -> None
+        ```
+        - the callback is ```Foo::register_cb()```. None means the return type of ```Foo::register_cb()``` is void
+        - **The reason might be forgetting to include pybind11/functional.h**
+
 
 ========================================================================
 ## YAML

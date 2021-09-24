@@ -348,10 +348,15 @@
   }
   ```
 
+<<<<<<< HEAD
 ========================================================================
 ## Operator Overloading
 ========================================================================
+=======
+### Operator & Function Overloading
+>>>>>>> 43b3bbdfbdc5b7a8705f75a4a88f3af99b883c24
 1. assignment operator: see the constructor section
+
 2. conversion operators
 	```cpp
 	class Int{
@@ -363,6 +368,7 @@
 			double b = static_cast<Int>(i)	//using conversion operator
 		}
 	```
+
 3. subscription operator []
   - if we use [],**we assume the object has a valid name, and a valid memory address**, and that means we are working with lvalues
   - So for lvalues, returning a reference allows you to: 1. modify the value 2. more efficient
@@ -374,8 +380,35 @@
   ```
 
 ========================================================================
+
 ## Inheritance
 ========================================================================
+
+4. name overloading bw function and variable
+    ```cpp
+    // in c
+    int a;
+    void a(){}
+    int main(){
+      a();    // error: variable cannot be used as function.
+    }
+
+    // in cpp
+    class Foo{
+      int a;
+      void a(){}    // this is not allowed either
+    }
+
+    // case 3:
+    class Foo{
+      void a(){}
+      void foo(){
+        int a;
+        this->a();    // this is allowed, because we are not relying on implicit invoking.
+      }
+    }
+    ```
+
 1. inheritance access specifier
     <p align="center">
     <img src="https://www.bogotobogo.com/cplusplus/images/Inheritance/class_inheritance_diagram.png" height="300" width="width"/>

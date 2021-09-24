@@ -641,11 +641,14 @@ access a map element in const member function:
         1. ```vector<vector<double> > y_list = {{0,0,1,1,0}, {0, 0, 1,0}};```
         2. ```vector<vector<double> > y_list(1,2) might not work? Answer: (this will be one 2 in the array!)```
     - efficient way to reserve spots for n elements, without initialization ```vec.reserve(n)```
-    - Initialize a 2d vector. You need the full vector<bool>() signature because you're directly calling the constructor. 
-```cpp
-        vector<vector<bool>> visited_table(1, vector<bool>(2, false));
+        1. vector.reserve(), not initialized?
+            - Before memory allocation, each object needs to find an address large enough in the address space.
+            - ```vector.reserve()``` simply reserve in address space, but not allocating memory
 
-```
+    - Initialize a 2d vector. You need the full vector<bool>() signature because you're directly calling the constructor. 
+    ```cpp
+            vector<vector<bool>> visited_table(1, vector<bool>(2, false));
+    ```
     - Initialize using ternary  
         1. an array
         You cannot initialize an array using ternary itself. Use a proper if else statement. 
