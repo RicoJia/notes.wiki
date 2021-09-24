@@ -277,6 +277,12 @@
     - int* const* int_double_ptr
       - const here means const ptr, which means the address pointer points to cannot be modified. 
 
+7. Cautions
+    1. making a local variable with the same name might cause ```segfault```
+        ```cpp
+        Node node = node->next();   //the other node is a global variable
+        ```
+
 ========================================================================
 ## Keywords
 ========================================================================
@@ -357,8 +363,7 @@
   c = (a,b); //equivalent to a; c = b;
   ptr = &(a, b)   //a; ptr = &b; 
   ```
-- assignment
-  - ```=``` 
+- assignment ```=``` 
     - returns the lhs value after evaluation
       ```cpp
       (a = b); //return a; 
@@ -375,6 +380,11 @@
         ++q; 
       }
       ```
+    - You can assign a new variable in while loop:
+    ```cpp
+    while (node = (node->next_).get()){}
+    ```
+
   
 ========================================================================
 ## Data types

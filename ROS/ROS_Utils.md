@@ -5,6 +5,7 @@
 
 ========================================================================
 ## URDF
+========================================================================
 ### STL
 - https://www.youtube.com/watch?v=r-
 - note mesh has to be in this way:
@@ -88,24 +89,26 @@
 
 ### Write a xacro file
 1. How to write xacro file
-   - macro language for XML, you need to chmod 755 a xacro file to make it an executable. Xacro property can be inserted anywhere
-   - include yaml file:```<xacro:property name="yaml_file" value="$(find ddrive)/config/ddrive_params.yaml" />```
-   - Replace a variable in Xacro ```<xacro:property name = "name" value = "value"> to define a constant in xacro```
-   - Basic constants (like pi) are already defined, You can use any python expression anywhere using the ${} syntax
-   - It often makes sense to load non-changeable robot parameters directly from a yaml file
-    ```xml
-    <xacro:property name="yaml_file"    value="$(find package)/config/config.yaml" />
-    <xacro:property name="properties"   value="${load_yaml(yaml_file)}" />
+       - macro language for XML, you need to chmod 755 a xacro file to make it an executable. Xacro property can be inserted anywhere
+       - include yaml file:```<xacro:property name="yaml_file" value="$(find ddrive)/config/ddrive_params.yaml" />```
+       - include another xacro file: ```  <xacro:include filename="$(find mrm_description)/urdf/robot_parameters.xacro" />```
+```
+       - Replace a variable in Xacro ```<xacro:property name = "name" value = "value"> to define a constant in xacro```
+       - Basic constants (like pi) are already defined, You can use any python expression anywhere using the ${} syntax
+       - It often makes sense to load non-changeable robot parameters directly from a yaml file
+        ```xml
+        <xacro:property name="yaml_file"    value="$(find package)/config/config.yaml" />
+        <xacro:property name="properties"   value="${load_yaml(yaml_file)}" />
 
-    <xacro:property name="property"  value="${properties['property']}" /> 
-    <xacro:property name="synergy_weight" value="${synergies[finger][joint]}"/>
-    ```
+        <xacro:property name="property"  value="${properties['property']}" /> 
+        <xacro:property name="synergy_weight" value="${synergies[finger][joint]}"/>
+        ```
 
-    - ```radius="${2*radius}" #you can use math here.```     
-    - **大坑**　it's ```${2*radius}```, not ```${radius}*2```
- - Debugging: **macros can be nested. add macros slowly. view them in URDF step by step** 
- - **大坑** xacro file 中若要用不同的if condition, 你一定要改掉相应的tag。 比如material tag 要用不同的name。 不然会出问题！！ 
- - **大坑** xacro 中， 你的macro Name 不能是joint或者link！
+        - ```radius="${2*radius}" #you can use math here.```     
+        - **大坑**　it's ```${2*radius}```, not ```${radius}*2```
+     - Debugging: **macros can be nested. add macros slowly. view them in URDF step by step** 
+     - **大坑** xacro file 中若要用不同的if condition, 你一定要改掉相应的tag。 比如material tag 要用不同的name。 不然会出问题！！ 
+     - **大坑** xacro 中， 你的macro Name 不能是joint或者link！
 
 2. conditional block
     ```xml

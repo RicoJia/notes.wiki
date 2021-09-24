@@ -103,6 +103,12 @@ def hough_transform_inifite_line(edges):
     show_np_img(img)
     return lines
 
+def draw_blob(r: int, color, img, coord):
+    max_x = img.shape[0]
+    max_y = img.shape[1]
+    img[np.max([coord[0]-r, 0]): np.min([coord[0]+r, max_x]), np.max([coord[1]-r, 0]): np.min([coord[1]+r, max_y]), :] = color
+
+
 
 if __name__ == "__main__":
     ## make sure you have done pip install opencv-python

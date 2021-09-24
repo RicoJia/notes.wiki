@@ -1,5 +1,7 @@
+# OOP 
+
 ========================================================================
-## OOP 
+## Members 
 ========================================================================
 ### Regular Members 
 1. const member functions
@@ -30,7 +32,9 @@
        }; // declaration Nested class ends here
     }; // declaration Enclosing class ends here
   ```
+
 3. deleted functions generally are declared as public, to generate better error messages.
+
 ### Static Member functions, variables
 1. Accessibility: 
     1. non-static functions can access static members. 
@@ -105,125 +109,130 @@
             }
           ```
 
-### Constructors
-#### High level summary
-- Compiler will generate: 1. default ctor, and the big five: 
-  - default destructor
-  - default copy operations: 
-    - ctor
-    - = copy assignment
-  - default move operations (C++11), **Each performs memberwise copy and assignment, as well as base-class parts. If no support for move, then copy**  
-    - ctor
-    - = move assignment
-  - compiler-generated **funcs are public, inline, non virtual (except virtual destructor for a child class)** 
+========================================================================
+## Constructors
+========================================================================
+### High level summary
+1. Compiler will generate: 
+    1. default ctor (if there's no other ctor), and the big five: 
+    2. default destructor
+    3. default copy operations: 
+        - ctor
+        - = copy assignment
+    4. default move operations (C++11), **Each performs memberwise copy and assignment, as well as base-class parts. If no support for move, then copy**  
+        - ctor
+        - = move assignment
+    5. compiler-generated **funcs are public, inline, non virtual (except virtual destructor for a child class)** 
 
-- **Rules of three, five, zero**
-  - **"Rule of three" means: if one of copy ctor, =, destructor is declared, the others should be declared as well. same reasoning as move operations.**
-    - STL containers with dynamic memory management all have the three implemented. 
-  - **Rule of Five just includes the move ctor and =**
-  - **Rule of zero means if you don't touch Any of the above, don't declare anything. If you've touched any of them, follow the previous rules. **
+2. **Rules of three, five, zero**
+    - **"Rule of three" means: if one of copy ctor, =, destructor is declared, the others should be declared as well. same reasoning as move operations.**
+        - STL containers with dynamic memory management all have the three implemented. 
+    - **Rule of Five just includes the move ctor and =**
+    - **Rule of zero means if you don't touch Any of the above, don't declare anything. If you've touched any of them, follow the previous rules.**
 
-- Explicit 
-  - Explicit should be in front of non-copy ctor
-  - Explicit doesn't work with copy constructor(using =)
-    - direct initialziation uses () or {} ```obj(args); or obj{args}```
-    - copy initialization uses = for contruction. 
-    - direct initialization works with explicit, but copy initialization doesn't 
-- **Declare something as default, if the default memberwise behaviour satisfies your need:** 
-  ```cpp
-    class Foo{
-        Foo() = default; 
-        ~Foo() = default; 
-        Foo(const Foo&) = default;  //copy ctor
-        Foo& operator= (const Foo&) = default;//= 
-        Foo(Foo&& ) = default;      //move copy ctor
-        Foo& operator= (Foo&&) = default;    //move =
-      }
-  ```
+3. Explicit 
+    - Explicit should be in front of non-copy ctor
+    - Explicit doesn't work with copy constructor(using =)
+      - direct initialziation uses () or {} ```obj(args); or obj{args}```
+      - copy initialization uses = for contruction. 
+      - direct initialization works with explicit, but copy initialization doesn't 
 
-- Rules for special function generation
-  - **Default ctors: will be synthesized, if:** 
-    - no user-declared ctor is provided
-    - some sub objects are default-constructible. 
-  - **Default dtors:**
-    - destructor in C++98 was considered "separate", so it has no effect on copy operations. 
-    - **Then, C++11 doesn't do that either for backward compaitbility, but is deprecated.**, so if you have defined anyone of the rest, you should define it
-  - **Copy ctor/= would be generated:** 
-    - if no custom copy ctor is provided
-    - if no custom move ctor/= is defined
-  - **move ctor/= would be generated as long as:**
-    - if no copy ctor/= is provided 
-    - if no move ctor/= is declared. 
-    - if no destructor is declared
-    - Rationale is: 
-      - if a custom destructor is defined, it means we have resources to release (memory), thus indicating the need for customizing move ctor and = as well. 
-      - if anyone of the rest is declared, the move operation might be different than the default move operation. 
-
-- templated copy ctor, = has no effect on the five, yayy 
-  ```cpp
-    class Foo{
-    //copy ctor from anything, even though it could be default constructor, but you can still do rule of zero  
-    template <typename T>
-    Foo(const T& rhs);    
-      }
-  ```
-#### Details about Ctors
-2. Copy constructor
-	- class (const class& A)   // this must be a reference, else you are going to call copy constructor itself when copying for the first time. 
-	- No need for copy constructor, if the default is fine. The default copy constructor will recursively iterate thru the class. 
-  - Copy elision happens during =, so after we create a temp object, we don't have to copy it. This is called "copy elision" 
+4. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
     ```cpp
-    class B { 
-    public:     
-        B(const char* str = "\0") //default constructor { 
-            cout << "Constructor called" << endl; 
-        }     
-          
-        B(const B &b)  //copy constructor { 
-            cout << "Copy constructor called" << endl; 
-        }  
-    }; 
-       
-    int main() {  
-        B ob = "copy me";  // only default contructor is called for creating a temp object, but we don't copy it
-        return 0; 
-    } 
+      class Foo{
+          Foo() = default; 
+          ~Foo() = default; 
+          Foo(const Foo&) = default;  //copy ctor
+          Foo& operator= (const Foo&) = default;//= 
+          Foo(Foo&& ) = default;      //move copy ctor
+          Foo& operator= (Foo&&) = default;    //move =
+        }
     ```
-    - If we use "-fno-elide-constructors" for g++ compiler, then copy ctor will be called
-   
 
-3. Assignment Operator: This is called when the object has been **initialized**
-	- No need for assignment operator, if default is good (if you don't have members). 
-	- Assignment operator is actually copying, too. 
-	- Assignment operator returns a reference, so you can do chaining ```a = b =c```
-	- E.g
-		```cpp
-			class Foo{
-					Foo& operator = (const Foo& f){
-							if (&f = this) return *this;	//Ego check
-							Foo.a = f.a;
-							return *this; 
-						}
-				}
-		```
-	- Copy vs assignment operator: if object hasn't been declared, copy is called; else, assignment is called 
-		```cpp
-		class Foo{
-			Foo(); 
-			Foo(const Foo& f){cout<<"assignment"; }
-			Test& operator= (const Foo& t){cout<<"copy";}
-			}
-		Foo T1, T2; 
-		T1 = T2;		//calls = since T1 already exits
-		Foo T3 = T2;	// calls copy constructor
-		```
-	- Cautions
-		- Assignment Operator is **Not defined if:**
-			- You have const non-static member (of course, they should be defined right on the spot, or in intializer list)
-			- Your data member doesn't have an **accessible copy constructor** (ofc, you're copying stuff over)
-			- Your base class doesn't have an **accessible copy ctor**
+5. Rules for special function generation
+    - **Default ctors: will be synthesized, if:** 
+      - no user-declared ctor is provided
+      - some sub objects are default-constructible. 
+    - **Default dtors:**
+      - destructor in C++98 was considered "separate", so it has no effect on copy operations. 
+      - **Then, C++11 doesn't do that either for backward compaitbility, but is deprecated.**, so if you have defined anyone of the rest, you should define it
+    - **Copy ctor/= would be generated:** 
+      - if no custom copy ctor is provided
+      - if no custom move ctor/= is defined
+    - **move ctor/= would be generated as long as:**
+      - if no copy ctor/= is provided 
+      - if no move ctor/= is declared. 
+      - if no destructor is declared
+      - Rationale is: 
+        - if a custom destructor is defined, it means we have resources to release (memory), thus indicating the need for customizing move ctor and = as well. 
+        - if anyone of the rest is declared, the move operation might be different than the default move operation. 
 
-4. move constructor and assignment 
+6. templated copy ctor, = has no effect on the five, yayy 
+    ```cpp
+      class Foo{
+      //copy ctor from anything, even though it could be default constructor, but you can still do rule of zero  
+      template <typename T>
+      Foo(const T& rhs);    
+        }
+    ```
+
+### Details about Ctors
+1. Copy constructor
+    - class (const class& A)   // this must be a reference, else you are going to call copy constructor itself when copying for the first time. 
+    - No need for copy constructor, if the default is fine. The default copy constructor will recursively iterate thru the class. 
+    - Copy elision happens during =, so after we create a temp object, we don't have to copy it. This is called "copy elision" 
+      ```cpp
+      class B { 
+      public:     
+          B(const char* str = "\0") //default constructor { 
+              cout << "Constructor called" << endl; 
+          }     
+            
+          B(const B &b)  //copy constructor { 
+              cout << "Copy constructor called" << endl; 
+          }  
+      }; 
+         
+      int main() {  
+          B ob = "copy me";  // only default contructor is called for creating a temp object, but we don't copy it
+          return 0; 
+      } 
+      ```
+      - If we use "-fno-elide-constructors" for g++ compiler, then copy ctor will be called
+    - when would copy assignment throw? not enough memory/the copy ctor throws one explicitly
+
+2. Assignment Operator: This is called when the object has been **initialized**
+    - No need for assignment operator, if default is good (if you don't have members). 
+    - Assignment operator is actually copying, too. 
+    - Assignment operator returns a reference, so you can do chaining ```a = b =c```
+    - E.g
+      ```cpp
+        class Foo{
+            Foo& operator = (const Foo& f){
+                if (&f = this) return *this;	//Ego check
+                Foo.a = f.a;
+                return *this; 
+              }
+          }
+      ```
+    - Copy vs assignment operator: if object hasn't been declared, copy is called; else, assignment is called 
+      ```cpp
+      class Foo{
+        Foo(); 
+        Foo(const Foo& f){cout<<"assignment"; }
+        Test& operator= (const Foo& t){cout<<"copy";}
+        }
+      Foo T1, T2; 
+      T1 = T2;		//calls = since T1 already exits
+      Foo T3 = T2;	// calls copy constructor
+      ```
+    - Cautions
+      - Assignment Operator is **Not defined if:**
+        - You have const non-static member (of course, they should be defined right on the spot, or in intializer list)
+        - Your data member doesn't have an **accessible copy constructor** (ofc, you're copying stuff over)
+        - Your base class doesn't have an **accessible copy ctor**
+
+3. move constructor and assignment 
     - move assignment reminder
       ```cpp
       Obj& operator=(Obj&&){
@@ -243,7 +252,7 @@
       - default move ctor can be ill-formed, if one of your members is not movable
         - Store smart pointers to that instead
 
-5. Inheritance: **object slicing ** from up-casting (references, or pointers, derive -> base)
+4. Inheritance: **object slicing ** from up-casting (references, or pointers, derive -> base)
     - Base part is built first, then the derived part
       - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
         ```cpp
@@ -265,13 +274,13 @@
           Eat_value(Foo f){f.eat()};  //calls Foo::eat()
           Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
         ```
-6. Use another ctor (delegation)
+5. Use another ctor (delegation)
     ```cpp
     ctor(int i) : ctor(i, 1,2,3)    //always have the longer ctor here
     {}
     ```
 
-#### Initialization
+### Initialization
 - [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
 - Initializer List (**Not to be confused with std::initializer_list**)
   - for const members, you need to use initializer list. Reasons are: 
@@ -339,7 +348,13 @@
   }
   ```
 
+<<<<<<< HEAD
+========================================================================
+## Operator Overloading
+========================================================================
+=======
 ### Operator & Function Overloading
+>>>>>>> 43b3bbdfbdc5b7a8705f75a4a88f3af99b883c24
 1. assignment operator: see the constructor section
 
 2. conversion operators
@@ -363,6 +378,11 @@
         int& operator [] (uunsigned int i){return arr[i];}  
       }
   ```
+
+========================================================================
+
+## Inheritance
+========================================================================
 
 4. name overloading bw function and variable
     ```cpp
@@ -389,7 +409,6 @@
     }
     ```
 
-### Inheritance
 1. inheritance access specifier
     <p align="center">
     <img src="https://www.bogotobogo.com/cplusplus/images/Inheritance/class_inheritance_diagram.png" height="300" width="width"/>
@@ -475,7 +494,9 @@
 		```
 	- It's an **reserved keyword**, only effective in the form ```void func() override{}```
 
-#### Destructor
+========================================================================
+## Destructor
+========================================================================
 1. Virtual destructor: only needed when you have 
     1. inheritance 
     2. use a base class reference or pointer to delete child class object. 
@@ -493,6 +514,7 @@
       }
     Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
     ```
+
 3. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
   ```
     Obj obj; 
@@ -504,6 +526,7 @@
 4. Private Destructor
 		- will not affect constructor`
 		- will not let main() or other non-child functions delete the object. 
+
 5. To destruct object properly: 
   - If you have a while loop running: have something like this: 
     ```cpp
@@ -533,7 +556,9 @@
       - Caveat: if you have another thread loop the major task loop, this will still get stuck
       - solution: an atomic<bool> that signals that. 
 	
-### Friend Class and Function
+========================================================================
+## Friend Class and Function
+========================================================================
 - friend functions: 有时，你有一个outside function， 要对一个Private member 有read write access. 但是你又不想把这个member 变public。 这样你需要把这个function declare 成为friend function. 这个
 	- 【习惯】friend function 不需要Public 或private。 所以你可以把所有friend function 放到class definition 最上面，接近public位置。 
 		```
@@ -557,7 +582,9 @@
 		- Friend class is not mutual. 
 
 
-### Small Details about OOP
+========================================================================
+## Small Details about OOP
+========================================================================
 1. Forward declatation - if your class needs another class that depends on yours (circular reference), you need to do this:
     ```cpp
         class IAttack
@@ -609,7 +636,7 @@
     - **Expensive: delete (calls destructor)**
 
 ========================================================================
-## Template 
+# Template 
 ========================================================================
 1. Basics
   - T inside <> is called **template argument**
@@ -700,7 +727,10 @@ When you have a primary template, but you want to have something different for a
     }
     print(1,2,3.15, "var");       //must have this as var 1 has been popped out     //must have this as var 1 has been popped out
   ```
-### Advanced Uses of Templates
+
+========================================================================
+## Advanced Uses of Templates
+========================================================================
 1. Template Metaprogramming  (TMP)
   - Motivation: Compile time program, that can express any program. (turing complete). 
   - May not be super practical, interesting tho

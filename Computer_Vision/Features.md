@@ -105,6 +105,11 @@
         <img src="https://user-images.githubusercontent.com/39393023/131229244-2cc542fa-1d6a-4695-8de5-7dbed5bc936d.JPEG" height="300" width="width"/>
         </p>
 
+13. Lambda Expression: function without name. The real value is calling an anonymous function inside another function.
+    ```python
+    b = lambda x:x+1	#input is x, return x+1
+    print b(1)
+    ```
 ### Non-Maximal-Suppression
 1. non-maximal-suppresion: **select non-overloapping objects**. Algorithm:
     1. Come up with a bunch of windows and evaluate score
@@ -141,3 +146,111 @@
         ```
 2. Error: 
     - ```Unsupported combination of source format (=4), and buffer format (=5) in function 'getLinearRowFilter'``` means the input type needs to be changed (e.g., int -> float)
+
+
+========================================================================
+## Edge Detectors
+========================================================================
+1. First Order Edge Detector - why kernel works
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/133306826-08810406-ceed-4b5c-8353-de6685446cc5.jpeg" height="600" width="width"/>
+    </p>
+
+      - When the gradient exceeds an amount, we get a smear.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133316220-c399db8d-53e6-4b05-86fe-0b59f89e6554.JPEG" height="200" width="width"/>
+        </p>
+
+2. Second Order Edge Detector gives a clear location of the edge, instead of a smear from first order. We need to find zero-crossing
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/133315412-f91b3aca-11fb-4635-9457-f0dd30683318.jpeg" height="400" width="width"/>
+    </p>
+
+    - Effect of first order edge detector and second order
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133315434-0ff4ba01-8998-4413-9f1a-9a26222b613c.png" height="400" width="width"/>
+        </p>
+
+    - How to find Zero Crossing, and Laplacian Detector
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133316221-3b2cc542-1fb2-4ca5-b828-81d78ea74186.JPEG" height="900" width="width"/>
+        </p>
+
+    - Discrete form of Laplacian
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133316223-098a9014-05a8-4ee1-bfb2-c6937cea3239.JPEG" height="600" width="width"/>
+        </p>
+
+    - LoG Laplacian of Gaussian - we need to smooth the image first, since LoG is sensitive to noise!
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133329795-e8d25365-ee04-459c-87f4-0204127d14ca.JPEG" height="600" width="width"/>
+        </p>
+
+    - 3 ways to get Kernel
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133329800-2ed83016-54a9-4c3b-af88-bc1a43b85c3d.JPEG" height="500" width="width"/>
+        </p>
+
+    - DoG is simply an approximation of LoG
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133329802-dbed4ef0-f01a-4cf5-9961-902b90ac566b.JPEG" height="400" width="width"/>
+        </p>
+
+    - DoG, LoG can be used for detecting blobs (size similar to the kernel): LoG itself looks like a blob. When it's convoluting/cross-correlating with another blob, it will get a local maxima. Of course, there should be a halo around the blob, which comes from the impulse response. A dark blob will yield local maxima, A light-colored blob yields local minima
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133330202-b1138f2f-c981-4d1e-87be-7d546b6e41a4.png" height="400" width="width"/>
+        </p>
+
+    - Effect of LoG in Blob Detection
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133330214-5f8b7242-d273-4385-95b1-68864469a2c0.png" height="400" width="width"/>
+        </p>
+
+2. Resources:
+    - [Implementation of Harris-Laplace feature detector](https://github.com/sadimanna/computer_vision/blob/master/harrisFunctions/harrisLaplace.m)
+    - [Harris-Laplace Detection](https://www.cse.unr.edu/~bebis/CS485/ProgAss/p3.pdf)
+    - [sift implementation](https://github.com/rmislam/PythonSIFT/blob/master/pysift.py)
+
+========================================================================
+## Harris - Laplacian
+========================================================================
+1. get some Gaussian Pyramid  (Gaussian-blurred images with different sigmas), then the LoG Pyramid
+2. Find Harris Corners on each image.
+  - Note: skip the harris corners's own smoothing
+3. Non-Maximal Suppression
+4. On the LoG pyramid, find the extremas compare against its 8 neighbors, 9 upper and lower neighbors.
+    - use LoG on scale space, even tho it detects blobness, is it gives the most consistent presentation of features.
+5. represent the features in circles: r=sqrt(2)*sigma
+
+========================================================================
+## SIFT
+========================================================================
+1. effect - can find feature matches
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/133818973-047ca854-4b02-47b3-92b0-093be8c12fec.png" height="400" width="width"/>
+    </p>
+
+    - Overview: step 2 and step 3 can be replaced by Harris Laplace
+
+2. Scale-Invariant Extrema Detection
+    - just on neighboring DoGs, find local extremas in its neighbors.
+
+3. Keypoint Localization
+    - second order approximation for localization?
+
+4. Orientation Assignment
+    - find the most dominant direction in a local feature region:
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133826609-6fb64f95-7499-4770-a0d4-9da86ef1055f.png" height="300" width="width"/>
+        </p>
+
+    - rotate all image gradients within the region
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/133826611-98a0b30b-2c6e-424a-817a-97303a89e72e.png" height="400" width="width"/>
+        </p>
+
+
+5. Descriptor
+    - each region is 4x4 pixels, each pixel has 8 directions, so there are 16x8 bins in the descriptor, each value is the magnitude * gaussian window function
+    - high magnitudes will be clipped, then normalize the descriptor?
+

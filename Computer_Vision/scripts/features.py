@@ -1,4 +1,4 @@
-from img_display import open_img, to_np_array, show_np_img
+from img_display import open_img, to_np_array, show_np_img, draw_blob
 import numpy as np
 import cv2
 
@@ -68,17 +68,39 @@ def cornerHarris(img, dst, blocksize:int, ksize:int, k:float):
             r = det - k * (tr**2)
             
             if r > 20: 
-                corner_list.append((x,y,r))
+                corner_list.append([x,y,r])
                 dst[x, y] = (255,0,0)
-    return dst
+    return dst,corner_list
             
+    # Non-Maximum Suppression - i.e., in a small region, find the local maximum
+def adaptive_non_maximal_suppression(np_img, corner_list, suppression_r:int):
+    corner_list = sorted(corner_list, key=lambda x: x[2], reverse=True)
+    dst = np_img.copy()
+    for index, corner in enumerate(corner_list):
+        if corner[2] != 0:
+            for i in range(index + 1, len(corner_list)):
+                if corner_list[i][2] != 0:
+                    dist = np.linalg.norm(np.array(corner[:2]) - np.array(corner_list[i][:2]))
+                    if dist <= suppression_r:
+                        corner_list[i][2] = 0
+    nms_corner_list = filter(lambda corner: corner[2]!= 0, corner_list)
+    return list(nms_corner_list), dst
 
-    # TODO: Non-Maximum Suppression - i.e., in a small region, find the local maximum
 
 if __name__ == "__main__": 
     PIC_FILE_PATH = "imgs/checker.jpg"
     # PIC_FILE_PATH = "imgs/whyhard.png"
     np_img = to_np_array(open_img(PIC_FILE_PATH))
     output_img = None
-    output_img = cornerHarris(np_img, output_img, 3, 3, 0.04)
+    output_img, corner_list = cornerHarris(np_img, output_img, 3, 3, 0.04)
+    for corner in corner_list:
+        draw_blob(10, (255, 0, 0), output_img, corner)
     show_np_img(output_img)
+
+    # apply non-maximal suppression
+    nms_corner_list, nms_img= adaptive_non_maximal_suppression(np_img, corner_list, 35)
+    for corner in nms_corner_list:
+        draw_blob(10, (255, 0, 0), nms_img, corner)
+    show_np_img(nms_img)
+
+    # Harris - Laplace

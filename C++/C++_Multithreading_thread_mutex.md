@@ -296,3 +296,10 @@
         - ```std::unique_lock::try_lock_for(duration)```, ```std::try_lock_until(time_point)```
         - ```std::unique_lock(TimeLockable, duration)```, ```std::unique_lock(TimeLockable, time_point)```
 
+5. shared_mutex: 
+    - ```std::shared_lock``` calls lock_shared, try_lock_shared. ```shared_mutex``` has these too. They also have ```lock```, ```try_lock```
+        ```cpp
+        std::shared_timed_mutex m;
+        std::shared_lock<std::shared_timed_mutex> slk(m);
+        ```
+    - ```std::shared_timed_mutex```: have ```try_lock_for()```
