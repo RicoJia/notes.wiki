@@ -403,6 +403,7 @@
     - exception: small ints, in [0, 50] are singletons, so their ids won't change. None is a singleton too.
     - python tries to abstract away pointer as it's against the zen of python. Also Python focuses on usability of speed.
     - modules in Python is singletons
+
 ### Iterator
 - "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
   - Use next() on iterables
@@ -448,60 +449,63 @@
       ```
 
 - Design Pattern: read all elements in iterable, then quit
-  ```python
-  def Bday_Gen(): 
-      yield 1
-      yield 2
-      yield 3
-  bday_gen = Bday_Gen()
-  while (True): 
-      try: 
-          print(next(bday_gen))
-      except StopIteration: 
-          break
-  print("Done")
-  ```
+    ```python
+    def Bday_Gen(): 
+        yield 1
+        yield 2
+        yield 3
+    bday_gen = Bday_Gen()
+    while (True): 
+        try: 
+            print(next(bday_gen))
+        except StopIteration: 
+            break
+    print("Done")
+    ```
 
 ### Generator
 1. Generator: iterable that can be iterated only once. 
-  - Do not store all values in memory at once, generated on the fly
-  - **Can be iterated only once**
+    - Do not store all values in memory at once, generated on the fly
+    - **Can be iterated only once**
 
 2. Generator using yield, Example - Make an iterable could be lengthy
-  - use yield, which is like return, but returns a generator object
-    - This generator object does not run the code, until ```for i in``` is called. 
-    - **Good for stuff that's generated indefinitely, real time**
-    - terminates the loop comes to an end. 
-  ```python
-  def Bday_Gen(): 
-      yield 1
-      yield 2
-  bday_gen = Bday_Gen()
-  print(next(bday_gen))
-  print(next(bday_gen))
-  print(next(bday_gen))   # you get a StopIteration exception
-  ```
+    - use yield, which is like return, but returns a generator object
+        - This generator object does not run the code, until ```for i in``` is called. 
+        - **Good for stuff that's generated indefinitely, real time**
+        - terminates the loop comes to an end. 
+    ```python
+    def Bday_Gen(): 
+        yield 1
+        yield 2
+    bday_gen = Bday_Gen()
+    print(next(bday_gen))
+    print(next(bday_gen))
+    print(next(bday_gen))   # you get a StopIteration exception
+    ```
 3.  ```for ... in``` is a generator object
-  ```python
-  g = (x for x in range(10))
-  # print(next(g))   # this is totes valid
-  for i in generator: 
-      print(i)
-  for i in generator:     # Illegal since it can be iterated only once
-  ```
+    ```python
+    g = (x for x in range(10))
+    # print(next(g))   # this is totes valid
+    for i in generator: 
+        print(i)
+    for i in generator:     # Illegal since it can be iterated only once
+    ```
 ### Functions that supports iterables
 - list.extend() adds an iterable's values to the list
-  ```python
-  list_1 = [1,2,3]
-  list_2 = [4,5,6]
-  list_1.extend(list_2)   # list_2 is an iterable,
-  list_1.extend(create_generator())   #generator is also an iterable
-  ```
+    ```python
+    list_1 = [1,2,3]
+    list_2 = [4,5,6]
+    list_1.extend(list_2)   # list_2 is an iterable,
+    list_1.extend(create_generator())   #generator is also an iterable
+    ```
 - higher order functions: 
-  - map: apply a transform to the old iterable, and store in a new iterable
-  - filter
-    - apply predict to the old iterable, and store the "true" ones into a new iterable
-  - sorted
+    - map: apply a transform to the old iterable, and store in a new iterable
+    - filter
+        - apply predict to the old iterable, and store the "true" ones into a new iterable
+            ```python
+            filter(function, sequence)
+            ```
+    - sorted
 
 ### Dictionary 
 1. Creation: dict is slower than literal syntax
@@ -530,6 +534,7 @@
     person.get("key")   #get None
     person["key"]   # get KeyError
     ```
+
 ### String
 1. str::split
   - to split a string into a list of words, based on delim

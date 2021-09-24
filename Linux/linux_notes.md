@@ -2,7 +2,9 @@
 ## Philosophy
 ========================================================================
 1. small programs, each prgram is very good at tis job.
+
 2. (input -> process -> output)
+
 3. Good ways to learn
     - customization is a good way to learn
     - sometimes documentation is bad. you need to read the source code. 
@@ -322,29 +324,30 @@ $ su
 
 ### SSH
 1. Configure SSH 
-	```
-	ssh-keygen -t rsa #generate ssh keypair, you can choose where to store it, and if a password is required on your loacl machine. called rsa
-	ssh sheena@192.168.0.11 mkdir -p .ssh
-	cat .ssh/id_rsa.pub | ssh sheena@192.168.0.11 'cat >> .ssh/authorized_keys'	#copy things over
-	ssh sheena@192.168.0.11 "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"
-	```	
-  - check existing users on this system ```cut –d: –f1 /etc/passwd```
-  - add an existing user as sudo: $ usermod -aG sudo User_name (you still need password once!)
-  - if you do not want to put in password for anything (but you still need the sudo keyword)
-    1. edit /etc/sudoer: you have to use ```sudo visudo```
-    2. edit ```%sudo ALL=(ALL:ALL) NOPASSWD:ALL```
+    ```bash
+    ssh-keygen -t rsa #generate ssh keypair, you can choose where to store it, and if a password is required on your loacl machine. called rsa
+    ssh sheena@192.168.0.11 mkdir -p .ssh
+    cat .ssh/id_rsa.pub | ssh sheena@192.168.0.11 'cat >> .ssh/authorized_keys'	#copy things over
+    ssh sheena@192.168.0.11 "chmod 700 .ssh; chmod 640 .ssh/authorized_keys"
+    ```	
+    - check existing users on this system ```cut –d: –f1 /etc/passwd```
+    - add an existing user as sudo: $ usermod -aG sudo User_name (you still need password once!)
+    - if you do not want to put in password for anything (but you still need the sudo keyword)
+      1. edit /etc/sudoer: you have to use ```sudo visudo```
+      2. edit ```%sudo ALL=(ALL:ALL) NOPASSWD:ALL```
+
 2. Misc SSH Commands
-  - ```ssh-copy-id SERVER_NAME```    copy the keypair over to the remote machine
-  - You can execute any bash command over ssh: 
-  ``` ssh SERVER_NAME COMMAND``` 
-      - Execute two commands together
-          ```ssh SERVER_NAME `COMMAND1; COMMAND2'```  You need '' and ; 
-      - if you don't have '', then you exeucte the second command on the local machine
-      ```ssh SERVER_NAME COMMAND1; COMMAND2```     
-      - sudo
-      ``` ssh SERVER_NAME sudo COMMAND1```. And you need sudo password for that. 
-  - ping the SSH 
-      if you don't get anything back from ping, it might be the firewall blocking you.         
+    - ```ssh-copy-id SERVER_NAME```    copy the keypair over to the remote machine
+    - You can execute any bash command over ssh: 
+    ``` ssh SERVER_NAME COMMAND``` 
+        - Execute two commands together
+            ```ssh SERVER_NAME `COMMAND1; COMMAND2'```  You need '' and ; 
+        - if you don't have '', then you exeucte the second command on the local machine
+        ```ssh SERVER_NAME COMMAND1; COMMAND2```     
+        - sudo
+        ``` ssh SERVER_NAME sudo COMMAND1```. And you need sudo password for that. 
+    - ping the SSH 
+        if you don't get anything back from ping, it might be the firewall blocking you.         
 
 3. see last login ip address: ${SSH_CLIENT}
     - check port: grep -i port /etc/ssh/sshd_config
@@ -353,32 +356,38 @@ $ su
     sudo -i
     passwd
     ```
-- SSH
-	- Find server IP address: ```hostname -I```
-	- Start SSH on server
-		```
-		sudo systemctl enable ssh
-		sudo systemctl start ssh		
-		# if not restarting, do
-		sudo systemctl restart ssh					
-		```
-	- Check server port 
-		```sudo grep Port /etc/ssh/sshd_config```
-	- Connect local machine to server port
-		```ssh NAME@IP -p PORT```
 
-	- share ssh keypair (optional)
-		- share key pair, credentials
-- rsync
- 	- you don't need ssh
-	- pay attention to the dir you write to. use ls -l | grep home to see permission
-	```rsync -av --delete arm_install/ student@turtlebotX:/home/student/instal```
-  - ```work_interface``` is the folder, ```work_interface/``` is everything in there. 
-- sshfs
-	- mount the system
-		- ```sshfs -p 1337 ricojia@10.120.224.176:/REMOTE_DIR /LOCAL_MOUNT_POINT```
-		- Note: the mount point on your system is **to be temporarily "overwritten"** by the remote dir, after unmounting, the mount point will go back to where it was. 
-	- unmount: ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
+4. SSH
+    - Find server IP address: ```hostname -I```
+    - Start SSH on server
+      ```
+      sudo systemctl enable ssh
+      sudo systemctl start ssh		
+      # if not restarting, do
+      sudo systemctl restart ssh					
+      ```
+    - Check server port 
+      ```sudo grep Port /etc/ssh/sshd_config```
+    - Connect local machine to server port
+      ```ssh NAME@IP -p PORT```
+
+    - share ssh keypair (optional)
+      - share key pair, credentials
+
+5. rsync
+    - you don't need ssh
+    - pay attention to the dir you write to. use ls -l | grep home to see permission
+    ```rsync -av --delete arm_install/ student@turtlebotX:/home/student/instal```
+    - ```work_interface``` is the folder, ```work_interface/``` is everything in there. 
+
+6. sshfs
+    1. download using wget: ```wget https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.2/sshfs-3.7.2.tar.xz```
+
+    2. mount the system
+        - ```sshfs -p 1337 ricojia@10.120.224.176:/REMOTE_DIR /LOCAL_MOUNT_POINT```
+        - Note: the mount point on your system is **to be temporarily "overwritten"** by the remote dir, after unmounting, the mount point will go back to where it was. 
+        - may see "mountpoint not empty if sshfs is not installed!"
+    3. unmount: ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
   
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 

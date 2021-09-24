@@ -151,6 +151,19 @@
     ```
 
 ========================================================================
+## Lower Level Details
+========================================================================
+1. rospy allows only one node, **with a unique name.** Code?
+    - this is a design choice, multiple nodes don't make sense to be in the same process. However, if we call this funtion with the same args, then it's considered the same node.
+    - there's a check for args
+        ```python
+        global _init_node_args
+        if _init_node_args != (name, argv, anonymous, log_level, disable_rostime, disable_signals):
+            raise rospy.exceptions.ROSException("rospy.init_node() has already been called with different arguments: "+str(_init_node_args))
+        ```
+
+
+========================================================================
 ## Past Mistakes
 ========================================================================
 1. you main loop is placed in the init function, and should be AFTER everything else!!
@@ -167,3 +180,4 @@
     ```bash
     echo export PATH=\"/home/$USER/anaconda3/bin:$PATH\" > ~/.bashrc
     ```
+

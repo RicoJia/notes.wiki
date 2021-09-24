@@ -70,15 +70,14 @@
     - The new object param, **ignore constness** of the original object, because we believe we can modify it. 
 
 ### Auto 
-- Motivation
-	- Came about in C++11, type deduction used to happen in compiler phase, but with auto, it happens in run time. 
-    - means return type will be evaluated in runtime, by deducing from its initializer. 
-      ```cpp
-        auto a;		//compiler error, needs to be initialized
-        auto a = 0; 
-      ```
-- Theory 
-  - Short summary: 
+1. Motivation
+    - Came about in C++11, type deduction used to happen in compiler phase, but with auto, it happens in run time. 
+      - means return type will be evaluated in runtime, by deducing from its initializer. 
+        ```cpp
+          auto a;		//compiler error, needs to be initialized
+          auto a = 0; 
+        ```
+2. Short summary: 
     - Auto is essentially the same as template param T below: 
       ```cpp
         template <typename T>
@@ -119,56 +118,62 @@
           return t;   // actually, auto is just like T in template, which will strip off &
           }
         ```
-    - **Exception** The only difference from template is in initializer list (C++11 & 14): auto will be deduced into ```std::initializer_list<int>```, but template won't and gives you an error
-      ```cpp
-      auto a = {1,2,3};
-      ```
-    - auto in return type deduction: 
-      - in C++ 14, auto is **exactly the same as template in 1. function return type deduction 2. parameter in lambda**:
-        - **also, auto params came about in C++14, so you can do something like:**
+
+3. **Exception** The only difference from template is in initializer list (C++11 & 14): auto will be deduced into ```std::initializer_list<int>```, but template won't and gives you an error
+    ```cpp
+    auto a = {1,2,3};   //a is deduced into std::initializer_list
+    bar(a);   //valid
+    bar ({1,2,3});    // Template funcs cannot deduce {} into std::initializer_list
+    bar(std::initializer_list<int>{1,2,3});   //valid
+    ```
+    1. but in lambda, auto is the same as template - it can't deduce ```{}``` into ```std::initializer_list```
         ```cpp
-        auto createList(){
-            return {1,2,3};   //doesn't compile      TODO
-          }
-
-
         // auto param
-        auto func =
-        [&v](const auto& newVal){v = newVal;}
-        func({1,2,3});      // can't deduce to {1,2,3}
-
-        // auto&& universal reference param
-        auto foo =
-        [](auto&& func, auto&& params){};
+        auto func = [](const auto& newVal){};
+        // func({1,2,3});      // can't deduce to {1,2,3}
+        func(std::initializer_list<int>{1,2,3});
         ```
-      - In C++11, you can use auto for deducing return type of a function, but must be used with decltype:
+    2. in C++ 14, auto is the same as template function in return type deduction 
         ```cpp
-          template <typename A>
-          auto do_something(const A& a)
-            -> decltype(a)
-          {
-              return A;
-            }
+        auto createList = [](){
+          // return {1,2,3};    // can't deduce to std::initializer_list<int>
+          return std::initializer_list<int>{1,2,3};
+        };
         ```
-      - Caution: **You should always make sure auto is deduced before the function is used**
-        - auto deduces during compile time.
-        - **But never ever define auto function in another file**
-        - In class members, if another member depends on the type deduced by an auto function, there'll be an error, 
-        **as data members are declared before auto gets deduced**.
 
-- Good uses
-	- iterator ```auto i = c.begin()```
-  - auto can be used to declare a lambda expression as well. It's faster, less fuss
-    - std::function can store any "callable objects", (class with overloaded(), lambda,etc.), aims to replace function pointer. 
-    - std::function is slower, and takes up more space, because it the object itself takes up fixed amount of memory on stack. If memory is not enough, it will go to heap
-  - avoid small & hidden errors from explicitly writing things out: 
-    - std::vector<int>::size actually returns std::vector<int>::size_type, which is 64 bits on windows 64 bits, while unsigned int is 32 bits. 
-      ```cpp
-      std::vector<int> v; 
-      unsigned sz = v.size(); 
-      ```
+4. In C++11, you can use auto for deducing return type of a function, but must be used with decltype:
+    ```cpp
+    template <typename A>
+    auto do_something(const A& a)
+      -> decltype(a)
+    {
+        return A;
+    }
+    ```
+    - Caution: **You should always make sure auto is deduced before the function is used**
+      - auto deduces during compile time.
+      - **But never ever define auto function in another file**
+      - In class members, if another member depends on the type deduced by an auto function, there'll be an error,
+      **as data members are declared before auto gets deduced**.
 
-- Cautions
+4. auto&& universal reference param
+    ```cpp
+    auto foo = [](auto&& func, auto&& params){};
+    ```
+
+5. Good uses of auto
+    - iterator ```auto i = c.begin()```
+    - auto can be used to declare a lambda expression as well. It's faster, less fuss
+        - std::function can store any "callable objects", (class with overloaded(), lambda,etc.), aims to replace function pointer. 
+        - std::function is slower, and takes up more space, because it the object itself takes up fixed amount of memory on stack. If memory is not enough, it will go to heap
+    - avoid small & hidden errors from explicitly writing things out: 
+        - std::vector<int>::size actually returns std::vector<int>::size_type, which is 64 bits on windows 64 bits, while unsigned int is 32 bits. 
+          ```cpp
+          std::vector<int> v; 
+          unsigned sz = v.size(); 
+          ```
+
+6. Cautions
 	- reference needs to be ```auto&```, even if it gets a reference
 		```cpp
 		auto& n = fun();	//even if fun() returns int reference, without&, n will be int. 

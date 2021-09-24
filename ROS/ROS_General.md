@@ -383,9 +383,9 @@
 
 5. Launch
     ```bash
-     roslaunch pkg_name node_name arg:= something 
-     #or if arg is private (so in launch file it's ~, here it's _)
-     roslaunch pkg_name node_name _arg:= something 
+    roslaunch pkg_name node_name arg:= something 
+    #or if arg is private (so in launch file it's ~, here it's _)
+    roslaunch pkg_name node_name _arg:= something 
     ```
 
 

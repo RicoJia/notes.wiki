@@ -1,21 +1,28 @@
 ========================================================================
-## Arithmatic
+## Numeric & Math
 ========================================================================
-- ```<cmath>```
-  - std::ceil() - the next larger int
-  - std::floor() - the next smaller int
-- std::equal()     比较两个vector
-- infinity
+1. ```<cmath>```
+    - std::ceil() - the next larger int
+    - std::floor() - the next smaller int
+
+2. std::equal()     比较两个vector
+
+3. limits 
     ```cpp
-    #include \<\limits\>\
-    double a = std::numeric_limits<double>::infinity();
-    \>\ or \<\ both gives you false!
-    != is false, == is true. 
-    (for int you don't have a true infinity std::numeric_limits<int>max(); )
-    b. #include <cmath>
+    #include <limits>
+    cout << numeric_limits<double>::min() << endl;
+    cout << numeric_limits<double>::max() << endl;
+    double a = std::numeric_limits<double>::infinity(); //  > or < both gives you false!
+    ```
+    - ```!=``` is false, ```==``` is true. 
+    - (for int you don't have a true infinity ```std::numeric_limits<int>max()```; )
+    - isinf: 
+        ```c
+        #include <cmath>
         isinf(double)
-    ``` 
-- std::abs() in <cstdlib> only takes in integers, but in <cmath> it takes in floats.  you can use std::fabs() for floating point uses. 
+        ```
+
+4. std::abs() in <cstdlib> only takes in integers, but in <cmath> it takes in floats.  you can use std::fabs() for floating point uses. 
 - std::count(beg_itr, end_itr, 'target'); 
 - std::abs vs std::fabs
   - cmath's abs(-2.5) outputs 2. std::abs will output 2.5, because it has type overload.; 
@@ -39,12 +46,10 @@
   ```
   - standard operator's type can be omitted in C++14, so ```std::plus<int> -> std::plus<>```
 
-========================================================================
-## Algorithm
-========================================================================
 1. ```std::accumulate``` acceptable forms: 
     1. simple summing
         ```cpp
+        #include <numeric>
         sum = std::accumulate(vec.begin(), vec.end(), 0.0); 
         ```
         - Note: sum will be casted to int, even if ```std::vector<double> vec``` : 
@@ -64,6 +69,10 @@
         std::accumulate(vec.begin(), vec.end(), 1, [](int product, int b){return product*b}); 
         ```
 
+
+========================================================================
+## Algorithm
+========================================================================
 2. max_element
   ```cpp
   #include <algorithm>
@@ -131,6 +140,7 @@
       ```
 8. ```std::find_if```
     ```cpp
+    #include <algorithm>
     std::vector<int>::iterator it = std::find_if(vec.begin(), vec.end(), if_true); 
     ```
 9. std::partition: reorder elements [beg, end), elements satify the predicate will be put left (inside order NOT preserved). returns the first element of the second group. 
@@ -159,6 +169,13 @@
     ```
 
 2. reminder: for(auto i: map) returns a ```std::pair```, not iterator! If returning iterator, then you need ```*it```. 
+
+========================================================================
+## Functional
+========================================================================
+1. ```std::hash```: ```#include <functional>```
+    - works well with prime nums?
+
 ========================================================================
 ## chrono
 ========================================================================
