@@ -142,23 +142,23 @@ Resources:
       ```
 11. ```git cherry-pick SHA```: 将一个commit 直接移植过来。(only the commit, nothing else)
 12. insert a commit before a previous one: 
-  ```
+    ```
     git checkout -b temp PREVIOUS_COMMIT
     git commit 
     git rebase temp develop
     #fix some conflicts
     git add files_changed
     git rebase --continue
-  ```
+    ```
 12. Scenario: you want to update your branch from another branch: 
-  ```
+    ```
     git pull origin FEATURE 
-  ```
-  - if pulling doesn't solve the problem, maybe you're change **is already ahead of the branch!!**
+    ```
+    - if pulling doesn't solve the problem, maybe you're change **is already ahead of the branch!!**
 13. Scenario: files exist on another branch, and you want to get them here
-  ```
+    ```
     git checkout FEATURE -- FILENAME
-  ```
+    ```
 
 ## Commands 
 ### Update Repo
@@ -274,23 +274,23 @@ Resources:
 
 ## Jimmy's Github Rules
 1. Create a branch off of develop
-  - rico/JIRA_ID_name
-  - You can have multiple PRs under the same JIRA Ticket
+    - rico/JIRA_ID_name
+    - You can have multiple PRs under the same JIRA Ticket
 2. Github User name is First name + Last name
-  - CHANGES.txt is generated this way
+    - CHANGES.txt is generated this way
 3. Mark your PR as draft
 4. Make sure your tests have been passed! on ```ocean_builds```
 5. Add tests if you add a new feature
 6. Do not run ```git add .```
-  - ```git commit -am ""``` Don't use that, use ```git commit -m```
+    - ```git commit -am ""``` Don't use that, use ```git commit -m```
 7. Do not check in temp files. Use ```.gitignore``` for that
 8. Post on ocean_pr, even for comments addressed. 
 9. Github Best Practices
-  - PR should not live > 1 wk. 
-  - First work on your own branch. When you're close to finishing it, open a draft PR. 
-  - [QA-529] some fixes ... (informative title)
-  - post a link to the Channel once code ready for review
-  - Delete your branch
+    - PR should not live > 1 wk. 
+    - First work on your own branch. When you're close to finishing it, open a draft PR. 
+    - [QA-529] some fixes ... (informative title)
+    - post a link to the Channel once code ready for review
+    - Delete your branch
 
 ## Misc
 1. How to write .gitignore? 

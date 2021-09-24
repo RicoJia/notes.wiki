@@ -32,7 +32,7 @@
 5. exit(0)
 
 6. Naming: ```__var``` introduces "name-mangling"
-    - externally, ```__var``` will adopt a different name, to avoid child class's naming conflicts
+    - externally, ```__var``` will adopt a different name (with _classname at the front), to avoid child class's naming conflicts
         ```python
         class Foo:
             def __init__(self): 
@@ -44,6 +44,7 @@
         f.print_bar()  #fine
         print(f.__bar)  #Error, cuz it's now _Foo_bar_ from dir(f)
         ```
+    - ```self._func``` will be ignored by ```import *```
 
 ### Philosophy
 1. flaws of the python repo: 
@@ -295,67 +296,52 @@
   ```
   - Also, self._temperature and self.temperature are two different variables. 
 2. property 
-  - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
-  - e.g, 
-    ```python
-    # Making Getters and Setter methods
-    class Celsius:
-        def __init__(self, temperature=0):
-            self._temperature = temperature
+    - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
+    - e.g, 
+        ```python
+        class foo: 
+            def get_property(self): 
+                # just return something
+                return 100
+            def set_property(self, val): 
+                # will be called when setting something
+                pass
+            temperature = property(get_property, set_property)
+            
+        f = foo()
+        f.temperature = 99
+        print(f.temperature)
+        ```
+    - if you want to use the ```@property```, (@ is called a decorator)
+        - we can reuse the same function name as the variable, so property can create the property object accordingly
+            ```python
+            # Making Getters and Setter methods
+            class Celsius:
+                def __init__(self, temperature=0):
+                    self._temperature = temperature
 
-        def to_fahrenheit(self):
-            return (self._temperature * 1.8) + 32
+                def to_fahrenheit(self):
+                    return (self._temperature * 1.8) + 32
 
-        # getter method
-        def get_temperature(self):
-            print("getter")
-            return self._temperature
+                # getter method
+                @property
+                def temperature(self):      #note: the name needs to be changed
+                    print("getter")
+                    return self._temperature
 
-        # setter method
-        def set_temperature(self, value):
-            print("setter")
-            if value < -273.15:
-                raise ValueError("Temperature below -273.15 is not possible.")
-            self._temperature = value
+                # setter method
+                @temperature.setter
+                def temperature(self, value):   # name needs to match the outside variable
+                    print("setter")
+                    if value < -273.15:
+                        raise ValueError("Temperature below -273.15 is not possible.")
+                    self._temperature = value
 
-        # creating a property object
-        temperature = property(get_temperature, set_temperature)    #tells what is getter, what is setter
-
-    human = Celsius(37) #in init we're not calling the setter
-    print(human.temperature)    # calling get_temperature
-    print(human.to_fahrenheit())  #calling set_temperature
-    human.temperature = -300    #calling set_temperature, then there's an error
-    ```
-  - if you want to use the ```@property```, (@ is called a decorator)
-    - we can reuse the same function name as the variable, so property can create the property object accordingly
-    ```python
-    # Making Getters and Setter methods
-    class Celsius:
-        def __init__(self, temperature=0):
-            self._temperature = temperature
-
-        def to_fahrenheit(self):
-            return (self._temperature * 1.8) + 32
-
-        # getter method
-        @property
-        def temperature(self):      #note: the name needs to be changed
-            print("getter")
-            return self._temperature
-
-        # setter method
-        @temperature.setter
-        def temperature(self, value):   # name needs to match the outside variable
-            print("setter")
-            if value < -273.15:
-                raise ValueError("Temperature below -273.15 is not possible.")
-            self._temperature = value
-
-    human = Celsius(37) #in init we're already calling the setter method
-    print(human.temperature)    # calling get_temperature
-    # print(human.to_fahrenheit())  #calling set_temperature
-    human.temperature = -12    #calling set_temperature
-    ```
+            human = Celsius(37) #in init we're already calling the setter method
+            print(human.temperature)    # calling get_temperature
+            # print(human.to_fahrenheit())  #calling set_temperature
+            human.temperature = -12    #calling set_temperature
+            ```
 3. super is the ctor of childclass
     ```cpp
     class BagWriter01(BagWriter):
