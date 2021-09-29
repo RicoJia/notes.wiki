@@ -208,19 +208,31 @@
 
 2. Resources:
     - [Implementation of Harris-Laplace feature detector](https://github.com/sadimanna/computer_vision/blob/master/harrisFunctions/harrisLaplace.m)
-    - [Harris-Laplace Detection](https://www.cse.unr.edu/~bebis/CS485/ProgAss/p3.pdf)
-    - [sift implementation](https://github.com/rmislam/PythonSIFT/blob/master/pysift.py)
 
 ========================================================================
 ## Harris - Laplacian
 ========================================================================
 1. get some Gaussian Pyramid  (Gaussian-blurred images with different sigmas), then the LoG Pyramid
+    1. get subsampling images: gaussian blur, then downsample (every other row, cln)
+    2. Expand the image, insert every other row and cln with zeros
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/134727738-824e422d-5917-46bf-8f21-b1bd91be1747.png" height="400" width="width"/>
+        </p>
+
+    3. In the expanded image, do gaussian blur to reduce high frequencies. 2,3 are ```cv2.pyrup```. 
+        - why this work? gaussian is actually interpolating. Its effect is approximately gaussian blurring on the original image
+
 2. Find Harris Corners on each image.
-  - Note: skip the harris corners's own smoothing
+    - Note: skip the harris corners's own smoothing
 3. Non-Maximal Suppression
 4. On the LoG pyramid, find the extremas compare against its 8 neighbors, 9 upper and lower neighbors.
     - use LoG on scale space, even tho it detects blobness, is it gives the most consistent presentation of features.
+    - Subpixel level? 
+    - do we need multiple GP for HL (yes, but just on the neighboring scales, so we can have three octaves, each octave has one interval, and use the middle octave for comparison)
 5. represent the features in circles: r=sqrt(2)*sigma
+
+### Resources
+1. [Harris-Laplace Detection](https://www.cse.unr.edu/~bebis/CS485/ProgAss/p3.pdf)
 
 ========================================================================
 ## SIFT
@@ -254,3 +266,45 @@
     - each region is 4x4 pixels, each pixel has 8 directions, so there are 16x8 bins in the descriptor, each value is the magnitude * gaussian window function
     - high magnitudes will be clipped, then normalize the descriptor?
 
+### Sub-Pixel Localization 
+1. Motivation
+    - LoG has zero for edges, has a minima for a matching blob 
+        <p align="center">
+        <img src="https://miro.medium.com/max/700/1*Li6T7E-NB4CrcamoadfqUQ.png" height="400" width="width"/>
+        </p>
+
+    - But LoG response decays, as sigma increases 
+        <p align="center">
+        <img src="https://miro.medium.com/max/700/1*7eIi6OB6XYuXXKrBJvZ0fg.png" height="200" width="width"/>
+        </p>
+
+    - Because the gradient of gaussian becomes smaller as sigma increases
+        <p align="center">
+        <img src="https://miro.medium.com/max/700/1*7FQKZ6au20qO2pFm3Ej31Q.png" height="400" width="width"/>
+        </p>
+
+    - The laplacian has sigma<sup>2</sup> in it, so we need to multiply it by sigma<sup>2</sup>? Called Scale Normalization
+
+    - [Explanation](https://towardsdatascience.com/sift-scale-invariant-feature-transform-c7233dc60f37)
+
+    - **so comparing the corresponding keypoints on different LoGs is not as stable as this interpolation method, Lowe explained**
+        - [Original Paper](https://people.eecs.berkeley.edu/~malik/cs294/lowe-ijcv04.pdf)
+
+2. Method: Find keypoints in the z=(x, y, sigma) space, by approximating the D(z), then finding Derivative = 0 points.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/135307493-90ce993e-3588-4c1a-9f57-6e79fdcea976.jpeg" height="800" width="width"/>
+    </p>
+
+### Resources
+1. [sift implementation](https://github.com/rmislam/PythonSIFT/blob/master/pysift.py)
+2. [Nice lecture](https://s18798.pcdn.co/videolab/wp-content/uploads/sites/10258/2019/03/Features_0328.pdf)
+3. on Subpixel: 
+    - [good intro](https://mi.eng.cam.ac.uk/~cipolla/lectures/PartIB/IB-SIFT-extra-material.pdf). Note the formula of D might be wrong
+    - [good short question](https://stackoverflow.com/questions/9532415/sift-taylor-expansion-working-out-subpixel-locations)
+
+========================================================================
+## HoG
+========================================================================
+<p align="center">
+<img src="https://user-images.githubusercontent.com/77752418/135307485-be4ae48e-c77e-4daf-a399-6feb4f336ae0.jpeg" height="800" width="width"/>
+</p>

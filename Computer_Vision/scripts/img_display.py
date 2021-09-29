@@ -9,6 +9,7 @@ Supported image formats are .JPEG2000, .JPEG, .png, .tiff, .bmp
 from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
+import cv2
 
 # open image
 def open_img(PIC_FILE_PATH):
@@ -31,8 +32,11 @@ def rgb_to_gray(img):
 #Display
 def show_np_img(img): 
     #select channel
-    plt.imshow(img, cmap='gray', vmin=0, vmax=255)
-    plt.show()
+    # plt.imshow(img, interpolation='nearest')
+    # plt.show()
+    # cv2 stores images as BGR, not RGB, so imshow is BGR too
+    cv2.imshow('rico_img',img)
+    cv2.waitKey(0)
 
 def show_two_plots(img1, img2): 
     plt.subplot(121),plt.imshow(img1),plt.title('Original')

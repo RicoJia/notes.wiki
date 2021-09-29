@@ -523,8 +523,8 @@
     1. ```m.def("write_pickle_to_bag_multithreaded", write_pickle_to_bag_multithreaded);```: ```m.def(Function_name, func_in_cpp)```, not documentation!!
 
 8. Common Errors:
-    - error: see ```AttributeError: module 'build.example' has no attribute 'start'```, check if we have a mismatch: ```m.def("pybind_test", &start, "A function which adds two numbers");```
-    - error 
+    1. error: see ```AttributeError: module 'build.example' has no attribute 'start'```, check if we have a mismatch: ```m.def("pybind_test", &start, "A function which adds two numbers");```
+    2. error 
         ```
         TypeError: register_cb(): incompatible function arguments. The following argument types are supported:
         1. (self: build.example.Foo) -> None
@@ -532,6 +532,7 @@
         - the callback is ```Foo::register_cb()```. None means the return type of ```Foo::register_cb()``` is void
         - **The reason might be forgetting to include pybind11/functional.h**
 
+    3. if something is like ```[None]```, then it might raise an error: " RuntimeError: Unable to cast Python instance to C++ type (compile in debug mode for details)"
 
 ========================================================================
 ## YAML
