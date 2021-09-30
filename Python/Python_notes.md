@@ -17,14 +17,16 @@
     print(x)
     ```
 3. For loop 
-  - enumeration: to access element and index at the same time
-    ```python
-    list = ["a","b","c"]
-    for index, value in enumerate(list):
-      print(index, value)
-    ```
-  - Inner Mechanism: 
-    TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
+    - enumeration: to access element and index at the same time
+      ```python
+      list = ["a","b","c"]
+      for index, value in enumerate(list):
+        print(index, value)
+      ```
+    - Inner Mechanism: 
+      TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
+
+    - ```range(start, stop, -1)``` is to go reverse
 
 4. Basic Concepts: 
   - mutable: values can change. e.g, list, dict. 
@@ -45,6 +47,8 @@
         print(f.__bar)  #Error, cuz it's now _Foo_bar_ from dir(f)
         ```
     - ```self._func``` will be ignored by ```import *```
+
+7. ```help()``` is a really good function 
 
 ### Philosophy
 1. flaws of the python repo: 
@@ -295,6 +299,7 @@
       self._temperature = 123
   ```
   - Also, self._temperature and self.temperature are two different variables. 
+
 2. property 
     - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
     - e.g, 
@@ -347,6 +352,30 @@
     class BagWriter01(BagWriter):
         def __init__(self, stream):
             super(BagWriter01, self).__init__(stream)       #ctor of BagWriter
+    ```
+
+4. New-style class: in python 3 there're no differences. In python 2, to unify built-in types and user defined types
+    ```python
+    #new style 
+    class Obj(object): 
+
+    #old style
+    class Obj: 
+    ```
+
+5. You can instantiate a class variable even after the object's instantiation, for more flexibility
+    ```python
+    class foo:
+        pass
+
+    f = foo()
+    f.temperature = 800
+    print(f.temperature)
+    ```
+
+6. Derived Class
+    ```python
+    class DerivedClassName(BaseClassName):
     ```
 
 ### Misc 
@@ -547,6 +576,12 @@
       ```python
       {"name": "john", "age":13}
       ```
+    - Build this dict: 
+      ```python
+      {track_id: track for track_id, track in self.track_status.items() if track["status"] == "active"}
+      ```
+
+
 2. ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
     ```python
     person = {}
@@ -799,8 +834,14 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
           ```
     3. Good practice: 
       - try to use assert() for exit
+
     4. pytest: to enable printing: ```pytest myfile -s```
 
+    5. Will just Skip, reason not printed here. 
+        ```python
+        @pytest.mark.skip(reason="Looks like encoding.py and video.py have been deprecated. Need to confirm with Santi")
+        def test_extract_keyframes():
+        ```
 ========================================================================
 ## Tools 
 ========================================================================

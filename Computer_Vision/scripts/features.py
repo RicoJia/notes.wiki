@@ -1,7 +1,6 @@
-from img_display import open_img, to_np_array, show_np_img, draw_blob
+from img_display import open_img, to_np_array, show_np_img, draw_blob, show_features_on_img
 import numpy as np
 import cv2
-
 
 def sobel(img):
     """
@@ -78,7 +77,6 @@ def cornerHarris(img, dst, blocksize: int, ksize: int, k: float):
 
             if r > 20:
                 corner_list.append([x, y, r])
-                dst[x, y] = (255, 0, 0)
     return dst, corner_list
 
     # Non-Maximum Suppression - i.e., in a small region, find the local maximum
@@ -86,7 +84,6 @@ def cornerHarris(img, dst, blocksize: int, ksize: int, k: float):
 
 def adaptive_non_maximal_suppression(np_img, corner_list, suppression_r: int):
     corner_list = sorted(corner_list, key=lambda x: x[2], reverse=True)
-    dst = np_img.copy()
     for index, corner in enumerate(corner_list):
         if corner[2] != 0:
             for i in range(index + 1, len(corner_list)):
@@ -96,7 +93,7 @@ def adaptive_non_maximal_suppression(np_img, corner_list, suppression_r: int):
                     if dist <= suppression_r:
                         corner_list[i][2] = 0
     nms_corner_list = filter(lambda corner: corner[2] != 0, corner_list)
-    return list(nms_corner_list), dst
+    return list(nms_corner_list)
 
 
 def get_gaussian_pyramid(img, num_octaves):
@@ -119,7 +116,9 @@ def get_gaussian_pyramid(img, num_octaves):
 
 
 def get_laplacian_pyramid(img, num_octaves):
-    # the first image will be the image of the lowest scale
+    """
+    Return: [last_octave_gaussian, octave_n, octave_n-1 ...]
+    """
     pyramid, actual_num_octave = get_gaussian_pyramid(img, 3)
     return_pyramid = [pyramid[-1]]
     # subtract gaussian images
@@ -129,45 +128,65 @@ def get_laplacian_pyramid(img, num_octaves):
         upsampled_img = cv2.pyrUp(pyramid[i], dstsize=size)
 
         dog_img = cv2.subtract(upsampled_img, pyramid[i-1])
-        return_pyramid.append(dog_img)
-
+        return_pyramid.insert(0, dog_img)
     return return_pyramid, actual_num_octave
 
 
+def neighboring_point_compare(larger_lap, smaller_lap, nms_corner_list): 
+
+    def compare_in_lap(lap, corner_list): 
+        valid_corners = []
+        x_max = lap.shape[0]
+        y_max = lap.shape[1]
+        for (x,y) in corner_list: 
+            neighbors = lap[max(x-1, 0):min(x+2, x_max), max(y-1, 0):min(y+2, y_max)][:,:,:3]
+            neighbors_norm = np.linalg.norm(neighbors, axis=-1)
+            if np.max(neighbors_norm.flatten()) <= np.linalg.norm(lap[x,y]): 
+                valid_corners.append((x,y))
+        return valid_corners
+
+    # DEVELOPMENT NOTES: the comparing the neighboring is very unstable, because of the pixel transformations
+    # SO we are adding all corners in, as long as it's the largest in EITHER laplacian.
+    larger_corner_list = [(x*2,y*2) for (x,y,r) in nms_corner_list] # might go out of bounds
+    smaller_corner_list = [(round(x/2), round(y/2)) for (x,y,r) in nms_corner_list] # might go out of bounds
+
+    valid_corners_large = compare_in_lap(larger_lap, larger_corner_list)
+    valid_corners_small = compare_in_lap(smaller_lap, smaller_corner_list)
+    valid_corners = []
+    valid_corners += [(round(x/2), round(y/2)) for (x,y) in valid_corners_large]
+    valid_corners += [(x*2,y*2) for (x,y) in valid_corners_small]
+    return valid_corners
+    
 def cornerHarrisLaplace(img, dst, blocksize: int, ksize: int, k: float):
     # Laplacian is a blob detector, because in 2D, it's a blob with a halo around it. Similar blobs will generate high score during cross-correlation
     # We apply Harris Corner detector on images of different scales. So that will enhance the image's scale invariance
     # in total, we need s + 2 gaussian pyramid, where s is a the number of "usable images"
     gaussian_pyr, _ = get_gaussian_pyramid(img, 3)
     laplacian_pyr, _ = get_laplacian_pyramid(img, 3)
+    valid_corners = []
     for i in range(2, len(gaussian_pyr) - 1):
         output_img = None
         output_img, corner_list = cornerHarris(
             gaussian_pyr[i], output_img, blocksize, ksize, k)
-        nms_corner_list, nms_img= adaptive_non_maximal_suppression(np_img, corner_list, 35)
+        nms_radius = int(np.min(gaussian_pyr[i].shape[:2])/20)
+        corner_list= adaptive_non_maximal_suppression(img, corner_list, nms_radius)
 
+        octave_valid_corners =  neighboring_point_compare(laplacian_pyr[i-1], laplacian_pyr[i], corner_list)
+        valid_corners += [(x * (2**i), y * (2**i)) for (x,y) in octave_valid_corners]
+
+    return valid_corners
 
 
 if __name__ == "__main__":
-    # PIC_FILE_PATH = "imgs/checker.jpg"
-    # # PIC_FILE_PATH = "imgs/whyhard.png"
-    # np_img = to_np_array(open_img(PIC_FILE_PATH))
-    # output_img = None
-    # output_img, corner_list = cornerHarris(np_img, output_img, 3, 3, 0.04)
-    # for corner in corner_list:
-    #     draw_blob(10, (255, 0, 0), output_img, corner)
-    # show_np_img(output_img)
-    #
-    # # apply non-maximal suppression
-    # nms_corner_list, nms_img= adaptive_non_maximal_suppression(np_img, corner_list, 35)
-    # for corner in nms_corner_list:
-    #     draw_blob(10, (255, 0, 0), nms_img, corner)
-    # show_np_img(nms_img)
+    PIC_FILE_PATH = "imgs/checker.jpg"
+    # PIC_FILE_PATH = "imgs/whyhard.png"
+    img = to_np_array(open_img(PIC_FILE_PATH))
+    output_img = None
 
-    # Harris - Laplace
-    PIC_FILE_PATH = "imgs/whyhard.png"
-    np_img = to_np_array(open_img(PIC_FILE_PATH))
-    pyramid, actual_num_octave = get_laplacian_pyramid(np_img, 3)
+    # output_img, corner_list = cornerHarris(img, output_img, 3, 3, 0.04)
+    # corner_list = adaptive_non_maximal_suppression(img, corner_list, 35)
 
-    for output_img in pyramid[::-1]:
-        show_np_img(output_img)
+    # Not really usable
+    corner_list = cornerHarrisLaplace(img, output_img, 3, 3, 0.04)
+
+    show_features_on_img(img, corner_list)

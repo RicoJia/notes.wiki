@@ -113,6 +113,14 @@ def draw_blob(r: int, color, img, coord):
     img[np.max([coord[0]-r, 0]): np.min([coord[0]+r, max_x]), np.max([coord[1]-r, 0]): np.min([coord[1]+r, max_y]), :] = color
 
 
+def show_features_on_img(img, coords): 
+    new_img = img.copy()
+    color = np.zeros_like(new_img[0,0])
+    color[0] = 255
+    color[-1] = 1
+    for coord in coords:
+        draw_blob(3,color, new_img, coord)
+    show_np_img(new_img)
 
 if __name__ == "__main__":
     ## make sure you have done pip install opencv-python
