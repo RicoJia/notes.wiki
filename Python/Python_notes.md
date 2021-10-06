@@ -17,14 +17,16 @@
     print(x)
     ```
 3. For loop 
-  - enumeration: to access element and index at the same time
-    ```python
-    list = ["a","b","c"]
-    for index, value in enumerate(list):
-      print(index, value)
-    ```
-  - Inner Mechanism: 
-    TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
+    - enumeration: to access element and index at the same time
+      ```python
+      list = ["a","b","c"]
+      for index, value in enumerate(list):
+        print(index, value)
+      ```
+    - Inner Mechanism: 
+      TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
+
+    - ```range(start, stop, -1)``` is to go reverse
 
 4. Basic Concepts: 
   - mutable: values can change. e.g, list, dict. 
@@ -32,7 +34,7 @@
 5. exit(0)
 
 6. Naming: ```__var``` introduces "name-mangling"
-    - externally, ```__var``` will adopt a different name, to avoid child class's naming conflicts
+    - externally, ```__var``` will adopt a different name (with _classname at the front), to avoid child class's naming conflicts
         ```python
         class Foo:
             def __init__(self): 
@@ -44,6 +46,9 @@
         f.print_bar()  #fine
         print(f.__bar)  #Error, cuz it's now _Foo_bar_ from dir(f)
         ```
+    - ```self._func``` will be ignored by ```import *```
+
+7. ```help()``` is a really good function 
 
 ### Philosophy
 1. flaws of the python repo: 
@@ -309,73 +314,83 @@
       self._temperature = 123
   ```
   - Also, self._temperature and self.temperature are two different variables. 
+
 2. property 
-  - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
-  - e.g, 
-    ```python
-    # Making Getters and Setter methods
-    class Celsius:
-        def __init__(self, temperature=0):
-            self._temperature = temperature
+    - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
+    - e.g, 
+        ```python
+        class foo: 
+            def get_property(self): 
+                # just return something
+                return 100
+            def set_property(self, val): 
+                # will be called when setting something
+                pass
+            temperature = property(get_property, set_property)
+            
+        f = foo()
+        f.temperature = 99
+        print(f.temperature)
+        ```
+    - if you want to use the ```@property```, (@ is called a decorator)
+        - we can reuse the same function name as the variable, so property can create the property object accordingly
+            ```python
+            # Making Getters and Setter methods
+            class Celsius:
+                def __init__(self, temperature=0):
+                    self._temperature = temperature
 
-        def to_fahrenheit(self):
-            return (self._temperature * 1.8) + 32
+                def to_fahrenheit(self):
+                    return (self._temperature * 1.8) + 32
 
-        # getter method
-        def get_temperature(self):
-            print("getter")
-            return self._temperature
+                # getter method
+                @property
+                def temperature(self):      #note: the name needs to be changed
+                    print("getter")
+                    return self._temperature
 
-        # setter method
-        def set_temperature(self, value):
-            print("setter")
-            if value < -273.15:
-                raise ValueError("Temperature below -273.15 is not possible.")
-            self._temperature = value
+                # setter method
+                @temperature.setter
+                def temperature(self, value):   # name needs to match the outside variable
+                    print("setter")
+                    if value < -273.15:
+                        raise ValueError("Temperature below -273.15 is not possible.")
+                    self._temperature = value
 
-        # creating a property object
-        temperature = property(get_temperature, set_temperature)    #tells what is getter, what is setter
-
-    human = Celsius(37) #in init we're not calling the setter
-    print(human.temperature)    # calling get_temperature
-    print(human.to_fahrenheit())  #calling set_temperature
-    human.temperature = -300    #calling set_temperature, then there's an error
-    ```
-  - if you want to use the ```@property```, (@ is called a decorator)
-    - we can reuse the same function name as the variable, so property can create the property object accordingly
-    ```python
-    # Making Getters and Setter methods
-    class Celsius:
-        def __init__(self, temperature=0):
-            self._temperature = temperature
-
-        def to_fahrenheit(self):
-            return (self._temperature * 1.8) + 32
-
-        # getter method
-        @property
-        def temperature(self):      #note: the name needs to be changed
-            print("getter")
-            return self._temperature
-
-        # setter method
-        @temperature.setter
-        def temperature(self, value):   # name needs to match the outside variable
-            print("setter")
-            if value < -273.15:
-                raise ValueError("Temperature below -273.15 is not possible.")
-            self._temperature = value
-
-    human = Celsius(37) #in init we're already calling the setter method
-    print(human.temperature)    # calling get_temperature
-    # print(human.to_fahrenheit())  #calling set_temperature
-    human.temperature = -12    #calling set_temperature
-    ```
+            human = Celsius(37) #in init we're already calling the setter method
+            print(human.temperature)    # calling get_temperature
+            # print(human.to_fahrenheit())  #calling set_temperature
+            human.temperature = -12    #calling set_temperature
+            ```
 3. super is the ctor of childclass
     ```cpp
     class BagWriter01(BagWriter):
         def __init__(self, stream):
             super(BagWriter01, self).__init__(stream)       #ctor of BagWriter
+    ```
+
+4. New-style class: in python 3 there're no differences. In python 2, to unify built-in types and user defined types
+    ```python
+    #new style 
+    class Obj(object): 
+
+    #old style
+    class Obj: 
+    ```
+
+5. You can instantiate a class variable even after the object's instantiation, for more flexibility
+    ```python
+    class foo:
+        pass
+
+    f = foo()
+    f.temperature = 800
+    print(f.temperature)
+    ```
+
+6. Derived Class
+    ```python
+    class DerivedClassName(BaseClassName):
     ```
 
 ### Misc 
@@ -576,6 +591,12 @@
       ```python
       {"name": "john", "age":13}
       ```
+    - Build this dict: 
+      ```python
+      {track_id: track for track_id, track in self.track_status.items() if track["status"] == "active"}
+      ```
+
+
 2. ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
     ```python
     person = {}
@@ -828,50 +849,14 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
           ```
     3. Good practice: 
       - try to use assert() for exit
+
     4. pytest: to enable printing: ```pytest myfile -s```
 
-========================================================================
-## Numpy
-========================================================================
-### numpy array
-1. dimensions:
-  ```python
-  import numpy as np
-  arr = np.array([1,2,3,4])
-  print(arr.shape)    #see (4,)
-  print(arr.ndim)     #see 1
-  ```
-  - **ndim a smart way, because arr doesn't necessarily have a row number**, int type
-2. c-contiguous array: array's rows are contiguous. f-contiguous (fortran) is columns are contiguous.
-
-3. stride: number of bytes per dimension in 3D array, (bytes_per_page, bytes_per_row, bytes_per_item).
-
-4. Numpy broadcasting: two different shaped arrays may be added together, if the last dimension matches? 
-    ```python
-   [1,2,3] + 
-   [
-     [0,1,2],
-     [2,3,4]
-   ]    // each row is added by [1,2,3]
-
-    # or scalar
-    [1,2,3] + 5
-    ```
-5. vectorized functions is to apply the function on each element of the array. 
-6. data type: 
-    - convert np array to int: .astype(np.int)
-7. axis: 
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/130526518-afb3589d-8636-4687-b23c-cbfd25f6ccc3.jpeg" height="200" width="width"/>
-    </p>
-
-### numpy matrix
-1. transpose: ```arr.transpose()```
-2. ```np.zeros((row_num, cln_num))``` - **default is float, need np.zeros((row_num, cln_num), dtype=int)** so no distorted colors.
-3. ```max_dim = np.max([3, img.ndim])``` works on a whole array
-4. ```mat1 * mat 2``` applies element-wise multiplication
-5. ```np.flip(mat, axis=0)```
-
+    5. Will just Skip, reason not printed here. 
+        ```python
+        @pytest.mark.skip(reason="Looks like encoding.py and video.py have been deprecated. Need to confirm with Santi")
+        def test_extract_keyframes():
+        ```
 ========================================================================
 ## Tools 
 ========================================================================

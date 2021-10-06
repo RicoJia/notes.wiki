@@ -48,7 +48,7 @@
 - [[Tracking]] | [[Tracking|Tracking#tracking]] | [[Mean Shift|Tracking#mean-shift]]
 - [[Image_Processing]] | [[Related Topics|Image_Processing#related-topics]] | [[Image Processing |Image_Processing#image-processing-]] | [[Edge Detection: |Image_Processing#edge-detection-]] | [[Fourier Transform|Image_Processing#fourier-transform]] | [[Implementation|Image_Processing#implementation]]
 - [[Facial_Recognition]] | [[Basic Modeling|Facial_Recognition#basic-modeling]]
-- [[Features]] | [[General Goal |Features#general-goal-]] | [[Harris Corner Detection|Features#harris-corner-detection]] | [[Edge Detectors|Features#edge-detectors]] | [[Harris - Laplacian|Features#harris---laplacian]] | [[SIFT|Features#sift]]
+- [[Features]] | [[General Goal |Features#general-goal-]] | [[Harris Corner Detection|Features#harris-corner-detection]] | [[Edge Detectors|Features#edge-detectors]] | [[Harris - Laplacian|Features#harris---laplacian]] | [[SIFT|Features#sift]] | [[HoG|Features#hog]]
 - scripts
   - __pycache__
   - imgs
@@ -97,10 +97,10 @@
 
 ## Python
 
-- [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[Keywords and Operators|Python_notes#keywords-and-operators]] | [[Functions|Python_notes#functions]] | [[OOP |Python_notes#oop-]] | [[Resource Management|Python_notes#resource-management]] | [[Data Types |Python_notes#data-types-]] | [[Multithreading|Python_notes#multithreading]] | [[Data Structures|Python_notes#data-structures]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Numpy|Python_notes#numpy]] | [[Tools |Python_notes#tools-]] | [[Lessons Learned |Python_notes#lessons-learned-]] | [[Bad Design of Python - Reduced Visibility!|Python_notes#bad-design-of-python---reduced-visibility]]
-- [[Python_Packages]] | [[Package Management|Python_Packages#package-management]] | [[Pip|Python_Packages#pip]]
+- [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[Keywords and Operators|Python_notes#keywords-and-operators]] | [[Functions|Python_notes#functions]] | [[OOP |Python_notes#oop-]] | [[Resource Management|Python_notes#resource-management]] | [[Data Types |Python_notes#data-types-]] | [[Multithreading|Python_notes#multithreading]] | [[Data Structures|Python_notes#data-structures]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Tools |Python_notes#tools-]] | [[Lessons Learned |Python_notes#lessons-learned-]] | [[Bad Design of Python - Reduced Visibility!|Python_notes#bad-design-of-python---reduced-visibility]]
+- [[Python_Packages]] | [[Package Management|Python_Packages#package-management]] | [[Pip|Python_Packages#pip]] | [[Pypi|Python_Packages#pypi]]
 - helper_scripts
-- [[Python_Third_Party]] | [[OpenCV|Python_Third_Party#opencv]] | [[boto3|Python_Third_Party#boto3]] | [[Numpy|Python_Third_Party#numpy]]
+- [[Python_Third_Party]] | [[Numpy|Python_Third_Party#numpy]] | [[Autopep8|Python_Third_Party#autopep8]] | [[PIL|Python_Third_Party#pil]] | [[OpenCV|Python_Third_Party#opencv]] | [[boto3|Python_Third_Party#boto3]] | [[Numpy|Python_Third_Party#numpy]] | [[Sklearn|Python_Third_Party#sklearn]]
 
 ## ROS
 

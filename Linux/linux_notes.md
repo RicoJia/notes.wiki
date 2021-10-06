@@ -386,9 +386,13 @@ $ su
     2. mount the system
         - ```sshfs -p 1337 ricojia@10.120.224.176:/REMOTE_DIR /LOCAL_MOUNT_POINT```
         - Note: the mount point on your system is **to be temporarily "overwritten"** by the remote dir, after unmounting, the mount point will go back to where it was. 
-        - may see "mountpoint not empty if sshfs is not installed!"
+        - may see "mountpoint not empty if sshfs is not installed!
     3. unmount: ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
   
+7. Downloading from remote server:
+    - on local machine, do ```scp -p <port_number> remote_server@remote_ip:/REMOTE_FILE_PATH LOCAL_FILE_PATH```
+    - ```ip a``` will tell you the port and address of your vpn: ```inet 10.212.134.206/32 scope global vpn```
+
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 
     - I use rip for safe deletion. 

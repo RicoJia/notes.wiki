@@ -1,4 +1,6 @@
+========================================================================
 ## Package Management
+========================================================================
 1. package structure
     - package = module
         - every package and subpackage needs ```__init__.py```
@@ -29,10 +31,42 @@
             cp -f src/config.yaml dist/config.yaml
         ```
 
+========================================================================
 ## Pip
+========================================================================
 1. ```pip``` 
     - ```--no-dependencies``` means to force install and ignore all dependencies
     - -e edible mode, to install locally, linking to the package. 
     - [nice read](https://medium.com/ochrona/understanding-python-package-distribution-types-25d53308a9a) 
+
+2. local install will create a link in /usr/... dist package.
+
+3. upload
         - ```python setup.py sdist bdist_wheel``` creates wheel and source dist both.
-        - ```	python3 setup.py sdist upload -r arpypi``` uploads to arpypi
+        - ```python3 setup.py sdist upload -r arpypi``` uploads to arpypi
+
+========================================================================
+## Pypi
+========================================================================
+1. entry-point can be used to generate a script that invokes a python function, defined in ```__main__.py```
+    ```python
+    from setuptools import setup, find_namespace_packages
+    setup(name="production_tracker",
+          version="2.2.0",
+          description="Runtime tracker node for AR stores",
+          author="AR",
+          packages=find_namespace_packages(),
+          install_requires=[
+              "production-time-sampling",
+              "production-video"
+          ],
+          entry_points={
+              "console_scripts": [
+                  "tracker=production.tracker.__main__:execute",
+                  "tracker-playback=production.tracker.playback:execute",
+              ],
+          },
+          zip_safe=False
+          )
+    ```
+

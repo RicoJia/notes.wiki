@@ -9,6 +9,7 @@ Supported image formats are .JPEG2000, .JPEG, .png, .tiff, .bmp
 from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
+import cv2
 
 # open image
 def open_img(PIC_FILE_PATH):
@@ -31,8 +32,11 @@ def rgb_to_gray(img):
 #Display
 def show_np_img(img): 
     #select channel
-    plt.imshow(img, cmap='gray', vmin=0, vmax=255)
-    plt.show()
+    # plt.imshow(img, interpolation='nearest')
+    # plt.show()
+    # cv2 stores images as BGR, not RGB, so imshow is BGR too
+    cv2.imshow('rico_img',img)
+    cv2.waitKey(0)
 
 def show_two_plots(img1, img2): 
     plt.subplot(121),plt.imshow(img1),plt.title('Original')
@@ -109,6 +113,14 @@ def draw_blob(r: int, color, img, coord):
     img[np.max([coord[0]-r, 0]): np.min([coord[0]+r, max_x]), np.max([coord[1]-r, 0]): np.min([coord[1]+r, max_y]), :] = color
 
 
+def show_features_on_img(img, coords): 
+    new_img = img.copy()
+    color = np.zeros_like(new_img[0,0])
+    color[0] = 255
+    color[-1] = 1
+    for coord in coords:
+        draw_blob(3,color, new_img, coord)
+    show_np_img(new_img)
 
 if __name__ == "__main__":
     ## make sure you have done pip install opencv-python
