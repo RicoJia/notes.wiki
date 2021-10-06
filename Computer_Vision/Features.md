@@ -222,6 +222,16 @@
     - use LoG on scale space, even tho it detects blobness, is it gives the most consistent presentation of features.
 5. represent the features in circles: r=sqrt(2)*sigma
 
+### Gaussian Pyramid
+1. Base image of one octave is 1/4 size of the previous one. 
+    - Of course, Gaussian Blurring should be applied **BEFORE** subsampling, to reduce the high frequency noise. 
+    - Gaussian Blur's sigma is 2 times larger
+
+2. Within an octave, there're k intervals. Size is the same, sigma = 2^(n/k)
+    - in openCV, the default kernel is this: whose sigma is between (1, sqrt(2))
+
+3. LoG is approximated by difference b/w two interval images (with two sigmas). 
+    - **LoG** is a high pass filter, so we can see edges. 
 ========================================================================
 ## SIFT
 ========================================================================

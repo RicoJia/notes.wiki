@@ -17,7 +17,7 @@ def sobel(img):
     y_img_gradient = cv2.filter2D(img, -1, y_filter.transpose())
     return x_img_gradient, y_img_gradient
 
-def get_gaussian_kernel(size:int): 
+def get_gaussian_kernel(size:int, sigX = None, sigY=None): 
     """
     size needs to be odd
     We're not sure the padding rule of cv2.GaussianBlur - Technically applying the identity image with 
@@ -26,7 +26,10 @@ def get_gaussian_kernel(size:int):
     #identity image here
     image = np.zeros((size+2, size+2))
     image[int(size/2) + 1, int(size/2) + 1] = 1
-    kernel = cv2.GaussianBlur(image, (size, size), 0)[1:1+size, 1:1+size]    
+    if sigX is not None: 
+        kernel = cv2.GaussianBlur(image, (size, size), 0)[1:1+size, 1:1+size]    
+    else: 
+        kernel = cv2.GaussianBlur(image, (size, size), sigX, sigY,0)[1:1+size, 1:1+size]
     return kernel
 
 def cornerHarris(img, dst, blocksize:int, ksize:int, k:float): 

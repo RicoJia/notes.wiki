@@ -50,28 +50,30 @@
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
 
 ========================================================================
-## Keywords
+## Keywords and Operators
 ========================================================================
 1. del
-  ```python
-  # case 1: delete an element from dictionary/list
-  result = {}
-  del result[topic]  
+    ```python
+    # case 1: delete an element from dictionary/list
+    result = {}
+    del result[topic]  
 
-  #case 2: delete a tuple
-  my_tuple = (1,2,3)
-  del my_tuple
+    #case 2: delete a tuple
+    my_tuple = (1,2,3)
+    del my_tuple
 
-  #case 3 delete variable
-  my_var = 5
-  del my_var
+    #case 3 delete variable
+    my_var = 5
+    del my_var
 
-  #case 4: delete a user-defined variable
-  del my_obj
-  ``` 
-  - You can't delete items from tuples/strings, cuz they're immutables. 
-2. return keyword: automatically return none
-3. with keyword
+    #case 4: delete a user-defined variable
+    del my_obj
+    ``` 
+    - You can't delete items from tuples/strings, cuz they're immutables. 
+
+2. ```return``` keyword: automatically return none
+
+3. ```with``` keyword
   - a context manager has ```__enter``` and ```__exit``` 
   - with will first call ```__enter```, then the code inside, then ```__exit```
   - e.g, 
@@ -131,6 +133,19 @@
     any(num>10 for num in ls)
     ```
 
+9. ```/``` and ```//```
+    - ```/``` **always gives floating point**i, ```17/5=3.4```
+    - ```//``` gives integer ```17//5=3```
+
+10. ```and``` boolean and. ```&``` bitwise. ```not``` boolean not
+    - ```100 == (100 and 150)``` True. 
+
+11. Precedence: **and, or have different precedence!**
+    - ```==```
+    - ```not```
+    - ```and```
+    - ```or```
+    
 ========================================================================
 ## Functions
 ========================================================================
@@ -570,11 +585,11 @@
 
 ### String
 1. str::split
-  - to split a string into a list of words, based on delim
-    ```python
-    str_ = "lol, lol"
-    print(str_.split(','))    # see['lol', ' lol']
-    ```
+    - to split a string into a list of words, based on delim
+        ```python
+        str_ = "lol, lol"
+        print(str_.split(','))    # see['lol', ' lol']
+        ```
 2. Read pickled string: 
     ```python
     input_dict = pickle.loads(payload)

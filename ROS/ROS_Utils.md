@@ -6,6 +6,9 @@
 ========================================================================
 ## URDF
 ========================================================================
+### Basics
+1. In General, ROS has multiple ways to express angles, but in URDF, it's ZYX Euler Angles. [See here](https://www.ros.org/reps/rep-0103.html)
+
 ### STL
 - https://www.youtube.com/watch?v=r-
 - note mesh has to be in this way:
@@ -86,6 +89,17 @@
       ```<gazebo reference = "name">     to associate sdf specific tags with joints, links, or globally in the URDF file?```
 
 6. mimic_joint: mimic_joint: value = multiplier * other_joint_value + offset.  
+    ```xml
+    <joint name="robot_${prefix}/mimic_theta_${id}" type="revolute">
+      <parent link="robot_${prefix}/mimic_lower_leg_${id}" />
+      <child link="robot_${prefix}/mimic_theta_link_${id}" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <axis xyz = "0 -1 0" rpy="0 0 0"/>
+      <limit lower="${-pi/2.0}" upper="${pi/2.0}" effort="100" velocity="100" />
+      <dynamics damping="0.0" friction="0.0"/>
+      <mimic joint="robot_${prefix}/theta_${id}" multiplier="-1" offset="0"/>
+    </joint>
+    ```
 
 ### Write a xacro file
 1. How to write xacro file

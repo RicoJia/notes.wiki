@@ -3,18 +3,23 @@
 ========================================================================
 1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
 2. rename your namespace with an alias ```namespace on = one::nested;```
-### Define helper functions for another namespace
-E.g, when you want to compare two objects (in a vector, etc.), you need == for that purpose. 
-Therefore. you can define something like 
-``` cpp
-namespace geometry_msgs{
-    bool operator== (const Point &p1, const Point& p2)
-}
-```
+    - Define helper functions for another namespace
+        E.g, when you want to compare two objects (in a vector, etc.), you need == for that purpose. 
+        Therefore. you can define something like 
+        ``` cpp
+        namespace geometry_msgs{
+            bool operator== (const Point &p1, const Point& p2)
+        }
+        ```
+
 3. C++ 11 aka ```c++0x```
 
-4. If we know there's +, and - on an unsigned int, allocate larger uint data type for + , or make it int and do a minimal value check for -
-    - double to uint causes problems!
+4. If we know there's +, and - on an unsigned int, allocate larger uint data type for + , or make it int and do a minimal value check for
+    - **double to uint causes problems**!
+
+5. goals: fast, do things right; statically type safe; no resource leaks
+    - So we have range checks, RAII, nullptr check, dangling pointer check
+    - Hard real time programming can't use dynamic allocation freely
 
 ========================================================================
 ## Operators
@@ -627,21 +632,20 @@ or if you need to have more lines
     x * x
 ```
 
-2. **It's dangerous, because it is a simple substitution**
-example: 
-``` cpp
-int a = 3; 
-square(a+2);        // you think it will be (3+2) * (3+2), but actually it will output 3 + 2 * 3 + 2, because it's simple substitution. one fix is #define square(x) (x)*(x)
-```
-**The first step is a simple string substitution, no semantic testing**
+2. **It's dangerous, because it is a simple substitution.** example: 
+    ``` cpp
+    int a = 3; 
+    square(a+2);        // you think it will be (3+2) * (3+2), but actually it will output 3 + 2 * 3 + 2, because it's simple substitution. one fix is #define square(x) (x)*(x)
+    ```
+    - **The first step is a simple string substitution, no semantic testing**
 
 3. Macro invokation do not need ; at the very end. So you want to use that as a distinction from regular functions. Also, name is mSOMETHING(). Otherwise, you might get funny compilation msgs.
   
 4. **What do you do instead? use inline functions.**
-- Inline func is also expanded at the time you invoke it. But *Inline is processed by compiler (compilation), while macro is expanded by pre-processor.*
-	- the function is copied and expanded to the function call. 
-- Inline can access all members in a class, macros do not. 
-- Short class member functions will automatically go onto inline.  
+    - Inline func is also expanded at the time you invoke it. But *Inline is processed by compiler (compilation), while macro is expanded by pre-processor.*
+        - the function is copied and expanded to the function call. 
+    - Inline can access all members in a class, macros do not. 
+    - Short class member functions will automatically go onto inline.  
 
 ### Bit manipulation 
 1. basic 
