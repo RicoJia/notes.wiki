@@ -2,13 +2,16 @@
 ## General Goal 
 ========================================================================
 1. Features are there to find matching points. 
+
 2. We need: 
     1. Interest points identification 
         - **Precisely repeatable on multiple similar images.**
         - Compact: covers a small area
         - Much fewer features than pixels
     2. a descriptor. **so that each corner, edge is unique!**
-        
+
+3. Most feature descriptors are based on edge, corner formation. Colors are rarely used.
+
 ========================================================================
 ## Harris Corner Detection
 ========================================================================
@@ -318,3 +321,25 @@
 <p align="center">
 <img src="https://user-images.githubusercontent.com/77752418/135307485-be4ae48e-c77e-4daf-a399-6feb4f336ae0.jpeg" height="800" width="width"/>
 </p>
+
+========================================================================
+## Fitting and Alignment
+========================================================================
+1. Given **two images of the same scene, let's find the transformation between the two images that gives us the best matching features**
+
+2. Transforms:
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/136248322-0f06caf5-8e75-45d3-b462-ae1d16cf4ad3.jpeg" height="400" width="width"/>
+    </p>
+
+    - All these are "affine transforms": translation, rotation, shear, and scaling. Because it can be written as follows: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136248504-b3ec75e9-f077-4727-9996-9f533dd171d9.jpeg" height="400" width="width"/>
+        </p>
+
+    - Affine transformations: 
+        1. Parallel lines remain parallel
+        2. Line mapping are the same
+        3. Ratios remain the same
+    
+

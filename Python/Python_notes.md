@@ -26,7 +26,8 @@
     - Inner Mechanism: 
       TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
 
-    - ```range(start, stop, -1)``` is to go reverse
+    - Must do for step: ```for i in range(start, stop, step)```
+        - ```range(start, stop, -1)``` is to go reverse
 
 4. Basic Concepts: 
   - mutable: values can change. e.g, list, dict. 
@@ -604,6 +605,15 @@
     person["key"]   # get KeyError
     ```
 
+3. Sort dictionary by value (ascending order) 
+    ```python
+    dic = {1:100, 2:3}
+    #return a list of, cuz dic.items() returns that list
+    sorted(dic.items(), key=lambda x:x[1])
+    sorted(dic.items(), reverse=True, key=lambda x:x[1]) #descending 
+    ```
+  
+    
 ### String
 1. str::split
     - to split a string into a list of words, based on delim
@@ -616,7 +626,46 @@
     input_dict = pickle.loads(payload)
     ```
 ### List 
-1. create a list with n elements: ```ls = ["ls1"]*10```
+1. create a list
+    1. By reference ```ls1 = ls2```
+    2. Copy (**must require .copy()**) 
+       ```python3
+       ls1 = ls2.copy()
+       ls1 = list(ls2)
+       ``` 
+    3. With n elements: ```ls = ["ls1"]*10```
+        - ```[None] * 3``` gives ```[None, None, None]``` 
+    4. List Comprehension (lists made up of many loops)
+        ```python
+        ls = [num for num in ls if len(num) > 5]
+       
+        ls = [1,2,3]
+        ls2 = [4,5,6,7]
+        [(i,j) for i in ls for j in ls2]  #(1,4), (1,5), (1,6), (1,7)...
+        ```
+        - if else in place: ```ls = [i+1 if i < 5 else i-1 for i in range(10)]```
+
+
+2. Loop through multiple lists at the same time
+    ```python
+    ls = [1,2,3]
+    ls2 = [4,5,6,7]
+    for i, j in zip(ls1, ls2): 
+      print (i,j)   #you'll see 1,4; 2,5; 3,6; 
+    ```
+
+3. Indexing ```list[:2][::-1]```
+    - search for index ```list.index("CONTENT")```
+
+4. Operations: 
+    - add items: ```list.append()```
+        - **Don't do list.append(another_list), do list+=another_list**
+    - Remove Items 
+        - ```list.clear()```
+        - ```list.remove("content")```
+        - ```list.pop(INDEX)```
+
+
 
 ========================================================================
 ## Multithreading

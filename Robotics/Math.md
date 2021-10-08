@@ -74,6 +74,53 @@
 </p>
 
 
+## Optimization
+1. Least Squares
+    - To minimize the "vertical distance", i.e., distance between y, we can write in 2D 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136428699-900a995c-bb27-474a-8aca-b7697b3a37dc.jpeg" height="200" width="width"/>
+        </p>
+
+
+    - We can find the parameters, x, using derivatives: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136427957-08775755-e462-48db-b00e-da2146fc529d.JPEG" height="400" width="width"/>
+        </p>
+
+    - If we are lucky, the two columns of A are orthogonal, then we can directly right out the params, x, as the projection on tp the orthogonal vectors
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136428429-4a76ea67-7720-43cd-add9-f217505a0f8b.JPEG" height="400" width="width"/>
+        </p>
+
+2. However, Vertical Distance Least-Squares are more sensitive to small shifts in parameters, when the line is almost vertical.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/136433877-46575386-bcc9-491c-b48a-036f5664a69c.JPEG" height="200" width="width"/>
+    </p>
+
+3. So we have "total least squares", i.e., looking at the projection of points onto the line. 
+    - One line can be written with d, the distance
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136433881-4965d7d3-2b59-455a-976b-5c51614ad5f2.JPEG" height="400" width="width"/>
+        </p>
+
+    - Technically it can be written this way
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136434152-590e4f13-53f0-4584-aead-3dc748fd72ff.JPEG" height="400" width="width"/>
+        </p>
+
+    - But we've found a way to simplify it 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136434160-47d9370d-da66-43a4-ba65-92c381a05bcb.JPEG" height="500" width="width"/>
+        </p>
+
+    - So we have a similar solution, but we need to use SVD? TODO to solve this h, which is **the eigen vector corresponding to the smallest eigen value**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136434164-f96e048c-5e72-4331-b947-1028752e8fa9.JPEG" height="600" width="width"/>
+        </p>
+
+    
+
+
 ## Misc
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
     = ```-ln(bhattacharya_distance)```

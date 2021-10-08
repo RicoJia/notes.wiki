@@ -9,7 +9,7 @@ def sobel(img):
     """
     x_filter = np.array([[-1, 0, 1],
                          [-2, 0, 2],
-                         [-1, 0, 1]])
+                         [-1, 0, 1]], dtype=np.float32)
 
     y_filter = x_filter.transpose()
 
@@ -178,6 +178,94 @@ def cornerHarrisLaplace(img, dst, blocksize: int, ksize: int, k: float):
 
     return valid_corners
 
+def cv2_hog(img): 
+    import cv2
+    winSize = (20,20)
+    blockSize = (10,10)
+    blockStride = (5,5)
+    cellSize = (10,10)
+    nbins = 9
+    derivAperture = 1
+    winSigma = -1.
+    histogramNormType = 0
+    L2HysThreshold = 0.2
+    gammaCorrection = 1
+    nlevels = 64
+    signedGradient = True
+
+    hog = cv2.HOGDescriptor(winSize,blockSize,blockStride,cellSize,nbins,derivAperture,winSigma,histogramNormType,L2HysThreshold,gammaCorrection,nlevels, signedGradient)
+#     hog = cv2.HOGDescriptor()
+    winStride = (8,8) #size of sliding window, in which HOG features will be extracted
+    # we want as few windows, small images as possible for faster process
+    padding = (8,8)   #pixels before padding to RoI 
+    locations = ((10,20),)
+    hist = hog.compute(img,winStride,padding,locations)
+    return hist
+
+# HoG Features (Histogram of Oriented Gradient)
+def hog(img): 
+    # 1. Resizing to aspect ratio 1:2
+    # cv2.resize() uses interpolation to get the desired pixel value 
+    # https://docs.opencv.org/4.5.3/da/d54/group__imgproc__transform.html
+    width = 256
+    height = 128
+    new_img = cv2.resize(img, (width, height), interpolation=cv2.INTER_LINEAR)
+    
+    num_channel = img.shape[2]
+    # 2. Get Gradients
+    # open cv needs CV_32F, i.e., np.float32 for representation
+    # array.astype() will do this transformation
+    gx, gy = sobel(new_img)
+    gx = gx.astype(np.float32)
+    gy = gy.astype(np.float32)
+
+    # 3. get magnitude and angles using cv2.cartToPolar()
+    # Need "unsigned gradients" (0, 180), better for pedestrian detection
+    mags, angles = cv2.cartToPolar(gx, gy, angleInDegrees=True)
+    angles = np.abs(angles-180)
+
+    # Put gradients in histogram
+    # 8*8 window, good for pedestrians
+    def get_cell_hist(start_row, start_cln): 
+
+        def find_bin_indices(angle): 
+            smaller_i = ((angle//20)%9).astype(np.intc)   #so 9 will be remapped to 1
+            bigger_i = ((angle//20 + 1)%9).astype(np.intc) #so 9 will be remapped to 1
+            return smaller_i, bigger_i
+
+        cell_hist = np.zeros((9, num_channel))
+        for channel in range(num_channel): 
+            for r in range(8): 
+                for c in range(8): 
+                    for cln_mags, cln_angles in zip(mags[start_row:start_row+8, start_cln:start_cln+8, channel], angles[start_row:start_row+8, start_cln:start_cln+8, channel]): 
+                        smaller_is, bigger_is = find_bin_indices(cln_angles)
+                        for mag, smaller_i, bigger_i in zip(cln_mags, smaller_is, bigger_is): 
+                            if mag == 0: 
+                                continue
+                            cell_hist[smaller_i, channel] = mag
+                            cell_hist[bigger_i, channel] = mag
+        return cell_hist
+
+
+    # 9 bins [0, 20, 40 ... 160]
+    cell_hists = np.zeros((height//8, width//8, 9, num_channel), dtype=np.float32)
+    for row in range(height//8): 
+        for cln in range(width//8): 
+            cell_hists[row, cln, :, :] = get_cell_hist(row, cln) #(9,3)
+
+    # normalize in 16x16 window
+    for r in range(0, height//8, 2): 
+        for c in range(0, width//8, 2): 
+            total_cell_hists = np.concatenate((cell_hists[r,c,:,:],  cell_hists[r+1,c,:,:], cell_hists[r,c+1,:,:], cell_hists[r+1,c+1,:,:]), axis=0)#(36,3)
+            norms = np.linalg.norm(total_cell_hists, axis=0)
+            norms = np.array([i if i!=0 else 1 for i in norms])
+            normalized_total_cell_hists = total_cell_hists/ norms
+            print(normalized_total_cell_hists)   
+
+
+
+    # Display
+    return new_img
 
 if __name__ == "__main__":
     PIC_FILE_PATH = "imgs/checker.jpg"
@@ -185,10 +273,19 @@ if __name__ == "__main__":
     img = to_np_array(open_img(PIC_FILE_PATH))
     output_img = None
 
+    # 1 Harris Corner
     # output_img, corner_list = cornerHarris(img, output_img, 3, 3, 0.04)
     # corner_list = adaptive_non_maximal_suppression(img, corner_list, 35)
 
+    # 2 Harris Laplace
     # Not really usable
-    corner_list = cornerHarrisLaplace(img, output_img, 3, 3, 0.04)
+    # corner_list = cornerHarrisLaplace(img, output_img, 3, 3, 0.04)
+    # show_features_on_img(img, corner_list)
 
-    show_features_on_img(img, corner_list)
+    # 3 HOG
+    hog_img = hog(img)
+    cv2.imshow("Hog Image", hog_img)
+    cv2.waitKey(1000)
+    cv2.destroyAllWindows()
+
+    
