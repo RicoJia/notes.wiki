@@ -427,7 +427,46 @@
     };
     ```
 
+========================================================================
+## Lock Free Data Structure
+========================================================================
+1. Hierarchy of Guarantees
+    1. Non-blocking: Nothing is suspended by the OS (like fut.wait()), but it can be a spin lock (so no gurantee that more than one thread can make progress?)
+        ```cpp
+        std::atomic_flag fl; 
+        while (fl.test_and_set(std::memory_order_acquire)){}
+        ```
+    2. Lock free: There's always someone making progress
+        ```cpp
+        std::atomic_flag fl; 
+        while (!fl.test_and_set(std::memory_order_acquire)){
+          //redo certain things
+        }
+        ```
+        - Might have live locks, where all threads may have to start over again. Like two ppl in a narrow corridor, trying to be polite. Can be avoided by randomly choosing a thread, or by priority
+        - **Main difference bw deadlock and livelock is live lock won't be blocked, but it will redo certain things. And the "certain things they do" might continue the live lock**
+        - live lock example
+          ```cpp
+          // process 0
+          flags[0] = true;
+          while (flags[1] == true){
+            flags[0] = false;   // this "redone" step will continue the live lock
+          }
+
+          // Process 1
+          flags[1] = true;
+          while (flags[0] == true){
+            flags[1] = false;
+          }
+          ```
+        - **hard to get right! Performance might decrease too**
+    3. Wait free: avoid redoing stuff, and can finish in finite number of steps
+
+2. ```std::atomic_flag``` guaranteed not to have a lock
+
+========================================================================
 ## Small Design Paradigms
+========================================================================
 1. A main function, with long-running sockets, threads: 
     1. ```pause()``` will put the thread into sleep. ```#include <unistd.h>```
         - ```while(1){}``` will be interrupted, but after that will keep running. **So use pause()**

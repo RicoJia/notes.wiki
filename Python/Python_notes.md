@@ -26,7 +26,8 @@
     - Inner Mechanism: 
       TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
 
-    - ```range(start, stop, -1)``` is to go reverse
+    - Must do for step: ```for i in range(start, stop, step)```
+        - ```range(start, stop, -1)``` is to go reverse
 
 4. Basic Concepts: 
   - mutable: values can change. e.g, list, dict. 
@@ -55,28 +56,30 @@
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
 
 ========================================================================
-## Keywords
+## Keywords and Operators
 ========================================================================
 1. del
-  ```python
-  # case 1: delete an element from dictionary/list
-  result = {}
-  del result[topic]  
+    ```python
+    # case 1: delete an element from dictionary/list
+    result = {}
+    del result[topic]  
 
-  #case 2: delete a tuple
-  my_tuple = (1,2,3)
-  del my_tuple
+    #case 2: delete a tuple
+    my_tuple = (1,2,3)
+    del my_tuple
 
-  #case 3 delete variable
-  my_var = 5
-  del my_var
+    #case 3 delete variable
+    my_var = 5
+    del my_var
 
-  #case 4: delete a user-defined variable
-  del my_obj
-  ``` 
-  - You can't delete items from tuples/strings, cuz they're immutables. 
-2. return keyword: automatically return none
-3. with keyword
+    #case 4: delete a user-defined variable
+    del my_obj
+    ``` 
+    - You can't delete items from tuples/strings, cuz they're immutables. 
+
+2. ```return``` keyword: automatically return none
+
+3. ```with``` keyword
   - a context manager has ```__enter``` and ```__exit``` 
   - with will first call ```__enter```, then the code inside, then ```__exit```
   - e.g, 
@@ -136,6 +139,19 @@
     any(num>10 for num in ls)
     ```
 
+9. ```/``` and ```//```
+    - ```/``` **always gives floating point**i, ```17/5=3.4```
+    - ```//``` gives integer ```17//5=3```
+
+10. ```and``` boolean and. ```&``` bitwise. ```not``` boolean not
+    - ```100 == (100 and 150)``` True. 
+
+11. Precedence: **and, or have different precedence!**
+    - ```==```
+    - ```not```
+    - ```and```
+    - ```or```
+    
 ========================================================================
 ## Functions
 ========================================================================
@@ -589,19 +605,67 @@
     person["key"]   # get KeyError
     ```
 
+3. Sort dictionary by value (ascending order) 
+    ```python
+    dic = {1:100, 2:3}
+    #return a list of, cuz dic.items() returns that list
+    sorted(dic.items(), key=lambda x:x[1])
+    sorted(dic.items(), reverse=True, key=lambda x:x[1]) #descending 
+    ```
+  
+    
 ### String
 1. str::split
-  - to split a string into a list of words, based on delim
-    ```python
-    str_ = "lol, lol"
-    print(str_.split(','))    # see['lol', ' lol']
-    ```
+    - to split a string into a list of words, based on delim
+        ```python
+        str_ = "lol, lol"
+        print(str_.split(','))    # see['lol', ' lol']
+        ```
 2. Read pickled string: 
     ```python
     input_dict = pickle.loads(payload)
     ```
 ### List 
-1. create a list with n elements: ```ls = ["ls1"]*10```
+1. create a list
+    1. By reference ```ls1 = ls2```
+    2. Copy (**must require .copy()**) 
+       ```python3
+       ls1 = ls2.copy()
+       ls1 = list(ls2)
+       ``` 
+    3. With n elements: ```ls = ["ls1"]*10```
+        - ```[None] * 3``` gives ```[None, None, None]``` 
+    4. List Comprehension (lists made up of many loops)
+        ```python
+        ls = [num for num in ls if len(num) > 5]
+       
+        ls = [1,2,3]
+        ls2 = [4,5,6,7]
+        [(i,j) for i in ls for j in ls2]  #(1,4), (1,5), (1,6), (1,7)...
+        ```
+        - if else in place: ```ls = [i+1 if i < 5 else i-1 for i in range(10)]```
+
+
+2. Loop through multiple lists at the same time
+    ```python
+    ls = [1,2,3]
+    ls2 = [4,5,6,7]
+    for i, j in zip(ls1, ls2): 
+      print (i,j)   #you'll see 1,4; 2,5; 3,6; 
+    ```
+
+3. Indexing ```list[:2][::-1]```
+    - search for index ```list.index("CONTENT")```
+
+4. Operations: 
+    - add items: ```list.append()```
+        - **Don't do list.append(another_list), do list+=another_list**
+    - Remove Items 
+        - ```list.clear()```
+        - ```list.remove("content")```
+        - ```list.pop(INDEX)```
+
+
 
 ========================================================================
 ## Multithreading

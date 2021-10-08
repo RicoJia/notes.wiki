@@ -649,6 +649,7 @@
 
 ### cv2
 1. depth - number of bits to represent a pixel
+    - ```CV_32F``` is 32 bit float
 2. Practice Experience:
     - convolution is just flipping the kernel, pad the image on both sides, and
         - the output size should be ```n = (img + 2*padding_size_one_side - kernel_size +1)```, so we can make the output image the same size as the input image!
