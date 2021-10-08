@@ -390,7 +390,7 @@ $ su
     3. unmount: ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
   
 7. Downloading from remote server:
-    - on local machine, do ```scp -p <port_number> remote_server@remote_ip:/REMOTE_FILE_PATH LOCAL_FILE_PATH```
+    - on local machine, do ```scp -p <port_number> LOCAL_FILE_PATH remote_server@remote_ip:/REMOTE_FILE_PATH ``
     - ```ip a``` will tell you the port and address of your vpn: ```inet 10.212.134.206/32 scope global vpn```
 
 ### Misc

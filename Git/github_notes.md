@@ -34,6 +34,8 @@ Resources:
       or 
       git reset -- hard				    #Discard all local changes permanently
     ```
+    - undo a commit: ```git revert <SHA>```
+
 - if you hit ```git reset accidentally``` try ```git reflog```
 - if develop is ahead, how to merge it into my branch? 
 		```
