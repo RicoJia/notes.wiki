@@ -250,7 +250,7 @@
 
 3. Therefore we need to smooth the pic first: (take x direction for example) (so this is different smoothing than sobel operator)
       ```
-        del(h * f)/del(x) = del(h)/del(x) * f
+      del(h * f)/del(x) = del(h)/del(x) * f
       ```
       - smoothing function h, and h' are, which will save us from a whole differentiation cycle. 
       - This is because differentiation allows associativity, and associaitivity allows us to get direvative of the filter.

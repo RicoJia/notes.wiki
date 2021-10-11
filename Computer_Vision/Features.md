@@ -342,4 +342,67 @@
         2. Line mapping are the same
         3. Ratios remain the same
     
+    - in 2D, rotation has 2 dof, affine is ```1+2+3``` (translation, rotation, scaling, shearing, aspect). Homography is a projective transform. 8 dof. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136710137-6cd0cc69-97fb-4756-a966-917c42d1631a.png" height="200" width="width"/>
+        </p>
 
+========================================================================
+## RANSAC - random sample consensus
+========================================================================
+1. Main Idea: 
+    1. Draw ```N``` sets, each set has ```s``` points
+    2. Calculate the transform from this set
+    3. Apply the transform, see how many point are within a threshold ```D``` from the model. They are called inliers. 
+        - Points outside this threshold are called outliers
+    4. If there're enough inliers, 
+        - if the inlier ratio is rly high, then terminate 
+        - else, refit from 2. 
+
+2. ```N, s, e```
+    - ```s=1``` for a line, ```s=3``` for affine, ```s=4``` for Homography
+    - ```N```: depends on ```e```, probability of outliers of the best-fitting model. we solve for N, by setting K = 99%. Below is the probability of **at least one set is good**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136708536-22ef6415-0777-4c95-bcbd-87d4d0e63e78.jpeg" height="300" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136708551-fa49dd17-3995-49b8-b286-e6e1cd07a3b5.png" height="100" width="width"/>
+        </p>
+    - You can set e to a fixed value to begin with, but you can do "adaptive e" as well: 
+        1. Assume e = 1
+        2. Find the first trasformation, find ```e' = outliers/total```
+        3. if ```e' < e``` , update e. 
+        4. ```N=N+1``` and Repeat
+
+3. ```D```: Using "half normal distribution" 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/136709938-f1f61b1d-a6b7-44c4-80d9-30105a747fdc.jpeg" height="300" width="width"/>
+    </p>
+
+4. After RANSAC, take the set of inliers of the best fitting model, then use least square to finalize the model. use the move the line up and down one more time, using Least Squares
+
+5. Great things about RANSAC, 
+    1. Is the percentage of outliers remain pretty low
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/136719331-7b4876f2-f9f7-46ab-8262-60d97414eeaf.png" height="400" width="width"/>
+        </p>
+
+    2. N has nothing to do with the number of putative matches (the candidates)
+
+    3. TODO: how to find the desk plane from the objects using RANSAC? **Image Segmentation** 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/136722115-87311721-e6d6-495f-9ab4-30d8166897cc.png" height="400" width="width"/>
+    </p>
+
+    4. Works well with large number of outliers
+
+    5. Applications: 
+        1. Most robot vision problems
+        2. Homography 
+        3. Fundamental Matrix Estimation
+
+6. Bad things about RANSAC:
+    1. Computational time grows a almost exponentially with the # of params. 
+    2. Not good for fitting multiple fits. 
+    3. REALLY NOT GOOD if your model is not what you think of (a plane, etc.)
