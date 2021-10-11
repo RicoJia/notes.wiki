@@ -84,6 +84,7 @@
     IP=$(sudo arp-scan -l | grep Raspberry | cut -f 1)
     ssh -YC "pi@${IP}"
     ```
+
 ========================================================================
 ## Basic Scripting
 ========================================================================
@@ -101,22 +102,26 @@
              #1. variable is just a key-value pair, with name and memory allocated to it           #2. **No space around =** 3. when referencing a variable, use ${}, or just $if nothing before/after the variable name.  
              #3  **old style is to use `` as $**
             ```     
+
 2. Naming rules for bash files
     1. **only letters, numbers, ```_```** 
     2. **do not start with numbers** 
     3. **ppl like UPPERCASE**, since case matters here. 
+
 3. Read Manpage: 
     - ```...``` means you can have multiple of these
     - ```[]``` is optional, no ```[]``` means not optional. 
     - always read help or man page, see if **there's any dependency on configuration files. Some of these settings might be different**
     - ```[+FORMAT]``` means you should include```"+"``` 
     - exit returns the return status of the last command
+
 4. help 
     - every shell command has help on it. like ```help COMMAND```. 
     - non shell built-in commands may not have help
         - Check if a command is shell command use ```type -a COMMAND``` 
     - You need man COMMAND for that.   
-- Search for a command
+
+5. Search for a command
     1. The most common one is ``` type -a ```
     2. But if type -a cannot find a command, do ``` which COMMAND```, **this searches $PATH**. 
     3. if $PATH does not have the command, do ```locate COMMAND```. 
@@ -128,11 +133,14 @@
 
 ### Operators
 1. ```\``` is the to switch lines
+
 2. ```"" ""``` vs ```' '```: ```""``` (expand variables, ```''``` (print exactly what's in the '', everything inside '' will be treated as one)
     - bash will just find proximate ' ' and " "   
     - **'' keeps whole strings intact, whereas " " will let bash evaluate them first. So if you do "{print $2}", then bash will evaluate $2 before the string gets passed into awk!**
+
 3. {} vs () are keywords
     - {} will make code blocks run in the current shell (the shell you're using), while () will run in a sub-shell     
+
 4. Pipes
     - Programs after pipes **are run in their own shell**, so changes to variables will be local to the sub-shell. e.g, ```echo "1 2" | read A B; echo "${A} ${B}" ``` , after ```;``` , pipe ends. So A, B do not get returned to the parent shell. 
     -  ```echo "1  2" | {read A B; echo "${A} {B}"} ``` ```{}``` makes AB running in the current shell
@@ -141,7 +149,12 @@
 ## IO commands
 ========================================================================
 1. stdin and stdout: keyboard and pipeline are stdin. Standard output is the screen. if there's an error, the error comes out as stderror
-    - echo gives an output, **so it can be used as an stdin thru pipeline**
+    - echo gives an output, **so it can be used as an stdin thru pipeline**, and **preserves new lines, etc.**
+        ```bash
+        echo " machine pypi
+            login 
+            password"
+        ```
     - if you want to pass an argument to an **interactive command in a non-interactive way**, use pipeline, **and echo the outputs as many times as required by the input**
     - *Keyboard, Screens are all files. Each file has a file descriptor that tells the way to interact with the file*
         - FD0 : stdin
@@ -154,7 +167,7 @@
     - ```${1}``` is the first argument. 
     - ```${#}``` number of arguments
 
-3. $PATH: lists for searching for commands. Not the same for every computer.
+3. ```$PATH```: lists for searching for commands. Not the same for every computer.
     - The way to check which file is executed for a command is: ```which COMMAND``` , this is the first file on $PATH
     - You can add a custom command by adding to /usr/local/bin. This will have a higher priviledge than /usr/bin. 
         - Check all matching files for a command: ```which -a``` or ```type -a```, they will check $PATH
