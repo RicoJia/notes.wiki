@@ -75,7 +75,8 @@
 
 
 ## Optimization
-1. Least Squares
+### Least Squares
+1. Basic Motivation
     - To minimize the "vertical distance", i.e., distance between y, we can write in 2D 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/136428699-900a995c-bb27-474a-8aca-b7697b3a37dc.jpeg" height="200" width="width"/>
@@ -118,7 +119,12 @@
         <img src="https://user-images.githubusercontent.com/39393023/136434164-f96e048c-5e72-4331-b947-1028752e8fa9.JPEG" height="600" width="width"/>
         </p>
 
+4. However, **even total least squares is sensitive to outliers**. So we have **Robust Estimator**, whose error saturates for a single outlier
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/136706558-73774b65-3014-4dcf-97d8-a4d5d7821bc8.jpeg" height="400" width="width"/>
+    </p>
     
+    - Disadvantages: sigma is really important!
 
 
 ## Misc

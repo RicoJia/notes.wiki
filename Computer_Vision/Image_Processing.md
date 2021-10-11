@@ -101,6 +101,7 @@
     - image: --> x(j), |
                        V y(i)
     - **MATLAB indexing starts at 1**
+
 2. Filter: 
     - **average filter is always odd.** 
     - moving average with a uniform one [1,1,1,1]*0.25, in 2d, it's called box filter
@@ -237,7 +238,7 @@
 
 3. Therefore we need to smooth the pic first: (take x direction for example) (so this is different smoothing than sobel operator)
       ```
-        del(h * f)/del(x) = del(h)/del(x) * f
+      del(h * f)/del(x) = del(h)/del(x) * f
       ```
       - smoothing function h, and h' are, which will save us from a whole differentiation cycle. 
       - This is because differentiation allows associativity, and associaitivity allows us to get direvative of the filter.
