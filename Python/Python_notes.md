@@ -151,6 +151,7 @@
     - ```not```
     - ```and```
     - ```or```
+        - ```(1 or 3) is 1```, weird logic, **Don't write it this way!**
     
 ========================================================================
 ## Functions
@@ -333,7 +334,7 @@
         f.temperature = 99
         print(f.temperature)
         ```
-    - if you want to use the ```@property```, (@ is called a decorator)
+    - if you want to use the ```@property```, (**@ is called a decorator**)
         - we can reuse the same function name as the variable, so property can create the property object accordingly
             ```python
             # Making Getters and Setter methods
@@ -362,6 +363,13 @@
             print(human.temperature)    # calling get_temperature
             # print(human.to_fahrenheit())  #calling set_temperature
             human.temperature = -12    #calling set_temperature
+            ```
+        - **READ ONLY properties (getter only functions) are great for encapsulation**
+            ```python
+            @property
+            def entries(self) -> dict:
+                return self._entries
+            for bounds in self.entries.values()
             ```
 3. super is the ctor of childclass
     ```cpp
@@ -554,15 +562,16 @@
         print(i)
     for i in generator:     # Illegal since it can be iterated only once
     ```
+
 ### Functions that supports iterables
-- list.extend() adds an iterable's values to the list
+1. list.extend() adds an iterable's values to the list
     ```python
     list_1 = [1,2,3]
     list_2 = [4,5,6]
     list_1.extend(list_2)   # list_2 is an iterable,
     list_1.extend(create_generator())   #generator is also an iterable
     ```
-- higher order functions: 
+2. higher order functions: 
     - map: apply a transform to the old iterable, and store in a new iterable
     - filter
         - apply predict to the old iterable, and store the "true" ones into a new iterable
@@ -596,14 +605,17 @@
       ```python
       {track_id: track for track_id, track in self.track_status.items() if track["status"] == "active"}
       ```
+    - Merge two dicts: ```{**dict1, **dict2}```
 
 
-2. ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
-    ```python
-    person = {}
-    person.get("key")   #get None
-    person["key"]   # get KeyError
-    ```
+2. Access
+    - ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
+        ```python
+        person = {}
+        person.get("key")   #get None
+        person["key"]   # get KeyError
+        ```
+    - first element in dictionaryi: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
 
 3. Sort dictionary by value (ascending order) 
     ```python
@@ -612,7 +624,13 @@
     sorted(dic.items(), key=lambda x:x[1])
     sorted(dic.items(), reverse=True, key=lambda x:x[1]) #descending 
     ```
-  
+
+4. Deletion: during looping, we can't delete a pair directly, but we can do this: 
+    ```python
+    for i in tuple(dict.keys()): 
+      del dict[i]
+    ```
+
     
 ### String
 1. str::split
@@ -625,6 +643,7 @@
     ```python
     input_dict = pickle.loads(payload)
     ```
+
 ### List 
 1. create a list
     1. By reference ```ls1 = ls2```
@@ -660,11 +679,15 @@
 4. Operations: 
     - add items: ```list.append()```
         - **Don't do list.append(another_list), do list+=another_list**
+        - insert at the beginning: ```ls.insert(INDEX, item)```
     - Remove Items 
         - ```list.clear()```
         - ```list.remove("content")```
         - ```list.pop(INDEX)```
 
+
+### Tuple
+1. tuples are faster and smaller than list
 
 
 ========================================================================

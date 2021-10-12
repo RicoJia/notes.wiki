@@ -40,6 +40,8 @@
     </p>
 
 ## Linear Algebra
+1. [Good Linear Algebra Book](https://textbooks.math.gatech.edu/ila/overview.html)
+
 ### Convolution
 1. 1D convolution: just flip the kernel, then slide it one by one.
     <p align="center">

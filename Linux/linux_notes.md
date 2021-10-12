@@ -390,8 +390,23 @@ $ su
     3. unmount: ```fusermount -u /home/ricojia/gym-delta-robot-trampoline```
   
 7. Downloading from remote server:
-    - on local machine, do ```scp -p <port_number> remote_server@remote_ip:/REMOTE_FILE_PATH LOCAL_FILE_PATH```
+    - on local machine, do ```scp -p <port_number> LOCAL_FILE_PATH remote_server@remote_ip:/REMOTE_FILE_PATH ``
     - ```ip a``` will tell you the port and address of your vpn: ```inet 10.212.134.206/32 scope global vpn```
+
+8. Jump though the jumhost (in this case 10.101.4.14) and get onto destination (in this case 10.1.6.2) in a single shot
+    1. ssh, (requires password twice). This one does X11 forwarding too.
+        ```bash
+        ssh -tt -YC -o ServerAliveInterval=60 aradmin@10.101.4.14 "bash -c 'ssh  -YC -o ServerAliveInterval=60 aradmin@10.1.6.2'"
+        ```
+    2. Scp stuff back to local machine passing through a jumphost (10.101.4.14) from remote host (10.1.6.2) in a single shot (requires password twice)
+        ```bash
+        scp -r -oProxyCommand="ssh -W %h:%p aradmin@10.101.4.14" aradmin@10.1.6.2:/home/aradmin/production/spoofer_exp ./
+        ```
+    3. Scp stuff from local machine out to a store host.
+        ```bash
+        scp -r -oProxyCommand="ssh -W %h:%p aradmin@10.101.4.14" some_directory aradmin@10.1.6.2:/home/aradmin/
+        ```
+
 
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 

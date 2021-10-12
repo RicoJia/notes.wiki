@@ -146,7 +146,6 @@
         <figcaption align="center">Impulse response is flipped!</figcaption>
         </p>
 
-
     - Convolution is when you do have filter or the image "flipped" around a pixeli (or rotate by 180 deg). you flip a filter (about the center), then move it around the image, multply and add.
     - So the impulse response of a filter will be the impulse response itself
     - **when the filter is symmetric, cross-correlation and convolution give you the same result.**  
@@ -191,6 +190,19 @@
         2. Scale the local patch values so their standard deviation become 1 as well
         3. do the correlation across the image, and find the patch with the highest value
     - template can only work for the exact same images
+
+========================================================================
+## Morphology
+========================================================================
+1. disparity: **In Stereo Vision, disparity is the difference in pixel of the same point, x_l - x_r**
+    <p align="center">
+    <img src="https://johnwlambert.github.io/assets/stereo_vision_setup.jpg" height="400" width="width"/>
+    </p>
+
+    1. Have a window (xl) to compare similarity for
+    2. Going along epipolar line, in a search region, slide along the window, find window (xr) has the highest similarity score
+    3. For pixel xl, the disparity value is |xr-xl|. That's the disparity value
+    4. **A good general workflow is: ** ```fish eye camera view -> projection (fish eye to surface projection will cause downscaling)``` -> ROI generation (thresholding disparity values) -> ROI mask (reproject the mast back to the fish eye view)
 
 ========================================================================
 ## Edge Detection: 

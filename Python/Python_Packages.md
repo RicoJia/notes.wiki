@@ -17,6 +17,7 @@
       - because of this process, Python is slower than C++. But pyc files are saved, so subsequent runs will be faster.
 
 2. virtual environment: you can install pkgs in a separate space.  https://packaging.python.org/tutorials/installing-packages/
+
 3. makefile in python: avoid a bunch of bash scripts to get stuff working on different machines. [source](https://medium.com/aigent/makefiles-for-python-and-beyond-5cf28349bf05)
     - creating a virtual env is kinda hassle / make packages. run ```make```. 
     - makefile uses dependency graph (otherwise bash scripts may have complex dependency). Also it uses timestamp. 
@@ -38,12 +39,22 @@
     - ```--no-dependencies``` means to force install and ignore all dependencies
     - -e edible mode, to install locally, linking to the package. 
     - [nice read](https://medium.com/ochrona/understanding-python-package-distribution-types-25d53308a9a) 
+    - ```uninstall -y``` -y is all yes
 
-2. local install will create a link in /usr/... dist package.
+2. local install will create a link in ```/usr/... dist``` package.
 
 3. upload
         - ```python setup.py sdist bdist_wheel``` creates wheel and source dist both.
         - ```python3 setup.py sdist upload -r arpypi``` uploads to arpypi
+
+4. Avoid putting in passwords, usernames in private repos: ```~/.netrc```
+    ```python
+    pip3 uninstall pkg
+    echo "machine pypi.XXX.com
+        login name
+        password SOMEPASS_WORD
+    pip3 install -i https://pypi.build.accelrobotics.com/simple/ ocean-projector3==2.0.0
+    ```
 
 ========================================================================
 ## Pypi
