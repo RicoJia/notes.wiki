@@ -81,3 +81,26 @@
           )
     ```
 
+========================================================================
+## Python Versioning 
+========================================================================
+1. upgrade Python 3.5 to python 3.7:
+    ```python
+    wget https://www.python.org/ftp/python/3.7.0/Python-3.7.0.tgz
+    tar -xf Python-3.7.0.tgz
+    apt-get update
+    apt-get install -y build-essential tk-dev libncurses5-dev libncursesw5-dev libreadline6-dev libdb5.3-dev libgdbm-dev libsqlite3-dev libssl-dev libbz2-dev libexpat1-dev liblzma-dev zlib1g-dev libffi-dev
+    cd Python-3.7.0
+    ./configure --enable-optimizations
+    make
+    sudo make install
+
+    # creates a soft link, points to another file, like a shortcut in windows
+    sudo ln -sf /usr/local/bin/python3.7 /usr/local/bin/python3
+
+    sudo reboot
+    python3 --version
+    ```
+    - https://samx18.io/blog/2018/09/05/python3_raspberrypi.html
+    - https://www.raspberrypi.org/forums/viewtopic.php?t=291310
+

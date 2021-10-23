@@ -11,7 +11,7 @@
     2. a descriptor. **so that each corner, edge is unique!**
 
 3. Most feature descriptors are based on edge, corner formation. Colors are rarely used.
-
+    - Generally, image gradient on RGB planes are quite correlated to each other. So doing on one plane might be enough
 ========================================================================
 ## Harris Corner Detection
 ========================================================================

@@ -14,9 +14,6 @@
     - ROS_ERROR
     - ROS_FATAL
 
-No need for endl because it's already line-oriented (generate a single line). 
-
-    **In launchfile, output = "screen" will not print debug. Therefore you need to have a .config**
     
 3. Extensions
     - named ```ROS_DEBUG_NAMED("test_only", "Hello %s", "World");``` will print  os.<your_package_name>.test_only - good for printing the names out.     
@@ -277,20 +274,6 @@ https://www.clearpathrobotics.com/assets/guides/kinetic/ros/Nodelet%20Everything
 
 ## TF & TF2 ---------------------------
 ###TF
-#### Static TF
-1. latched TF topics  /tf_static
-    a. your fixed frame should be published here. to save bandwidth
-    b. you should use latched topic (last message will be sent to any new subscriber) as in
-    pub = rospy.Publisher('topic_name', std_msgs.msg.String, queue_size=10, latch = False). 
-    c. on mobile robots, x is forward, y is left, z is up
-    
-2. static TF publisher 
-Following (x y z qx qy qz qw frame_id child_frame_id  period_in_ms)
-```
-<launch>
-<node pkg="tf" type="static_transform_publisher" name="link1_broadcaster" args="1 0 0 0 0 0 1 base_footprint odom 100" />
-</launch>
-```
 
 #### Using TF
 1. listen to TF
@@ -511,34 +494,9 @@ plugins:
 nh.hasParam("lol2"); 
 
 ### Loading rviz
-
-2. loading view: 
-    You need a .rviz file in your rviz directory. default view?   you can save rviz config file. if you have trouble loading urdf, maybe you have deprecated Joint_state_publisher! so close all your terminals.
-    ```
-    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find prm)/config/visualize_prm.rviz" required="true"/>
-    ```
-
 ## Action ---------------------------
 1. You can publish a topic to invoke the action serverros_. 
     
-## URDF ---------------------------
-#### Simulate a Closed Chain Robot
-1. URDF -> SDF(pybullet, sure thing); 
-2. Moveit & URDF
-    - URDF with floating platform
-        1. In URDF, the platform is connected to the base by prismatic joints and this can be represented by joint states from PyBullet. 
-        2. In Moveit ... we take in the goal pose, solve it with IK, but then visualization might be a problem...
-        
-3. You need an empty world link so Gazebo can load it
-```  <link name="world"/>```
-
-4. commonn trick for making a universal joint, or a spherical joint rpy in rviz, you make invisible dummy links: 
-        <link name="knee_${id}" />
-
-5. you can even specify if, else in ${PYTHON_CODE_HERE}
-  origin xyz="${0 if axis == 'z' else h/2.0} 
-
-
 ## plugins ---------------------------
 1. plugins can be launched in a node. see http://wiki.ros.org/costmap_2d#costmap_2d.2Flayered.Plugins. **Therefore, it is not a node. And you cannot find it in node list**
 
@@ -597,8 +555,6 @@ USEFUL RESOURCE：
   ```
  - How to know the actual name of the plugin?    
   ```performance_local_planner_loader_.getName(plp_name_)```
-5. Integrate with Moveit
-https://answers.ros.org/question/293049/connecting-custom-ik-with-moveit/
 
 ### dynamic_reconfigure - make a service
 0. package.xml:
@@ -608,7 +564,6 @@ https://answers.ros.org/question/293049/connecting-custom-ik-with-moveit/
 1. cfg/ClassName.cfg
 ```
 # Forearm camera configuration
-
 PACKAGE='package_name'
 import roslib; roslib.load_manifest(PACKAGE)
 from dynamic_reconfigure.parameter_generator import *
@@ -730,14 +685,13 @@ If you wanna send different info, you need to create a new ptr.
 4. boost::dynamic_ptr_cast
 
 ### boost::bind vs std::bind: boost::bind is more flexible than std::bind
- - Why do we need bind? 
- 
-```cpp
-boost::bind(f, _1, 5)   //f(x, 5)
-boost::bind(f, 5, _1)   //f(5,x)
-std::bind1st(std::ptr_fun(f), 5)(x)    // f(5,x)
-std::bind2nd(std:;ptr_fun(f),5)(x)      // f(x,5)
-```
+1. Why do we need bind? 
+    ```cpp
+    boost::bind(f, _1, 5)   //f(x, 5)
+    boost::bind(f, 5, _1)   //f(5,x)
+    std::bind1st(std::ptr_fun(f), 5)(x)    // f(5,x)
+    std::bind2nd(std:;ptr_fun(f),5)(x)      // f(x,5)
+    ```
 
 5. use this to pass in more arguments into a callback. 
 ```cpp
@@ -749,9 +703,6 @@ or
 ros::Subscriber eef_sub = nh.subscribe<visualization_msgs::InteractiveMarkerUpdate>("/rviz_moveit_motion_planning_display/robot_interaction_interactive_marker_topic/update", 1, subCB);
 void subCB(const visualization_msgs::InteractiveMarkerUpdate::ConstPtr& msg);
 ```
-
-6. null ptr in boost: 
-```shared_ptr<Foo> foo;  /* don't assign */ or return shared_ptr<Foo>(); ```
 
 7. **WTF! in your current boost, you don't have boost::future (it is until boost3)**
 

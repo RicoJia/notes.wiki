@@ -16,14 +16,13 @@
 - Works same way as linear voltage regulators (see above)
 
 ## Small Components
-- A comparator outs high when v+>v_, else low
+1. A comparator outs high when v+>v_, else low
+  <p align="center">
+  <img src="./imgs/comparator.png" height="200" width="100"/>
+  <figcaption align="center">How comparator works</figcaption>
+  </p>
 
-<p align="center">
-<img src="./imgs/comparator.png" height="200" width="100"/>
-<figcaption align="center">How comparator works</figcaption>
-</p>
-
-- Flip-Flop
+2. Flip-Flop
   - Basic one is active high SR Flip-flop
   - Q is output and Q_ is the opposite; S is set, R is reset. So Q follows S
     - S = 1, R = 0, Q= 1; Q_ = 0; 
@@ -44,12 +43,22 @@
   - The gated ones have an enable
 
 ## Circuit Theory
-- PCA: printed circuit assembly (PCA) is PCB with electronics soldered on top
+1. PCA: printed circuit assembly (PCA) is PCB with electronics soldered on top
+2. MOSFET principle: 
+    - n-type: current flows from drain to source (we're draining the drain). But either terminal can be source/drain. Conditions: 
+        1. ```vgate - Vsource > threshold```
+        2. ```Vdrain > threshold```
+            <p align="center">
+            <img src="1" height="400" width="width"/>
+            </p>
+
 ##Logic Circuits
+
 ### Mux (multiplexing)
-- Basics
-  - [Image](https://www.geeksforgeeks.org/frequency-division-and-time-division-multiplexing/)
+1. Basics
+    - [Image](https://www.geeksforgeeks.org/frequency-division-and-time-division-multiplexing/)
+
 ### Pull up, Pull down
-- Open Drain
+1. Open Drain
   - [illustration](https://forum.digikey.com/t/what-does-open-drain-mean/716)
 

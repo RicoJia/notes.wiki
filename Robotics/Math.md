@@ -42,6 +42,17 @@
 ## Linear Algebra
 1. [Good Linear Algebra Book](https://textbooks.math.gatech.edu/ila/overview.html)
 
+2. Condition Number
+There're errors in modern computers. We don't want A such that a small disturb on b will cause a lot of change on C. So, we measure this: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/136995749-d3558e0a-8f2d-42a4-b940-074b7161376e.JPEG" height="400" width="width"/>
+    </p>
+
+3. Cross product can be written as matrix multiplication
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/137356633-dd7bf5e5-46cb-415c-8042-76260e723b8b.JPEG" height="400" width="width"/>
+    </p>
+
 ### Convolution
 1. 1D convolution: just flip the kernel, then slide it one by one.
     <p align="center">
@@ -74,7 +85,6 @@
 <p align="center">
 <img src="https://user-images.githubusercontent.com/39393023/131087753-e5367026-f4f3-43fd-929d-f6765f6ed34c.jpeg" height="400" width="width"/>
 </p>
-
 
 ## Optimization
 ### Least Squares

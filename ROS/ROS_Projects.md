@@ -166,44 +166,32 @@ Finally, do sudo reboot to reboot the computer to get rid of the ros processes.
       pi@ip_address already directs you to the home directory of the computer. 
       ```
 
+========================================================================
+## Closed Chain Robots
+========================================================================
+1. URDF -> SDF(pybullet, sure thing); 
+
+2. Moveit & URDF
+    - URDF with floating platform
+        1. In URDF, the platform is connected to the base by **prismatic joints** and this can be represented by joint states from PyBullet. 
+        2. In Moveit, we take in the goal pose, solve it with IK, but then visualization might be a problem...
+
+4. **Commonn trick for making a universal joint, or a spherical joint rpy** in rviz, you make invisible dummy links: ```<link name="knee_${id}" />``` 
+
+5. Moveit!
+    1. choose end-effector's parent link to be end effector, if the joint is too chunky to make the robot visible!
+
+
 
 ========================================================================
-## Moveit
+## Project Ideas
 ========================================================================
-1. Concepts
-    1. Moveit's IKfast is only good for serial robots. 
-    2. groups: groups of links, joints that will be planned for. 
-        - tip link: last link in the chain
-        - base link: parent link of the first link of the chain    
-        - end effector: connected to parent links ONLY thru fixed joints. 
-    3. virtual joints: like the planar joint a robot car is attached to. 
-    4. Passive joints: like a caster
-    5. self collision matrix: which links do not need to be checked for collision
-    6. robot poses: home position of the robot arm. 
+1. sambot for ros2
+2. v4l2 driver
+3. slamtec: has package: 
+object detection: Tiny yolo v4: 60 objects. Open veno: intel's visual surface. Movidia chips.
+4. carla: reinforcement learning environment. Coach is another one
 
-2. setup 
-    1. how to setup ik_fast? 
-    2. fixed joint? 
-    3. interface with gazebo
-    4. use chain as much as possible, someone said collection of joints might crash more easily. 
-    5. choose end-effector's parent link to be end effector, if the joint is too chunky to make the robot visible!
 
-3. modified file lists: 
-    1. ros_controllers.yaml
-    2. ros_controllers.launch
-    3. demo_gazebo.launch
 
-3. moveit programming: 
-    1. get current pose
-        ```cpp
-        // get forward kinematics
-        robot_state::RobotStatePtr kinematic_state (move_group.getCurrentState());
-
-        const Eigen::Affine3d &end_effector_state = kinematic_state->getGlobalLinkTransform("end_effector");
-
-        /* Print end-effector pose. Remember that this is in the model frame */
-        ROS_INFO_STREAM("Translation: " << end_effector_state.translation());
-        ROS_INFO_STREAM("Rotation: " << end_effector_state.rotation());     //theta = 0.61, 2
-        ```
-    2. IK issue: KDL is not good for DOF < 6, IK_fast is not so much better either. try write your own". [See this post](https://answers.ros.org/question/242507/moveit-cant-plan-to-a-pose-goal/)
 

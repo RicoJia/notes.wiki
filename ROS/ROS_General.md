@@ -68,6 +68,7 @@
     2. ```shbang #!/usr/bin/env python``` 
     3. ```chmod 775 node``` 
 
+5. robot_state_publisher: transforms joint states to TF2, given "robot_description"
 
 ========================================================================
 ## Publisher,  Publisher, Topic
@@ -90,13 +91,12 @@
 ### Publisher
 1. queue_size: if in a burst, choose large number; if just one message at a time, queue size should be small
 
-
 ### Topic
 1. Command line tools
     ```bash
     rotopic - hz
     rostopic list -v: verbose list	 
-    rostopic pub : publish a rostopic. 
+    rostopic pub /TOPIC MESSAGE_TYPE '{field_name:[1,2,34]}'    #publishing an array
     ```
 
 2. ```rqt_plot```:
@@ -111,15 +111,14 @@
               args="/turtle1/pose/theta /turtle1/pose/x /turtle1/pose/y" />
         ```
 
-3. 当你要publish 或subscribe 一个topic 的时候，如果error msg 说```list object doesn't have properties aaa```, try using list indexing. 
-    - ```gazebo/model_states``` 是个list， 所以你要用list indexing： 
-        ```yaml
-        name: [ground_plane, asphalt_plane, jersey_barrier, jersey_barrier_0, cardboard_box, cardboard_box_0, cardboard_box_1, ddrive]
-        ```
-
+4. use latched topic (last message will be sent to any new subscriber), as in: 
+    ```python
+    pub = rospy.Publisher('topic_name', std_msgs.msg.String, queue_size=10, latch = False). 
+    ```
 
 ### Tips and Errors
 1. Ros_publish and subscriber should be in the same call back function. 1. code is simpler 2.single thread.
+
 2. ```boost::bind``` and passing extra arguments into a callback function. (boost::bind "binds" arguments to functions. )
     - example 
         ```cpp
@@ -133,7 +132,6 @@
         // you need to declare type <prm::update_grid_map_data::Request, prm::update_grid_map_data::Response>
         ```
     - TODO: can we use ```std::bind``` as well?
-
 
 ========================================================================
 ## ROS Messages
@@ -202,7 +200,6 @@
 1. ```Vector3``` does not use ```[]```. you should do msg.property
 
 2. latched msg will be saved and sent to any subscriber that connects in the future. 
-
 
 ========================================================================
 ## ROS Services
@@ -378,7 +375,6 @@
         # Fill in the goal here
         client.send_goal(goal)
         client.wait_for_result(rospy.Duration.from_sec(5.0))
-
     ```
 
 5. Launch
@@ -649,44 +645,6 @@
 2.  press E stop. then run script toreboot
 3.  5 - 10 min to reboot
 4. Manual mode: (zero-g ) ```rosrun baxter_tools enable_robot.py -e``` 
-
-### rjje_arm
-1. [servo testing](https://www.youtube.com/watch?v=Rp6VvvjSGSs)
-    - [Raspberry Pi I2C config](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c)
-    - I2C Tool can scan I2C devices. Or SMBus devices (protocal based on I2C, a two wire communication) 
-    - 
-2. try to find the STL files, or make some STL files.
-3. Jack plug
-4. Vcc is positive for signal, V+ is the positive supply. 
-    - switching directions will cause a lot of noise on the supply. 
-    - may need a cap, like 470 uF for many motors.  
-5. https://www.youtube.com/watch?v=1sSmTWue2Sw&t=2281s&ab_channel=HomeBrewRoboticsClub
-6. upgrade Python 3.5 to python 3.7: 
-    ```python
-    wget https://www.python.org/ftp/python/3.7.0/Python-3.7.0.tgz
-    tar -xf Python-3.7.0.tgz
-    apt-get update
-    apt-get install -y build-essential tk-dev libncurses5-dev libncursesw5-dev libreadline6-dev libdb5.3-dev libgdbm-dev libsqlite3-dev libssl-dev libbz2-dev libexpat1-dev liblzma-dev zlib1g-dev libffi-dev
-    cd Python-3.7.0
-    ./configure --enable-optimizations
-    make
-    sudo make install
-    
-    # creates a soft link, points to another file, like a shortcut in windows
-    sudo ln -sf /usr/local/bin/python3.7 /usr/local/bin/python3
-
-    sudo reboot
-    python3 --version
-    ```
-    - https://samx18.io/blog/2018/09/05/python3_raspberrypi.html
-    - https://www.raspberrypi.org/forums/viewtopic.php?t=291310
-
-### Project Ideas
-1. sambot for ros2
-2. v4l2 driver
-3. slamtec: has package: 
-object detection: Tiny yolo v4: 60 objects. Open veno: intel's visual surface. Movidia chips.
-4. carla: reinforcement learning environment. Coach is another one
 
 ========================================================================
 ## General Errors

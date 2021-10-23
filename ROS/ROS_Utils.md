@@ -41,7 +41,6 @@
         </xacro:macro>
         ```
 
-========================================================================
 1. [Example](https://github.com/m-elwin/me495_urdf.git)
 2. Joint origin, by default is the same as child frame, **and its origin is relative to the last joint!!**. You can move the child frame away from the joint frame, but that doesn't change the next joint's relative position to the parent one. 
 3. urdf does not have variables
@@ -103,13 +102,12 @@
 
 ### Write a xacro file
 1. How to write xacro file
-       - macro language for XML, you need to chmod 755 a xacro file to make it an executable. Xacro property can be inserted anywhere
-       - include yaml file:```<xacro:property name="yaml_file" value="$(find ddrive)/config/ddrive_params.yaml" />```
-       - include another xacro file: ```  <xacro:include filename="$(find mrm_description)/urdf/robot_parameters.xacro" />```
-```
-       - Replace a variable in Xacro ```<xacro:property name = "name" value = "value"> to define a constant in xacro```
-       - Basic constants (like pi) are already defined, You can use any python expression anywhere using the ${} syntax
-       - It often makes sense to load non-changeable robot parameters directly from a yaml file
+     - macro language for XML, you need to chmod 755 a xacro file to make it an executable. Xacro property can be inserted anywhere
+     - include yaml file:```<xacro:property name="yaml_file" value="$(find ddrive)/config/ddrive_params.yaml" />```
+     - include another xacro file: ```  <xacro:include filename="$(find mrm_description)/urdf/robot_parameters.xacro" />```
+     - Replace a variable in Xacro ```<xacro:property name = "name" value = "value"> to define a constant in xacro```
+     - Basic constants (like pi) are already defined, You can use any python expression anywhere using the ${} syntax
+     - It often makes sense to load non-changeable robot parameters directly from a yaml file
         ```xml
         <xacro:property name="yaml_file"    value="$(find package)/config/config.yaml" />
         <xacro:property name="properties"   value="${load_yaml(yaml_file)}" />
@@ -117,12 +115,11 @@
         <xacro:property name="property"  value="${properties['property']}" /> 
         <xacro:property name="synergy_weight" value="${synergies[finger][joint]}"/>
         ```
-
-        - ```radius="${2*radius}" #you can use math here.```     
-        - **大坑**　it's ```${2*radius}```, not ```${radius}*2```
-     - Debugging: **macros can be nested. add macros slowly. view them in URDF step by step** 
-     - **大坑** xacro file 中若要用不同的if condition, 你一定要改掉相应的tag。 比如material tag 要用不同的name。 不然会出问题！！ 
-     - **大坑** xacro 中， 你的macro Name 不能是joint或者link！
+      - ```radius="${2*radius}" #you can use math here.```     
+      - **大坑**　it's ```${2*radius}```, not ```${radius}*2```
+   - Debugging: **macros can be nested. add macros slowly. view them in URDF step by step** 
+   - **大坑** xacro file 中若要用不同的if condition, 你一定要改掉相应的tag。 比如material tag 要用不同的name。 不然会出问题！！ 
+   - **大坑** xacro 中， 你的macro Name 不能是joint或者link！
 
 2. conditional block
     ```xml
@@ -134,6 +131,10 @@
     </xacro:unless>
     ```
 
+3. Small Syntaxes
+    - You can even specify if, else in ```${PYTHON_CODE_HERE}```: ```origin xyz="${0 if axis == 'z' else h/2.0}``` 
+
+
 ========================================================================
 ## Rviz
 ========================================================================
@@ -142,8 +143,12 @@
     ```bash
     rosrun rviz rviz
     ```
-2. joint_state_publisher: should run JSP, with ~use_gui = true, so you can change JSP to see how it moves!
+    - Loading views: need ```.rviz``` file in rviz directory for 
+        ```xml
+        <node name="rviz" pkg="rviz" type="rviz" args="-d $(find prm)/config/visualize_prm.rviz" required="true"/>
+        ```
 
+2. joint_state_publisher: should run JSP, with ~use_gui = true, so you can change JSP to see how it moves!
     1. information flow: 
         ```
         message topics on the source list (different sensors), or robot_description from URDF file
@@ -159,18 +164,20 @@
     4. default value publishes default value so your /tf is in valid state even though other parts of your system is not working
 
     5. Example, it looks like:
-    ```yaml
-    header: 
-    seq: 808
-    stamp: 
-      secs: 1572732076
-      nsecs: 113363027
-    frame_id: ''
-      name: [linear, rotational]
-    position: [-5.204, -0.7898988]      #your joints. 
-    velocity: []
-    effort: []
-    ```
+        ```yaml
+        header: 
+        seq: 808
+        stamp: 
+          secs: 1572732076
+          nsecs: 113363027
+        frame_id: ''
+          name: [linear, rotational]
+        position: [-5.204, -0.7898988]      #your joints. 
+        velocity: []
+        effort: []
+        ```
+    6. in Noetic, install ```ros-noetic-joint-state-publisher-gui```. The old ```joint-state-publisher``` still exists but not working properly in Noetic
+
 
 3. ```robot_state_publisher```:  apply forward kinematics. should run RSP, to read URDF. 
 
@@ -241,7 +248,6 @@
     roslaunch urdf_tutorial display.launch model:=<path/to/urdf> (if the first link is called "base_link")
     ```
 
-
 ========================================================================
 ## TF
 ========================================================================
@@ -268,8 +274,10 @@
     4. Do not broadcast something that conflicts
     5. Listerner:
         1. maintain 10s history of frames. you can query the transformation bw frame A at Xs and frame b at Ys. 
+
 4. Conventions
     1. on camera, z is forward, x is right, y is down
+    2. On car, x is forward, y is left, z is up
     2. preference order of orientation: quaternion > rotation matrix SO(3) > fixed axis euler angle, XYZ > relative axis euler angle rotation: ZYX
 
 4. origin: center of the body. child is translted by xyz, relative to the joint to parent link. 
@@ -307,27 +315,34 @@
         </joint>
         ```
 
-
+### Basic Operations
+1. static TF: ```(x y z qx qy qz frame_id child_frame_id period_in_ms)``` 
+    ```xml
+    <launch>
+      <node pkg="tf" type="static_transform_publisher" name="link1_broadcaster" args="1 0 0 0 0 0 1 base_footprint odom 100">
+    </launch>
+    ```
+    - If you have a constant TF, do it here to **save bandwidth**. Same mechanism as latched topic?
 
 ### Code
 2. construct a tf
   ```cpp
-    geometry_msgs::TransformStamped RealWorld::construct_tf(const rigid2d::Twist2D& pose_twist, const std::string& frame_id, const std::string& child_frame_id )
-    {
-        geometry_msgs::TransformStamped trans;
-        tf::StampedTransform transform;
-        current_time = ros::Time::now();
-        trans.header.stamp = current_time;
-        trans.header.frame_id = frame_id;
-        trans.child_frame_id = child_frame_id;
+  geometry_msgs::TransformStamped RealWorld::construct_tf(const rigid2d::Twist2D& pose_twist, const std::string& frame_id, const std::string& child_frame_id )
+  {
+      geometry_msgs::TransformStamped trans;
+      tf::StampedTransform transform;
+      current_time = ros::Time::now();
+      trans.header.stamp = current_time;
+      trans.header.frame_id = frame_id;
+      trans.child_frame_id = child_frame_id;
 
-        trans.transform.translation.x = pose_twist.x;
-        trans.transform.translation.y = pose_twist.y;
-        trans.transform.translation.z = 0.0;
-        geometry_msgs::Quaternion quat = tf::createQuaternionMsgFromYaw(pose_twist.theta);
-        trans.transform.rotation = quat;
-        return trans;
-    }
+      trans.transform.translation.x = pose_twist.x;
+      trans.transform.translation.y = pose_twist.y;
+      trans.transform.translation.z = 0.0;
+      geometry_msgs::Quaternion quat = tf::createQuaternionMsgFromYaw(pose_twist.theta);
+      trans.transform.rotation = quat;
+      return trans;
+  }
   ```
 
 3. ```TransformBroadcaster``` 
@@ -378,9 +393,6 @@
 ### Tips and Errors for TF
 1. if you see a white blob, you may need **base_link**, [see here](https://answers.ros.org/question/207947/how-do-you-use-externally-defined-materials-in-a-urdfxacro-file/)
 
-### Joint_state_publisher 
-In ROS noetic, we should install ros-noetic-joint-state-publisher-gui package. The old joint-state-publisher still exists, though. 
-
 ========================================================================
 ## Gazebo
 ========================================================================
@@ -430,9 +442,10 @@ In ROS noetic, we should install ros-noetic-joint-state-publisher-gui package. T
     3. when you kill the spawn node, your model should be removed too. 
 
 ### sdf
-1. you need **inertial and visual properties** for links to show in Gazebo!
-
-2. URDF material tag doesnt get translated, so you need to include this separately. (?)
+1. you need 
+    1. **inertial and visual properties** for links to show in Gazebo!
+    2. You need an empty world link so Gazebo can load it ```  <link name="world"/>```
+    3. URDF material tag doesnt get translated, so you need to include this separately. (?)
 
 3. Good practice
     1. **gazebo tags: should be placed in .gazebo file**, 
@@ -446,16 +459,13 @@ In ROS noetic, we should install ros-noetic-joint-state-publisher-gui package. T
 
 5. **YOU HAVE TO SPECIFY COLORS** THE URDF's Color is not being read by Gazebo 
 
+3. 当你要publish 或subscribe 一个topic 的时候，如果error msg 说```list object doesn't have properties aaa```, try using list indexing.
+    - ```gazebo/model_states``` 是个list， 所以你要用list indexing：
+        ```yaml
+        name: [ground_plane, asphalt_plane, jersey_barrier, jersey_barrier_0, cardboard_box, cardboard_box_0, cardboard_box_1, ddrive]
+        ```
 
 ### Tips and Errors for Gazebo
-1. How to make a robot following twist - build node that listens to cmd_vel, and outputs
-    1. services: 
-        - ```/gazebo/apply_joint_effort```
-        - ```/gazebo/clear_joint_effort``` 
-        - it's generic but very inefficient because of the service calls, and interface an actual robot has
-    2. velocity is the body velocity of the base link
-    3. **the velocity is the same** despite the frequency you post things. So Fake encoders should take that frequency into account
-
 2. Debugging: if shit happens, try: 
 
     ```bash
@@ -468,4 +478,42 @@ In ROS noetic, we should install ros-noetic-joint-state-publisher-gui package. T
     ```
     1. trick: **have gazebo running instead of starting it in the launch file** make it easy to spawn and remove your model. 
 
+
+========================================================================
+## Moveit!
+========================================================================
+1. Concepts
+    1. groups: groups of links, joints that will be planned for. 
+        - tip link: last link in the chain
+        - base link: parent link of the first link of the chain    
+        - end effector: connected to parent links ONLY thru fixed joints. 
+    2. virtual joints: like the planar joint a robot car is attached to. 
+    3. Passive joints: like a caster
+    4. self collision matrix: which links do not need to be checked for collision
+    5. robot poses: home position of the robot arm. 
+
+2. setup 
+    5. choose end-effector's parent link to be end effector, if the joint is too chunky to make the robot visible!
+
+3. modified file lists: 
+    1. ros_controllers.yaml
+    2. ros_controllers.launch
+    3. demo_gazebo.launch
+
+4. moveit programming: 
+    1. get current pose
+        ```cpp
+        // get forward kinematics
+        robot_state::RobotStatePtr kinematic_state (move_group.getCurrentState());
+
+        const Eigen::Affine3d &end_effector_state = kinematic_state->getGlobalLinkTransform("end_effector");
+
+        /* Print end-effector pose. Remember that this is in the model frame */
+        ROS_INFO_STREAM("Translation: " << end_effector_state.translation());
+        ROS_INFO_STREAM("Rotation: " << end_effector_state.rotation());     //theta = 0.61, 2
+        ```
+    2. IK issue: KDL is not good for DOF < 6, IK_fast is not so much better either. try write your own". [See this post](https://answers.ros.org/question/242507/moveit-cant-plan-to-a-pose-goal/)
+
+5. Custom IK for moveit! [post](https://answers.ros.org/question/293049/connecting-custom-ik-with-moveit/)
+    1. Motivation: Moveit's IKfast is only good for serial robots.  
 

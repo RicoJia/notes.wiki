@@ -105,8 +105,9 @@
 	- So CTRL-I = TAB 
 	- < has ASCII code 60, so CTRL-< is impossible
 - <lt> is for <, > is fine 
+
 ### Plugins
-- Vundle & vim-plug
+1. Vundle & vim-plug
     ```shell script
      get vundle: plugin manager. Get that!  
     vim plugin: curl -fLo ~/.vim/autoload/plug.vim --create-dirs   https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
@@ -121,12 +122,12 @@
         - PlugClean
         - PlugUpdate    #update all plugins
         ```   
-- vim has default .vimrc, even if it's deleted
+    - vim has default .vimrc, even if it's deleted
 
-#### Plugins 
-- ag:
+2. ag:
 	- you need [silver searcher](https://github.com/ggreer/the_silver_searcher)
-- File Explorers (generate a new buffer for u)
+
+3. File Explorers (generate a new buffer for u)
 	- netrw
 		- Stores in buffer as a hidden buffer file
 		- ```shell script
@@ -164,25 +165,29 @@
 					- ? opens the key binding menu
       - if nerd tree says "1 file cannot be loaded", it's probably file permissions.
 					
-- Code Snippets
-	- Fzf uses ultisnippets, really handy. You type the name of the snippets, in Fzf, then hit tab. **Note, space not allowed.** 
-	- UltiSnippets is the engine, vim-snippets provides all the rules. If you want to customize, go to 
-		```~/.vim/plugged/vim-snippets/UltiSnips``` to change
-- ctags
-	- install like here vim - follow [this link](https://linuxhint.com/vim_ctags/)
-	- usage: generate a tags file in the root, ```ctags -R .```
-- fzf
-	- exclude searches that contains a word: ```!word```
-	- exlude searches that start with a word ```!^word```
-	- ```:History``` is to see most recent files. 		 
-- coc
-  - python: CocInstall coc-python coc-pyright coc-json
-    ```
-       pip3 install -U jedi-language-server
-       sudo apt install python3-venv
-    ```
-  - cocconfig: add: 
-    "python.setInterpreter": "/usr/bin/python3",
-    "python.linting.enabled": true
-  - Basic operations: 
-    - ```gd``` for defintion, ctrl-o
+4. Code Snippets
+    - Fzf uses ultisnippets, really handy. You type the name of the snippets, in Fzf, then hit tab. **Note, space not allowed.** 
+    - UltiSnippets is the engine, vim-snippets provides all the rules. If you want to customize, go to 
+      ```~/.vim/plugged/vim-snippets/UltiSnips``` to change
+    - add another filetype to UltiSnips: 
+        1. ```set filetype?``` to see filetype in vim
+        2. make the ```filetype.snippets```
+
+5. ctags
+    - install like here vim - follow [this link](https://linuxhint.com/vim_ctags/)
+    - usage: generate a tags file in the root, ```ctags -R .```
+  - fzf
+    - exclude searches that contains a word: ```!word```
+    - exlude searches that start with a word ```!^word```
+    - ```:History``` is to see most recent files. 		 
+  - coc
+    - python: CocInstall coc-python coc-pyright coc-json
+      ```
+         pip3 install -U jedi-language-server
+         sudo apt install python3-venv
+      ```
+    - cocconfig: add: 
+      "python.setInterpreter": "/usr/bin/python3",
+      "python.linting.enabled": true
+    - Basic operations: 
+      - ```gd``` for defintion, ctrl-o
