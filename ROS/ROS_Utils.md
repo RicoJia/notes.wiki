@@ -410,7 +410,7 @@
 3. Create package, [see here](https://www.theconstructsim.com/ros-projects-exploring-ros-using-2-wheeled-robot-part-1/)
 
 4. visualizing your sdf file. [link](https://www.youtube.com/watch?v=8OiH5nWHBb0)
-    - try putting your .config and .world in a folder in ```~/.gazebo/models/my_bot_model``` TODO? why this directory?
+    - try putting your .config and .world in a folder in ```~/.gazebo/models/my_bot_model``` 
 
 5. make launch file for your world:
     1. make sure it started in pause!    
@@ -432,6 +432,7 @@
         <node name="mybot_spawn" pkg="gazebo_ros" type="spawn_model" output="screen"
           args="-urdf -param robot_description -model diff_drive2 -x $(arg x) -y $(arg y) -z $(arg z)" />
         ```
+
 6. Running gazebo
     1. always keep ```rosrun gazebo_ros gazebo``` running,**convenient** 
     2. spawn model
@@ -441,33 +442,51 @@
       ```
     3. when you kill the spawn node, your model should be removed too. 
 
+7. Topics: 
+    - ```gazebo/link_states```: list all link states
+    - ```gazebo/model_states```: the base of each model.
+
 ### sdf
-1. you need 
+1. Tags
     1. **inertial and visual properties** for links to show in Gazebo!
-    2. You need an empty world link so Gazebo can load it ```  <link name="world"/>```
-    3. URDF material tag doesnt get translated, so you need to include this separately. (?)
+        ```
+        <inertia>
+        ```
+    2. You need an empty world link so Gazebo can load it 
+        ```  
+        <link name="world"/>
+        ```
+        - **To fix the model to the world**
+    3. URDF material tag doesnt get translated, so you need to include this separately. 
+        1. **YOU HAVE TO SPECIFY COLORS** THE URDF's Color is not being read by Gazebo 
+    4. ```mu1, mu2``` show different directions, x and y.
+    5. optional: ```<gazebo>``` tag for every link:
+        - stl files to dae
+        - sensor plugins? 
+    6.  <gazebo> element for every joint 
+        - damping
+        - actuator control plugins
+    7. **gazebo tags: should be placed in .gazebo file**, 
+        - TODO include this in URDF??
+
+2. URDF->SDF, automatic
 
 3. Good practice
-    1. **gazebo tags: should be placed in .gazebo file**, 
-        - TODO include this in URDF??
-    2. **place xacro parameters in .yaml file, and include this in xacro** 
-    3. write launch file for starting gazebo, with simulation **PAUSED**!!
-    4. **Gazebo DOESN't like zero for sizes**, etc.
+    1. **place xacro parameters in .yaml file, and include this in xacro** 
+    2. write launch file for starting gazebo, with simulation **PAUSED**!!
+    3. **Gazebo DOESN't like zero for sizes**, etc.
 
-4. what are mu1, mu2?
-    they are different directions, x and y.
 
-5. **YOU HAVE TO SPECIFY COLORS** THE URDF's Color is not being read by Gazebo 
 
-3. 当你要publish 或subscribe 一个topic 的时候，如果error msg 说```list object doesn't have properties aaa```, try using list indexing.
+
+### Tips and Errors for Gazebo
+1. 当你要publish 或subscribe 一个topic 的时候，error: ```list object doesn't have properties aaa```, try using list indexing.
     - ```gazebo/model_states``` 是个list， 所以你要用list indexing：
         ```yaml
         name: [ground_plane, asphalt_plane, jersey_barrier, jersey_barrier_0, cardboard_box, cardboard_box_0, cardboard_box_1, ddrive]
         ```
 
-### Tips and Errors for Gazebo
 2. Debugging: if shit happens, try: 
-
     ```bash
     ps aux | grep gazebo   see all gazebo processes
     gazebo --verbose
@@ -476,7 +495,6 @@
     rosnode kill - like rosnode list, but you can kill nodes here!
     ps aux | grep ros     - see all ros processes
     ```
-    1. trick: **have gazebo running instead of starting it in the launch file** make it easy to spawn and remove your model. 
 
 
 ========================================================================
