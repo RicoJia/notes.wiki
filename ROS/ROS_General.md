@@ -3,6 +3,13 @@
     camp@camppeavy.com 
 
 ========================================================================
+## Installation
+========================================================================
+1. ```sudo apt-get update, apt-get install ros-noetic-desktop-full``` 问题：　网络可能卡顿
+    - rosdep update 报错: 网络，重来
+    - ```sudo rosdep init```: Python 组件缺失 ```sudo apt-get install python-rosdep python-wstool```
+
+========================================================================
 ## Create and Build Packages
 ========================================================================
 0. [Good read on Basics](https://linklab-uva.github.io/autonomousracing/assets/files/L04.pdf)
@@ -195,7 +202,6 @@
     - Now c++ code is generated here, ```~/catkin_ws/devel/include/beginner_tutorials/```, python in ```~/catkin_ws/devel/lib/python2.7/dist-packages/beginner_tutorials/msg``` 
 
 
-
 ### Common Errors and Tips for Messages 
 1. ```Vector3``` does not use ```[]```. you should do msg.property
 
@@ -318,7 +324,6 @@
     <depend>std_msgs</depend>
     ```
 
-
 ========================================================================
 ## ROS Action
 ========================================================================
@@ -384,7 +389,6 @@
     roslaunch pkg_name node_name _arg:= something 
     ```
 
-
 ========================================================================
 ## Launch Files
 ========================================================================
@@ -407,7 +411,6 @@
         ~topic1 resolves to /namespace1/node1/topic1
         ```
     4. **Always use relative names in your code, so you can have two nodes with the same code, but different parameters.** 
-
 
 6. launch file should have ```<?xml version="1.0"?>``` so vim will recognize this
 
@@ -509,7 +512,6 @@
     nh2.getParam("arg_name", arg_name)
     ```
 
-
 3. command line -> launch file -> node: (TODO: untested, used to pass args into nodes. )
     - launch file
         ```xml
@@ -527,7 +529,6 @@
     ```xml
     $(eval arg('somearg') + str(arg('another_arg'))"
     ```
-
 
 ### Roslaunch Tricks and Errors
 1. tricks
@@ -551,7 +552,6 @@
         ```bash
         $roslaunch me495_image usb_cam.launch --find /cam1
         ```
-
 
 ========================================================================
 ## Smaller Tools and Tricks
@@ -589,62 +589,6 @@
 2. Rospack
 		1. roscp: copy files from one to another repository, separate
         - ``` roscp [package_name] [file_to_copy_path] [copy_path]	#copy files from one package to another. ```
-
-### Project Tools
-1. 有个专门publish cmd_vel 的工具: teleop_twist_keyboard -> make twist msgs.  You need to control right on the terminal
-    - ```rosrun teleop_twist_keyboard teleop_twist_keyboard.py```
-
-2. Debugging tools: They link to warn, debug, fatal, etc. msgs 
-    - ```rqt_console``` and ```rqt_logger_level``` always open concurrently on two different terminals. 
-        - The order is from easy to severe, and only msgs above the level set in rqt_logger_level will show
-	      - ```rosrun rqt_console rqt_console```	
-		- use ```ROS_INFO_STREAM``` for debugging. (like ```ROS_INFO_STREAM("lol"<<"hahah");``` )
-
-
-3. Diagnosis tool: roswtf, which checks for environment variables, etc. 
-
-
-========================================================================
-## Project Experience
-========================================================================
-1. Encoders
-    1. test update only. - not matching using wheel_vel and wheel_pos. Reason: The odometer will just read absolute wheel position for pose. Solution: accumulate velocity. 
-        - 【教训】use relative values for any possible asynchronized situation - starting at a different time, etc.
-    2. the wheel encoder doesn't give non-zero initial value. So you have to initalize it.
-
-2. Meeting with Matt
-    1. writing a few lines at a time
-    2. you can program without understanding the whole algorithm
-    3. git: make small commits and restore from your previous stages. Commit things incrementally to a different branch.  -
-    4. docstring - helps you organize thoughts, connecting nodes.
-    5. naming: **be consistent with the math**, type out the math or
-    6. breaking the math separately. minus sign.
-    7. ask ppl for help and think about why.
-    9. ReadME: Pay special attention to instructions, read them more carefully.
-
-3. Terms
-    1. semantics: it's the meaning of a command, not syntax. if you enter a command that semantically wrong, it doesnt make sense even if syntax is right. 
-
-### Baxter
-1. Connect to Baxter
-    1. ```nmcli connection up Rethink``` 
-    2. make sure you have ethernet connection to baxter
-        1. go to set up wired connection in Settings -> Network -> wired settings.
-        2. Profile name: Rethink, your Max address is 10.42.0.1, 255.255.255.0
-        3. set it to manual, click add
-        4. untick automatic launch in its settings.
-        5. connect to Baxter using ethernet
-        6. run $nmcli connection up Rethink
-    3. To have your node running on Baxter, you must set environment variables:
-        1. ```export ROS_MASTER_URI=http://10.42.0.2:11311``` 
-        2. ```export ROS_IP=10.42.0.1``` so your own nodes know where to find the robot.
-
-    4. write a bashrc file for this.
-    5. Then you an run rqt_graph on this
-
-2.  press E stop. then run script toreboot
-3.  5 - 10 min to reboot
-4. Manual mode: (zero-g ) ```rosrun baxter_tools enable_robot.py -e``` 
 
 ========================================================================
 ## General Errors

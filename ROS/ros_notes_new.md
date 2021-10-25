@@ -203,13 +203,6 @@ rosrun rospy_tutorials talker _param:=1.0
 4. when the node reads params, the param should have the private name space. Read below for ways to set that. 
 5. In code, you can **Check the name of the node by:**
 ```    ROS_INFO("Name is %s", ros::this_node::getName());```
-6. A ros plugin is not a node, so when you set name space, always do ```nh.NodeHandle private_nh("~" + plugin_name)```, so the plugin will have the intended namespace. 
-check a node handle's namespace ```std::string ros::NodeHandle::resolveName(const std::string& name, bool remap = true); ```
-E.g, 
-```
-ros::NodeHandle private_nh("~/" + name);
-std::string planner_full_name = private_nh.resolveName(""); //will append the full nh handle here
-```
 7. <param> tag in launch file does not have the ns attribute. So to specify ns, you need ```name="namespace/name"```, but in <rosparam> there is. See wiki. 
 
 
@@ -252,22 +245,6 @@ Therefore, your best bet is ```**  add_dependencies(some_target ${${PROJECT_NAME
     #include <Eigen/Dense>
     ```
     
-## Nodelets---------------------------
-### Principle
-**https://learning.oreilly.com/library/view/ros-programming-building/9781788627436/49c4064b-5987-45c4-acf3-52b8c5ee9191.xhtml**
-
-When you have high volume of data to tranfer between nodes, you might spend a lot of time packaging & unpackaging the data (over TCP, involving copying and serialization). If you run the nodes on the same computer, you can simply pass the pointer to that data, so zero copy will be created. Of course, nodes on different computers won't be able to do it since your pointer won't make sense on other computers. 
-
-Of course, you're reaching an agreement that your subscriber won't change the message thru the pointer. 
-
-So nodelets ("threaded nodes") will be dynamically loaded into a nodelete manager, in the form of plugins (using pluginlib, cuz they are runtime libraries.). Then, the nodelet manager will have group these nodelets into a single node (single process), and every node will get a thread. Each threaded node, though, will get a separate namespace so they still appear to be different nodes.
-So if two nodelets of the same nodelet_manager subscribe to/ publishes on the same topic, you use constptr to enable zero-copy intra-process communication. Otherwise, the message type will be the same.     
-  
-Currently, it is only available on **roscpp**.
-
-
-### Further Caveats
-https://www.clearpathrobotics.com/assets/guides/kinetic/ros/Nodelet%20Everything.html
 
 ### Layout
 - nodelet_manager: node where a nodelet is dynamically loaded. It's listens to ros services, they can be embedded within running nodes. A nodelet will contact the nodelet manager to instantiate an instance of a nodelet.  
@@ -498,17 +475,12 @@ nh.hasParam("lol2");
 1. You can publish a topic to invoke the action serverros_. 
     
 ## plugins ---------------------------
-1. plugins can be launched in a node. see http://wiki.ros.org/costmap_2d#costmap_2d.2Flayered.Plugins. **Therefore, it is not a node. And you cannot find it in node list**
 
 ### Write simple plugin
 0. Intro
-   - Plugins are dynamically loadable classes ? that are loaded from a runtime library(shared object, dynamically linked library). To make a class a plugin, first, you need to inherit from the parent_class, then use use pluginlib in cpp and package.xml(pluginlib allows you to use class without source code.) to export this class, as a plugin that belongs to parent_class. Pluginlib will tell the build system about this plugin registration. Later, the plugin user can call "rospack" (tool to see live package info) to see which plugins are available under parent_class.  
+   - Pluginlib will tell the build system about this plugin registration. Later, the plugin user can call "rospack" (tool to see live package info) to see which plugins are available under parent_class.  
    - then the plugin user can use pluginlib::class_loader to create an instance of the package. 
         
-USEFUL RESOURCE：     
-    1. http://wiki.ros.org/pluginlib/Tutorials/Writing%20and%20Using%20a%20Simple%20Plugin#CA-943e48873ca404b92210f6eace9312cb92727ae4_13
-    2. Export: 
-    http://wiki.ros.org/pluginlib
     
 1. Basic structure: 
     C++ class (class funcs and registration) 2. Cmake, package.xml 3. extra xml file 4. Use plugin. 

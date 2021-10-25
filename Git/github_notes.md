@@ -236,6 +236,7 @@ Resources:
     ```
     git submodule add <remote_url> <destination_folder>
     ```
+  - verify: ```git submodule status```
 
 9. To download a concrete branch, first ```git checkout -b```, then git pull
 

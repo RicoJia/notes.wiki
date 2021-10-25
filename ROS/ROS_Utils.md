@@ -191,7 +191,6 @@
     2. add "RobotModel" view to see the links on your robot
     3. add "tf" to see configuration
 
-
 ### Markers
 1. create markers that will automatically erase its previous position: 
     ```cpp
@@ -240,6 +239,8 @@
     ```
 
 3. marker: use line list to draw lines: [link](https://github.com/RicoJia/Robot_Arm_Simulations/blob/master/src/marker)
+
+4. Shortcut: 2D goal, 3D goal, hit g
 
 ### Tips and Errors for Rviz
 1. URDF-> /tf?
@@ -396,14 +397,15 @@
 ========================================================================
 ## Gazebo
 ========================================================================
-1. nodes to run:
-    - roscore & (background running)
-    - rosrun gazebo_ros**gazebo** 
-    - rosrun gazebo_ros**gzserver** 
-    - rosrun gazebo_ros**gzclient** 
-    - rosrun gazebo_ros**spawn_model** 
-    - rosrun gazebo_ros**perf** 
-    - rosrun gazebo_ros**debug** 
+1. Running gazebo
+    1. always keep ```rosrun gazebo_ros gazebo``` running,**convenient** 
+        - ```source devel/setup.bash```
+    2. spawn model
+      ```bash
+      rosrun gazebo_ros spawn_model -sdf myrobot.sdf       - run your sdf model
+      rosrun gazebo_ros spawn_model -file $(pwd)/rjje_arm.xacro.urdf -urdf -y 1 -model MODEL_NAME
+      ```
+    3. when you kill the spawn node, your model should be removed too. 
 
 2. real time factor: simulation time vs real time
 
@@ -432,15 +434,6 @@
         <node name="mybot_spawn" pkg="gazebo_ros" type="spawn_model" output="screen"
           args="-urdf -param robot_description -model diff_drive2 -x $(arg x) -y $(arg y) -z $(arg z)" />
         ```
-
-6. Running gazebo
-    1. always keep ```rosrun gazebo_ros gazebo``` running,**convenient** 
-    2. spawn model
-      ```bash
-      rosrun gazebo_ros spawn_model -sdf myrobot.sdf       - run your sdf model
-      rosrun gazebo_ros spawn_model -urdf myrobot.urdf     - run urdf first
-      ```
-    3. when you kill the spawn node, your model should be removed too. 
 
 7. Topics: 
     - ```gazebo/link_states```: list all link states
