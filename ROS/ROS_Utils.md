@@ -79,15 +79,7 @@
     - We need a base link in the URDF. However if we have a mobile robot, what's the relationship between base link and the robot? 
     - Answer: just use odom frame. the plug in does that for you: transform b/w fixed frame and base link
 
-5. for gazebo: ```xacro -> URDF -> SDF -> Spawn``` 
-   - Convert xacro to urdf: ```xacro robot.urdf.xacro > robot.urdf``` 
-   - ```gz sdf -p myrobot.urdf > myrobot.sdf``` 
-   - in SDF, your fixed joint connected links will be merged into one. 
-      use ```preserveFixedJoint>true</preserveFixedJoint>``` 
-   - gazebo tags in urdf are like decorating.??
-      ```<gazebo reference = "name">     to associate sdf specific tags with joints, links, or globally in the URDF file?```
-
-6. mimic_joint: mimic_joint: value = multiplier * other_joint_value + offset.  
+5. mimic_joint: mimic_joint: value = multiplier * other_joint_value + offset.  
     ```xml
     <joint name="robot_${prefix}/mimic_theta_${id}" type="revolute">
       <parent link="robot_${prefix}/mimic_lower_leg_${id}" />
@@ -397,6 +389,7 @@
 ========================================================================
 ## Gazebo
 ========================================================================
+### Basic Gazebo Operations
 1. Running gazebo
     1. always keep ```rosrun gazebo_ros gazebo``` running,**convenient** 
         - ```source devel/setup.bash```
@@ -462,7 +455,13 @@
     7. **gazebo tags: should be placed in .gazebo file**, 
         - TODO include this in URDF??
 
-2. URDF->SDF, automatic
+2. URDF->SDF, automatic ```xacro -> URDF -> SDF -> Spawn``` 
+   - Convert xacro to urdf: ```xacro robot.urdf.xacro > robot.urdf``` 
+   - ```gz sdf -p myrobot.urdf > myrobot.sdf``` 
+   - in SDF, your fixed joint connected links will be merged into one. 
+      use ```preserveFixedJoint>true</preserveFixedJoint>``` 
+   - gazebo tags in urdf are like decorating.??
+      ```<gazebo reference = "name">     to associate sdf specific tags with joints, links, or globally in the URDF file?```
 
 3. Good practice
     1. **place xacro parameters in .yaml file, and include this in xacro** 
