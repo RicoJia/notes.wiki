@@ -462,6 +462,8 @@
       use ```preserveFixedJoint>true</preserveFixedJoint>``` 
    - gazebo tags in urdf are like decorating.??
       ```<gazebo reference = "name">     to associate sdf specific tags with joints, links, or globally in the URDF file?```
+   - check: ```gz sdf -p URDF``` see warnings
+   - ```rosrun gazebo_ros gazebo```
 
 3. Good practice
     1. **place xacro parameters in .yaml file, and include this in xacro** 
