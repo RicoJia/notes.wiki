@@ -1,4 +1,6 @@
+========================================================================
 ## Basic Calculus
+========================================================================
 ### Direvatives
 - Gradient of vectors
 
@@ -27,7 +29,9 @@
     <figcaption align="center">Differentiability != The existence of directional Derivative</figcaption>
     </p>
 
+========================================================================
 ## Optimization
+========================================================================
 - Lagrange Multiplier
     1. Geometric Intuition: the value of ```f(x,y)``` and the constraint **it must stay on** are tangent to each other.
     <p align="center">
@@ -39,7 +43,9 @@
     <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
     </p>
 
+========================================================================
 ## Linear Algebra
+========================================================================
 1. [Good Linear Algebra Book](https://textbooks.math.gatech.edu/ila/overview.html)
 
 2. Condition Number
@@ -86,7 +92,9 @@ There're errors in modern computers. We don't want A such that a small disturb o
 <img src="https://user-images.githubusercontent.com/39393023/131087753-e5367026-f4f3-43fd-929d-f6765f6ed34c.jpeg" height="400" width="width"/>
 </p>
 
+========================================================================
 ## Optimization
+========================================================================
 ### Least Squares
 1. Basic Motivation
     - To minimize the "vertical distance", i.e., distance between y, we can write in 2D 
@@ -139,7 +147,9 @@ There're errors in modern computers. We don't want A such that a small disturb o
     - Disadvantages: sigma is really important!
 
 
+========================================================================
 ## Misc
+========================================================================
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
     = ```-ln(bhattacharya_distance)```
 2. Bhattacharya Coefficient: 
