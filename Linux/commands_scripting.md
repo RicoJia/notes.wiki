@@ -26,6 +26,8 @@
 7. ```su USER_NAME```: switch to a different user? How to create a different user on Linux? 
 8. ```echo THINGS_YOU_WANT_TO_WRITE >> file``` 
 9. ```eval $STRING``` run a string as a command:
+10. ```ls -halt```
+11. Create soft link: ```sudo ln -s EXISTING_FILE```
 
 ### System commands: **many of these can be found in man bash**
 1. ```hostname```: name of the machine. like username @ hostname 
@@ -144,6 +146,8 @@
 4. Pipes
     - Programs after pipes **are run in their own shell**, so changes to variables will be local to the sub-shell. e.g, ```echo "1 2" | read A B; echo "${A} ${B}" ``` , after ```;``` , pipe ends. So A, B do not get returned to the parent shell. 
     -  ```echo "1  2" | {read A B; echo "${A} {B}"} ``` ```{}``` makes AB running in the current shell
+
+5. ` ` execute command: ```echo `ls` ``` - execute the command line
 
 ========================================================================
 ## IO commands
