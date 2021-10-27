@@ -610,3 +610,11 @@
         }
         ```
 
+========================================================================
+## Eigen
+========================================================================
+1. Matrix3t: t can be i (integer), d (double), f(float), [see here](https://eigen.tuxfamily.org/dox/group__TutorialMatrixClass.html)
+    ```cpp
+    #include <Eigen/Eigen>
+    ```
+  
