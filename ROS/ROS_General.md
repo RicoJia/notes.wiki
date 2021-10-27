@@ -59,6 +59,7 @@
             - action
             - msg
             - srv
+
 ========================================================================
 ## Nodes 
 ========================================================================
@@ -507,10 +508,16 @@
         nh2.getParam("val", val);
         ```
     3. ```rosrun pkg node _arg_name``` **should have _at the front, otherwise it is not recognized by ros**.
-    ```cpp
-    // in cpp
-    nh2.getParam("arg_name", arg_name)
-    ```
+        ```cpp
+        // in cpp
+        nh2.getParam("arg_name", arg_name)
+        ```
+    4. Param Server
+        ```shell
+        # get param
+        rosparam get /use_sim_time
+        ```
+
 
 3. command line -> launch file -> node: (TODO: untested, used to pass args into nodes. )
     - launch file
