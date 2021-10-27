@@ -150,3 +150,20 @@
         ```
 4. rviz plugins
     - if parent class is ```rviz::Display```, then you will see it under display Add. If parent class ```rviz::Tools```, click +
+
+========================================================================
+### Nodelets
+========================================================================
+1. Principle: [Tutorial](https://learning.oreilly.com/library/view/ros-programming-building/9781788627436/49c4064b-5987-45c4-acf3-52b8c5ee9191.xhtml)
+
+2. Motivation: High volume of data transfer between nodes: e.g., TCP's serialization & copying, has a lot of packaging & unpackaging.
+    1. On same computer, you can pass a pointer. **Assuming message is not changed!**
+    2. Nodelets do the above. They're "threaded nodes" that
+        - Are **DYNAMICALLY loaded** (so they're plugins) into **nodelet manager**, then grouped into a single process
+        - If two nodelets communicate over the same topic, you can pass the address around. Otherwise, the message type will be the same?
+        - Appear to be independent, because their namespaces are preserved.
+    3. Only available at roscpp
+
+3. Caveats:
+https://www.clearpathrobotics.com/assets/guides/kinetic/ros/Nodelet%20Everything.html
+
