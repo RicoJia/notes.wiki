@@ -59,6 +59,7 @@
             - action
             - msg
             - srv
+
 ========================================================================
 ## Nodes 
 ========================================================================
@@ -200,6 +201,7 @@
 
 5. ```catkin_make install``` 
     - Now c++ code is generated here, ```~/catkin_ws/devel/include/beginner_tutorials/```, python in ```~/catkin_ws/devel/lib/python2.7/dist-packages/beginner_tutorials/msg``` 
+    - ```catkin_make install```: create ```install```, and a binary version in it. Good for distribution. 
 
 
 ### Common Errors and Tips for Messages 
@@ -507,10 +509,16 @@
         nh2.getParam("val", val);
         ```
     3. ```rosrun pkg node _arg_name``` **should have _at the front, otherwise it is not recognized by ros**.
-    ```cpp
-    // in cpp
-    nh2.getParam("arg_name", arg_name)
-    ```
+        ```cpp
+        // in cpp
+        nh2.getParam("arg_name", arg_name)
+        ```
+    4. Param Server
+        ```shell
+        # get param
+        rosparam get /use_sim_time
+        ```
+
 
 3. command line -> launch file -> node: (TODO: untested, used to pass args into nodes. )
     - launch file

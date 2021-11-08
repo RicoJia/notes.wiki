@@ -708,6 +708,7 @@ bin_num.count();        //# of 1s
        LOG("This is a dummy error");
     }
     ```
+
 - Sleep 
   ```c
   #include <unistd.h>

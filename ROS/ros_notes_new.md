@@ -362,6 +362,8 @@ try{
         <node pkg="rospy_tutorials" type="talker" name="talker">
          <!-- set a private parameter for the node -->
          <param name="talker_1_param" value="a value" />        
+          <arg     if="$(eval rviz_config=='')" name="command_args" value="" />
+          <arg unless="$(eval rviz_config=='')" name="command_args" value="-d $(arg rviz_config)" />
         <.node>
     ```
  - This is for more complicated types: in YAML

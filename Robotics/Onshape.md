@@ -1,4 +1,6 @@
+========================================================================
 ## Basic Operations
+========================================================================
 1. hide views
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/132961657-a3225ded-8fe9-4561-be24-cdda01743c6d.png" height="400" width="width"/>

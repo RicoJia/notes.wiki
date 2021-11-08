@@ -170,8 +170,9 @@
     - UltiSnippets is the engine, vim-snippets provides all the rules. If you want to customize, go to 
       ```~/.vim/plugged/vim-snippets/UltiSnips``` to change
     - add another filetype to UltiSnips: 
-        1. ```set filetype?``` to see filetype in vim
-        2. make the ```filetype.snippets```
+        1. ```set filetype?``` to see filetype in vim. If there's nothing, 
+            ```au BufRead,BufNewFile *.launch set filetype=xml```
+
 
 5. ctags
     - install like here vim - follow [this link](https://linuxhint.com/vim_ctags/)

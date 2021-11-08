@@ -23,28 +23,31 @@
         ```
 
 4. std::abs() in <cstdlib> only takes in integers, but in <cmath> it takes in floats.  you can use std::fabs() for floating point uses. 
-- std::count(beg_itr, end_itr, 'target'); 
-- std::abs vs std::fabs
-  - cmath's abs(-2.5) outputs 2. std::abs will output 2.5, because it has type overload.; 
-  - abs and fabs are there for backward compatibility. **So just use std::abs.** 
-- std::isnan()
-- std::numeric_limits<double>::quiet_NaN();
-- std::plus
-  ```cpp
-  #include <functional>   //std::plus
-  //Definition
-  template <typename T>
-  struct plus{
-      T operator(const T& x, const T& y){
-          return x + y; 
-        }
-    }
+    - std::abs vs std::fabs
+      - cmath's abs(-2.5) outputs 2. std::abs will output 2.5, because it has type overload.; 
+      - abs and fabs are there for backward compatibility. **So just use std::abs.**, can be used directly
 
-  // Example
-  std::transform(arr1, arr1 + 4, arr2, results, std::plus<int>);  //C++ 11
-  std::transform(arr1, arr1 + 4, arr2, results, std::plus<>);  //C++ 14
-  ```
-  - standard operator's type can be omitted in C++14, so ```std::plus<int> -> std::plus<>```
+5. std::count(beg_itr, end_itr, 'target'); 
+6. std::isnan()
+7. std::numeric_limits<double>::quiet_NaN();
+8. std::plus
+    ```cpp
+    #include <functional>   //std::plus
+    //Definition
+    template <typename T>
+    struct plus{
+        T operator(const T& x, const T& y){
+            return x + y; 
+          }
+      }
+
+    // Example
+    std::transform(arr1, arr1 + 4, arr2, results, std::plus<int>);  //C++ 11
+    std::transform(arr1, arr1 + 4, arr2, results, std::plus<>);  //C++ 14
+    ```
+    - standard operator's type can be omitted in C++14, so ```std::plus<int> -> std::plus<>```
+
+9. ```sqrt(1.5)``` 直接用
 
 ### Complex
 1. ```std::norm(complex<double>{motion_vector.at(i), motion_vector.at(i+1)}); ``` finding **squared** norm.

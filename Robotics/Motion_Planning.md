@@ -1,0 +1,313 @@
+========================================================================
+## Basic Flow (Acadmecism, old school)
+========================================================================
+1. Front End - Path Planning (High Dimension -> Rough Low Dimension Solution)
+    - Discrete Space
+    - Methods: 
+        1. A*, Dijkstra
+        2. Jump Point Search (Based on A*, most cases it's better, but there're exceptions sometimes.)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/138496934-ae55cc83-4e45-4b57-8592-46ce93f27266.jpeg" height="400" width="width"/>
+            </p>
+        3. Sampling Based Method
+            - PRM
+            - RRT (随机撒点，将这个点连到最近的树上，盼望收敛，但不是最优)
+            - Optimal Sampling-based Methods (RRT*)
+            - Informed RRT* 
+        4. Kinodynamic Path Finding: consider kinematic constraints
+            - state, state boundary value optimal control problem
+            - State Lattice Approach (high dimension A*)
+            - Kinodynamic RRT* (Common)
+            - Hybrid A* (Common Method)
+
+2. Back End - Trajectory Generation & Optimization
+    - Continuous Space
+    - Methods 
+        1. Minimum SNAP Trajectory Generation
+            - Differential Flatness?
+            - Closed form solution to SNAP
+            - Time Allocation
+        2. Soft and Hard Constrained Trajectory Optimization. What constraints - dynamic constraints
+            - Soft: having a tendency to generate this
+            - Hard: enforcing it.
+        3. Markov Decision Process based (MDP)
+            - Uncertainties & cost,
+            - Minimax Cost
+            - Value iteration, Real time Dynamic Programming
+        4. MPC (Model Predictive Control)
+            - Linear MPC
+            - Non-linear MPC
+
+2. Other Navigation Methods: 
+    - End-to-End Navigation: directly from sensor information to navigation. **Active research, but not applicable yet** 
+    - Navigation based on Neuro Nets 
+
+3. Now: realtime 3D point generation, estimate cost to get to a point
+    1. Basic Requirements: 
+        - collision free 
+        - Kinematically executable 
+        - Smooth 
+    2. A good roboticist: 
+        - If the problem doesn't exist, it's not a problem
+        - Must be an engineer first, know how things are implemented
+        - Hot topics are just hot, don't follow them blindly
+        - Don't just do things on simulation, do it in real life
+        - Prefer simple yet effective solutions
+        - Be honest, face problems
+        - Don't do it, or do it well
+        - Before Criticizing, try it. 
+
+========================================================================
+## Search Based Methods 
+========================================================================
+### Basic Concepts
+1. C space is space that **contains all robot configurations**. You have to access the list and modify
+    - a robot is a point in C-space.
+    - need to represent the obstacles in C-space too. They can be simplified as balls (conservative, with inflation).
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139700617-13564817-e94b-4d68-99fe-8ada14efcea9.png" height="200" width="width"/>
+        </p>
+
+2. Graph Search
+    1. Setup: a map is a bunch of node, with connectivity. (undirected, cyclic, weighted)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139703025-ac39b616-13b6-42b1-af19-186990d7d1ba.JPEG" height="200" width="width"/>
+        </p>
+    2. So finding a path, is to search on a huge graph, yielding a search tree. The tree might be too big, so need to use heuristics to cut off the graph
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139703029-1fb62881-c30f-49bc-8f9c-5871cb1c1bbb.JPEG" height="200" width="width"/>
+        </p>
+    3. Then backtrack from the node
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139703032-642c3225-0395-47ea-898d-843a1dc4cb71.JPEG" height="400" width="width"/>
+        </p>
+
+3. Completeness: can find a path if there exists at least one. 
+
+### BFS, DFS
+1. BFS, DFS: use queue/stack and add nodes into it one by one, and pop nodes FIFO, LIFO
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/139722087-9b2a2707-130b-45ea-86bc-90cf16e95c09.jpeg" height="600" width="width"/>
+    </p>
+    - BFS is better, because DFS does more redundant search??
+    - When the cost for all edges is 1, BFS will find the best path.
+
+2. But what if the cost of edges is not all 1? Use heuristics (cost to goal), in Best First Search algos: Greedy Best-First-Search, Dijkstra, A\*
+    - Cost has to do with energy and terrain
+    - Open List, Closed List(nodes that have been examined)
+    - **Open list can use**: ```std::multimap```, ```std::priority_queue```, ```std::make_heap```
+
+### Best Search Methods
+1. Greedy Best Search
+    - Not optimal, coz it doesn't consider the cost to get to the current node.
+    - But can be complete with a closed list, so it doesn't get stuck in a loop
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139739145-94ef5db6-5703-4033-8602-9f93e50ab60d.JPEG" height="400" width="width"/>
+        </p>
+    - Procedure
+        1. Open List with start node, closed list.
+        2. Loop until loop is empty 
+            1. Pop the first node in the priority queue,
+                - mark it as visited
+                - and put it in closed list
+            3. If the node is goal, quit
+            4. For each neighbor node, If "unvisited": 
+                - mark as to_visit
+                - calculate ```h(x)```, update it h(x) with ```min(h(x), h(x)_0)``` 
+                - push on to priority queue
+        3. Back track from goal node in closed_list
+
+2. Djikstra: all nodes will be explored. Like BFS. 
+    - use cost to the current node ```h(x)``` only. Can't see how far we are to the goal
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139739147-08a8462b-cb5e-4cf6-93cf-54934a8ca55d.JPEG" height="400" width="width"/>
+        </p>
+
+    - Procedure: similar to greedy, except ```h(x) -> g(x)``` (existing cost)
+
+3. A*: same as Greedy, except ```h(x) -> h(x) + g(x)```
+    - As long as **heuristics < actual cost** (admissible), we have optimal
+        - L2 norm, L3 norm... 0 distance (Dijkstra) are all admissible, but they're not close to the true cost
+    - **In practice, this is what we need to spend time on.**
+    - A start is more goal oriented
+    - weighted A*, epsilon * h(x). Can be orders of magnitude faster than A*.
+
+4. Heuristics:
+    - There's a closed form "best heuristics": cost when no obstacle (aka diagonal)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139899672-d6dd829e-db7d-424d-a2d9-328a5b7cbd86.JPEG" height="400" width="width"/>
+        </p>
+
+    - Tie breaker: prefer straight line over big turns: (similar triangle when straight)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139899683-077c8ae9-8093-40af-a3ae-bb421ed57044.JPEG" height="400" width="width"/>
+        </p>
+
+    - [Heuristics Comparison](https://www.growingwiththeweb.com/2012/06/a-pathfinding-algorithm.html)
+
+### Jump Point Search (JPS)
+1. Jump Point Search: truly outperforms the tie breaker, by not expanding neighbors that lead to the same cost ```g(x)```. Biggest Difference from A* is the neighbor list. "Jump neighbors"
+    1. Phylosophy:
+        1. Why choose a point as neighbor, if there's a cheaper/ equally expensive way to get to it?
+        2. We just forcus on the horizontal, vertical, and diagonal directions, because other rows, columns, diagonal cells will be visited next time
+        3. Prefer straight lines. Horizontal, Diagonal, Vertical.
+        4. We may visit more points, but pushing, popping for queue are ```O(log n)```
+    2. Reality: Many times slower than A*, if the map is big
+
+2. Define the forced neighbors: **neighbors that we HAVE TO visit the current node first**, because it's blocked by an obstacle so no other way can be cheaper. Therefore, the node with at least one forced neighbor must be evaluated in the future. 
+    1. Two types of nodes with forced neighbors: 
+        - For completion, goal is qualified as a Node with at least one forced neighbor
+        - by pattern matching
+    2. add the node with a forced neighbor to OL.
+        - if we hit an obstacle/wall right on, it's not considered a node with forced neighbors
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546582-943f4532-26db-4e1a-8c6d-33dbbe4f4656.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Now you must be wondering: are we missing something if we don't add the obstacle/wall? Nope. think: when there's no obstacle, goal node will be added in one scan as a "node with a forced neighbor". Then it gets evaluated, popped, and the path will be a simple straight line!
+
+3. Our goal is to find a node with forced neighbor, in 8 directions, as a new **jump point neighbor**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/140546565-2cd8cc40-e6a5-4b19-a916-62b1dea36d5a.JPEG" height="400" width="width"/>
+    </p>
+
+4. for a quadrant, 1 out of 4: 
+    1. from the current "look-ahead" base point, look diagonally**by one rectangle**. If this cell has a forced neighbor, add it to open list  
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546575-4ff88354-71eb-47eb-ac64-a4e581127d9b.JPEG" height="400" width="width"/>
+        <figcaption align="center">caption</figcaption>
+        </p>
+
+    2. from the current "look ahead" base point, look straight. We just look straight, and not the row above/below us, because they're cheaper to get to (later, when we move 1 cell diagonally)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546576-3255eb3e-f7a9-457b-9b0f-dae66cbbfd1b.JPEG" height="300" width="width"/>
+        </p>
+
+    3. Before this step, if the current look-ahead base point has a forced neighbor, add to OL. Else, If still nothing is found, move diagonally
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546578-fd114612-fdeb-49f4-b776-b5294aaa42aa.JPEG" height="300" width="width"/>
+        </p>
+
+5. The **BEST tutorial** I found is actually [this, with pseudocode](https://gamedevelopment.tutsplus.com/tutorials/how-to-speed-up-a-pathfinding-with-the-jump-point-search-algorithm--gamedev-5818)
+    - [JPS Online Demo](http://qiao.github.io/PathFinding.js/visual/)
+
+### State Lattice Methods
+1. From the current state, steer at different angles
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/138504880-1e1479fb-e2be-4432-8e22-6d89a51444ea.jpeg" height="400" width="width"/>
+    </p>
+
+2. Disadvantages: 
+    - Graph is too big, takes too long 
+
+### Hybrid A* (TODO)
+1. Basic Principle: 
+    1. Maintains the grid. But in each grid: 
+        - find the best state lattice in that grid
+        - Use that state Lattice 
+
+    2. Illustrations
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138506822-4c03bfd9-fb82-4bad-a39c-a7b7a1d503b9.png" height="400" width="width"/>
+        </p>  
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138507424-2f79968e-e907-498e-867a-83f382b8aab7.png" height="400" width="width"/>
+        </p>
+
+========================================================================
+## Sampling Based Methods
+========================================================================
+### PRM 
+1. PRM (early): 随机撒点,剔除冗余点，盼望收敛
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/138497517-1fbf0139-7558-4f9a-9142-ab0aa45cf0db.jpeg" height="200" width="width"/>
+    </p>
+
+### RRT*
+1. Working Principle: 当加入新点时，1. Find min total cost vertex within a radius. 2. rewire the graph
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/138501536-bc25a485-7108-471e-986a-e27fe772f203.jpeg" height="400" width="width"/>
+    </p>
+
+2. Disadvantages: Will converge to an optimal path
+    - Vertex search and rewiring takes a lot of time!
+
+3. Advantages: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/138498200-addecf66-787d-4ce1-9445-63bb34e64368.png" height="400" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
+
+### Informed RRT
+1. 在已有的路径上画一个椭圆，并不停缩小椭圆范围, 比RRT* yao好
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/138502045-351ea10a-aa7b-44dc-a90d-8acadc41b231.png" height="400" width="width"/>
+    </p>
+
+### Kinodynamic RRT*
+1. Follow RRT* path
+2. Sample a random state? 
+3. Solve two state boundary optimal control problem
+
+## Trajectory Optimization
+1. Minisnap - Vijay Kumar, getting waypoints, flight through hoops
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/138509501-e5b7290e-1ea7-4777-8192-79e62a03ec9e.png" height="400" width="width"/>
+    </p>
+
+2. Working Principle? 
+    - After generating a trajectory using the path waypoints, if a segment has a collision, then get the mid point of the two waypoints.
+
+========================================================================
+## Maps 
+========================================================================
+1. 2.5D map: https://github.com/anybotics/grid_map
+    1. Fixed camera angle 
+        <p align="center">
+        <img src="https://zh.wikipedia.org/wiki/%E5%81%BD%E4%B8%89%E7%B6%AD#/media/File:Lincity-ng.png" height="400" width="width"/>
+        </p>
+    2. every 2D pixel has an elevation 
+    3. 可以对网格进行密集的切分, grid map can be queried O(1)
+
+2. 二叉树可以用来表示3D 物体位置: (octomap): 
+    - one child has 8 neighbors 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138514137-df5fa06f-5355-4437-8a6c-03fbe5383dbc.png" height="300" width="width"/>
+        </p>
+
+    - So 1 3D position can lead to this "sparse" constellation
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138514500-e155d3a8-821d-4ec8-b0db-fe4055dea87c.png" height="400" width="width"/>
+        <figcaption align="center">caption</figcaption>
+        </p>
+
+    - Indexing time: You need nlog(n) time to search thru a tree
+
+3. Voxel Hashing
+    - Most sparse, used for RGBD reconstruction
+    - principle
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138515500-2d001e02-64cd-410c-8394-e4092a361686.jpeg" height="400" width="width"/>
+        </p>
+
+4. Point Cloud: point cloud library
+    - unordered, 
+    - No index Query
+    - Rotational camera might be cheaper
+
+5. Distance Field maps: TSDF (Truncated Signed Distance Functions), ESDF (Euclidean Signed Distance Functions)
+    - positive distance from camera to obstacle. From obstacle to inf is negative distance. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138566324-ec7abb95-bdf4-4eec-bcea-a75940f14234.png" height="400" width="width"/>
+        </p>
+
+    - But it only cares about distance within a certain area. Outside the area is NA. So not very useful 
+
+    - ESDF instead has all the values. Fiesta ![Link](https://github.com/HKUST-Aerial-Robotics/FIESTA)
+
+    - Voronoi Digram Map: at the center of the polygon stands a cell tower. Points within a polygon has the center as the closest cell tower
+        - Skeleton Map? Extracts "skeleton" out of ESDF and does planning on a voronoi diagram map?
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/138566938-80fc8acd-e74f-4a94-974f-c3acaa53d34c.png" height="400" width="width"/>
+            </p>

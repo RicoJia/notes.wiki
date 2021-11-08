@@ -158,6 +158,19 @@
     - ```or```
         - ```(1 or 3) is 1```, weird logic, **Don't write it this way!**
     
+12. Assignment ```=```
+    - **Different from C++**: referenced object don't change if you assign the reference to something else
+        ```python
+        a = ls
+        a = ls2
+        ```
+
+        <p align="center">
+        <img src="https://i.stack.imgur.com/FdaCu.png" height="200" width="width"/>
+        </p>
+
+    - **No easy way to referene part of a list** 
+  
 ========================================================================
 ## Functions
 ========================================================================
@@ -481,6 +494,13 @@
 ### Basic Types
 1. msg_buf = b''  this is bytes.
     - ```'A' != b'A'```, cuz in Python3, byte is not the same as char. ```b''``` is byte array, used to present low level stuff.
+    - number to bytes: ```(1024).to_bytes(number_of_bytes, BYTEORDER)```. Byte order can be little endian or big endian.
+    - Concatenate raw bytes: 
+        ```
+        raw_bytes = b''
+        raw_bytes += (1024).to_bytes(num_of_bytes, BYTEORDER)
+        ```
+    - ```0xff``` is the same as ```0xFF``` in Python
 2. the ptr of the same object may change
     - id: each python object has an id. When a variable is assigned a new value, it becomes a different object.
       ```python
@@ -729,18 +749,26 @@
 ## Multithreading
 ========================================================================
 1. you actually just have one thread
-  ```python
+    ```python
     # foo_thread = threading.Thread(target=start_foo, args=())
     # foo_thread.start()
     foo_thread.join()
-  ```
+    ```
     - **Python multithreading is still better than single-threaded**, because for optimizable functions such as sleep(), you can wait while executing another one!!
 
-2. you can install a package locally: 
+2. Many data structures in Python is atomic, because of the single-threaded model. As long as there's only one store/read from the variable in the **bytecode**
+    ```python
+    import dis 
+    def foo(): 
+      a+=1
+    dis.dis(foo)
+    # see this: 
+      0 LOAD_GLOBAL              0 (true)
+      2 STORE_FAST               0 (a)
+      4 LOAD_CONST               0 (None)
+      6 RETURN_VALUE
     ```
-    pip3 install --no-deps -e .   
-    // need makfile? 
-    ```
+
 3. concurrent.features
     - ```ThreadPoolExecutor``` and ```ProcessPoolExecutor``` (launch some processes)
     - still needs ```GIL```
@@ -774,47 +802,49 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
 ## Low level 
 ========================================================================
 ### Logging and Warning
-- Warnning
+1. Warnning
   ```python
   raise StopIteration
   raise ValueError("Temperature below -273.15 is not possible.")
   ```
 ### Import
-- relative import
-  ```
-  └── project
-      ├── package1
-      │   ├── module1.py
-      │   └── module2.py
-      └── package2
-          ├── __init__.py
-          ├── module3.py
-          ├── module4.py
-          └── subpackage1
-              └── module5.py
-  ```
-- If we have the above class and func definitions:
-  ```
-  package1/module2.py contains a function, function1.
-  package2/__init__.py contains a class, class1.
-  package2/subpackage1/module5.py contains a function, function2.
-  ```
-  1. import function1 into the package1/module1.py
-    ```from .module2 import function1```
-  2. import class1 and function2 into the package2/module3.py
-    ``` python
-    from . import class1 #. means the current package, and __init__ is automatically imported as a module
-    from .subpackage1.module5 import function2
+1. relative import
     ```
-  3. import function 1 into module5.py
-    ```python
-    from ...package1.module2 import function1     # .. ... can be used as well.
+    └── project
+        ├── package1
+        │   ├── module1.py
+        │   └── module2.py
+        └── package2
+            ├── __init__.py
+            ├── module3.py
+            ├── module4.py
+            └── subpackage1
+                └── module5.py
     ```
-- Cautions:
-  1. No . .. ... in import
-  2. if launched as a single file, "__name__" becomes "__main__", so it doesn't contain package structure info
-    - Python doesn't look at the file system structure, so **you cannot do from .. import**
-    - If a file is launched by another file, then "__name__" will become the relative file path.
+
+2. If we have the above class and func definitions:
+    ```
+    package1/module2.py contains a function, function1.
+    package2/__init__.py contains a class, class1.
+    package2/subpackage1/module5.py contains a function, function2.
+    ```
+    1. import function1 into the package1/module1.py
+      ```from .module2 import function1```
+    2. import class1 and function2 into the package2/module3.py
+      ``` python
+      from . import class1 #. means the current package, and __init__ is automatically imported as a module
+      from .subpackage1.module5 import function2
+      ```
+    3. import function 1 into module5.py
+      ```python
+      from ...package1.module2 import function1     # .. ... can be used as well.
+      ```
+
+3. Cautions:
+    1. No . .. ... in import
+    2. if launched as a single file, "__name__" becomes "__main__", so it doesn't contain package structure info
+        - Python doesn't look at the file system structure, so **you cannot do from .. import**
+        - If a file is launched by another file, then "__name__" will become the relative file path.
 
 ### OS
 1. list all files
@@ -826,11 +856,13 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
                 print(input_file)
         ```
     - ```os.listdir(path)```: list all immediate files in the path
+
 2. Command line argument
     ```python
     import sys
     print(sys.argv[1])   #will see -t, or something like that, be careful with -
     ```
+
 3. [simulate key strokes](https://nitratine.net/blog/post/simulate-keypresses-in-python/)
 
 4. remove a file: 
@@ -854,6 +886,19 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
 ### time
 1. time.time(), float, seconds, since epoch
 
+### Serial 
+1. example 
+    ```python
+    import serial 
+    ser = serial.Serial("/dev/ttyUSB2", 9600, timeout=2)
+    byte = (0xFF).to_bytes(1, "little")
+    ser.write(byte)
+    while True: 
+      a = ser.read(1)
+      if a: 
+        print(ord(a))
+    ```
+    
 ========================================================================
 ## Applications
 ========================================================================

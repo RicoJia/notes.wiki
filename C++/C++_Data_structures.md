@@ -484,11 +484,10 @@ access a map element in const member function:
   6. No 2 consecutive red nodes, but 2 consecutive black nodes are legit. 
                             
 ========================================================================
-## Set 
+## Set & Tuple
 ========================================================================
-
 ### unordered_set
-0. #include <unordered_set>     //using hash table  
+0. ```#include <unordered_set>     //using hash table```  
 1. operations: 
     a. insert 
         std::unordered_set<double>::const_iterator it = myset.insert(element);
@@ -498,36 +497,52 @@ access a map element in const member function:
     b. find 
         myset.find(something)
 
-### ```std::multiset``` and ```std::multimap```
-- ordered
-- allows multiple instances
-- can erase more than 1 element by providing start and end iterator
-- e.g 
-  ```cpp
-    #include <set>
-    multiset<int> s; 
-    s.insert(12); 
-    s.insert*(10); 
-    s.insert*(10); 
-    s.insert*(2); 
-
-    //ascending order
-    for(auto it = s.begin(); it != s.end(); it++){
-      cout << *it <<endl; 
-    }
-
-    auto it1 = s.find(90); 
-    auto it2 = s.find(10); 
-    s.erase(it1, it2); 
-  ```
-- multimap: multiple elements can have the same key, always sorted
-- get elements from ```tuple```
-  ```cpp
+### Tuple 
+1. get elements from ```tuple```
+    ```cpp
     double gpa;
     char grade;
     std::string name;
     std::tie(gpa, grade, name) = std::make_tuple(3.8, 'A', "张三");
-  ```
+    ```
+
+### ```std::multiset``` and ```std::multimap```
+1. Basics 
+    - allows multiple instances
+    - ordered, **naturally ascending**. To get a descending map: 
+        ```cpp
+        std::multimap<int, string, std::greater<int>> mp; 
+        ```
+    - ```mp.begin()``` returns the first element 
+    - can erase more than 1 element by providing start and end iterator
+        ```cpp
+        mp.erase(mp.begin(), mp.end())
+        // erasing (mp.rend()) will cause problems
+        mp.erase(std::prev(mp.end()))
+        ```
+    - e.g 
+        ```cpp
+        #include <set>
+        multiset<int> s; 
+        s.insert(12); 
+        s.insert*(10); 
+        s.insert*(10); 
+        s.insert*(2); 
+
+        //ascending order
+        for(auto it = s.begin(); it != s.end(); it++){
+          cout << *it <<endl; 
+        }
+
+        auto it1 = s.find(90); 
+        auto it2 = s.find(10); 
+        s.erase(it1, it2); 
+        ```
+
+2. multimap: multiple elements can have the same key, always sorted
+    - because of this, there's no array index operator ```[]```  
+    - so you also  **have to use insert**
+   
 
 ========================================================================
 ## array 
@@ -594,9 +609,9 @@ access a map element in const member function:
 ========================================================================
 ## Vector 
 ========================================================================
-
 1. vector::front, vector::back() returns reference
-  - vector.front() vs vector.begin(): vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
+    - vector.front() vs vector.begin(): vector.front() gives you direct reference, while vector.begin() gives you an iterator. 
+
 2. Cautions
   1. Before you use vector: Do you need push_back, erase, etc? If not, you can use an array array?
     ```cpp
@@ -674,7 +689,6 @@ access a map element in const member function:
             [&routes](const auto& pair){routes.emplace_back(pair.first)}); 
         web_server_ptr_ = std::move(std::make_unique<util::Webserver>( "Server", port_, routes, callback));
        ``` 
-4. <> operator: map<string vector<int> > 这个> 中间要隔开，不然他是>>!
 5. emplace_back vs push_back:
   - for rvalue references, push_back constructs a temporary object first, then move the object into vector. Or, you can do push_back(single_argument). But for emplace_back(arguments), you can just pass in arguments. 
   - emplace_back does not create temporary object, instead it will construct the object right in the vector. Hence it's better. Therefore, you should always use emplace_back. 
@@ -738,79 +752,85 @@ access a map element in const member function:
       ```
     
 6. std::copy on vector - reserve space because back_inserter calls push_back and resize the vector
-```c++
- std::back_inserter(v.begin(), v.end(), std::back_inserter(new_v)); 
-
-```
+    ```c++
+     std::back_inserter(v.begin(), v.end(), std::back_inserter(new_v)); 
+    ```
 7. clear: vector.clear(); 
 
-8. insert: vec.insert(iterator_pos, val); 
+8. insert: ```vec.insert(iterator_pos, val);``` 
 
 9. [] does not check bounds, since **You don't pay for what you don't use**
 
-========================================================================
-## Stack 
-========================================================================
-std::stack <int> stack
-stack.push_back()
-stack.pop_back()
+10. reverse a vector: ```std::reverse(vec.begin(), vec.end())```
 
-
-#### An idiom for passing a huge vector as pointer
-```cpp
-std::vector< boost::shared_ptr< Layer > > * getPlugins();   // in ROS::costmap2d
-std:;vector< boost::shared_ptr<Layer> >::const_iterator i = costmap_ros -> getLayeredCostmap()->getPlugins()->begin();      //note here you use **->begin()**   	 
-```
+========================================================================
+## Stack Queue Deque List Priority_Queue 
+========================================================================
+### Stack
+1. Basic Example 
+    ```cpp
+    std::stack <int> stack
+    stack.push_back()
+    stack.pop_back()
+    ```
 
 ### std::queue
-    empty    Test whether container is empty (public member function )
-    size    Return size (public member function )
-    front    Access next element (public member function )
-    back    Access last element (public member function )
-    push    Insert element (public member function )
-    emplace    Construct and insert element (public member function )
-    pop    Remove next element (public member function )
-    swap    Swap contents (public member function )
-
- - notice: priority_q.front(); priority_q.pop();
-
-### std::queue
-this is implemented on top of another STL container, hence called "container adaptor". 
+1. this is implemented on top of another STL container, hence called "container adaptor". 
 the functionalities are very basic: 
-1. size()
-2. emplace(), push(c), pop()
-3. front(), back()
-4. queue.empty()
-5. queue.swap(another_queue)    //swap their contents. 
+    1. size()
+    2. emplace(), push(c), pop()
+    3. front(), back()
+    4. queue.empty()
+    5. queue.swap(another_queue)    //swap their contents. 
  
 ### std::dequeue
-Pros: 
- - deque provides efficient push_back, push_front, pop_back(), and pop_front(). 
- - deque has all basic functionalities as vector. 
-cons: 
- - .at() indexing is not as efficient, as deque does not have a contiguous memory. 
- - if you do not have the pros, use std::vector.  
+1. Pros: 
+   - deque provides efficient push_back, push_front, pop_back(), and pop_front(). 
+   - deque has all basic functionalities as vector. 
+2. cons: 
+   - .at() indexing is not as efficient, as deque does not have a contiguous memory. 
+   - if you do not have the pros, use std::vector.  
  
-#### Characteristics
-This is double ended queue, where 
+3. This is double ended queue, where 
     1. Elements can be added/deleted at the front and the back
     2. **You can have random access like a vector**
     3. Contiguous memory may not available.
-#### Implementation
-This is a linked list of array, where new elements are stored in these arrays. when arrays are full, you allocate more memory and insert them in the linked list. 
-![](deque.png)
 
-#### Usage
-1. you can do deque.insert(iterator, value). iterator can be dq.end(), since insert will put the element right at that spot and shift everything behind. 
+4. Implementation
+    1. This is a linked list of array, where new elements are stored in these arrays. when arrays are full, you allocate more memory and insert them in the linked list. 
 
+5. Usage
+    1. you can do deque.insert(iterator, value). iterator can be dq.end(), since insert will put the element right at that spot and shift everything behind. 
 
 ### List
-
 1. push_back()
 2. erase(iterator)  or erase(it1, it2) to delete a range of iterators
     return: iterator points to the next item.    
 3. **list::remove(val), this is different than vector::remove()**. this removes an element by value. 
  
+### Priority_Queue
+1. ```std::priority_queue```: like managing a heap, but without accidentally mess up the ordering. 
+2. ```std::greater<T>``` will cause the smallest element to be on top
+    ```c++
+    int main()
+    {
+      // pq is a "container adapter", i.e., on top of an existing container like std::vector or deque
+      // allows duplicates, which is like std::multiset
+      // O(log(n)) Internally this is a heap
+      // Good explanation: http://pages.cs.wisc.edu/~vernon/cs367/notes/11.PRIORITY-Q.html
+      std::priority_queue<int, std::vector<int>> pq; // by default, top of the pq is the greatest
+      
+      std::vector<int> vec = {24, 3, 15, 26, 38}; 
+      for (unsigned int i = 0; i < vec.size(); ++i) {
+        pq.push(vec.at(i)); 
+      }
+
+      while (!pq.empty()){
+        cout<<pq.top()<<endl; 
+        pq.pop(); 
+      }
+    }
+    ```
 
 ========================================================================
 ## Function & functors 
