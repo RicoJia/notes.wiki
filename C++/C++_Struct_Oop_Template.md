@@ -348,13 +348,9 @@
   }
   ```
 
-<<<<<<< HEAD
 ========================================================================
 ## Operator Overloading
 ========================================================================
-=======
-### Operator & Function Overloading
->>>>>>> 43b3bbdfbdc5b7a8705f75a4a88f3af99b883c24
 1. assignment operator: see the constructor section
 
 2. conversion operators
