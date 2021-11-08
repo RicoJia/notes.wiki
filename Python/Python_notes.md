@@ -56,6 +56,11 @@
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
 
 ========================================================================
+## Math
+========================================================================
+1. ```divmod(x,y)```
+
+========================================================================
 ## Keywords and Operators
 ========================================================================
 1. del
@@ -202,11 +207,25 @@
     inner_func()
     print(c)        # see 50
   ```
-  - Principles:
-    1. inner_func is a nested function, which has access to variables in the outer function.
-    2. The outer function variables are by-default read only.
-    3. if you declare a variable locally, then that will be a local variable, nothing to do with the outer one
-    4. If you declare a variable nonlocal, then you can modify the original copy.
+    - Principles:
+        1. inner_func is a nested function, which has access to variables in the outer function.
+        2. The outer function variables are by-default read only.
+        3. if you declare a variable locally, then that will be a local variable, nothing to do with the outer one
+        4. If you declare a variable nonlocal, then you can modify the original copy.
+    - nested function can access members
+        ```python
+        class Foo:
+            def __init__(self):
+                self.var = 100
+            def bar(self):
+                def baz():
+                    self.var = 999
+                baz()
+
+        f = Foo()
+        f.bar()
+        print(f.var)
+        ```
 
 4. closure
   - once a tmp data is passed into an function object, its value gets saved. Three conditions must be met: 
@@ -476,6 +495,8 @@
     - python tries to abstract away pointer as it's against the zen of python. Also Python focuses on usability of speed.
     - modules in Python is singletons
 
+3. [time complexity](https://wiki.python.org/moin/TimeComplexity). list find, pop are o(n). set is o(1) 
+
 ### Iterator
 - "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
   - Use next() on iterables
@@ -571,6 +592,18 @@
     list_1.extend(list_2)   # list_2 is an iterable,
     list_1.extend(create_generator())   #generator is also an iterable
     ```
+    - better than +=, because ```extend loads local, closure, and global variables```, but ```+=``` loads only legit local variables
+        ```python
+        def main(): 
+          l = [1,2,3]
+          def foo(): 
+            l.extend([4])
+          def bar(): 
+            l += [4]
+        foo()
+        bar() # will fail
+        ```
+
 2. higher order functions: 
     - map: apply a transform to the old iterable, and store in a new iterable
     - filter
@@ -643,6 +676,8 @@
     ```python
     input_dict = pickle.loads(payload)
     ```
+3. ```str.endswith("s")```
+    - ```str.center(5, "*")```, in total len(str) is 5, with * on the sides
 
 ### List 
 1. create a list
@@ -807,10 +842,18 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
     ```python3
     path = os.path.dirname(os.path.abspath(__file__)) + "/test.png"
     ```
+    - basename
+        ```python
+        import os
+        os.path.exists("path")
+        os.path.basename("/home/jj")  #basename is jj
+        ```
 6. remove a file: ```os.remove(pickled_bag)```
 
+7. print to stderr: ```sys.stderr.write("something")```
 ### time
 1. time.time(), float, seconds, since epoch
+
 ========================================================================
 ## Applications
 ========================================================================
@@ -818,8 +861,13 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
     ```python
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument('--directory', required=True, type=str, help='some comments here')
-    python3 file.py --directory "/srv"
+    group = parser.add_mutually_exclusive_group(required=True)  #THIS IS GREAT!
+    group.add_argument("--path", type=str, help="path to directory with labeled tracker bag files in it")
+    parser.add_argument("--subdirectories", required=False, action="store_true", help="include subdirectories when searching a path")
+    args = parser.parse_args()
+    if args.path is not None: 
+      with open("path", 'r') as input_file: 
+        config = yaml.safe_load(input_file)
     ```
 2. How to test the vaVlidity of YAML?
     ```python
@@ -847,6 +895,11 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
     ```
     - Exception before Python 3.11 is kinda expensive if no exception is raised.
 
+4. colored text
+    ```python
+    from termcolor import colored
+    print(colored('hello', 'red'))
+    ```
 
 ========================================================================
 ## Testing

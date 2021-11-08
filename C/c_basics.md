@@ -354,6 +354,8 @@
       #pragma GCC visibility pop
       ```
     - So the dynamic symbol will become smaller. Something for optimization
+    - **Don't use it with exceptions**
+    - **Don't put #include in it**
     - http://hirntier.blogspot.com/2008/09/gcc-visibility.html
 
 
