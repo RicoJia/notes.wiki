@@ -95,6 +95,7 @@
 2. But what if the cost of edges is not all 1? Use heuristics (cost to goal), in Best First Search algos: Greedy Best-First-Search, Dijkstra, A\*
     - Cost has to do with energy and terrain
     - Open List, Closed List(nodes that have been examined)
+    - **Open list can use**: ```std::multimap```, ```std::priority_queue```, ```std::make_heap```
 
 ### Best Search Methods
 1. Greedy Best Search
