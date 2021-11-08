@@ -58,8 +58,138 @@
         - Before Criticizing, try it. 
 
 ========================================================================
-## Search Methods 
+## Search Based Methods 
 ========================================================================
+### Basic Concepts
+1. C space is space that **contains all robot configurations**. You have to access the list and modify
+    - a robot is a point in C-space.
+    - need to represent the obstacles in C-space too. They can be simplified as balls (conservative, with inflation).
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139700617-13564817-e94b-4d68-99fe-8ada14efcea9.png" height="200" width="width"/>
+        </p>
+
+2. Graph Search
+    1. Setup: a map is a bunch of node, with connectivity. (undirected, cyclic, weighted)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139703025-ac39b616-13b6-42b1-af19-186990d7d1ba.JPEG" height="200" width="width"/>
+        </p>
+    2. So finding a path, is to search on a huge graph, yielding a search tree. The tree might be too big, so need to use heuristics to cut off the graph
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139703029-1fb62881-c30f-49bc-8f9c-5871cb1c1bbb.JPEG" height="200" width="width"/>
+        </p>
+    3. Then backtrack from the node
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139703032-642c3225-0395-47ea-898d-843a1dc4cb71.JPEG" height="400" width="width"/>
+        </p>
+
+3. Completeness: can find a path if there exists at least one. 
+
+### BFS, DFS
+1. BFS, DFS: use queue/stack and add nodes into it one by one, and pop nodes FIFO, LIFO
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/139722087-9b2a2707-130b-45ea-86bc-90cf16e95c09.jpeg" height="600" width="width"/>
+    </p>
+    - BFS is better, because DFS does more redundant search??
+    - When the cost for all edges is 1, BFS will find the best path.
+
+2. But what if the cost of edges is not all 1? Use heuristics (cost to goal), in Best First Search algos: Greedy Best-First-Search, Dijkstra, A\*
+    - Cost has to do with energy and terrain
+    - Open List, Closed List(nodes that have been examined)
+
+### Best Search Methods
+1. Greedy Best Search
+    - Not optimal, coz it doesn't consider the cost to get to the current node.
+    - But can be complete with a closed list, so it doesn't get stuck in a loop
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139739145-94ef5db6-5703-4033-8602-9f93e50ab60d.JPEG" height="400" width="width"/>
+        </p>
+    - Procedure
+        1. Open List with start node, closed list.
+        2. Loop until loop is empty 
+            1. Pop the first node in the priority queue,
+                - mark it as visited
+                - and put it in closed list
+            3. If the node is goal, quit
+            4. For each neighbor node, If "unvisited": 
+                - mark as to_visit
+                - calculate ```h(x)```, update it h(x) with ```min(h(x), h(x)_0)``` 
+                - push on to priority queue
+        3. Back track from goal node in closed_list
+
+2. Djikstra: all nodes will be explored. Like BFS. 
+    - use cost to the current node ```h(x)``` only. Can't see how far we are to the goal
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139739147-08a8462b-cb5e-4cf6-93cf-54934a8ca55d.JPEG" height="400" width="width"/>
+        </p>
+
+    - Procedure: similar to greedy, except ```h(x) -> g(x)``` (existing cost)
+
+3. A*: same as Greedy, except ```h(x) -> h(x) + g(x)```
+    - As long as **heuristics < actual cost** (admissible), we have optimal
+        - L2 norm, L3 norm... 0 distance (Dijkstra) are all admissible, but they're not close to the true cost
+    - **In practice, this is what we need to spend time on.**
+    - A start is more goal oriented
+    - weighted A*, epsilon * h(x). Can be orders of magnitude faster than A*.
+
+4. Heuristics:
+    - There's a closed form "best heuristics": cost when no obstacle (aka diagonal)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139899672-d6dd829e-db7d-424d-a2d9-328a5b7cbd86.JPEG" height="400" width="width"/>
+        </p>
+
+    - Tie breaker: prefer straight line over big turns: (similar triangle when straight)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/139899683-077c8ae9-8093-40af-a3ae-bb421ed57044.JPEG" height="400" width="width"/>
+        </p>
+
+    - [Heuristics Comparison](https://www.growingwiththeweb.com/2012/06/a-pathfinding-algorithm.html)
+
+### Jump Point Search (JPS)
+1. Jump Point Search: truly outperforms the tie breaker, by not expanding neighbors that lead to the same cost ```g(x)```. Biggest Difference from A* is the neighbor list. "Jump neighbors"
+    1. Phylosophy:
+        1. Why choose a point as neighbor, if there's a cheaper/ equally expensive way to get to it?
+        2. We just forcus on the horizontal, vertical, and diagonal directions, because other rows, columns, diagonal cells will be visited next time
+        3. Prefer straight lines. Horizontal, Diagonal, Vertical.
+        4. We may visit more points, but pushing, popping for queue are ```O(log n)```
+    2. Reality: Many times slower than A*, if the map is big
+
+2. Define the forced neighbors: **neighbors that we HAVE TO visit the current node first**, because it's blocked by an obstacle so no other way can be cheaper. Therefore, the node with at least one forced neighbor must be evaluated in the future. 
+    1. Two types of nodes with forced neighbors: 
+        - For completion, goal is qualified as a Node with at least one forced neighbor
+        - by pattern matching
+    2. add the node with a forced neighbor to OL.
+        - if we hit an obstacle/wall right on, it's not considered a node with forced neighbors
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546582-943f4532-26db-4e1a-8c6d-33dbbe4f4656.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Now you must be wondering: are we missing something if we don't add the obstacle/wall? Nope. think: when there's no obstacle, goal node will be added in one scan as a "node with a forced neighbor". Then it gets evaluated, popped, and the path will be a simple straight line!
+
+3. Our goal is to find a node with forced neighbor, in 8 directions, as a new **jump point neighbor**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/140546565-2cd8cc40-e6a5-4b19-a916-62b1dea36d5a.JPEG" height="400" width="width"/>
+    </p>
+
+4. for a quadrant, 1 out of 4: 
+    1. from the current "look-ahead" base point, look diagonally**by one rectangle**. If this cell has a forced neighbor, add it to open list  
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546575-4ff88354-71eb-47eb-ac64-a4e581127d9b.JPEG" height="400" width="width"/>
+        <figcaption align="center">caption</figcaption>
+        </p>
+
+    2. from the current "look ahead" base point, look straight. We just look straight, and not the row above/below us, because they're cheaper to get to (later, when we move 1 cell diagonally)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546576-3255eb3e-f7a9-457b-9b0f-dae66cbbfd1b.JPEG" height="300" width="width"/>
+        </p>
+
+    3. Before this step, if the current look-ahead base point has a forced neighbor, add to OL. Else, If still nothing is found, move diagonally
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/140546578-fd114612-fdeb-49f4-b776-b5294aaa42aa.JPEG" height="300" width="width"/>
+        </p>
+
+5. The **BEST tutorial** I found is actually [this, with pseudocode](https://gamedevelopment.tutsplus.com/tutorials/how-to-speed-up-a-pathfinding-with-the-jump-point-search-algorithm--gamedev-5818)
+    - [JPS Online Demo](http://qiao.github.io/PathFinding.js/visual/)
+
 ### State Lattice Methods
 1. From the current state, steer at different angles
     <p align="center">
@@ -69,7 +199,7 @@
 2. Disadvantages: 
     - Graph is too big, takes too long 
 
-### Hybrid A* 
+### Hybrid A* (TODO)
 1. Basic Principle: 
     1. Maintains the grid. But in each grid: 
         - find the best state lattice in that grid

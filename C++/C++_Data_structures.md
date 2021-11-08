@@ -752,10 +752,9 @@ access a map element in const member function:
       ```
     
 6. std::copy on vector - reserve space because back_inserter calls push_back and resize the vector
-```c++
- std::back_inserter(v.begin(), v.end(), std::back_inserter(new_v)); 
-
-```
+    ```c++
+     std::back_inserter(v.begin(), v.end(), std::back_inserter(new_v)); 
+    ```
 7. clear: vector.clear(); 
 
 8. insert: ```vec.insert(iterator_pos, val);``` 
