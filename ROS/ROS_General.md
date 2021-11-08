@@ -201,6 +201,7 @@
 
 5. ```catkin_make install``` 
     - Now c++ code is generated here, ```~/catkin_ws/devel/include/beginner_tutorials/```, python in ```~/catkin_ws/devel/lib/python2.7/dist-packages/beginner_tutorials/msg``` 
+    - ```catkin_make install```: create ```install```, and a binary version in it. Good for distribution. 
 
 
 ### Common Errors and Tips for Messages 

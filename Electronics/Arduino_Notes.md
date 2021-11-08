@@ -30,11 +30,20 @@
 
 ## ROS
 1. ros serial: [getting started](http://wiki.ros.org/rosserial_arduino/Tutorials/Arduino%20IDE%20Setup)
-    - Note: as indicated [here](http://wiki.ros.org/rosserial_arduino/Tutorials/Adding%20Custom%20Messages), for groovy and above, this is a one-time thing: 
+    - Note: as indicated [here](http://wiki.ros.org/rosserial_arduino/Tutorials/Adding%20Custom%20Messages), for groovy and above, installing ros_lib is a one-time thing: 
         ```
         cd sketch_book/libraries
         rosrun rosserial_arduino make_libraries.py .
         ```
 
     - Note: ros and serial (like uploading) will clash
+    - generate msgs [see here](http://wiki.ros.org/rosserial/Tutorials/Adding%20Other%20Messages): 
+        ```
+        # in ros package
+        rosrun rosserial_client make_libraries ~/sketchbook/libraries
+        ```
+        - **Note: catkin_make doesn't delete the old srv file (just overwrites it). So need to delete build and devel if old srv file was generated**
+    - How to write service [see here](http://wiki.ros.org/rosserial_tivac/Tutorials/RGB%20srv)
+    -  run the node ```rosrun rosserial_python serial_node.py _port:=/dev/ttyUSB0```
+
 

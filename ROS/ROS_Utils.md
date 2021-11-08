@@ -234,6 +234,15 @@
 
 4. Shortcut: 2D goal, 3D goal, hit g
 
+### Rviz Plugins
+1. ```rviz``` plugin needs this for gdb
+    ```xml
+    <node pkg="rviz" type="rviz" name="rviz"
+      args="-d $(find annotate_rosbags)/rviz/annotate_rosbags.rviz" output="screen" launch-prefix="xterm -e gdb --args">
+    </node>
+    ```
+
+
 ### Tips and Errors for Rviz
 1. URDF-> /tf?
     1. add each link slowly. you can view it in
@@ -432,6 +441,11 @@
     - ```gazebo/link_states```: list all link states
     - ```gazebo/model_states```: the base of each model.
 
+8. Making a robot following a twist: build node that listens to ```cmd_vel```, and outputs: services
+    - ```/gazebo/apply_joint_effort```
+    - ```/gazebo/clear_joint_effort```
+    - it's generic but very inefficient because of the service calls, and interface an actual robot has
+
 ### sdf
 1. Tags
     1. **inertial and visual properties** for links to show in Gazebo!
@@ -499,19 +513,27 @@
         - tip link: last link in the chain
         - base link: parent link of the first link of the chain    
         - end effector: connected to parent links ONLY thru fixed joints. 
+            - **Finally the ball will be placed on the parent link of the eef**
     2. virtual joints: like the planar joint a robot car is attached to. 
     3. Passive joints: like a caster
     4. self collision matrix: which links do not need to be checked for collision
     5. robot poses: home position of the robot arm. 
 
-2. setup 
-    5. choose end-effector's parent link to be end effector, if the joint is too chunky to make the robot visible!
+2. Moveit   
+    1. Flowchart
+        ```
+        joint_states -> robot_state -> move_group -> action_server (and rviz here)
+        ```    
+    2. Inverse Kinematics: 
+        - IK Fast: order of magnitude faster, ability to explore nullspace. Can check out [baxter tutorial](https://robotics.ee.uwa.edu.au/courses/robotics/project/baxter/MoveIt%20Tutorial%20-%20sdk-wiki.pdf)
 
-3. modified file lists: 
-    1. ros_controllers.yaml
-    2. ros_controllers.launch
-    3. demo_gazebo.launch
 
+3. Some verified moveit topics
+    ```
+    /execute_trajectory/goal (empty)
+    /move_group/plan_execution/parameter_updates (Empty)
+    /move_group/trajectory_execution/parameter_updates (empty)
+    ```
 4. moveit programming: 
     1. get current pose
         ```cpp
@@ -525,7 +547,28 @@
         ROS_INFO_STREAM("Rotation: " << end_effector_state.rotation());     //theta = 0.61, 2
         ```
     2. IK issue: KDL is not good for DOF < 6, IK_fast is not so much better either. try write your own". [See this post](https://answers.ros.org/question/242507/moveit-cant-plan-to-a-pose-goal/)
+    3. To implement a motion controller, you need: 
+        - make a "controller.yaml", and put it in ```trajectory_execution.launch.xml```. [See here](http://docs.ros.org/en/indigo/api/moveit_tutorials/html/doc/pr2_tutorials/planning/src/doc/controller_configuration.html)
+        - make a JointTrajectoryAction server. See Omnid.
 
 5. Custom IK for moveit! [post](https://answers.ros.org/question/293049/connecting-custom-ik-with-moveit/)
     1. Motivation: Moveit's IKfast is only good for serial robots.  
 
+6. Adding scene object to ROS
+    ```
+    roscd baxter_moveit_config
+    mkdir baxter_scenes
+    gedit baxter_scenes/baxter_pillar.scene
+         #copy this 
+         pillar
+         * pillar
+         1
+         box
+         0.2 0.2 1
+         0.6 0.15 0
+         0 0 0 1
+         0 0 0 0
+         .
+   ```
+   - see all steps [here](https://robotics.ee.uwa.edu.au/courses/robotics/project/baxter/MoveIt%20Tutorial%20-%20sdk-wiki.pdf)
+   - Baxter with [RGBD camera](https://sdk.rethinkrobotics.com/wiki/Kinect_basics)

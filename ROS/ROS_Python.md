@@ -34,6 +34,9 @@
    ```python
    val = rospy.get_param("~val")
    ```
+   - rospy param: **Don't know why, but rospy.get_param("~name", default) works, but not rospy.get_param("name", default)**
+   - works with ```rosrun pkg node _name:=val```
+
 4. time
     1. 比较时间 ```rospy.Time.now() - start_time > rospy.Duration(secs = n)```
     2. ```rospy.Timer(rospy.Duration(1), callback)``` 
@@ -57,6 +60,7 @@
     def cmdVelCB(self, twist_msg):
     ```
     1. Each subscriber will start a new thread, but rospy.spin() will simply **puts the main thread to sleep** until shutdown... So generally, you don't need this . 
+        - Therefore, rospy has no ```spinOnce```, cuz each subscriber will handle its own cb.
     2. Working with custom message type```from beginner_tutorials.msg import Person```
 
 8. shbang: 

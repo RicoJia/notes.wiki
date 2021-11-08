@@ -484,11 +484,10 @@ access a map element in const member function:
   6. No 2 consecutive red nodes, but 2 consecutive black nodes are legit. 
                             
 ========================================================================
-## Set 
+## Set & Tuple
 ========================================================================
-
 ### unordered_set
-0. #include <unordered_set>     //using hash table  
+0. ```#include <unordered_set>     //using hash table```  
 1. operations: 
     a. insert 
         std::unordered_set<double>::const_iterator it = myset.insert(element);
@@ -498,36 +497,52 @@ access a map element in const member function:
     b. find 
         myset.find(something)
 
-### ```std::multiset``` and ```std::multimap```
-- ordered
-- allows multiple instances
-- can erase more than 1 element by providing start and end iterator
-- e.g 
-  ```cpp
-    #include <set>
-    multiset<int> s; 
-    s.insert(12); 
-    s.insert*(10); 
-    s.insert*(10); 
-    s.insert*(2); 
-
-    //ascending order
-    for(auto it = s.begin(); it != s.end(); it++){
-      cout << *it <<endl; 
-    }
-
-    auto it1 = s.find(90); 
-    auto it2 = s.find(10); 
-    s.erase(it1, it2); 
-  ```
-- multimap: multiple elements can have the same key, always sorted
-- get elements from ```tuple```
-  ```cpp
+### Tuple 
+1. get elements from ```tuple```
+    ```cpp
     double gpa;
     char grade;
     std::string name;
     std::tie(gpa, grade, name) = std::make_tuple(3.8, 'A', "张三");
-  ```
+    ```
+
+### ```std::multiset``` and ```std::multimap```
+1. Basics 
+    - allows multiple instances
+    - ordered, **naturally ascending**. To get a descending map: 
+        ```cpp
+        std::multimap<int, string, std::greater<int>> mp; 
+        ```
+    - ```mp.begin()``` returns the first element 
+    - can erase more than 1 element by providing start and end iterator
+        ```cpp
+        mp.erase(mp.begin(), mp.end())
+        // erasing (mp.rend()) will cause problems
+        mp.erase(std::prev(mp.end()))
+        ```
+    - e.g 
+        ```cpp
+        #include <set>
+        multiset<int> s; 
+        s.insert(12); 
+        s.insert*(10); 
+        s.insert*(10); 
+        s.insert*(2); 
+
+        //ascending order
+        for(auto it = s.begin(); it != s.end(); it++){
+          cout << *it <<endl; 
+        }
+
+        auto it1 = s.find(90); 
+        auto it2 = s.find(10); 
+        s.erase(it1, it2); 
+        ```
+
+2. multimap: multiple elements can have the same key, always sorted
+    - because of this, there's no array index operator ```[]```  
+    - so you also  **have to use insert**
+   
 
 ========================================================================
 ## array 
@@ -674,7 +689,6 @@ access a map element in const member function:
             [&routes](const auto& pair){routes.emplace_back(pair.first)}); 
         web_server_ptr_ = std::move(std::make_unique<util::Webserver>( "Server", port_, routes, callback));
        ``` 
-4. <> operator: map<string vector<int> > 这个> 中间要隔开，不然他是>>!
 5. emplace_back vs push_back:
   - for rvalue references, push_back constructs a temporary object first, then move the object into vector. Or, you can do push_back(single_argument). But for emplace_back(arguments), you can just pass in arguments. 
   - emplace_back does not create temporary object, instead it will construct the object right in the vector. Hence it's better. Therefore, you should always use emplace_back. 
@@ -744,10 +758,11 @@ access a map element in const member function:
 ```
 7. clear: vector.clear(); 
 
-8. insert: vec.insert(iterator_pos, val); 
+8. insert: ```vec.insert(iterator_pos, val);``` 
 
 9. [] does not check bounds, since **You don't pay for what you don't use**
 
+10. reverse a vector: ```std::reverse(vec.begin(), vec.end())```
 ========================================================================
 ## Stack 
 ========================================================================
