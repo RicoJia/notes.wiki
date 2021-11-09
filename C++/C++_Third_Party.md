@@ -617,5 +617,58 @@
     ```cpp
     #include <Eigen/Eigen>
     ```
+2. Basic Operations
+    1. Creation (Same with vectors)
+        ```cpp
+        Matrix3f A
+        Matrix4d B
+        B = Matrix4d :: Identity()
+        B = Matrix4d :: Zero()
+        B = Matrix4d :: Ones()
+        B = Matrix4d :: Constant (4.5) ;
+        ```
+        - Elements with length up to 4 can do this: 
+            ```cpp
+            Vector3f w(1.0f, 2.0f, 3.0f); 
+            ```
+    2. Initialization
+        ```cpp
+        A << 1.0, 2.0, 3.0, 
+             1.0, 2.0, 3.0; 
+        ```
+
+    3. Basic Operations 
+        ```cpp
+        M1 + M2; 
+        M1 * M2;    //Matrix Multiplication
+        M2 - Matrix4d::Ones() * 2.2 == Matrix4d::Zero(); 
+        M2.transpose(); 
+        M1.inverse(); 
+        M1.trace(); 
+        M1.sum(); 
+        M1.minCoeff();    // minimal coefficient
+        ```
+        - Vectors
+            ```cpp
+            vec.norm();     //L2 norm
+            vec.squaredNorm();   //L2 Norm ^2 
+            vec.dot(vec2); 
+            vec.normalized(); 
+            vec.cross(vec2); 
+            ```
+    4. Element-wise Operations
+        ```cpp
+        // Square each element 
+        M1.array().square(); 
+        M1.array() * Matrix4f::Identity().array(); 
+        M1.array() <= M2.array();     //element-wise comparison
+        ```
+        - vectors
+            ```cpp
+            vec.array().abs(); 
+            array.matrix(); //convert back to matrix
+            ```
+    5. Transforms (can be used on rotation, etc),[see here](https://dritchie.github.io/csci2240/assignments/eigen_tutorial.pdf)
+
 
   
