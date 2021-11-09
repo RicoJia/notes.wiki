@@ -1,9 +1,6 @@
 ========================================================================
 ## Basics
 ========================================================================
-- Basic concepts
-1. How to compile: C++, you need to download IterativeMacros
-  - ```g++ -std=c++14 -pthread A.cpp -o a.out```
 - Motivation: 
 	- Common Linking Process: 
     1. compile each cpp files (functions will be placeholders for linking to solve). 
