@@ -60,6 +60,8 @@
 
 2. ```arr[1][2]``` array requires ```arr``` to be ```int**```, not just int.
 
+3. No easy way to convert pointer back to array 
+
 ### Other functionalities for pointers
 1. ```std::nothrow```: **disable exceptions during new or new[]**, and get nullptr for return instead. 
     ```cpp

@@ -415,70 +415,84 @@
       ```
 
 ========================================================================
-## std::bind 
+## Std::bind 
 ========================================================================
-- generate a function object
-  - succeeds std::bind1st, std::bind2nd
-- **IF you can use lambda, don't use std::bind**
-- **bind can be used on: function object, a pointer to function, or even a pointer to member**, and will return an object of the same type. 
-  ```C++
-  #include <functional>
-    int func1(int){} 
+1. generate a function object
+    - succeeds std::bind1st, std::bind2nd
+    - **IF you can use lambda, don't use std::bind**
 
-    class Lol{
-    public:
-        int l; 
-        void non_static_lol(int i){cout<<i<<endl;}; 
-    };
-      
-      
-    int main()
-    {
-        //bind to function object
-      std::bind(func1, std::placeholders::_1);
+2. **bind can be used on: function object, a pointer to function, or even a pointer to member**, and will return an object of the same type. 
+    ```C++
+    #include <functional>
+      int func1(int){} 
 
-    // bind to a member function
-      Lol lol; 
-      auto func2 = std::bind(&Lol::non_static_lol, &lol, std::placeholders::_1);	//Note that the first parameter should be an object for the class, so you get x.non_static_lol(); ALSO IMPORTANT: don't use object->func for bind!!
-      func2(4);		
-    }
-  ```
-  - ```std::bind(&func, 1)``` always passes 1 into the function. 
-  - std::placeholders::_1, _2 ..., these are the Nth argument. 
-- Nice Usage
-  - passes in func1 as an argument for Foo, and func1 doesn't have to be evaluated when being passed in, but when Foo is invoked
-    ```cpp
-    Foo(int); 
-    int func1(return CurrentTime);  //currenttime in seconds
-    //without std::bind
-    Foo(func1());   //CurrentTime is evaluated when being passed in
+      class Lol{
+      public:
+          int l; 
+          void non_static_lol(int i){cout<<i<<endl;}; 
+      };
+        
+        
+      int main()
+      {
+          //bind to function object
+        std::bind(func1, std::placeholders::_1);
 
-    //std::bind
-    auto Foo_bound = std::bind(Foo, std::bind(func1));   //You put func1 there, but not evaluated yet. 
-    Foo_bound();        // now currenttime is being passed in. 
+      // bind to a member function
+        Lol lol; 
+        auto func2 = std::bind(&Lol::non_static_lol, &lol, std::placeholders::_1);	//Note that the first parameter should be an object for the class, so you get x.non_static_lol(); ALSO IMPORTANT: don't use object->func for bind!!
+        func2(4);		
+      }
     ```
-- Cautions
-  - **Internally, std::bind will create a copy of all arguments. Therefore, move/copy ctor might be invoked** 
+    - ```std::bind(&func, 1)``` always passes 1 into the function. 
+    - std::placeholders::_1, _2 ..., these are the Nth argument. 
+
+3. Nice Usage
+    - passes in func1 as an argument for Foo, and func1 doesn't have to be evaluated when being passed in, but when Foo is invoked
+        ```cpp
+        Foo(int); 
+        int func1(return CurrentTime);  //currenttime in seconds
+        //without std::bind
+        Foo(func1());   //CurrentTime is evaluated when being passed in
+
+        //std::bind
+        auto Foo_bound = std::bind(Foo, std::bind(func1));   //You put func1 there, but not evaluated yet. 
+        Foo_bound();        // now currenttime is being passed in. 
+        ```
+
+4. Cautions
+    1. **Internally, std::bind will create a copy of all arguments. Therefore, move/copy ctor might be invoked** 
+        ```cpp
+        Foo f; 
+        int i = 3; 
+        std::bind(func1, std::move(i));     // move ctor is used inside std::bind to create a copy of the param
+        std::bind(func1, i);     // copy ctor is used internally
+        ```
+    2. **VERY IMPORTANT, you should use std::ref to bind the function from the same object, otherwise, copy ctor is called by std::bind!!!**. std::ref is also in <functional>. By default, std::bind has const operator() for its params
       ```cpp
-      Foo f; 
-      int i = 3; 
-      std::bind(func1, std::move(i));     // move ctor is used inside std::bind to create a copy of the param
-      std::bind(func1, i);     // copy ctor is used internally
+        std::bind(&Foo::func, std::ref(obj));
       ```
-  - **VERY IMPORTANT, you should use std::ref to bind the function from the same object, otherwise, copy ctor is called by std::bind!!!**. std::ref is also in <functional>. By default, std::bind has const operator() for its params
-    ```cpp
-      std::bind(&Foo::func, std::ref(obj));
-    ```
-   - **You need type casting to disambiguate overloaded functions** 
+       - **You need type casting to disambiguate overloaded functions** 
+            ```cpp
+            void Foo(Time t); 
+            void Foo(Time t, double i); 
+            auto Bar = std::bind(Foo, std::bind(std::plus<>(), std::chrono::steady_clock::now(), 1h), std::placeholders::_1);     // ERROR: std::bind doesn't resolve overloaded functions, so there's ambiguity here
+            auto Bar = std::bind(static_cast<void(*)(Time, double)>(Foo), std::bind(std::plus<>(), std::chrono::steady_clock::now(), 1h), std::placeholders::_1);     // std::bind doesn't resolve overloaded functions, so there's ambiguity here
+            ```
+    3. std::bind internally has a function pointer that calls the bound function, which might be slower than lambda (inline function)
       ```cpp
-      void Foo(Time t); 
-      void Foo(Time t, double i); 
-      auto Bar = std::bind(Foo, std::bind(std::plus<>(), std::chrono::steady_clock::now(), 1h), std::placeholders::_1);     // ERROR: std::bind doesn't resolve overloaded functions, so there's ambiguity here
-      auto Bar = std::bind(static_cast<void(*)(Time, double)>(Foo), std::bind(std::plus<>(), std::chrono::steady_clock::now(), 1h), std::placeholders::_1);     // std::bind doesn't resolve overloaded functions, so there's ambiguity here
+      Bar(123.4);      // calls the function to Foo 
+      // Lambda
+      auto Bar_lambda = [](double i){Foo(i);};    //Foo is inline, which is faster
       ```
-  - std::bind internally has a function pointer that calls the bound function, which might be slower than lambda (inline function)
-    ```cpp
-    Bar(123.4);      // calls the function to Foo 
-    // Lambda
-    auto Bar_lambda = [](double i){Foo(i);};    //Foo is inline, which is faster
-    ```
+    4. Bind to class member:
+        ```cpp
+        Foo::foo(){
+        std::bind(&Foo::bar, this, std::placeholders::_1);
+        }
+
+        void Foo::bar(int){
+        }
+        ```
+    5. Note: **this pointer must have been constructed, so you can't do this in initializer.** 
+

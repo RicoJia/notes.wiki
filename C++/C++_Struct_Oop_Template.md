@@ -123,6 +123,7 @@
         - ctor
         - = move assignment
     5. compiler-generated **funcs are public, inline, non virtual (except virtual destructor for a child class)** 
+    6. ctor's initializer doesn't have a complete ```this pointer``` yet. 
 
 2. **Rules of three, five, zero**
     - **"Rule of three" means: if one of copy ctor, =, destructor is declared, the others should be declared as well. same reasoning as move operations.**
@@ -281,72 +282,89 @@
     ```
 
 ### Initialization
-- [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
-- Initializer List (**Not to be confused with std::initializer_list**)
-  - for const members, you need to use initializer list. Reasons are: 
-    - Initializer list is just copies all the elements over. so not like assignment which creates the object first
-    - No extra memory is used. (stored direcrtly in "symbol table")
-    - Eg. 
-      ```
+1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
+
+2. Initializer List (**Not to be confused with std::initializer_list**)
+    - for const members, you need to use initializer list. Reasons are: 
+      - Initializer list is just copies all the elements over. so not like assignment which creates the object first
+      - No extra memory is used. (stored direcrtly in "symbol table")
+      - Eg. 
+        ```
+        class Foo{
+            public:
+            Foo(int a, int b); 
+          }
+
+        class Main{
+            public: 
+              MyClass(int a, Foo f) : x(a), Foo(a,a){} // pass in the arguments directly for const member
+            const int x; 
+            const Foo foo; 
+          }
+        ```
+    - reference members must be initialized using initializer list. 
+
+3. copy initialization:
+    ```cpp
       class Foo{
-          public:
-          Foo(int a, int b); 
-        }
+        private:
+          Obj obj_;     // requires default initialization
+          Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
+          Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
+      }
+    ```
 
-      class Main{
-          public: 
-            MyClass(int a, Foo f) : x(a), Foo(a,a){} // pass in the arguments directly for const member
-          const int x; 
-          const Foo foo; 
-        }
-      ```
-  - reference members must be initialized using initializer list. 
-- copy initialization:
-  ```cpp
-    class Foo{
-      private:
-        Obj obj_;     // requires default initialization
-        Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
-        Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
-    }
-  ```
-
-- list initalization: 
+4. list initalization: 
     ```cpp
     MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
     // no copy ctor, or assignment operator = 
     ```
-  - struct with no ctor
-      1. This is called "aggregate initialization", a type of list initialization.
-      2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
+    - struct with no ctor
+        1. This is called "aggregate initialization", a type of list initialization.
+        2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
+            ```cpp
+            new X{2, 3.0}
+            ```
+        3. the declaration order **must match that in struct**
+        4. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
           ```cpp
-          new X{2, 3.0}
+          std::vector<MyStruct>vec;
+          vec.emplace_back(arg1, arg2);       // don't compile.
           ```
-      3. the declaration order **must match that in struct**
-      4. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
-        ```cpp
-        std::vector<MyStruct>vec;
-        vec.emplace_back(arg1, arg2);       // don't compile.
+          - have to make a ctor, or use ```std::tuple```
+
+4. Designated Initialization: (C)
+    - Applied on **aggregates** (arrays, unions, structs)
+    - In C++, aggregate also needs:
+        1. No custom ctor, 
+        2. No virtual functions, no base classes 
+        3. No protected, private static members 
+    - e.g. 
+        ```c
+        typedef struct Foo_{
+          int a; 
+          int b;
+        }Foo;
+        Foo f = {.a = 1, .b = 100}; 
         ```
-        - have to make a ctor, or use ```std::tuple```
 
-
-- Pre C++: constructor + initializer list
-- C++ 11: **in class non-static member initialization**
-  ```
-  // since C++11:
-  struct SimpleType {
-    int field = 0;                        // works now!
-    std::string name { "Hello World "} // alternate way with { }
-  }
-  ```
-- C++ 17: in class static member declaration with inline 
-  ```
-  struct OtherType {
-    static const int value = 10;
-    static inline std::string className = "Hello Class";
-  }
-  ```
+6. Evolution of ctor
+    - C++98: constructor + initializer list
+    - C++ 11: **in class non-static member initialization**
+        ```cpp
+        // since C++11:
+        struct SimpleType {
+          int field = 0;                        // works now!
+          std::string name { "Hello World "} // alternate way with { }
+        }
+        ```
+    - C++ 17: in class static member declaration with inline 
+        ```
+        struct OtherType {
+          static const int value = 10;
+          static inline std::string className = "Hello Class";
+        }
+        ```
 
 ========================================================================
 ## Operator Overloading

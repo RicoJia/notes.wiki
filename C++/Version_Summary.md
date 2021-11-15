@@ -360,6 +360,11 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
     ```
     - optional: no std::optional for reference
 
+5. cpp 17: structural binding: 
+    ```cpp
+    int arr[] = {1,2,3}; 
+    auto [x,y,z] = {1,2,3}; 
+    ```
 ========================================================================
 ## C++20 Features 
 ========================================================================
@@ -525,6 +530,7 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
     (E op ... op I) <=> (E1 op (... op (EN−1 op (EN op I)))) （binary left fold）
     (I op ... op E) <=> ((((I op E1) op E2) op ...) op EN) （binary right fold）
   ```
+
 ### SFINAE Alternatives: goal - we want to know which function to call based on its argument type
 - hard to get right
 - Alternatives: 

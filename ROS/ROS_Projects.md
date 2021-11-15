@@ -84,15 +84,17 @@
     3. decipher a map: ```/map``` publishes ```/Nav_msgs/OccupancyGrid```. 1 means occupied,0 is free,and -1 is unknown. 
 
 2. Implementing a laser scan
-    1. range should be slightly over the max. TODO? Why?
+    1. range should be slightly over the max. 
     2. Laser scan simulation: laser scan frequency went up to 40 hz.. then the robot in Rviz doesn't move at all!  A: because the previous process wasn't killed properly
 
 3. actionlib api
     1. you can set time out on this
         ```python
-        self.client.wait_for_result(tim    eout=rospy.Duration(5))
+        self.client.wait_for_result(timeout=rospy.Duration(5))
         ```
 
+4. Turtlebot3 already has it, but costmap global params need to be loaded! 
+    ```<rosparam file="$(find turtlebot3_navigation)/param/global_costmap_params.yaml" command="load" />```
 ========================================================================
 ## Raspberry Pi
 ========================================================================

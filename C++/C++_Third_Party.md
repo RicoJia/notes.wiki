@@ -617,7 +617,12 @@
     ```cpp
     #include <Eigen/Eigen>
     ```
-2. Basic Operations
+
+2. ```MatrixXd``` needs dynamic allocation
+    - ```MatrixXd```: internally it has dynamic memory allocation. Fixed sized array is just an array. 
+    - ```MatrixXd``` can do automatic resizing with ```=```(https://eigen.tuxfamily.org/dox/group__TutorialMatrixClass.html)
+
+3. Basic Operations
     1. Creation (Same with vectors)
         ```cpp
         Matrix3f A
