@@ -376,7 +376,6 @@
   ```
 
 ========================================================================
-
 ## Inheritance
 ========================================================================
 
@@ -501,15 +500,15 @@
         - the only difference bw a virtual dtor and a pure virtual dtor is pure virtual dtor makes the class uninstantiable. 
 
 2. Pure Virtual Destructor is 
-    - only useful when: we want to "forcibly" make a class **abstract**, when no other functions are virtual. see abstract class
     - Pure virtual destructor is **the only pure fucntion that needs a function definition**, because unlike other functions, a base destructor is not overriden, but called after all child class destructors
-    ```cpp
-    class Foo{
-        virtual func1();	//it has a concrete base class definition
-        virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class (so user cannot make an object off of it.). Child class must define it too. 
-      }
-    Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
-    ```
+    - only useful when: we want to "forcibly" make a class **abstract**, when no other functions are virtual. see abstract class
+        ```cpp
+        class Foo{
+            virtual func1();	//it has a concrete base class definition
+            virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class (so user cannot make an object off of it.). Child class must define it too. 
+          }
+        Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
+        ```
 
 3. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
   ```
@@ -869,4 +868,3 @@ When you have a primary template, but you want to have something different for a
     typedef struct lol{...}
     lol* ptr; 
     ``` 
-

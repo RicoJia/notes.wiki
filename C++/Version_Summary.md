@@ -563,85 +563,85 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
     ```
 ###  type punning - to see byte representation of int using char array. 
 1. union in C++: 
-  1. all data members share the same data location
-  2. only one member of a union can be accessed at a time
-  3. accessing other data members are illegal
-  4. there's no way to tell which data members are active
-  5. Cannot store std::string, std::vector, reference data types, etc. 
-  - In C  it's okay
-    ```c
-      union pun{
-        int x; 
-        unsigned char c[sizeof(int)]; 
-      };
+    1. all data members share the same data location
+    2. only one member of a union can be accessed at a time
+    3. accessing other data members are illegal
+    4. there's no way to tell which data members are active
+    5. Cannot store std::string, std::vector, reference data types, etc. 
+        - In C  it's okay
+          ```c
+            union pun{
+              int x; 
+              unsigned char c[sizeof(int)]; 
+            };
 
-      void bad(Pun& u)
-      {
-        u.x = 200; 
-        cout<<u.c[0];      // the first byte 
-      }
-    ```
+            void bad(Pun& u)
+            {
+              u.x = 200; 
+              cout<<u.c[0];      // the first byte 
+            }
+      ```
 2. in C++, reading another data member in union is **undefined behavior.** This is called type safety: prevents you from using one data member in another type. 
-  - union has bad type safety. So there's "undefined behavior"
-  - So use reinterpret_cast
-    ```cpp
-     int x = 200; 
-     auto p = reinterpret_cast<char*>(&x); 
-     cout<<p[0]; 
-    ```
-  - in C++ 17, use std::variant 
+    - union has bad type safety. So there's "undefined behavior"
+    - So use reinterpret_cast
+        ```cpp
+         int x = 200; 
+         auto p = reinterpret_cast<char*>(&x); 
+         cout<<p[0]; 
+        ```
+    - in C++ 17, use std::variant 
 
 3. std::variant
-  1. introduced in boost in 2004, implemented as an variadic template
-  2. each data member is called an **alternative**
-    - only one alternative can hold a value at a given time
-    - if no alternative is not found using ```std::get<type>```, an exception is thrown. Much better than undefined behavior
-      - it will try to find the best type, if type can be transformed
-      - or nullptr is returned?
-    - ```std::variant::index()``` shows the index of the current active value
-  3. When default-constructed, **the first element gets default-constructed** 
-    - So make sure the first element has a default ctor, 
-    - else, use ```std::monostate```, for empty state
-  4. Complete e.g, 
-    ```cpp
-    #include <iostream>
-    #include <variant>
-    using namespace std;
-    int main()
-    {
+    1. introduced in boost in 2004, implemented as an variadic template
+    2. each data member is called an **alternative**
+        - only one alternative can hold a value at a given time
+        - if no alternative is not found using ```std::get<type>```, an exception is thrown. Much better than undefined behavior
+          - it will try to find the best type, if type can be transformed
+          - or nullptr is returned?
+        - ```std::variant::index()``` shows the index of the current active value
+    3. When default-constructed, **the first element gets default-constructed** 
+        - So make sure the first element has a default ctor, 
+        - else, use ```std::monostate```, for empty state
+    4. Complete e.g, 
+        ```cpp
+        #include <iostream>
+        #include <variant>
+        using namespace std;
+        int main()
+        {
 
-        std::variant<std::monostate, bool, int> var; 
-        cout<<var.index()<<endl;      // see 0
-        
-        var = true; 
-        cout<<var.index()<<endl;      // see 1
-        cout<<std::get<1>(var)<<endl;       //if other alternative is accessed, then will see exception
-        
-        var = 100; 
-        cout<<std::get<int>(var)<<endl; 
-        
-        cout<<std::holds_alternative<int>(var)<<endl;       // does the current variant holds int? 
-        cout<<std::holds_alternative<bool>(var)<<endl;      // false, cuz now it's int
+            std::variant<std::monostate, bool, int> var; 
+            cout<<var.index()<<endl;      // see 0
+            
+            var = true; 
+            cout<<var.index()<<endl;      // see 1
+            cout<<std::get<1>(var)<<endl;       //if other alternative is accessed, then will see exception
+            
+            var = 100; 
+            cout<<std::get<int>(var)<<endl; 
+            
+            cout<<std::holds_alternative<int>(var)<<endl;       // does the current variant holds int? 
+            cout<<std::holds_alternative<bool>(var)<<endl;      // false, cuz now it's int
 
-        if(std::get_if<int>(&var) == nullptr)               // can throw nullptr
-            cout<<"Cannot get ptr to int alternative"<<endl;
-        else
-            cout<<"Got ptr to int alternative!"<<endl;
-    }
-    ```
-  5. Trap: 
-    ```cpp
-    #include <iostream>
-    #include <variant>
-    #include <string>
-    using namespace std;
-    int main()
-    {
-        std::variant<std::monostate, bool, std::string> var;
-        var = "holi"; 
-        cout<<var.index()<<endl;        // see 1, because const char* is resolved into bool, not std::string in C++17. In c++20, it's std::string
-    }
-    ```
-  6. Errors
-    - If there's two same types, you will see ```no match for ‘operator=’ (operand types are ‘std::variant’ and ‘bool’)```
-    - If no convertible type is found, we will see ```no match for ‘operator=’ (operand types are ‘std::variant’ and ‘const char [4]’)```
+            if(std::get_if<int>(&var) == nullptr)               // can throw nullptr
+                cout<<"Cannot get ptr to int alternative"<<endl;
+            else
+                cout<<"Got ptr to int alternative!"<<endl;
+        }
+        ```
+    5. Trap: 
+        ```cpp
+        #include <iostream>
+        #include <variant>
+        #include <string>
+        using namespace std;
+        int main()
+        {
+            std::variant<std::monostate, bool, std::string> var;
+            var = "holi"; 
+            cout<<var.index()<<endl;        // see 1, because const char* is resolved into bool, not std::string in C++17. In c++20, it's std::string
+        }
+        ```
+    6. Errors
+        - If there's two same types, you will see ```no match for ‘operator=’ (operand types are ‘std::variant’ and ‘bool’)```
+        - If no convertible type is found, we will see ```no match for ‘operator=’ (operand types are ‘std::variant’ and ‘const char [4]’)```
