@@ -224,6 +224,20 @@
     <img src="https://user-images.githubusercontent.com/39393023/138497517-1fbf0139-7558-4f9a-9142-ab0aa45cf0db.jpeg" height="200" width="width"/>
     </p>
 
+### RRT
+1. [OMPL](1. OMPL example: example https://ompl.kavrakilab.org/OptimalPlanning_8cpp_source.html)
+    1. Sample a new point: not occupied, goal biased (select goal with a certain probability)
+    2. Find nearest in KD tree
+    3. ```X_new``` is the point in ```X_sample```'s direction, but ```x_dist``` apart?
+    4. Add ```X_new``` to the KD tree: if ```x_new - X_nearest``` is collision free
+        -    Should save ```parent``` to node
+    5. If ```X_new``` is close to the goal, back track
+
+2. Disadvantages: In cluttered space, might take a long time to sample there. 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/39393023/141825997-e96a4966-9a73-4c4d-85fb-17c482d15f9e.JPEG" height="800" width="width"/>
+</p>
+
 ### RRT*
 1. Working Principle: 当加入新点时，1. Find min total cost vertex within a radius. 2. rewire the graph
     <p align="center">

@@ -603,3 +603,12 @@
 ========================================================================
 1. no module named 'yaml':   turn off your conda environment
 2. 有时，当你看到 msg_type doesn't have attribute, 你有可能一个field 给看漏了！
+
+### Debug 
+1. launchfile 
+    ```xml
+    <arg name="debug" default="false" />
+    <arg unless="$(arg debug)" name="launch_prefix" value="" />
+    <arg     if="$(arg debug)" name="launch_prefix" value="gdb --ex run --args" />
+    ```
+

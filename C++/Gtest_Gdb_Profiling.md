@@ -127,6 +127,7 @@
 ========================================================================
 ### Basic Operations
 1. Backtrace (top is the last function) bt full? 
+    1. [Nice tutorial](https://www.youtube.com/watch?v=bWH-nL7v5F4)
 
 2. execute a cpp command
 
@@ -136,6 +137,7 @@
     ```bash
     //Make gdb compatible executables
     $ g++ -g foo.cpp helper_funcs.cpp foo
+    gdb foo
     ```
     - gdb
         ```
@@ -144,6 +146,7 @@
         gdb -tui
         c+x+o
         ```
+    - When there's segfault, gdb is still good but some variables may have been corrupted. 
 
 ### With Python
 1. gdb can work with python, but not so well with other imported modules

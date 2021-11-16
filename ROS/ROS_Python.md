@@ -1,6 +1,14 @@
 ========================================================================
 ## Basics
 ========================================================================
+0. Compilation
+    1. when you first create a python script, you must do this: then ```catkin_make```
+        ```python
+        catkin_install_python(PROGRAMS scripts/motion_controller.py scripts/test_pub.py
+          DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+        )
+        ```
+
 1. basic loop: 
     ```python
     import rospy

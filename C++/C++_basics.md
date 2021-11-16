@@ -21,6 +21,10 @@
     - So we have range checks, RAII, nullptr check, dangling pointer check
     - Hard real time programming can't use dynamic allocation freely
 
+6. How to compile: C++, you need to download IterativeMacros
+    - ```g++ -std=c++14 -pthread A.cpp -o a.out```
+    - ```g++ -E A.cpp``` - see the preprocessed code
+    - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
 ========================================================================
 ## Operators
 ========================================================================

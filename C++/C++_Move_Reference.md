@@ -5,8 +5,17 @@
 	- auto&& b = a;  this is a l-value reference, because you can get the address of a. But auto&& could be used on rvalue reference
 
 - Short Summary	
-	- std::move and std::forward both don't do anything in runtime. 
-  - **Perform std::move, std::forward on variable when it's last used.**
+    - std::move and std::forward both don't do anything in runtime. 
+    - **Perform std::move, std::forward on variable when it's last used.**
+    - **Move ctor** takes in rvalues, and we need to bind an rvalue_reference to an r-value. The rvalue_reference object is an lvalue itself, so we need ```std::forward```
+        ```cpp
+        using std::unique_ptr<int> = Ptr; 
+        void(Ptr&&){
+            Ptr q = std::make_unique<int>(4); 
+            q = p;  // Error, need std::forward<int>
+        }
+        ```
+  
 
 ### Reference
 1. reference collapsing: (C++98, 03). There are two types: 
@@ -143,6 +152,7 @@
 	- If you pass a rvalue into a const lvalue reference: 
 		- lvalue extends the rvalue reference lifetime to the end of function, 
 		- but even if you've stored the value in another var, the other var cannot live after the function. 						
+
 6. reference qualifier for member class. This can be combined with function that returns rvalue. 
 	```cpp
 		class Foo{

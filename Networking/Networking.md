@@ -1,4 +1,6 @@
+========================================================================
 ## Basics
+========================================================================
 
 ### Networking 
 - Ip address is part of TCP/IP protocol. TCP is transmission control protocol, IP is internet protocol. An IP address can be public, assigned by ISP, or private, assigned by router. 
@@ -87,7 +89,9 @@
 					- no error-checking
 					- So light weight, but unliable 
 
+========================================================================
 ## OSI model (Open System Interconnect)
+========================================================================
 1. APplication, User apps like web-browser, 
 2. Presentation Layer: compress & encrypt data, like JPEG, MPEG4S, SSH, etc. 
 	- encodings such as big-Endian, Little-Endian, UTF8/UTF-16
@@ -113,7 +117,10 @@
 7. Physical Layer: network card
 
 - **Worth mentioning that TCP/IP predates OSI, so it uses Internet Protocol Suite. Just a different partitioning of things**
+
+========================================================================
 ## Server
+========================================================================
 - Create a Socket
 - Bind a Socket
 - listen on a Socket
@@ -177,7 +184,9 @@
 	- build using cmake, run it.  
 	- open browser, localhost:port_num; if no port_num specified, then it's by default 80. 
 
+========================================================================
 ## Socket 
+========================================================================
 - what is a socket?
 	- an "endpoint" (**end point is not a networking term**) of a bi-directional inter-process communication flow. 
 - an endpoint = IP address + port number. A socket is bound to an endpoint. 
@@ -190,13 +199,17 @@
 		- A: unless you use URL sockets, which is a related class. 
 	- Make sure your socket doesn't clash with other nodes. 
 
+========================================================================
 ## Multi-Client Server model
+========================================================================
 - Select Function
 	
 - Non-blocking socket
 
 
+========================================================================
 ## Custom Lib - [crow](https://github.com/CrowCpp/crow/blob/master/docs/getting_started/your_first_application.md)
+========================================================================
 - What does crow do? - create websocket, webservers, etc. 
 - Add route (end points) to your app ??
 	```
@@ -208,6 +221,8 @@
 	app.port(18080).multithreaded().run();
 	```
 
+========================================================================
 ## Commandline tools
+========================================================================
 - netstat -plntc
 - ```sudo arp-scan``` to scan devices on the same network
