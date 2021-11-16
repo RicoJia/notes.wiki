@@ -13,7 +13,8 @@
       <figcaption align="center">Maximizing P(measurment|class), posterior, => Max(likelihood density*prior)</figcaption>
       </p>
 
-2. Generative Model is purely probablistic, came from a time when computers are sparse. Trying to Build representative probability model 
+2. Generative Model is purely probablistic, came from a time when computers are sparse. Trying to Build representative probability model.  
+    1. Build a model for each category. Then see which model fits the best. Discriminative: generate a decision boundary, model the posterior.
     1. Use mixture of Gaussians for modelling. Parameterized models are great for small training data. 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/122693596-12ab9600-d200-11eb-843f-9ea943e68eab.jpeg" height="400" width="width"/>
