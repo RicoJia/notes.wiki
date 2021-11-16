@@ -510,5 +510,8 @@
 ## Reminders
 ========================================================================
 1. condition: ```if [-n "$NULL_STRING"]```: returns true if string is NOT null.  ```if [-z $NULL_STRING]``` returns true if string is Null 
+
 2. condition truly is: ```if return_value```: ```if groups $USER | grep -q docker; then ...``` is totally valid. ```grep -q docker``` returns 1 if keyword is found. ```-q``` means quiet
+
+3. ```tail -n1``` shows the first item on the top
 
