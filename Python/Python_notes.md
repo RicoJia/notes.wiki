@@ -51,6 +51,9 @@
 
 7. ```help()``` is a really good function 
 
+9. line profiler https://github.com/pyutils/line_profiler
+    - Cprofile, pstats
+
 ### Philosophy
 1. flaws of the python repo: 
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
@@ -743,7 +746,11 @@
 
 ### Tuple
 1. tuples are faster and smaller than list
-
+2. **Quirk about tuple**: when constructing tuples of a **SINGLE** element, we have to append ,. In other cases (e.g, no elements), no need. 
+    ```python
+    tuple = (1) #error
+    tuple = (1, )
+    ```
 
 ========================================================================
 ## Multithreading
@@ -786,11 +793,29 @@
         print(fut.done())       # see false
         print(fut.result())     # returning "holi"
         ```
+
 6. RLock- reentrant lock, or recursive lock. Can be locked by the same thread without block, but also need to be unlocked by the same thread. 
     ```python
     import threading 
     lk = RLock()
     with lk: 
+    ```
+
+7. ```thread.event()```: like conditional variable. It has a flag inside, and wait, until another thread calls ```event.set()```
+    ```python
+    import threading
+    import time
+    def foo(ev):
+        print(f"flag: {ev.isSet()}")
+        ev.wait(20) #timeout
+        print(f"flag: {ev.isSet()}")
+    ev = threading.Event()
+    th1 = threading.Thread(name="Th1", target=foo, args=(ev,))
+    th1.start()
+    time.sleep(3)
+    ev.set()  # set event flag to true, then ev will stop waiting
+    #reset the event flag to false
+    ev.clear()
     ```
 
 ========================================================================

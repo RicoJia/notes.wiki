@@ -9,13 +9,14 @@
 
 ### numpy array
 1. dimensions:
-  ```python
-  import numpy as np
-  arr = np.array([1,2,3,4])
-  print(arr.shape)    #see (4,)
-  print(arr.ndim)     #see 1
-  ```
-  - **ndim a smart way, because arr doesn't necessarily have a row number**, int type
+    ```python
+    import numpy as np
+    arr = np.array([1,2,3,4])
+    print(arr.shape)    #see (4,)
+    print(arr.ndim)     #see 1
+    ```
+    - **ndim a smart way, because arr doesn't necessarily have a row number**, int type
+    - ```np.empty([2])``` has two random values
 
 2. c-contiguous array: array's rows are contiguous. f-contiguous (fortran) is columns are contiguous.
 
@@ -47,6 +48,7 @@
     <img src="https://user-images.githubusercontent.com/39393023/130526518-afb3589d-8636-4687-b23c-cbfd25f6ccc3.jpeg" height="200" width="width"/>
     </p>
 
+8. ```np.clip()``` is slow because it returns a copy of an array. Alternative: ```np.core.umath.clip``` faster
 
 ### numpy matrix
 1. transpose: ```arr.transpose()```
