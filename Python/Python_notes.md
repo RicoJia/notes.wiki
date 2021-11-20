@@ -53,7 +53,24 @@
 
 9. line profiler https://github.com/pyutils/line_profiler
     - Cprofile, pstats
+        ```python
+        import cProfile, pstats
 
+        def run_test():
+            pr = cProfile.Profile()
+            pr.enable()
+            BT = BlobTracker(algorithm_config=data["algorithm_config"],
+                             zone_geometry=data["zone_geometry"],
+                             on_entry=lambda *args, **kw: None,
+                             on_exit=lambda *args, **kw: None,
+                             get_image_callback=lambda *args, **kw: None,
+                             debug=False)
+            for (timestamp, heatmap) in data["heatmaps"]:
+                BT.update(heatmap, timestamp)
+            pr.disable()
+            stats = pstats.Stats(pr)
+            stats.dump_stats('blob_tracker_test.prof')
+        ```
 ### Philosophy
 1. flaws of the python repo: 
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py

@@ -633,10 +633,17 @@ int main()
 ## non-STL Tool functions 
 ========================================================================
 1. static_cast: your compilation will fail, if bool (**has to be available during compile time**) is false (c++ 11)
-  ```cpp
+    ```cpp
     static_assert(1>2, "hehe");   //error: static assertion failed: hehe
-  ```
-  - Pros: better than ```#error```, because ```static_assert``` happens after pre-processing
+    ```
+    - Pros: better than ```#error```, because ```static_assert``` happens after pre-processing
+    - Cons: requires constexpr. To enforce that, need to be in a template function. 
+        ```c++
+        template<typename T>
+        void callback_check(const ConnectorClientCallbacks& cbs){
+            static_assert(cbs.fill_discovery_msg != nullptr, "Discovery Client: fill_discovery_msg is required from both sub and pub");
+        }
+        ```
 2. Can executables compiled in c++11 use a library compiled with c++20? compile using C++20 the whole thing
   - ```-O3``` is an optimization 
 

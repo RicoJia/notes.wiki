@@ -282,14 +282,13 @@
           4. **This can add up, so by default DO NOT USE PASS BY VALUE**
           5. You might have some "slicing issues" with pass-by reference (no inheritance enabled)
 
-
-
 ========================================================================
 ## std::function
 ========================================================================
 ## std::function vs function pointer
 1. Motivation
     - std::function can store any "callable objects", (class with overloaded(), lambda,etc.), aims to replace function pointer.
+
 2. Use of std::function
     - std::function(void(output)) is common practice
     - std::function can be used as a left value
@@ -304,24 +303,25 @@
           foo = bar;
         }
       ```
-
     - std::function can be used to represent static, non static functions, after binding. 
       ```C++
-        int(int) func; 
-        class Lol{
-          static int (int a) static_lol; 
-          int (int a) non_static_lol; 
-        }
+      int(int) func; 
+      class Lol{
+        static int (int a) static_lol; 
+        int (int a) non_static_lol; 
+      }
 
-        int main(){
-          std::function<int(int)> foo1 = func
-          std::function(int<int>) foo3 = Lol::static_lol; 
-          Lol lol; 
-          std::function<int(int)> foo2 = std::bind(&Lol::non_static_lol, &lol, std::placeholders::_1);
+      int main(){
+        std::function<int(int)> foo1 = func
+        std::function(int<int>) foo3 = Lol::static_lol; 
+        Lol lol; 
+        std::function<int(int)> foo2 = std::bind(&Lol::non_static_lol, &lol, std::placeholders::_1);
 
-          func1(1)
-        }
+        func1(1)
+      }
       ```
+    - ```const std::function``` just means this object doesn't point to other objs. ```std::function <void const...>``` is actually pointing to a const function. 
+
 3. Drawback of ```std::function```
     - throws an exception. 
     - std::function is slower, and takes up more space, because it the object itself takes up fixed amount of memory on stack. If memory is not enough, it will go to heap
