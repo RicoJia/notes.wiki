@@ -291,7 +291,7 @@
             Bar::Bar() : Foo(1), basic_info_(){}
         }
         ```
-    - **But accessing member variables is tricky, as the base class is dependent on template param now!**
+    - **But accessing member variables is tricky, as the base class is dependent on template param now!** Two ways around this: 
         ```cpp
         // use this, or the class name, since it's "qualified name lookup"
         template <typename T>
@@ -422,8 +422,10 @@
 ========================================================================
 ## Inheritance
 ========================================================================
+0. Short summary
+    - You **CANNOT** call a function defined only in derived class through parent class ptr
 
-4. name overloading bw function and variable
+1. name overloading bw function and variable
     ```cpp
     // in c
     int a;
@@ -448,56 +450,56 @@
     }
     ```
 
-1. inheritance access specifier
+2. inheritance access specifier
     <p align="center">
     <img src="https://www.bogotobogo.com/cplusplus/images/Inheritance/class_inheritance_diagram.png" height="300" width="width"/>
     <figcaption align="center">caption</figcaption>
     </p>
-2. Multiple Inheritance: 
+
+3. Multiple Inheritance: 
   ```cpp
   class TA : public Faculty, public Student  {
-
   }
   ```
 
 ### Polymorphism 
 1. Vtable 
-	- when you use a virtual function, the derived class function is called using **vtable**. The virtual function is resolved late during runtime.
-	- **Every class constructor will create a vtable**, then create a vptr to point to the vtable. (For derived class, same). 
-	- When you call a virtual function, compiler uses base_class ptr -> find the right vptr -> access the right vtable -> find the right function for the current class. 
-![](vtable_vptr.png)
+    - when you use a virtual function, the derived class function is called using **vtable**. The virtual function is resolved late during runtime.
+    - **Every class constructor will create a vtable**, then create a vptr to point to the vtable. (For derived class, same). 
+    - When you call a virtual function, compiler uses base_class ptr -> find the right vptr -> access the right vtable -> find the right function for the current class. 
+  ![](vtable_vptr.png)
 
 2. call virtual function in base: read below for some common senarios
-	```cpp
-	Class Base
-	{   
-			void func(){cout<<"base"<<endl;}
-			virtual void Base_func(){cout<<"base_only"<<endl; }
-			virtual void f(){g();};
-			virtual void g(){//Do some Base related code;}
-	};
+    ```cpp
+    Class Base
+    {   
+        void func(){cout<<"base"<<endl;}
+        virtual void Base_func(){cout<<"base_only"<<endl; }
+        virtual void f(){g();};
+        virtual void g(){//Do some Base related code;}
+    };
 
-	Class Derived : public Base
-			void func(){cout<<"Derived"<<endl;}
-			virtual void f(){Base::f();};
-			virtual void g(){//Do some Derived related code};
-	};
+    Class Derived : public Base
+        void func(){cout<<"Derived"<<endl;}
+        virtual void f(){Base::f();};
+        virtual void g(){//Do some Derived related code};
+    };
 
-	int main()
-	{
-			Base *pBase = new Derived;      //**call Base::base() -> Derived::Derived()**
-			pBase -> func();		// calls base func, because it's not virtual. 
-			pBase -> base_only();		//calls the Base base_only, since it's virtual, it's in the vtable. 
-			pBase->f();         // **call Derived::f() -> Base::f() -> Derived::g()**  
-			return 0;  
-	}
-	```
+    int main()
+    {
+        Base *pBase = new Derived;      //**call Base::base() -> Derived::Derived()**
+        pBase -> func();		// calls base func, because it's not virtual. 
+        pBase -> base_only();		//calls the Base base_only, since it's virtual, it's in the vtable. 
+        pBase->f();         // **call Derived::f() -> Base::f() -> Derived::g()**  
+        return 0;  
+    }
+    ```
 
-	- Notes: 
-		- If there are "this" pointer, it will be resolved as well. 
-		- note that Base::g() won't be called, because you can choose not to implement Derived::g() at all. Think the derived class object is completed, so if you want to call it, use **Base::g()**
-			- **"dynamic dispatch"  is the word for achiecving function overriding (polymorphism), NOT overloading. You need the virtual keyword, otherwise, NO POLYMORPHISM IS ACHIEVED** 
-			- There is one exception, where Base::g() will be called, that'd be during the constructor phase of Base, because then you don't have a completed Derived object yet (remember stack unwinding.)
+    - Notes: 
+      - If there are "this" pointer, it will be resolved as well. 
+      - note that Base::g() won't be called, because you can choose not to implement Derived::g() at all. Think the derived class object is completed, so if you want to call it, use **Base::g()**
+        - **"dynamic dispatch"  is the word for achiecving function overriding (polymorphism), NOT overloading. You need the virtual keyword, otherwise, NO POLYMORPHISM IS ACHIEVED** 
+        - There is one exception, where Base::g() will be called, that'd be during the constructor phase of Base, because then you don't have a completed Derived object yet (remember stack unwinding.)
 
 
 3. Abstract function (or pure function)
@@ -513,25 +515,25 @@
 						virtual void Method2() = 0;
 					};
 					```
-			- we cannot create an object for an abstract class
+        - we cannot create an object for an abstract class
 
 4. override 
-	- Motivation: It's so easy to make mistakes for overriding exactly the same functions!, here you have a few cases: 
-		```cpp
-		class Base{
-				virtual void func1 const(); 
-				virtual void func2 () &&; 
-				virtual void func3 (int x) ; 
-				void func4 (int x) ; 
-			}
-		class Derived : public Base{
-				void func1 ();		// Not Overloading, because you need const. 
-				void func2 () &;	// ref qualifiers should match as well 
-				void func3 (unsigned int x) ;		//type not matching
-				void func4 (int x) ;		//no virtual keyword in base
-			}
-		```
-	- It's an **reserved keyword**, only effective in the form ```void func() override{}```
+    - Motivation: It's so easy to make mistakes for overriding exactly the same functions!, here you have a few cases: 
+      ```cpp
+      class Base{
+          virtual void func1 const(); 
+          virtual void func2 () &&; 
+          virtual void func3 (int x) ; 
+          void func4 (int x) ; 
+        }
+      class Derived : public Base{
+          void func1 ();		// Not Overloading, because you need const. 
+          void func2 () &;	// ref qualifiers should match as well 
+          void func3 (unsigned int x) ;		//type not matching
+          void func4 (int x) ;		//no virtual keyword in base
+        }
+      ```
+    - It's an **reserved keyword**, only effective in the form ```void func() override{}```
 
 ========================================================================
 ## Destructor
