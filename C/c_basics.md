@@ -749,7 +749,8 @@
     - If fails, make sure you have the directory created already
 
 ### Signal
-- ctrl-c has to do with signal in Unix
+1. ctrl-c has to do with signal in Unix
+2. ```signal(SIGPIPE, SIG_IGN)``` : ```#include<signal.h>```
 
 ========================================================================
 ## Common Errors

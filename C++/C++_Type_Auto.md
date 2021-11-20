@@ -7,200 +7,67 @@
 2. array and ptr are different: array contains size, so works with sizeof. ptr does not.
 
 ### template type deduction, There are 3 cases for template type deduction.
-- Suppose you have 3 types of inputs: 
-	```cpp
-		int i = 1; 
-		const int cx = i;  
-		const int& rx = i;  
-	```
-	- General Rules of thumb: 
-		- **The reference-ness in the object being passed in is ignored, during type deduction. You can choose to do T& to add that & back to all objects being passed in.** 
-		-**when deducing for universal references, lvalues will get special treatment** 
-		- **when deducing by-value params, const and volatile are ignored. (tricky one is const char* const ptr)**
-		- arrays usually decay to pointers, unless they're initialized as references.
+1. Suppose you have 3 types of inputs: 
+    ```cpp
+    int i = 1; 
+    const int cx = i;  
+    const int& rx = i;  
+    ```
+    - General Rules of thumb: 
+        - **The reference-ness in the object being passed in is ignored, during type deduction. You can choose to do T& to add that & back to all objects being passed in.** 
+        -**when deducing for universal references, lvalues will get special treatment** 
+        - **when deducing by-value params, const and volatile are ignored. (tricky one is const char* const ptr)**
+        - arrays usually decay to pointers, unless they're initialized as references.
 
-	1. ```T& or T* ```, any reference/pointer type - this is the most regular type
-		```cpp
-		template <typename T>
-		void f(T& param){};
+2. ```T& or T* ```, any reference/pointer type - this is the most regular type
+    ```cpp
+    template <typename T>
+    void f(T& param){};
 
-		f(i);		//T will become int, so param will be int&. 
-		f(cx);		//T will be const int, param will be const int&
-		f(rx);		//T will be const int, param will be const int&
-		f(7); 		//Invalid as we're trying to pass rvalue into f
+    f(i);		//T will become int, so param will be int&. 
+    f(cx);		//T will be const int, param will be const int&
+    f(rx);		//T will be const int, param will be const int&
+    f(7); 		//Invalid as we're trying to pass rvalue into f
 
-		template <typename T>
-		void g(const T& param){}; 
-		g(i);			//now param is automatically const int, const must be forced
+    template <typename T>
+    void g(const T& param){}; 
+    g(i);			//now param is automatically const int, const must be forced
 
-		template <typename T>
-		void g(const T&& param){}; 
-		g(i);			//now param is automatically const int&&, const must be forced
+    template <typename T>
+    void g(const T&& param){}; 
+    g(i);			//now param is automatically const int&&, const must be forced
 
-		template <typename T>
-		void p(T* ptr){}		//following the same rules as the reference case
-		```
-    - **constness is preserved for the object being passed in**, if T already has const, then param will have to be const
-      - So ```const T&&``` is a universal reference, not an r-value reference
+    template <typename T>
+    void p(T* ptr){}		//following the same rules as the reference case
+    ```
+    - if T already has const, then param will have to be const
+        - So ```const T&&``` is a universal reference, not an r-value reference
 
-	2. T&&, universal reference,**see below for what universal reference is.** 
-		```cpp
-		template <typename T>
-		void f(T&& param); 
-		f(i);		//T will become int&, which makes param int& thru reference collapsing
-		f(cx);	//param will be const int&
-		f(rx);	//param will be const int&
-		f(27);	//param will be int&&
-		```
-		- T&& is able to distinguish rvalue and lvalue, and param will turn out to be the corresponding reference type. 
-	
-	3. T as a pass-by-value item
-		```cpp
-		template <typename T>
-		void f(T param){}
-		f(i);		//param will be int, easy
-		f(cx);	//COUNTER_INTUITIVE: cx will be int, not const int!!
-		f(rx);	//COUNTER_INTUITIVE: rx will be int, not const int!!
+3. T&&, universal reference,**see below for what universal reference is.** 
+    ```cpp
+    template <typename T>
+    void f(T&& param); 
+    f(i);		//T will become int&, which makes param int& thru reference collapsing
+    f(cx);	//param will be const int&
+    f(rx);	//param will be const int&
+    f(27);	//param will be int&&
+    ```
+    - T&& is able to distinguish rvalue and lvalue, and param will turn out to be the corresponding reference type. 
 
-		// edge case
-		const char* const ptr = "hola";			
-		f(ptr);		//the ptr as an object is a const ptr, so this constness is ignored. But the pointee is of const char, that has nothing to do with the pointer itself. So that constness is preserved. param is of const char
-		```
+4. T as a pass-by-value item
+    ```cpp
+    template <typename T>
+    void f(T param){}
+    f(i);		//param will be int, easy
+    f(cx);	//COUNTER_INTUITIVE: cx will be int, not const int!!
+    f(rx);	//COUNTER_INTUITIVE: rx will be int, not const int!!
+
+    // edge case
+    const char* const ptr = "hola";			
+    f(ptr);		//the ptr as an object is a const ptr, so this constness is ignored. But the pointee is of const char, that has nothing to do with the pointer itself. So that constness is preserved. param is of const char
+    ```
     - We are passing in a new object ```param``` here
     - The new object param, **ignore constness** of the original object, because we believe we can modify it. 
-
-### Auto 
-1. Motivation
-    - Came about in C++11, type deduction used to happen in compiler phase, but with auto, it happens in run time. 
-      - means return type will be evaluated in runtime, by deducing from its initializer. 
-        ```cpp
-          auto a;		//compiler error, needs to be initialized
-          auto a = 0; 
-        ```
-2. Short summary: 
-    - Auto is essentially the same as template param T below: 
-      ```cpp
-        template <typename T>
-        void foo(T param);      //T is a copy itself, so you need to add const, or & to make it a reference! but constness is preserved. 
-      ```
-      - Assume you have below vars
-      ```cpp
-      int i = 1; 
-      const int j = i;  
-      const int& k = i;  
-      ```
-      - Case 1 auto + non-universal reference
-        ```cpp
-        template <typename T>
-        void foo (T& param);      //equivalent, so const-ness is preserved
-        auto& a = i; //int& 
-        auto& a = j; //const int& 
-        auto& a = k; //const int & 
-        auto& a = 7;  //invalid for rvalue
-
-        auto&& a = 7;     //valid, a is an lvalue object, of rvalue type
-        func(std::forward<int>(a));     // You need to forward a to pass it as a real rvalue
-
-        // The misconceptions: 
-        const int&& a = 7;    //actually const int&?
-        const auto&& a = 7;   // same as above
-        ```
-      - Case 2: auto + universal reference
-        ```cpp
-        auto&& a = 7;   //rvalue
-        auto&& a = i;   //lvalue
-        ```
-      - Case 3, auto itself creating a copy, like template, constness and volatile are ignored
-        ```cpp
-        auto a = j;   //ignore const 
-        auto a = k    //ignore ref.
-        auto func(int& t){
-          return t;   // actually, auto is just like T in template, which will strip off &
-          }
-        ```
-
-3. **Exception** The only difference from template is in initializer list (C++11 & 14): auto will be deduced into ```std::initializer_list<int>```, but template won't and gives you an error
-    ```cpp
-    auto a = {1,2,3};   //a is deduced into std::initializer_list
-    bar(a);   //valid
-    bar ({1,2,3});    // Template funcs cannot deduce {} into std::initializer_list
-    bar(std::initializer_list<int>{1,2,3});   //valid
-    ```
-    1. but in lambda, auto is the same as template - it can't deduce ```{}``` into ```std::initializer_list```
-        ```cpp
-        // auto param
-        auto func = [](const auto& newVal){};
-        // func({1,2,3});      // can't deduce to {1,2,3}
-        func(std::initializer_list<int>{1,2,3});
-        ```
-    2. in C++ 14, auto is the same as template function in return type deduction 
-        ```cpp
-        auto createList = [](){
-          // return {1,2,3};    // can't deduce to std::initializer_list<int>
-          return std::initializer_list<int>{1,2,3};
-        };
-        ```
-
-4. In C++11, you can use auto for deducing return type of a function, but must be used with decltype:
-    ```cpp
-    template <typename A>
-    auto do_something(const A& a)
-      -> decltype(a)
-    {
-        return A;
-    }
-    ```
-    - Caution: **You should always make sure auto is deduced before the function is used**
-      - auto deduces during compile time.
-      - **But never ever define auto function in another file**
-      - In class members, if another member depends on the type deduced by an auto function, there'll be an error,
-      **as data members are declared before auto gets deduced**.
-
-4. auto&& universal reference param
-    ```cpp
-    auto foo = [](auto&& func, auto&& params){};
-    ```
-
-5. Good uses of auto
-    - iterator ```auto i = c.begin()```
-    - auto can be used to declare a lambda expression as well. It's faster, less fuss
-        - std::function can store any "callable objects", (class with overloaded(), lambda,etc.), aims to replace function pointer. 
-        - std::function is slower, and takes up more space, because it the object itself takes up fixed amount of memory on stack. If memory is not enough, it will go to heap
-    - avoid small & hidden errors from explicitly writing things out: 
-        - std::vector<int>::size actually returns std::vector<int>::size_type, which is 64 bits on windows 64 bits, while unsigned int is 32 bits. 
-          ```cpp
-          std::vector<int> v; 
-          unsigned sz = v.size(); 
-          ```
-
-6. Cautions
-	- reference needs to be ```auto&```, even if it gets a reference
-		```cpp
-		auto& n = fun();	//even if fun() returns int reference, without&, n will be int. 
-		```
-  - auto a; //needs initialization
-  - "Invisible Proxy Classes": do not do ```auto var = (std::vector<bool>{true, false})[5];  ```, explicitly force the type instead, see below
-    - Proxy classes mean to emulate the behaviour of a simple thing, like smart pointers. 
-    - Visible ones can be used directly
-    - while invisible ones, you don't even know that they exist, but you  use it as an intermediate product. That's from implicit conversion 
-      ```cpp
-        void func(bool); 
-        auto var = (std::vector<bool>{true, false})[5]; 
-        func(var);    //Compilation error!
-      ```
-      - usually, operator [] in std::vector<T> will return T&
-      - One exception is std::vector<bool> will return std::vector<bool>::reference, which is an invisible proxy
-        - It can implicitly convert to bool
-        - It exists because: std::vector stores a bool in a bit, but C++ forbids reference & to a single bit. So, this is emulating a full 1 byte bool. 
-        - std::vector<bool>::reference internally is a pointer to the bit. Since we have a temporary vector, the pointer will become dangling, after this line.
-
-      - invisible proxy classes usually are not compatible with auto. 
-  - **Explicitly forcing a type**: 
-    ```cpp
-    bool var = (std::vector<bool>{true,false})[5];  // This is not recommended as it's not crystal clear
-    auto var = static_cast<bool>(std::vector<bool>{true,false});    //This is recommended
-    ```
-     
 
 ### Decltype, Std::result_of
 - Motivation
@@ -311,7 +178,161 @@
 - Use typeid to see type in runtime. 
 - But sometimes, types are still not accurate enough
 
-### Casting 
+### Type Alias
+1. **type alias** is just a way to alias a type! a[Tutorial](https://riptutorial.com/cplusplus/example/14397/member-types-and-aliases). Will be useful for backward compatibility!
+    ```cpp
+    struct Type{
+      template <typename T>
+      using type = T; 
+    };  
+    Type::type<int> i = 5;    // "fancy" way to initiate an int. 
+    ```
+    - it cannot be used to store a type, since a type is not an object
+
+========================================================================
+## Auto 
+========================================================================
+1. Motivation
+    - Came about in C++11, type deduction used to happen in compiler phase, but with auto, it happens in run time. 
+      - means return type will be evaluated in runtime, by deducing from its initializer. 
+        ```cpp
+          auto a;		//compiler error, needs to be initialized
+          auto a = 0; 
+        ```
+2. Short summary: 
+    - Auto is essentially the same as template param T below: 
+      ```cpp
+        template <typename T>
+        void foo(T param);      //T is a copy itself, so you need to add const, or & to make it a reference! but constness is preserved. 
+      ```
+      - Assume you have below vars
+      ```cpp
+      int i = 1; 
+      const int j = i;  
+      const int& k = i;  
+      ```
+      - Case 1 auto + non-universal reference
+        ```cpp
+        template <typename T>
+        void foo (T& param);      //equivalent, so const-ness is preserved
+        auto& a = i; //int& 
+        auto& a = j; //const int& 
+        auto& a = k; //const int & 
+        auto& a = 7;  //invalid for rvalue
+
+        auto&& a = 7;     //valid, a is an lvalue object, of rvalue type
+        func(std::forward<int>(a));     // You need to forward a to pass it as a real rvalue
+
+        // The misconceptions: 
+        const int&& a = 7;    //actually const int&?
+        const auto&& a = 7;   // same as above
+        ```
+      - Case 2: auto + universal reference
+        ```cpp
+        auto&& a = 7;   //rvalue
+        auto&& a = i;   //lvalue
+        ```
+      - Case 3, auto itself creating a copy, like template, constness and volatile are ignored
+        ```cpp
+        auto a = j;   //ignore const 
+        auto a = k    //ignore ref.
+        auto func(int& t){
+          return t;   // actually, auto is just like T in template, which will strip off &
+          }
+        ```
+
+3. **Exception** The only difference from template is in initializer list (C++11 & 14): auto will be deduced into ```std::initializer_list<int>```, but template won't and gives you an error
+    ```cpp
+    auto a = {1,2,3};   //a is deduced into std::initializer_list
+    bar(a);   //valid
+    bar ({1,2,3});    // Template funcs cannot deduce {} into std::initializer_list
+    bar(std::initializer_list<int>{1,2,3});   //valid
+    ```
+    1. but in lambda, auto is the same as template - it can't deduce ```{}``` into ```std::initializer_list```
+        ```cpp
+        // auto param
+        auto func = [](const auto& newVal){};
+        // func({1,2,3});      // can't deduce to {1,2,3}
+        func(std::initializer_list<int>{1,2,3});
+        ```
+    2. in C++ 14, auto is the same as template function in return type deduction 
+        ```cpp
+        auto createList = [](){
+          // return {1,2,3};    // can't deduce to std::initializer_list<int>
+          return std::initializer_list<int>{1,2,3};
+        };
+        ```
+
+4. In C++11, you can use auto for deducing return type of a function, but must be used with decltype:
+    ```cpp
+    template <typename A>
+    auto do_something(const A& a)
+      -> decltype(a)
+    {
+        return A;
+    }
+    ```
+    - Caution: **You should always make sure auto is deduced before the function is used**
+      - auto deduces during compile time.
+      - **But never ever define auto function in another file**
+      - In class members, if another member depends on the type deduced by an auto function, there'll be an error,
+      **as data members are declared before auto gets deduced**.
+
+4. auto&& universal reference param
+    ```cpp
+    auto foo = [](auto&& func, auto&& params){};
+    ```
+
+5. Good uses of auto
+    - iterator ```auto i = c.begin()```
+    - auto can be used to declare a lambda expression as well. It's faster, less fuss
+        - std::function can store any "callable objects", (class with overloaded(), lambda,etc.), aims to replace function pointer. 
+        - std::function is slower, and takes up more space, because it the object itself takes up fixed amount of memory on stack. If memory is not enough, it will go to heap
+    - avoid small & hidden errors from explicitly writing things out: 
+        - std::vector<int>::size actually returns std::vector<int>::size_type, which is 64 bits on windows 64 bits, while unsigned int is 32 bits. 
+          ```cpp
+          std::vector<int> v; 
+          unsigned sz = v.size(); 
+          ```
+
+6. you can have auto member variables, but they've to be static const: 
+    ```cpp
+    struct Timer {
+        static const auto start = 0;
+    };
+    ```
+
+7. Cautions
+	- reference needs to be ```auto&```, even if it gets a reference
+		```cpp
+		auto& n = fun();	//even if fun() returns int reference, without&, n will be int. 
+		```
+  - auto a; //needs initialization
+  - "Invisible Proxy Classes": do not do ```auto var = (std::vector<bool>{true, false})[5];  ```, explicitly force the type instead, see below
+    - Proxy classes mean to emulate the behaviour of a simple thing, like smart pointers. 
+    - Visible ones can be used directly
+    - while invisible ones, you don't even know that they exist, but you  use it as an intermediate product. That's from implicit conversion 
+      ```cpp
+        void func(bool); 
+        auto var = (std::vector<bool>{true, false})[5]; 
+        func(var);    //Compilation error!
+      ```
+      - usually, operator [] in std::vector<T> will return T&
+      - One exception is std::vector<bool> will return std::vector<bool>::reference, which is an invisible proxy
+        - It can implicitly convert to bool
+        - It exists because: std::vector stores a bool in a bit, but C++ forbids reference & to a single bit. So, this is emulating a full 1 byte bool. 
+        - std::vector<bool>::reference internally is a pointer to the bit. Since we have a temporary vector, the pointer will become dangling, after this line.
+
+      - invisible proxy classes usually are not compatible with auto. 
+  - **Explicitly forcing a type**: 
+    ```cpp
+    bool var = (std::vector<bool>{true,false})[5];  // This is not recommended as it's not crystal clear
+    auto var = static_cast<bool>(std::vector<bool>{true,false});    //This is recommended
+    ```
+     
+========================================================================
+## Casting 
+========================================================================
 casting means to force a data type convert to another. 
 - c-style cast: will allow some incompatible casting during runtime but ok in compilation, e.g, 
 	 ```cpp
@@ -444,6 +465,7 @@ It's used for letting a const value be modified. Uses:
 		
 	- Cautions:
 		- after type_casting, it becomes "non-portable", i.e, you might on other achitectures (ARM, X86), you may run into trouble with the results. 
+
 ### Type Misc
 - typeid vs decltype
 	- typeid(x).name() gives name of the type, declared with auto: i for integer, d for double
@@ -461,38 +483,39 @@ It's used for letting a const value be modified. Uses:
 
 		
 - Array
-	- From C, array always decays down to ptrs. Samething happens to template. 
-	- However, we **get to preserve the array (i.e, address and size) if we pass it in as a reference**
-		```cpp
-		const char name[] = "hola"; 
-		// Case 1: array-to-ptr decay
-		template <typename T>
-		void f(T param); 
-		f(name);		//param will be ptr. 
-		
-		// Case 2: preserving the array
-		template <typename T>
-		void g(T& param){}
-		g(name)		//param will be a full array!
-		```
-			- Use: useful for getting the size of array during compile time, **combined with constexpr**. which can be used to create other arrays, 
-			```cpp
-			template <typename T, std::size_t N>
-			constexpr std::size_t getArraySize(T(&)[N] param) noexcept{	//constexpr is KEY. noexcept is for generating better code?
-					return N; 
-				}
+    - From C, array always decays down to ptrs. Samething happens to template. 
+    - However, we **get to preserve the array (i.e, address and size) if we pass it in as a reference**
+        ```cpp
+        const char name[] = "hola"; 
+        // Case 1: array-to-ptr decay
+        template <typename T>
+        void f(T param); 
+        f(name);		//param will be ptr. 
+        
+        // Case 2: preserving the array
+        template <typename T>
+        void g(T& param){}
+        g(name)		//param will be a full array!
+        ```
+          - Use: useful for getting the size of array during compile time, **combined with constexpr**. which can be used to create other arrays, 
+          ```cpp
+          template <typename T, std::size_t N>
+          constexpr std::size_t getArraySize(T(&)[N] param) noexcept{	//constexpr is KEY. noexcept is for generating better code?
+              return N; 
+            }
 
-			//Use
-			int arr[] = {1,2,3,4}; 
-			int arr2[getArraySize(arr)];		//getting array size in compile time
-			```
+          //Use
+          int arr[] = {1,2,3,4}; 
+          int arr2[getArraySize(arr)];		//getting array size in compile time
+          ```
 
 - Functions:	similar to array, 
-	- functions will decay to function pointer
-	- ref to function will still be the function!
+    - functions will decay to function pointer
+    - ref to function will still be the function!
 
 - "Incomplete Type": a type that has been declared, but lacks info to **determine its size**
-  - structure type declared but no definition for its data members
-  - union type whose members have not been defined
-  - array with no defined size. 
+    - structure type declared but no definition for its data members
+    - union type whose members have not been defined
+    - array with no defined size. 
+    - if you have ```incomplete type``` error, maybe you have forward declared the class, but you shouldn't (cuz it exists somewhere already)
 
