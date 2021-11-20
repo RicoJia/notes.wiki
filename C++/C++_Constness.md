@@ -1,4 +1,6 @@
-### const -----------------------------------------------
+========================================================================
+## const 
+========================================================================
 1. const  (run-time constant)
     - const in a function is a promise for not changing the value of a variable. 
         ```cpp
@@ -15,9 +17,44 @@
 5. **const vs constexpr:** 
     - const members can be initialized during compile time or run time, while constexpr is available during compile time.
     - sometimes ```const``` may be converted to compile time constant.
-### Constexpr (compile-time constant)
+
+========================================================================
+## Constexpr (compile-time constant)
+========================================================================
 1. Basics
     - Motivation: computation can be done during compile time!
+    - Criterion for constexpr variables: 
+        1. Must be a literal type (one of the following): 
+            - void 
+            - POD
+            - reference 
+            - array of literal type. 
+            - class that: 
+                - trivial dtor (dtor that performs no action)
+                - ctor: 
+                    - constexpr
+                    - aggregate (all non-static members are public, no customized ctor, no base class, no virtual function)
+        2. Must be assigned during construction
+        3. Ctor params: all literal values, constexpr variables, const expr functions, "usable" const values. 
+            - ```usable consts``` const of integral/ enum type. double is not allowed for historical reasons. 
+                ```cpp
+                // Basic case: const must be initialized
+                const i;    // wrong 
+
+                // Case 1: not const at all
+                int i = 5; 
+                constexpr auto j = i;     
+
+                // Case 2: const is not usable for constexpr
+                constexpr double k = 3.0;   // fine 
+                const double j = 4.5;
+                constexpr double i=j;   //Error: j must be of int/enum
+                // const is int, but not usable because not initialized from a const
+                int i = 5; 
+                const j = i; 
+                constexpr k = j;    // Error: j wasn't initialized with const
+                ```
+
 
 2. **constexpr function is very different from constexpr varibles:** 
     1. Constexpr function **returns and takes in literal types, built-in and user-defined**. (can work with const double, different from constexpr variable)

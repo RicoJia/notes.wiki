@@ -243,6 +243,7 @@
             if (d < 14.5);    // illegal
             if (static_cast<double> d < 14.5)
             ```
+
     - **Caution: unscoped enum requires extra work to be forward-declared, scoped enum doesn't**
       - unscoped enum doesn't have a default underlying type, for scoped type, the default is always int. 
       - So compiler needs to determine unscoped enum's size
@@ -263,6 +264,7 @@
 
         enum Color_2: std::uint32_t;    //this is also valid
         ```
+
     - **Advantage of unscoped enum: design pattern for looking up a field in tuple, using its implicitly conversion** **[REVIEW]**
         ```cpp
         using UserInfo = std::tuple<std::string, std::string, std::size_t>; 
@@ -277,16 +279,33 @@
           enum class Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
           auto val = std::get<static_cast<std::size_t>(Fields::uiname)>(info); 
           ```
-  - frequently-changed enum can have a reference
-      ```cpp
-      enum Foo{
-        Field_One = 1; 
-        Field_Two = 2; 
-        __First__ = Field_One;      // in the future you may have a different field
-      }; 
 
-      vec.at(__First__) is a good practice
-      ```
+    - frequently-changed enum can have a reference
+        ```cpp
+        enum Foo{
+          Field_One = 1; 
+          Field_Two = 2; 
+          __First__ = Field_One;      // in the future you may have a different field
+        }; 
+
+        vec.at(__First__) is a good practice
+        ```
+
+    - enum class is strongly typed. So even though the underlying type is ```unsigned int```, it still cannot be converted to unsigned int directly. So use unscoped enum if you wish
+        ```cpp
+        enum class Foo : char{
+          STUFF
+        }
+        char i = Foo::STUFF;    //wrong. use static_cast
+        ```
+        - unscoped enum
+            ```cpp
+            enum Foo{
+                STUFF; 
+            };
+            int i = STUFF;    //fine 
+            int i = Foo::STUFF;   // fine
+            ```
 ========================================================================
 ## iomanip
 ========================================================================
@@ -374,9 +393,9 @@ int main()
 ========================================================================
 ### Storage Specifiers
 1. C keywords
-  - static
-  - auto (automatic, in functions, etc.)
-  - register
+    - static
+    - auto (automatic, in functions, etc.)
+    - register
 
 2. thread_local  
     - global/static variable but actually has a copy in each thread
@@ -428,6 +447,13 @@ int main()
         //src2.cpp
         #include "header.hpp"
         int i = 4; 
+        ```
+    - Golden Rule: **static keyword is only used with the declation, never in the definition.**
+        ```cpp
+        class Foo{
+            static void bar(); 
+        };
+        static void Foo::bar(){}  //error: cannot allow to have static linkage, remove static
         ```
 
 ### explicit
@@ -645,16 +671,15 @@ int main()
         }
         ```
 2. Can executables compiled in c++11 use a library compiled with c++20? compile using C++20 the whole thing
-  - ```-O3``` is an optimization 
+    - ```-O3``` is an optimization 
 
 ### macros
-1. What is a macro: it looks a like a function, but processed during compile time (scripted derivative). *Why does it exist: because this is from C.*
-``` #define square(x) x*x```
-or if you need to have more lines
-``` 
- #define cube(x) x * \
-    x * x
-```
+1. What is a macro: it looks a like a function, but processed during compile time (scripted derivative). *Why does it exist: because this is from C.* ``` #define square(x) x*x```
+    - or if you need to have more lines
+        ``` 
+         #define cube(x) x * \
+            x * x
+        ```
 
 2. **It's dangerous, because it is a simple substitution.** example: 
     ``` cpp

@@ -275,7 +275,33 @@
           Eat_value(Foo f){f.eat()};  //calls Foo::eat()
           Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
         ```
-5. Use another ctor (delegation)
+
+5. template inheritance: 
+    - **Base ctor** must come before everything else
+        ```cpp
+        template <typename T>
+        class Foo
+        {
+            public:
+              Foo (T t){}
+            protected: 
+              int num_;
+        };
+        class Bar : public Foo<int>{
+            Bar::Bar() : Foo(1), basic_info_(){}
+        }
+        ```
+    - **But accessing member variables is tricky, as the base class is dependent on template param now!**
+        ```cpp
+        // use this, or the class name, since it's "qualified name lookup"
+        template <typename T>
+        void Bar::baz(){
+          this->num_ = 13; 
+          Foo::num_ = 13; 
+        }
+        ```
+
+6. Use another ctor (delegation)
     ```cpp
     ctor(int i) : ctor(i, 1,2,3)    //always have the longer ctor here
     {}
@@ -763,7 +789,6 @@ When you have a primary template, but you want to have something different for a
     - why use enumeration ?//TODO
       - Because enum **const expression** types return in compile time
       - Why can you do Factorial::stuff?    //not sure
-
 
 2. type_traits
 - std::is_integral
