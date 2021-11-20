@@ -213,79 +213,79 @@
 ## Enum
 ========================================================================
 - Basics
-  - enum color {black, white} is callled **"unscoped enum (C++98)"** 
-  - scoped enum's Default type is int,  unscoped enum doesn't have a default underlying type. But you can specify them for both cases. 
+    - enum color {black, white} is callled **"unscoped enum (C++98)"** 
+    - scoped enum's Default type is int,  unscoped enum doesn't have a default underlying type. But you can specify them for both cases. 
 
 - Unscoped Enum vs scoped enum **[REVIEW]**
-  - **Caution: unscoped enum leaks names, while scoped enum doesn't pollute namespace**
-    ```cpp
-    enum Color{red, black}; 
-    auto red = false;   //red has been defined in enum, you can't use it
-    Color c = red;      //this is legal, but will polute namespace
-
-    enum class Color_2{white}; 
-    auto white = false;   //this doesn't leak names.
-    Color C = white;    //Not good!!
-    Color C = Color::white;   //this is findSmaller
-    auto C = Color::white;    //also fine
-    ```
-  - **Caution: unscoped enum may convert to double implicitly, while scoped enum doesn't have such a problem**
-    - So you must use static_cast to explicitly convert it.
-    ```cpp
-    enum Color{
-        black, red
-      }; 
-    Color c = red; 
-    if (red < 14.5);    //THIS IS LEGAL, so it's bad 
-   
-    Color_2 d = Color_2::red; 
-    if (d < 14.5);    // illegal
-    if (static_cast<double> d < 14.5)
-    ```
-  - **Caution: unscoped enum requires extra work to be forward-declared, scoped enum doesn't**
-    - unscoped enum doesn't have a default underlying type, for scoped type, the default is always int. 
-    - So compiler needs to determine unscoped enum's size
-      - Usually compiler will find smallest type such as char, but it might trade size for time.
-    - So if you want to forward declare unscoped enum, you must specify size
-    - You can also specify size on scoped enum for forward declaration
+    - **Caution: unscoped enum leaks names, while scoped enum doesn't pollute namespace**
       ```cpp
-      enum Color{
-          red = 0
-          black =  0xFFFFFFFF
-        };    //This may happen
+      enum Color{red, black}; 
+      auto red = false;   //red has been defined in enum, you can't use it
+      Color c = red;      //this is legal, but will polute namespace
 
-      enum class Color_2 {red, black}; 
-
-      // In another file
-      enum Color: std::uint32_t;  //this is valid
-      enum Color_2;     // This is valid
-
-      enum Color_2: std::uint32_t;    //this is also valid
+      enum class Color_2{white}; 
+      auto white = false;   //this doesn't leak names.
+      Color C = white;    //Not good!!
+      Color C = Color::white;   //this is findSmaller
+      auto C = Color::white;    //also fine
       ```
-  - **Advantage of unscoped enum: design pattern for looking up a field in tuple, using its implicitly conversion** **[REVIEW]**
-      ```cpp
-      using UserInfo = std::tuple<std::string, std::string, std::size_t>; 
-      enum Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
-
-      UserInfo info; 
-      auto val = std::get<1>(info); // I can't remember what field 1 was ... 
-      auto val = std::get<uiname>(info); 
-      ```
-      - Using scoped enum will be much more verbose: 
+    - **Caution: unscoped enum may convert to double implicitly, while scoped enum doesn't have such a problem**
+        - So you must use static_cast to explicitly convert it.
+            ```cpp
+            enum Color{
+                black, red
+              }; 
+            Color c = red; 
+            if (red < 14.5);    //THIS IS LEGAL, so it's bad 
+           
+            Color_2 d = Color_2::red; 
+            if (d < 14.5);    // illegal
+            if (static_cast<double> d < 14.5)
+            ```
+    - **Caution: unscoped enum requires extra work to be forward-declared, scoped enum doesn't**
+      - unscoped enum doesn't have a default underlying type, for scoped type, the default is always int. 
+      - So compiler needs to determine unscoped enum's size
+        - Usually compiler will find smallest type such as char, but it might trade size for time.
+      - So if you want to forward declare unscoped enum, you must specify size
+      - You can also specify size on scoped enum for forward declaration
         ```cpp
-        enum class Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
-        auto val = std::get<static_cast<std::size_t>(Fields::uiname)>(info); 
-        ```
-- frequently-changed enum can have a reference
-    ```cpp
-    enum Foo{
-      Field_One = 1; 
-      Field_Two = 2; 
-      __First__ = Field_One;      // in the future you may have a different field
-    }; 
+        enum Color{
+            red = 0
+            black =  0xFFFFFFFF
+          };    //This may happen
 
-    vec.at(__First__) is a good practice
-    ```
+        enum class Color_2 {red, black}; 
+
+        // In another file
+        enum Color: std::uint32_t;  //this is valid
+        enum Color_2;     // This is valid
+
+        enum Color_2: std::uint32_t;    //this is also valid
+        ```
+    - **Advantage of unscoped enum: design pattern for looking up a field in tuple, using its implicitly conversion** **[REVIEW]**
+        ```cpp
+        using UserInfo = std::tuple<std::string, std::string, std::size_t>; 
+        enum Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
+
+        UserInfo info; 
+        auto val = std::get<1>(info); // I can't remember what field 1 was ... 
+        auto val = std::get<uiname>(info); 
+        ```
+        - Using scoped enum will be much more verbose: 
+          ```cpp
+          enum class Fields{uiname, uiEmail, uiReputation};   //store the field number 1,2,3 as uiname ... 
+          auto val = std::get<static_cast<std::size_t>(Fields::uiname)>(info); 
+          ```
+  - frequently-changed enum can have a reference
+      ```cpp
+      enum Foo{
+        Field_One = 1; 
+        Field_Two = 2; 
+        __First__ = Field_One;      // in the future you may have a different field
+      }; 
+
+      vec.at(__First__) is a good practice
+      ```
 ========================================================================
 ## iomanip
 ========================================================================
