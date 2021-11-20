@@ -464,10 +464,13 @@
 
 ### Polymorphism 
 1. Vtable 
-    - when you use a virtual function, the derived class function is called using **vtable**. The virtual function is resolved late during runtime.
+    - when you use a virtual function, the derived class function is called using **vtable**, created during compile time. The virtual function is resolved late during runtime.
+
     - **Every class constructor will create a vtable**, then create a vptr to point to the vtable. (For derived class, same). 
     - When you call a virtual function, compiler uses base_class ptr -> find the right vptr -> access the right vtable -> find the right function for the current class. 
-  ![](vtable_vptr.png)
+        <p align="center">
+        <img src="https://miro.medium.com/max/397/1*4mWupkGfDNIQCYZTPvz2Vg.png" height="300" width="width"/>
+        </p>
 
 2. call virtual function in base: read below for some common senarios
     ```cpp
