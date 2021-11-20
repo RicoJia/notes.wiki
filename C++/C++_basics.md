@@ -229,6 +229,7 @@
       Color C = Color::white;   //this is findSmaller
       auto C = Color::white;    //also fine
       ```
+
     - **Caution: unscoped enum may convert to double implicitly, while scoped enum doesn't have such a problem**
         - So you must use static_cast to explicitly convert it.
             ```cpp
@@ -416,6 +417,18 @@ int main()
       }
       ```
 
+3. Static Global Variable 
+    - static global variable in cpp file, has scope limited to the current cpp file. So header including extern accidentally will not complain about multiple-definitions. 
+        ```cpp
+        // header.hpp"
+        extern int i;
+        // src1.cpp
+        #include "header.hpp"
+        static int i = 3;   // no multiple definition
+        //src2.cpp
+        #include "header.hpp"
+        int i = 4; 
+        ```
 
 ### explicit
 - 但是你要有explicit，即explicit foo(int n,int m=20):num(n),num2(m){}，那么这种type conversion 就被禁止了，你只能有foo bar(3) 而不是foo bar = 3; 

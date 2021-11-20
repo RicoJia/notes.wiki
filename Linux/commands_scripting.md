@@ -7,16 +7,17 @@
     - Motivation: if there's a list of tasks that you need to do in the future but rarely do, put them in a script,
     like Matt's dockint.
     - It's fast to develop, despite a bit slower than C++ project.
+
 2. some commands are not shell built-in, like ```uptime``` (they might be random shell scripts, programs, stored in ```/usr/bin/whatever```). 
 
 ### Non-system commands
 1. read -p VARNAME1 VARNAME2 #reading variables from stdin.
     - read values into variables
         ```
-            echo "1 2" | while read VAR_A VAR_B
-            do
-                ...
-            done
+        echo "1 2" | while read VAR_A VAR_B
+        do
+            ...
+        done
         ```
 2. ```whereis``` show the binary file of a command
 3. ```less```: see what's in a file without text editor. 
@@ -65,10 +66,15 @@
     - tree -a directory
     - ```tree -I ".pyc"``` #ignore pyc    
     - rsync: copy files to ssh computer's folders root folder and above, you don't have access to other folders.
+    - ssh-agent bash, ssh-add is **specific to a shell**. try to do this in the current shell
+
 3. du FILE: estimate file memory size
+
 4. curl
     - ```-s means silent, hids progress bar, etc. ```
+
 5. ```sudo dmidecode -t system | grep Serial``` serial number
+
 6. Event Designator: a reference to a past command in history. ```!``` starts a history substitution
     - ```!v``` is the most recent command starting with a v. 
     - ```!!``` last executed command.
@@ -77,6 +83,7 @@
           cat FILE
           ls -l !$  #!$ is FILE here.
         ```
+
 7. cat
     - ```cat file1 >> file2 (file direction)``` will append to file2
     - ```cat file1 > file2 (file direction)``` will overwrite to file2
@@ -86,6 +93,8 @@
     IP=$(sudo arp-scan -l | grep Raspberry | cut -f 1)
     ssh -YC "pi@${IP}"
     ```
+
+9. xclip: to ctrl-v ```xclip -sel clip < FILE```
 
 ========================================================================
 ## Basic Scripting

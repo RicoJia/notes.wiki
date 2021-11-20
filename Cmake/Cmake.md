@@ -1,21 +1,22 @@
 ========================================================================
 ## Basics
 ========================================================================
-- Motivation: 
-	- Common Linking Process: 
-    1. compile each cpp files (functions will be placeholders for linking to solve). 
-    2. Link them. 
-	- Also, Modifications made to these files = recompilation 
-	- Cmake maintains a tree structure compilation order, only the necessary ones will get recompiled. 
-		- makefile is already doing that
-	- Cmake vs Makefile: **C++ compilation is not the same across platforms, such as MS windows(VScode), Linux. CMake generates Make files cmake, across platforms**
-- How it works
-	1. Read CMakeList.txt, and generate files in specified locations.
-	2. Root_dir has /build and CMakeList.txt	
-		- cmake will generate files from the CMakeList Directory. 
+1. Motivation: 
+    - Common Linking Process: 
+      1. compile each cpp files (functions will be placeholders for linking to solve). 
+      2. Link them. 
+    - Also, Modifications made to these files = recompilation 
+    - Cmake maintains a tree structure compilation order, only the necessary ones will get recompiled. 
+      - makefile is already doing that
+    - Cmake vs Makefile: **C++ compilation is not the same across platforms, such as MS windows(VScode), Linux. CMake generates Make files cmake, across platforms**
+
+2. How it works
+    1. Read CMakeList.txt, and generate files in specified locations.
+    2. Root_dir has /build and CMakeList.txt	
+        - cmake will generate files from the CMakeList Directory. 
 	
-- General Cautions
-  1. Commands, function, macro names,are case insensitive. **variable names are case sensitive!!**
+3. General Cautions
+    1. Commands, function, macro names,are case insensitive. **variable names are case sensitive!!**
 	
 ========================================================================
 ## Examples
@@ -111,6 +112,8 @@
     # we need these libraries only for the executable
     target_link_library(MyEXE PRIVATE Poco::Net Poco::Util)
     ```
+  - ```set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14" )``` has no use
+
 ### Library Examples 
 1. Example with an library (main.cpp **does not specify the lib name yet!**)
   - Directory structure
