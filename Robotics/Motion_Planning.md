@@ -240,17 +240,23 @@
 
 ### RRT*
 1. Working Principle: 当加入新点时，1. Find min total cost vertex within a radius. 2. rewire the graph
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/138501536-bc25a485-7108-471e-986a-e27fe772f203.jpeg" height="400" width="width"/>
-    </p>
+    - Consider the nearest x neighbors's total cost to goal: f(a_new) < f(b_new) < f_c(new), then a connects to new
+    - Rewire: C_new is better? 
+    - After you find the solution, keep iterating. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141826000-01e0b9be-3ed1-4d1f-b757-ece541bae7e2.JPEG" height="300" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138501536-bc25a485-7108-471e-986a-e27fe772f203.jpeg" height="300" width="width"/>
+        </p>
 
 2. Disadvantages: Will converge to an optimal path
     - Vertex search and rewiring takes a lot of time!
 
 3. Advantages: 
     <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/138498200-addecf66-787d-4ce1-9445-63bb34e64368.png" height="400" width="width"/>
-    <figcaption align="center">caption</figcaption>
+    <img src="https://user-images.githubusercontent.com/39393023/138498200-addecf66-787d-4ce1-9445-63bb34e64368.png" height="300" width="width"/>
     </p>
 
 ### Informed RRT
@@ -259,10 +265,15 @@
     <img src="https://user-images.githubusercontent.com/39393023/138502045-351ea10a-aa7b-44dc-a90d-8acadc41b231.png" height="400" width="width"/>
     </p>
 
-### Kinodynamic RRT*
-1. Follow RRT* path
-2. Sample a random state? 
-3. Solve two state boundary optimal control problem
+### RRT Connect: 
+    - grows tree from goal and start. 
+    - Question: 
+        1. how the two ends connect each other? 
+        2. If in cluttered space, how do they meet? 
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141825998-8ffd1db5-b1e9-4f16-9313-77de546d1987.JPEG" height="600" width="width"/>
+        </p>
 
 ## Trajectory Optimization
 1. Minisnap - Vijay Kumar, getting waypoints, flight through hoops
@@ -273,6 +284,63 @@
 2. Working Principle? 
     - After generating a trajectory using the path waypoints, if a segment has a collision, then get the mid point of the two waypoints.
 
+========================================================================
+## Kinodynamic Planning 
+========================================================================
+1. Kinomatics: position, collision with obstacles. Dynamics: force, acceleration, velocity. Why KinoDynamic? 
+    - Old school is coarse path planning to fine trajectory optimization. But if we can be a bit more fine in path planning, trajectory optimization will be easier
+    - Consider this scenario: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141833070-6225e354-e748-4bfd-a3bb-d3232e0cb96a.JPEG" height="400" width="width"/>
+        </p>
+
+2. Car Models
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/141833068-14b2de07-03f2-446b-a3e8-4d5d80ba873c.JPEG" height="400" width="width"/>
+    </p>
+
+3. Kinodynamic RRT\*:
+    - Path added as a curve.
+    - In RRT, a straight line might hit a collision. But in Kinodynamic RRT\*, that line may not.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141826002-ab057d4b-077a-4ee5-9f8a-1608533f0f58.JPEG" height="400" width="width"/>
+        </p>
+
+### State Lattice Planning
+1. A lattice graph is not just grid + theta - each node is (x,y), but an edge is an **Action**. Two ways to do it: sample in control space, sample in state space. 
+
+2. Sampling in control Space. Easy to implement, but you need to forward simulate each state.
+    1. For every state in search tree, sample a control ```u```
+    2. Integrate motion, see if there're collisions
+    3. Add the motion as an edge to the graph
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141834794-1c7fa176-db66-45a2-97a2-e518b4cd149f.png" height="400" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141831999-4d3301cb-4bd0-446d-903f-9e99bdf8193e.png" height="300" width="width"/>
+        </p>
+
+
+    4. E.g., Drones will get input as acceleration or jerk (derivative of acceleration). The whole model is an "integrator". Since A is a nilpotent, it eventually will become zero. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141833066-fa4cddb7-4aea-44e1-ac20-da35b42bc8b5.JPEG" height="800" width="width"/>
+        </p>
+    5. Disadvantages: 
+        1. **Not goal oriented, you just randomly take actions**
+    
+3. Sampling in State space: Higher efficiency, needs to solve "boundary value problem"(BVP)
+    1. Given start state and interval T, for every neighbor, 
+    2. solve for the control.
+    3. Repeat the same for the outer neighbors. 
+    4. Question: why two layers if the next waypoint is not known yet? Also  
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141835548-c0ef916b-8e9e-4e6f-a219-8ee6ce7bf3f6.png" height="400" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141833063-57c6055f-08ee-4a06-8e29-fdf86e532e44.JPEG" height="400" width="width"/>
+        </p>
 ========================================================================
 ## Maps 
 ========================================================================

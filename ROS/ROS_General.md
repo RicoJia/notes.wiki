@@ -272,7 +272,7 @@
         self._srv = rospy.Service("vel_translate", VelTranslate, self.from_twist)   #callback function
 
         ...
-        def from_twist(self): 
+        def from_twist(self, req): 
             if req.twist.linear.y != 0.0 
                 return None
             else:`
