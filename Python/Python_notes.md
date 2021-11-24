@@ -4,10 +4,12 @@
 1. ways to print: 
     1. ```%``` is ugly: "Hello %s, you're %s" % (first, last)
     2. format (TODO)
-    3. f-string
-      ```python
-      print(f'{var} is not a valid variable')
-      ```
+    3. f-string formatted string
+        ```python
+        print(f'{var} is not a valid variable')
+        # conditional
+        print(f"str: {'on' if true else 'false'}")
+        ```
 2. Scope
   1. Function and local scopes are the same as cpp
   2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
@@ -30,7 +32,7 @@
         - ```range(start, stop, -1)``` is to go reverse
 
 4. Basic Concepts: 
-  - mutable: values can change. e.g, list, dict. 
+    - mutable: values can change. e.g, list, dict. 
 
 5. exit(0)
 

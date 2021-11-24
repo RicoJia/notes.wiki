@@ -43,8 +43,6 @@
 
 2. [Tutorial](https://create.arduino.cc/projecthub/user16726/configuring-the-esp8266-using-an-arduino-0ab2e6)
 
-### Servos 
-1. If servos are not connected, then I2C will lag. 
 ========================================================================
 ## ROS
 ========================================================================
@@ -64,6 +62,7 @@
         - **Note: catkin_make doesn't delete the old srv file (just overwrites it). So need to delete build and devel if old srv file was generated**
     - How to write service [see here](http://wiki.ros.org/rosserial_tivac/Tutorials/RGB%20srv)
     -  run the node ```rosrun rosserial_python serial_node.py _port:=/dev/ttyUSB0```
+    - A logic error in arduino will make the rosserial topic drop msg. 
 
 2. print float: 
     ```cpp

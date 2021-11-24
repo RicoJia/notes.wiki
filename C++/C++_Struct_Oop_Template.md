@@ -345,11 +345,15 @@
     MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
     // no copy ctor, or assignment operator = 
     ```
-    - struct with no ctor
-        1. This is called "aggregate initialization", a type of list initialization.
+    - struct with no ctor, and all public members: 
+        1. One form is of list initialization is "aggregate initialization"
         2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
             ```cpp
-            new X{2, 3.0}
+            struct Foo{
+              int i; 
+              double j;
+            };
+            new Foo{2, 3.0}
             ```
         3. the declaration order **must match that in struct**
         4. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:

@@ -1,6 +1,7 @@
 ========================================================================
 ## Namespace and Basic Cpp
 ========================================================================
+
 1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
 2. rename your namespace with an alias ```namespace on = one::nested;```
     - Define helper functions for another namespace
@@ -25,9 +26,11 @@
     - ```g++ -std=c++14 -pthread A.cpp -o a.out```
     - ```g++ -E A.cpp``` - see the preprocessed code
     - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
+
 ========================================================================
 ## Operators
 ========================================================================
+
 1. scope resolution operator :: 
     - what is :: in C++? this is for global variable
         ```cpp

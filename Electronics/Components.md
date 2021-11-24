@@ -62,3 +62,11 @@
 1. Open Drain
   - [illustration](https://forum.digikey.com/t/what-does-open-drain-mean/716)
 
+## Motors
+### Servos
+1. If servos are not connected, then I2C will lag.
+2. Servo motor working principle: 
+    - Input PWM pulse is 1-2ms long. Feedback loop looks like this:  
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143068407-bda4b763-a9ca-4841-97a1-f2eda85e5539.jpeg" height="400" width="width"/>
+        </p>

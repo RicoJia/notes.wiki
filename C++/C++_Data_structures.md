@@ -143,45 +143,57 @@
       ```
 
 2. std::tuple
-  - Basics: 
-      ```cpp
-      #include <iostream>
-      #include <tuple>
-      using namespace std;
-      int main()
-      {
-          auto t = std::make_tuple(1,2);
-          int i, j;
-          std::tie(i, j) = t;
-          cout<<i<<j<<endl;
-          i = std::get<0>(t);       // C++14
-      }
-      ```
-  - Trap: 
-      ```cpp
-      auto return_pair(){
-          return std::make_tuple(0, 'D');       // deduced as std::tuple<double, char>; 
-      }
+    - Basics: 
+        ```cpp
+        #include <iostream>
+        #include <tuple>
+        using namespace std;
+        int main()
+        {
+            auto t = std::make_tuple(1,2);
+            int i, j;
+            std::tie(i, j) = t;
+            cout<<i<<j<<endl;
+            i = std::get<0>(t);       // C++14
+        }
+        ```
+    - Trap: 
+        ```cpp
+        auto return_pair(){
+            return std::make_tuple(0, 'D');       // deduced as std::tuple<double, char>; 
+        }
 
-      ```
-  - tuple length and tuple_cat:
-    ```cpp
-      #include <iostream>
-      #include <tuple>
-      template <typename T>
-      auto get_tuple_size(T& item){
-          return std::tuple_size<T>::value;
-      }
+        ```
+    - tuple length and tuple_cat:
+        ```cpp
+          #include <iostream>
+          #include <tuple>
+          template <typename T>
+          auto get_tuple_size(T& item){
+              return std::tuple_size<T>::value;
+          }
 
-      int main()
-      {
-          auto tp1 = std::make_tuple(1,2);    //C++14
-          auto tp2 = std::make_tuple("online", 3);
-          auto new_tp = std::tuple_cat(tp1, tp2);
-          std::cout<<get_tuple_size(new_tp);    //c++11
-          return 0;
-      }
-    ```
+          int main()
+          {
+              auto tp1 = std::make_tuple(1,2);    //C++14
+              auto tp2 = std::make_tuple("online", 3);
+              auto new_tp = std::tuple_cat(tp1, tp2);
+              std::cout<<get_tuple_size(new_tp);    //c++11
+              return 0;
+          }
+        ```
+    - ```std::pair -> std::tuple``` native conversion
+        ```cpp
+        std::pair<int, int> p {1,2}; 
+        std::tuple<int, int> tup(p); 
+        ```
+
+    - ```std::tie``` constructs a tuple from ```=``` and takes in references to variables as args, and update the refereces. Hence can be used to unpack a tuple. 
+        ```cpp
+        int i, j; 
+        std::tie(i,j) = std::make_tuple(i,j); 
+        ```
+
 
 3. std::reference_wrapper
     makes a struct copyable, assignable references
