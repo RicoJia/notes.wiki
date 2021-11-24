@@ -740,6 +740,7 @@
         [(i,j) for i in ls for j in ls2]  #(1,4), (1,5), (1,6), (1,7)...
         ```
         - if else in place: ```ls = [i+1 if i < 5 else i-1 for i in range(10)]```
+        - But **No way to make if elif, else in one line**
 
 
 2. Loop through multiple lists at the same time
