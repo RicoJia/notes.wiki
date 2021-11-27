@@ -277,7 +277,7 @@
         ```
 
 5. template inheritance: 
-    - **Base ctor** must come before everything else
+    - Base ctor must come before everything else
         ```cpp
         template <typename T>
         class Foo
@@ -291,7 +291,7 @@
             Bar::Bar() : Foo(1), basic_info_(){}
         }
         ```
-    - **But accessing member variables is tricky, as the base class is dependent on template param now!** Two ways around this: 
+    - But accessing member variables is tricky, as the base class is dependent on template param now! Two ways around this: 
         ```cpp
         // use this, or the class name, since it's "qualified name lookup"
         template <typename T>
@@ -308,7 +308,7 @@
     ```
 
 ### Initialization
-1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
+1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). For more info about initialization basics, check out c++_basics
 
 2. Initializer List (**Not to be confused with std::initializer_list**)
     - for const members, you need to use initializer list. Reasons are: 
@@ -356,12 +356,20 @@
             new Foo{2, 3.0}
             ```
         3. the declaration order **must match that in struct**
-        4. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
-          ```cpp
-          std::vector<MyStruct>vec;
-          vec.emplace_back(arg1, arg2);       // don't compile.
-          ```
-          - have to make a ctor, or use ```std::tuple```
+    - Stuff doesn't work with list initialization: 
+        1. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
+            ```cpp
+            std::vector<MyStruct>vec;
+            vec.emplace_back(arg1, arg2);       // don't compile.
+            ```
+            - have to make a ctor, or use ```std::tuple```
+        2. ```std::make_shared```, ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char.
+            ```cpp
+            struct Foo{
+                char i; 
+            };
+            std::make_shared<Foo>(i);
+            ```
 
 4. Designated Initialization: (C)
     - Applied on **aggregates** (arrays, unions, structs)

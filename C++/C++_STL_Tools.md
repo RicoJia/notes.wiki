@@ -194,8 +194,8 @@
     - Contains **all time-handling facilities used by thread library**
 2. clock: 
     1. has: 
-        - ```std::chrono::steady_clock```: cannot be adjusted? ticks at mono-rate
-        - ```std::chrono::system_clock```: same as the one in tool bar
+        - ```std::chrono::steady_clock```: cannot be adjusted? ticks at mono-rate, like a stop-watch
+        - ```std::chrono::system_clock```: same as the one in tool bar, so affected by "day-light saving"
         - ```std::chrono::high_resolution_clock```: smallest possible tick period
         - except for steady_clock, adjustments are applied to accomodate local clock drift. So a call ```now()``` may return a value earlier than a previous ```now()```.  (think about multi-threaded case)
     2. class members: 
