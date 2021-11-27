@@ -193,6 +193,7 @@
         int i, j; 
         std::tie(i,j) = std::make_tuple(i,j); 
         ```
+        - This works because an r-value object can call ```Foo& operator(const Foo& other_foo)```, but not on a built-in type. For built-in types, always lvalues on the left-hand-side of ```=```
 
 
 3. std::reference_wrapper
