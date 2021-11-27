@@ -961,6 +961,16 @@ Heap
 
  ```
 
+## KD Tree
+1. It's partitioning 2D space. So can skip some parts of the tree in Knn 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143667430-b07453dc-a283-445e-bab3-ad925b41acfe.JPEG" height="300" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143667431-670d2d4e-5aa7-41f3-a3e5-c8b48fd945d3.JPEG" height="400" width="width"/>
+    </p>
+
 ## Common Mistakes
 
 #### vector

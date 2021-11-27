@@ -872,6 +872,8 @@ bin_num.count();        //# of 1s
 
 16. ```invalid declarator before '&' token``` - maybe you forgot namespace in ```namespace::func()```
 
+17. 4. ```double best_possible_d = 0;```: must have initialization, else **pod won't initialize!**
+
 ========================================================================
 ## Reminders
 ========================================================================

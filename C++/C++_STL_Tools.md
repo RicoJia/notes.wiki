@@ -21,6 +21,7 @@
         #include <cmath>
         isinf(double)
         ```
+    - ```std::numeric_limits<double>::min())```: this is ```10 e^-308```
 
 4. std::abs() in <cstdlib> only takes in integers, but in <cmath> it takes in floats.  you can use std::fabs() for floating point uses. 
     - std::abs vs std::fabs
