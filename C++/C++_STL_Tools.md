@@ -101,7 +101,7 @@
     ```
     - std::min(unsigned int, int) is not allowed!
 
-4. **在用partition, transform 等时，你的predicate 的argument是\*(itr), 而不是iterator 本身**
+4. **在用partition, transform 等时，你的predicate 的argument是 *(itr), 而不是iterator 本身**
 
 5. std::transform
     1. unary operations
@@ -197,7 +197,7 @@
     1. has: 
         - ```std::chrono::steady_clock```: cannot be adjusted? ticks at mono-rate, like a stop-watch
         - ```std::chrono::system_clock```: same as the one in tool bar, so affected by "day-light saving"
-        - ```std::chrono::high_resolution_clock```: smallest possible tick period
+        - ```std::chrono::high_resolution_clock```: smallest possible tick period, ```high_resolution_clock``` may be a synonym for ```steady_clock``` and ```system_clock```
         - except for steady_clock, adjustments are applied to accomodate local clock drift. So a call ```now()``` may return a value earlier than a previous ```now()```.  (think about multi-threaded case)
     2. class members: 
         - now (time_point):``` time_point <system_clock> start = system_clock::now();```, a static function
@@ -250,6 +250,10 @@
 4. conversions: 
     - seconds -> timepoint: ```std::chrono::system_clock::time_point tp{std::chrono::seconds{timeSeconds}};```
     - hours -> seconds, implicit, no explicit conversion required. 
+    - timepoint cast: 
+        ```cpp
+        auto start_ms = std::chrono::time_point_cast<std::chrono::milliseconds>(start_).time_since_epoch().count();
+        ```
     - From seconds to hours, needs explicit conversion using ```duration_cast```, and will be truncated
         ```cpp
         std::chrono::milliseconds ms(54802); 
@@ -305,6 +309,26 @@
 7. there are SI ratios: 
     - ```std::atto``` 10^-18
     - ```std::exa``` 10^18
+
+8. Profile Timer - no "correct way", just what ppl use: 
+    ```cpp
+    struct Profiler_Timer{
+       Profiler_Timer(const std::string& name = ""): name_(name){
+           start_ = std::chrono::high_resolution_clock::now();  
+       } 
+
+       ~Profiler_Timer(){
+          auto end = std::chrono::high_resolution_clock::now();
+          auto start_us = std::chrono::time_point_cast<std::chrono::microseconds>(start_).time_since_epoch().count(); 
+          auto end_us = std::chrono::time_point_cast<std::chrono::microseconds>(end).time_since_epoch().count(); 
+          std::cout<<name_<<"finishes in "<< (end_us - start_us)/1000000.0<<"s"<<endl; 
+       }
+
+       std::chrono::time_point<std::chrono::high_resolution_clock> start_; 
+       std::string name_; 
+    };
+
+    ```
 
 ========================================================================
 ## Literals 
