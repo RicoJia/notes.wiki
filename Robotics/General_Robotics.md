@@ -5,6 +5,26 @@
     - XYZ (x pointing forward, mobile vehicle)
     - ZYX (z pointing forward, gripper)
 
+2. Angular Velocity ```R_dot = w x R```
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143315025-4a60f5ba-b03b-40be-a919-58d3774ef734.JPEG" height="400" width="width"/>
+    </p>
+    
+    - The write them in a group: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143718806-847d20da-0b85-467c-9887-dd6137c81216.png" height="100" width="width"/>
+        </p>
+
+3. Another way to prove ```R_dot = w x R``` due to rotation is from rodrigue's formula, ```R = e^(w theta)```. Notice the use of skew-matrix
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143374609-3076ce2b-f79a-4c96-b69a-59eb71ea00f5.jpeg" height="400" width="width"/>
+    </p>
+
+4. Additive rule of angular velocity: when two frames are rotating at the same time, the angular velocity at each moment is the sum
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143374823-df39a680-0bfb-4869-a94d-347910034cf2.jpeg" height="400" width="width"/>
+    </p>
+
 ========================================================================
 ## Motor
 ========================================================================
@@ -21,4 +41,20 @@
 
 4. Advantages: 
     - Open loop control, ok precision, good torque, so cheap 
+    - Accuracy: errors don't add up 
+    - cheap 
+    - Torque is good for slow speed
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143316537-3c5d8111-7dad-411a-86eb-ee3bb3721cf1.png" height="400" width="width"/>
+        </p>
+    - has "detent torque", will hold things in place 
+    - Only the shaft bearing will wear out
+
+5. Disadvantages: 
+    - torque will plummet as speed goes up 
+    - need to overcome detent torque, which draws a lot of current
+    - Can be noisy 
+    - Cannot accelerate very rapidly 
+
+
 
