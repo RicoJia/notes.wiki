@@ -15,17 +15,16 @@
 
 2. Gateux Direvative
     - Gateux Direvative, aka directional direvative.
-
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/123289503-25f78380-d4d6-11eb-893e-d0ab8c7d5373.JPEG" height="300" width="width"/>
-      <figcaption align="center">Small Perterbation with epsilon - Directional Direvative</figcaption>
-      </p>
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/123289503-25f78380-d4d6-11eb-893e-d0ab8c7d5373.JPEG" height="300" width="width"/>
+        <figcaption align="center">Small Perterbation with epsilon - Directional Direvative</figcaption>
+        </p>
 
     - examples.
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/123289505-26901a00-d4d6-11eb-8c55-cec466481285.JPEG" height="200" width="width"/>
-        <figcaption align="center">caption</figcaption>
         </p>
+
     - Differentiability **doesn't always match the derivative**
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/123289508-2728b080-d4d6-11eb-820b-e4712281664d.JPEG" height="300" width="width"/>
