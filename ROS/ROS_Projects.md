@@ -95,6 +95,10 @@
 
 4. Turtlebot3 already has it, but costmap global params need to be loaded! 
     ```<rosparam file="$(find turtlebot3_navigation)/param/global_costmap_params.yaml" command="load" />```
+
+5. Custom Global Planner: [example](https://github.com/RicoJia/3D_Motion_Planning-/blob/master/costmap_plugins/src/costmap_plugins/launch/move_base.launch). ```navfn/navfn``` is Djikstra
+    - Reason why you can see the global plan: ```/move_base/NavfnROS/plan``` is being published
+
 ========================================================================
 ## Raspberry Pi
 ========================================================================

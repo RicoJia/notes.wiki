@@ -32,8 +32,6 @@
         - In python, Cmakelist is only for installing dependencies. So your code works if you don't have everything installed. However, in C++, you compile first. 
     2. ```source ~/catkin_ws/devel/setup.bash``` 
 
-### package.xml
-
 ### CMakelists.txt
 1. After you move your pakcage to another place, or simply change its name, you need to catkin_make it. CMakelist wont match
 

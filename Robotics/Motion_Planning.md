@@ -238,6 +238,13 @@
 <img src="https://user-images.githubusercontent.com/39393023/141825997-e96a4966-9a73-4c4d-85fb-17c482d15f9e.JPEG" height="800" width="width"/>
 </p>
 
+3. nice example: https://github.com/AtsushiSakai/PythonRobotics#optimal-trajectory-in-a-frenet-frame
+4. Frenet-seret frame planning? 
+5. Ego Graph 
+    <p align="center">
+    <img src="https://www.researchgate.net/profile/Kristof-Van-Laerhoven/publication/273788606/figure/fig3/AS:667693535490048@1536201952056/Ego-graphs-depicting-the-ego-node-in-the-middle.ppm" height="200" width="width"/>
+    </p>
+
 ### RRT*
 1. Working Principle: 当加入新点时，1. Find min total cost vertex within a radius. 2. rewire the graph
     - Consider the nearest x neighbors's total cost to goal: f(a_new) < f(b_new) < f_c(new), then a connects to new

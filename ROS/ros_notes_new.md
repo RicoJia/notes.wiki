@@ -1,18 +1,6 @@
 
 ##ROS Foundamentals---------------------------
 
-### log messages
-1. rosout is the console reporting mechanism. It is: a rosout node, /rosout topic, GUI tools, like rqt_console. 
-    - rosout also uses `rosconsole` package which provides interface to roscpp, stream like or printf like.
-        1. ROS_INFO("lol %s", "hello"); // printf style. 
-    - all `rosconsole` APIs are like `ROS_`
-    
-2. 5 levels of base debug messages (all macros, transfers a stringstream into logging system, log4xx, stringstream and the log4xx is destroyed when this process is completed). 
-    - ROS_DEBUG
-    - ROS_INFO
-    - ROS_WARN
-    - ROS_ERROR
-    - ROS_FATAL
 
     
 3. Extensions
@@ -35,13 +23,6 @@ Interrupts are: generate a short service routine, execute it, and return the con
  ```    
  <node pkg="rosservice" type="rosservice" name="set_planner_interface_aw_log_level" args="call --wait /planner_interface_aw/set_logger_level 'ros.aw_navigation' 'fatal'" />
 ```
-
-
-
-### ros timer Callbacks
-- The purpose is to call a callback at a fixed rate. It is not for hard timing purposes. 
-- ros::Time::now() returns 0 until the first /clock msg is received. So use a loop for that
-
 
 ### Publisher & Subscriber
 1. simple publisher:

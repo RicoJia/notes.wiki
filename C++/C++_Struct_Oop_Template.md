@@ -337,8 +337,11 @@
           Obj obj_;     // requires default initialization
           Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
           Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
+
+          Obj obj4{1,2,3}     // list initialization, not copy initialization
       }
     ```
+    - The "in place" intiailization is also called "default member initialization". Will be omitted if ctor initializes it!
 
 4. list initalization: 
     ```cpp
