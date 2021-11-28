@@ -1491,58 +1491,6 @@ grouping a bunch of global variables. Namespace variables are still global
   
   std::uniform_real_distribution<> d(llim, ulim);
 
-10. -------------------------- Gdb
-https://web.eecs.umich.edu/~sugih/pointers/gdbQS.html
-
-Basic procedure: 
-
-    0. catkin_make -DCMAKE_BUILD_TYPE=Debug                if there's no extra compile mode, use this to debug. (in gdb, it should be g++ -g something.cc -o something)
-    
-    1.  rosrun --prefix 'gdb --args' nuslam landmarks
-    
-    1.5 rosparam load dump.yaml namespace for loading the yaml file.  
-    
-    2. if your hit run, the program will stop at where it crashes. 
-        or hit ctrl+c, where it will stop somewhere. 
-        
-    3. if you see some system function, turn on tui: tui enable, hit up
-
-Debugging: GDB  https://u.osu.edu/cstutorials/2018/09/28/how-to-debug-c-program-using-gdb-in-6-simple-steps/
-        a. compile your code, get a.out
-        b. gdb
-        
-    4. Keep Gazebo and Rviz running, and run the launch file separately. 
-    
-    5. Use a launchfile. add launch-prefix="gdb --args" output="screen"
-    
-    6. bt: backtrace. 
-    
-    7. p is print
-        a. print eigen vectors and values. print *X.data()@Length_X   where X is the eigen variable and Length_X is the product of its rows and columns
-    
-    8. you can do p mu.operator(something) you can run an operation. 
-    
-    9. n is next line, it will skip an entire function!!
-    
-    10. b linenum: sets break point. 
-        in ros, do b namespace::class::function:linenum 
-    
-    10.5 info b: see breakpoints
-    delete breakpoint_num: delete a breakpoint  
-    
-    11. s is step 
-    
-    12. c is continue
-    
-【牛逼】    13. f is frame, which is the level of the function stack you're in. so you can go back to the previous frame and print the variables there!!!!
-    
-    
-    14. To use gdb on rostest: 
-    do catkin_make run_tests  -DCMAKE_BUILD_TYPE=Debug      //wouldn't load the params without it. 
-       rosrun --prefix 'gdb --args' nuslam landmarks_name 
-       
-    15. 
-
     
 --------------------------------------Eigen-----------------------------------------------
     1. Eigen/Dense and Eigen/Sparse: sparse matrix

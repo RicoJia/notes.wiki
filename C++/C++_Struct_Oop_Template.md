@@ -363,7 +363,7 @@
             vec.emplace_back(arg1, arg2);       // don't compile.
             ```
             - have to make a ctor, or use ```std::tuple```
-        2. ```std::make_shared```, ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char.
+        2. ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char. But **works with std::unique_ptr<T>(new T())**
             ```cpp
             struct Foo{
                 char i; 

@@ -64,6 +64,56 @@
        A: so after catkin_make run_all_tests, which compiles and launches the rostest. test, you can do $rostest test_file -r, then use rosconsole
 
 ========================================================================
+## GDB
+========================================================================
+https://web.eecs.umich.edu/~sugih/pointers/gdbQS.html
+
+Basic procedure: 
+
+0. ```catkin_make -DCMAKE_BUILD_TYPE=Debug```     
+    - if there's no extra compile mode, use this to debug. (in gdb, it should be g++ -g something.cc -o something)
+
+1. ``` rosrun --prefix 'gdb --args' nuslam landmarks``` 
+
+2. ```rosparam load dump.yaml``` namespace for loading the yaml file.  
+
+3. if your hit run, the program will stop at where it crashes. 
+    or hit ctrl+c, where it will stop somewhere. 
+    
+4. if you see some system function, turn on tui: tui enable, hit up
+
+    - Debugging: GDB  https://u.osu.edu/cstutorials/2018/09/28/how-to-debug-c-program-using-gdb-in-6-simple-steps/
+        1. compile your code, get a.out
+        2. gdb
+    
+5. Keep Gazebo and Rviz running, and run the launch file separately. 
+
+6. Use a launchfile. add launch-prefix="gdb --args" output="screen"
+
+
+7. GDB commands
+    1. bt: backtrace. 
+
+    2. p is print
+        a. print eigen vectors and values. print *X.data()@Length_X   where X is the eigen variable and Length_X is the product of its rows and columns
+
+    3. you can do p mu.operator(something) you can run an operation. 
+
+    4. n is next line, it will skip an entire function!!
+
+    5. b linenum: sets break point. 
+        in ros, do b namespace::class::function:linenum 
+
+    6. info b: see breakpoints 
+    7. delete breakpoint_num: delete a breakpoint  
+
+    8. s is step 
+
+    9. c is continue
+
+    10. 牛逼: f is frame, which is the level of the function stack you're in. so you can go back to the previous frame and print the variables there!!!!
+
+========================================================================
 ## Multi-threading 
 ========================================================================
 ### mutex
