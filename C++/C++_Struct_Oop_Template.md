@@ -97,16 +97,16 @@
           - **Not applied to other types**
           - **Be aware that you NEED definition for perfect forwarding**, see [failure of perfect forwarding](./Move_Reference.md)
           ```cpp
-            class Foo{
-              static int const i;   //Canonical, legit
-              static int const j = 3;     //This is NOT definition, declaration only, can be omitted
-              static double const k = 4.0;
-            };
-            int const Foo::i = 1; 
-            const int Foo::j; 
-            const double Foo::k;    //This is NOT LEGIT
-            int main() {
-            }
+          class Foo{
+            static int const i;   //Canonical, legit
+            static int const j = 3;     //This is NOT definition, declaration only, can be omitted
+            static double const k = 4.0;
+          };
+          int const Foo::i = 1; 
+          const int Foo::j; 
+          const double Foo::k;    //This is NOT LEGIT
+          int main() {
+          }
           ```
 
 ========================================================================
@@ -331,17 +331,26 @@
     - reference members must be initialized using initializer list. 
 
 3. copy initialization:
-    ```cpp
-      class Foo{
-        private:
-          Obj obj_;     // requires default initialization
-          Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
-          Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
+    - Two ways to initialize const members: ctor or in place initialization. The "in place" intiailization is also called "default member initialization". Will be omitted if ctor initializes it!
+        ```cpp
+        class Foo{
+          private:
+            Obj obj_;     // requires default initialization
+            Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
+            Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
 
-          Obj obj4{1,2,3}     // list initialization, not copy initialization
-      }
-    ```
-    - The "in place" intiailization is also called "default member initialization". Will be omitted if ctor initializes it!
+            Obj obj4{1,2,3}     // list initialization, not copy initialization
+        }
+        ```
+    - Note: Myth about ```const &``` as a member variable: it's just a reference, If passing in an r-value reference, it does create a temp copy as it would in function. but it will quickly get out of scope. **Assigning that to an rvalue will result in dangling reference** 
+        ```cpp
+        using Fn = std::function<bool (void)>; 
+        class{
+            Fn& fn1_;   // BAD: needs to be declared in initialization. You can't pass in nullptr, that's a rvalue. 
+            const Fn& fn2_ = nullptr;   // BAD: dangling pointer. 
+        }
+        ```
+        - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
 
 4. list initalization: 
     ```cpp
