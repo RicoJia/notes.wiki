@@ -38,6 +38,18 @@
             ```
         - capture by reference is non-const. 
 
+    4. Call a lambda in a ctor, or anywhere you want: 
+        ```cpp
+        // example 1
+        const int i = []{return 1;}(); //note the ()
+
+        //example 2
+        class Foo{
+            int i_; 
+            Foo(): i_([]{return 1;}()){}
+        }; 
+        ```
+
 2. lambda expression can be used as predicate for std::find
     ```cpp
     auto search_result = std::find_if(this->open_list.begin(), this->open_list.end(),
@@ -50,6 +62,7 @@
         #include <functional>
         std::function <bool (args)>
         ```
+
 4. Lambda Expression Theory
     - In compilation, closure class is created from an lambda expression
     - In runtime, a closure object is created as an instance of closure class. It can be copied
@@ -146,12 +159,14 @@
         return f(decltype(args)(args));     //?
       }
     ```
+
 7. Lambda vs std::bind
     - Lambda is more concise (see [cautions in std::bind](./C++_design.md) )
       - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in.
     - You need type casting to disambiguate overloaded functions
     - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
     - **std::bind by default creates copies to params passed by it**
+
 8. lambda doesn't need to capture static member variables
     ```cpp
     class Foo{
