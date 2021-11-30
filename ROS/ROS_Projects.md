@@ -71,7 +71,7 @@
         
 
 ========================================================================
-## Turtlebot3
+## Turtlebot3 (navigation)
 ========================================================================
 1. Concepts
     1. give an estimated pose in the occupancy map 
@@ -98,6 +98,12 @@
 
 5. Custom Global Planner: [example](https://github.com/RicoJia/3D_Motion_Planning-/blob/master/costmap_plugins/src/costmap_plugins/launch/move_base.launch). ```navfn/navfn``` is Djikstra
     - Reason why you can see the global plan: ```/move_base/NavfnROS/plan``` is being published
+    - Need to reverse path when see this: ```None of the 0 first of 0 (0) points of the global plan were in the local costmap and free```
+
+6. Basic components to launch a robot
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143792771-73120c6f-e644-4d6a-b6ae-01c418e1549d.JPEG" height="400" width="width"/>
+    </p>
 
 ========================================================================
 ## Raspberry Pi
