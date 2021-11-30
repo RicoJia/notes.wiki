@@ -659,6 +659,7 @@ access a map element in const member function:
 	```
 	- remove-erase idiom
 	v.erase(std::remove(v.begin(), v.end(), item), v.end()); 
+
 3. Construct
     - array to vector: vector<double> v(arr,arr+size) 从第一个到One past last element。 因为这实际上是copy. 
     ```cpp
@@ -702,6 +703,7 @@ access a map element in const member function:
             [&routes](const auto& pair){routes.emplace_back(pair.first)}); 
         web_server_ptr_ = std::move(std::make_unique<util::Webserver>( "Server", port_, routes, callback));
        ``` 
+
 5. emplace_back vs push_back:
   - for rvalue references, push_back constructs a temporary object first, then move the object into vector. Or, you can do push_back(single_argument). But for emplace_back(arguments), you can just pass in arguments. 
   - emplace_back does not create temporary object, instead it will construct the object right in the vector. Hence it's better. Therefore, you should always use emplace_back. 
@@ -774,7 +776,8 @@ access a map element in const member function:
 
 9. [] does not check bounds, since **You don't pay for what you don't use**
 
-10. reverse a vector: ```std::reverse(vec.begin(), vec.end())```
+10. reverse a vector: 
+    ```std::reverse(vec.begin(), vec.end())```
 
 ========================================================================
 ## Stack Queue Deque List Priority_Queue 

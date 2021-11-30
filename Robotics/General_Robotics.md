@@ -25,6 +25,22 @@
     <img src="https://user-images.githubusercontent.com/39393023/143374823-df39a680-0bfb-4869-a94d-347910034cf2.jpeg" height="400" width="width"/>
     </p>
 
+5. DH parameters: rotation around x (```alpha```), distance along x (```ai```), distance along z (```di```), rotation around z (```theta```)
+    1. E.g, PUMA 560
+        <p align="center">
+        <img src="https://i.stack.imgur.com/4IZ4x.png" height="400" width="width"/>
+        </p>
+    
+    2. DH formula: rotate z -> translate along z -> translate along x -> rotate x
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143793317-b85eb5e4-8e7e-4bc7-a7b9-352092bf6fdf.jpeg" height="150" width="width"/>
+        </p>
+        
+    3. Finally, it's 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143793302-940fe7e5-4849-4979-bd12-dcb1f4d79ace.png" height="150" width="width"/>
+        </p>
+
 ========================================================================
 ## Motor
 ========================================================================
