@@ -97,6 +97,12 @@
 ### Publisher
 1. queue_size: if in a burst, choose large number; if just one message at a time, queue size should be small
 
+2. Message examples 
+    - ```geometry_msgs.msg.PoseStamped```. [example](https://www.programcreek.com/python/example/70252/geometry_msgs.msg.PoseStamped)
+    - There's still no ```geometry_msgs::Quaternion(1,2,3,4);``` yet.
+
+
+
 ### Topic
 1. Command line tools
     ```bash

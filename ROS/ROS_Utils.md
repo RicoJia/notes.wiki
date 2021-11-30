@@ -183,6 +183,13 @@
     2. add "RobotModel" view to see the links on your robot
     3. add "tf" to see configuration
 
+5. How to get a point in rviz: 
+    1. add "publish tool"
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143784711-3fb3a256-7c72-4776-ad63-3ae0097a7fb9.png" height="100" width="width"/>
+        </p>
+    2. ```rostopic echo /clicked_point```
+
 ### Markers
 1. create markers that will automatically erase its previous position: 
     ```cpp
