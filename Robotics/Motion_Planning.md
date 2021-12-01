@@ -348,6 +348,103 @@
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/141833063-57c6055f-08ee-4a06-8e29-fdf86e532e44.JPEG" height="400" width="width"/>
         </p>
+
+========================================================================
+## Trajectory Optimization
+========================================================================
+1. Why do we still need to optimize the path? Cuz Hybrid A\* might not give you the best path
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/142747170-6d9c5235-4117-40f6-8da6-49fd1e47b7c6.png" height="400" width="width"/>
+    </p>
+
+    - We need: smooth path, i.e., the speed needs to be consecutive.
+
+2. Differential Flatness - System ```x_dot = f(x,u)```, where the algebraic combination of some x, u and their derivatives can represent the whole system. Then the subset of (x,u) is called flat outputs
+
+3. Quadrotor Example of differential flatness
+    1. 12 States, including xyz, RPY, and speed in their body frame. Then newton formula describes the net force, and euler eqn for net torque. Note the rotor forces must be perpendicular to the plane
+        - Notations: ```[w_x, w_y, w_z]``` represents the axis of rotation in **BODY frame**. ```zw = [0, 0, 1]```, ```zB = z column for R_WB```, the body frame ```[xB, yB, zB]``` in world frame
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/142904894-107ea2e5-b589-4ef6-8c90-160b1c859ee2.JPEG" height="700" width="width"/>
+            </p>
+
+        - From Newton's eqn, we can get ```[xB, yB, zB]```
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143315772-febee033-4d5e-42e8-9c6b-bed411c44639.JPEG" height="200" width="width"/>
+            </p>
+
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143315773-e4f0bbfb-3530-47a7-9c6e-f2bb71f1a1af.JPEG" height="600" width="width"/>
+            </p>
+
+    2. Getting ```w x Zb```: **we can see they can be represented using (x,y,z) and their derivatives, too**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143320240-a9582612-5ce4-4c4b-92a6-2e104c74a02a.JPEG" height="400" width="width"/>
+        </p>
+
+        - Here, u1 is the input force that we know. ```a_dot``` is ```x'''```, **zb = Z axis of the Body frame in world frame** So ```w x Zb``` can be represented by (x,y,z,theta) and its derivatives of different orders
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143320242-dea3b24e-214a-4d5f-8f27-66bd1081a711.JPEG" height="400" width="width"/>
+            </p>
+
+        - Represent ```wx, wy``` in body frame using (x,y,z, theta)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143375655-eb741fba-1aaa-4532-b2b6-b555e2cc18c4.JPEG" height="300" width="width"/>
+            </p>
+
+        - Represent ```wz``` in body frame using (x,y,z, theta)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143375656-c98df3cd-f3e4-4d08-b541-7ddb4c3c3ec5.JPEG" height="400" width="width"/>
+            </p>
+
+4. Differentail Flatness: the drone is an underactuated system, so we can represent the system using 4 params.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/142904897-5f8825ae-c474-4a5f-a860-f2329607c93f.JPEG" height="300" width="width"/>
+    </p>
+
+5. Main Controller lauyout: Note we plan in the space ```(x,y,z)```, its first and second derivatives, and yaw (theta above, psi here). **Our job in trajectory optimization is to figure out the 4 sets of values**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143383677-1acf12b0-de89-430d-8e5d-9012a10c789e.png" height="300" width="width"/>
+    </p>
+
+
+### Minisnap
+1. For a 2D example, we need 5th order trajectory between each setgment, for quadrotor, we need 8th order. **Also note we can have a non-zero velocity here**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143385298-a8c39e3a-94cd-4f2e-8ebb-f0cb3293c108.jpeg" height="400" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144101140-6af661c1-5800-4c0e-a769-34350966169e.JPEG" height="400" width="width"/>
+    <figcaption align="center">But we may want to have higher order to ensure "smoothness"</figcaption>
+    </p>
+
+2. Mini snap: from above, we know angular acceleration can be represented by snap and above. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144101138-36b959de-6802-4480-9487-7fb8ba620031.JPEG" height="400" width="width"/>
+    </p>
+
+3. Smoothness: N = 5 for 1 segment, that we can minimize jerk
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144101144-b5887c58-e103-44d9-a6e7-88641a1a8071.JPEG" height="400" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
+
+4. **Important note:** for numerical stability, we should solve for each segment from T0
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144103965-653861f4-b04a-42ff-9a2e-31dcdad00774.JPEG" height="400" width="width"/>
+    </p>
+
+5. We define cost ```J``` as L2 norm of the 4th derivative of the sum of trajectory value at time t. Eventually, we want to minimize this.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144103967-a52baae9-a4af-4d13-97ae-23a56f68bb4c.JPEG" height="400" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144105673-d4f12a9a-47ba-4758-ab94-f86be75b4cf5.JPEG" height="300" width="width"/>
+    </p>
+
+
 ========================================================================
 ## Maps 
 ========================================================================

@@ -61,6 +61,8 @@ There're errors in modern computers. We don't want A such that a small disturb o
     <img src="https://user-images.githubusercontent.com/39393023/137356633-dd7bf5e5-46cb-415c-8042-76260e723b8b.JPEG" height="400" width="width"/>
     </p>
 
+4. Hessian Matrix is the quadratic matrix Q in ```P^T Q P```
+
 ### Convolution
 1. 1D convolution: just flip the kernel, then slide it one by one.
     <p align="center">

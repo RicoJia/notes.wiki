@@ -19,87 +19,92 @@
 
 ### Reference
 1. reference collapsing: (C++98, 03). There are two types: 
- - rvalue ref to rvalue -> rvalue: int&& &&
- - others, e.g, ```A& & -> A& (if A)``` (as long as there's lvalue reference, you will get lvalue reference)
- - Key mechanism: 
-  - **explicit reference to reference is not allowed**, but compiler can use it when deducing types
-   ```cpp
-    int x = 3;
-    auto& & rx = x;   // error
-   ``` 
-  - Simplified Implementation of ```std::forward```
-    ```cpp
-      //C++ 11
-      template <typename T>
-      T&& forward (typename std::remove_reference<T>::type& param){      //so param is lvalue reference
-          return static_cast<T&&>(param);       // Reference collapsing: if T is int&, you will get int&, if int&&, you'll get int&&
-      }
+   - rvalue ref to rvalue -> rvalue: int&& &&
+   - others, e.g, ```A& & -> A& (if A)``` (as long as there's lvalue reference, you will get lvalue reference)
+   - Key mechanism: 
+       - **explicit reference to reference is not allowed**, but compiler can use it when deducing types
+           ```cpp
+            int x = 3;
+            auto& & rx = x;   // error
+           ``` 
+    - Refence Collapsing happens in 4 places: 
+        1. template
+        2. auto 
+            ```cpp
+            auto&& k = x;     // if x could be int&, or int&&
+            ```
+        3. typedef or alias (using)
+            ```cpp
+            template <typename T>
+            class Widget{
+                public: 
+                  typedef T&& Universal_Ref;    // T could be int&, or int&&
+              }
+            ```
+        4.decltype 
 
-      //C++14
-      template <typename T>
-      T&& forward(std::remove_reference_t<T>& param){
-          return static_cast<T&&>(param); 
-        }
-    ```
-- Refence Collapsing happens in 4 places: 
-  - template
-  - auto 
-    ```cpp
-      auto&& k = x;     // if x could be int&, or int&&
-    ```
-  - typedef or alias (using)
-    ```cpp
-      template <typename T>
-      class Widget{
-          public: 
-            typedef T&& Universal_Ref;    // T could be int&, or int&&
-        }
-    ```
-  - decltype 
+## Rvalue, Xvalue, Glvalue, PRvalue
+1. Overview: 
+    1. glvalue (generalized l value), prvalue: pure-rvalue, like literals. Xvalue (将亡值) 
+        https://www.youtube.com/watch?v=tYJa34ntXXA    
+    2. Expression Category: rvalue, lvalue. Value Category: r-value reference, etc, they are types. 
+    3. glvalue = xvalue + lvalue, rvalue = prvalue + xvalue
 
 2. Rvalue-reference - c++11. 
-	- rvalue value cannot be assigned to an lvalue
-   ```cpp
+    - rvalue value cannot be assigned to an lvalue
+     ```cpp
       void foo(int&& T){++T; }
       viud bar(const int&& T){++T; }
       int i = 0; 
       foo(i);     //i becomes 1; 
       bar(i);     //error: this would bind an rvalue reference to an lvalue
-   ```
-   - Scalar is never const rvalue
-    ```cpp
+     ```
+     - Scalar is never const rvalue
+      ```cpp
       7;    // This is int&&, not const int&&
-    ```
-  - no object is of "lvalue" or "rvalue" (i.e,t no value-category)
-    - there're lvalue expressions, rvalue expressions.
-      - expression can be: operatori and operand, constants, literals
-      - There are rvalue references, but no rvalue objects
-      - reference is just an alias. 
-    - int&& rrx = 2
-      - a temporary object of int is created, but its lifetime is extended to the lifetime of rrx. 
-      - expression rrx is an lvalue, as we can take its address and get the address of the tmp object. At the same time, it's rvalue reference. 
-      - we can modify the value of the temp object, through rrx = 4; 
-    - ```const int& crx = 2```
-      - expression crx is an lvalue reference
+      ```
+    - no object is of "lvalue" or "rvalue" (i.e,t no value-category)
+        - there're lvalue expressions, rvalue expressions.
+          - expression can be: operatori and operand, constants, literals
+          - There are rvalue references, but no rvalue objects
+          - reference is just an alias. 
+        - int&& rrx = 2
+          - a temporary object of int is created, but its lifetime is extended to the lifetime of rrx. 
+          - expression rrx is an lvalue, as we can take its address and get the address of the tmp object. At the same time, it's rvalue reference. 
+          - we can modify the value of the temp object, through rrx = 4; 
+        - ```const int& crx = 2```
+          - expression crx is an lvalue reference
 
-3. Xvalue - reference (or unversal reference)
-   - Anything type that needs to be deduced, by template T or by auto. **The foundation of universal reference, is type deduction in a reference-collapsing context.** 
-   - Universal reference is built upon reference collapsing. 
-   - This does not mean any template function T can have T&& as a universal reference. 
-   - The confusing point is: **a named variable itself is always an lvalue. But it can have the type of rvalue-reference.** 
-   ```cpp
-    // example 1
+3. Xvalue - reference 
+    1. 将亡值，usually from move. 
+    2. They are valid objects until ```;```. If they're not POD, you can treat them as: 
+        ```cpp
+        struct Foo{}; 
+        Foo foo(){
+            return Foo(); 
+        }
+        Foo f; 
+        foo() = f; // use default Foo& Foo(const Foo&), which returns an xvalue in this case. Treat it as a valid object until termination.
+        ```
+
+4. unversal reference
+    1. Anything type that needs to be deduced, by template T or by auto. **The foundation of universal reference, is type deduction in a reference-collapsing context.** 
+    2. Universal reference is built upon reference collapsing. 
+    3. This does not mean any template function T can have T&& as a universal reference. 
+    4. The confusing point is: **a named variable itself is always an lvalue. But it can have the type of rvalue-reference.** 
+        ```cpp
+        // example 1
         Widget&& var1 = makeWidget(); //makeWidget returns an rvalue to var1, but var 1 itself is lvalue, since it's a named variable! 
-    // example 2
+        // example 2
         template<typename T>
         class Widget {
-            Widget(Widget&& rhs);        // rhs’s type is rvalue reference,
-            ...                          // but rhs itself is an lvalue
+          Widget(Widget&& rhs);        // rhs’s type is rvalue reference,
+           ...                          // but rhs itself is an lvalue
         };
-   ```
+        ```
     so to truly get transform these named variables to rvalue, we need perfect forwarding.  
 
-4. **Distinguishing unversal reference and rvalue reference**
+5. **Distinguishing unversal reference and rvalue reference**
   - ```void foo(Widget&& param)``` is no doubt an rvalue,
   - This is also apparently rvalue
     ```cpp
@@ -186,105 +191,124 @@
   - **if not marked with &&, a function can be accessed by both rvalue, or lvalue**
 
 ### Perfect Forwarding
-- motivation: to allow the user to call a function, as if directly (which means
+1. motivation: to allow the user to call a function, as if directly (which means
 preserving rvalue reference or lvalue reference)
 i.e, **if a lvalue universal reference is bound to a lvalue, then this variable -> rvalue**
-  - Perfect forwarding is actually forwarding the reference, cv qualifiers. 
-- Use case: a single use case, **To cast a TEMPLATED param as either lvalue, or rvalue.**
-  ```cpp
+    - Perfect forwarding is actually forwarding the reference, cv qualifiers. 
+
+2. Use case: a single use case, **To cast a TEMPLATED param as either lvalue, or rvalue.**
+    ```cpp
     template<typename T>
     class Widget {
         Widget(T&& rhs){
             std::forward<T>(rhs) -> ... 
         }        // rhs’s type is rvalue reference, but rhs itself is an lvalue
     };
-  ```
-  - Ok so T&& is called universal reference param. 
-  - T will be resolved to know if it's an rvalue or lvalue?
-- **it's different from std::move, as move will simply cast a left value to right value.**
-- ```std::forward``` will only cast, if the reference is initialized as rvalue. Therefore, we still need std::move for casting lvalue reference -> rvalue reference
-- Cautions: perfect forwarding cannot be used on everything:
-  - **Perfect forwarding is built on top of type deduction. If type deduction fails, perfect forwarding fails** 
-  - Say we have this perfect-forwarding setup
-    ```cpp
+    ```
+    - Ok so T&& is called universal reference param. 
+    - T will be resolved to know if it's an rvalue or lvalue?
+
+3. **it's different from std::move, as move will simply cast a left value to right value.**
+
+4. ```std::forward``` will only cast, if the reference is initialized as rvalue. Therefore, we still need std::move for casting lvalue reference -> rvalue reference
+
+5. Cautions: perfect forwarding cannot be used on everything:
+    - **Perfect forwarding is built on top of type deduction. If type deduction fails, perfect forwarding fails** 
+    - Say we have this perfect-forwarding setup
+      ```cpp
       template <typename T>
       void f(T&& param){
           foo(std::forward<T> param); 
       }
-    ```
-  - Braced initializers: 
-    ```cpp
+      ```
+    - Braced initializers: 
+      ```cpp
       void f(const std::vector<T>& v);
       void foo(const std::vector<T>& v);
       f({1}); 
-    ```
-    - {} does not get type-deducted for templated functions.  
-    - But {} gets deduced in auto. So you can use it as a fix
-      ```cpp
-       auto il = {1,2,3};       //deduced to std::initializer_list
-       f(il); 
       ```
-  - 0 or NULL, will be deduced as int, not pointers. 
-      ```cpp
-       void foo(int* i); 
-       f(0);      // 0 will be deduced as int. 
-       f(nullptr)   // nullptr will be deduced as int*
-      ```
-  - static const int member variable with declaration only
-    - see [typedef_oop_temp.md](./typedef_oop_temp.md) for how to initialize static const int
-      - Usually you don't need definition. 
-    - **Reference are internally (also in binary) pretty much the same as pointer**
-      - If you have declared it only, even with value, that's still NOT definition
-      - No memory is allocated. 
-      - So universal reference cannot find the actual value
-      - Would fail at link time. 
-      - Solution: define static const int: 
+      - {} does not get type-deducted for templated functions.  
+      - But {} gets deduced in auto. So you can use it as a fix
         ```cpp
+        auto il = {1,2,3};       //deduced to std::initializer_list
+        f(il); 
+        ```
+    - 0 or NULL, will be deduced as int, not pointers. 
+        ```cpp
+        void foo(int* i); 
+        f(0);      // 0 will be deduced as int. 
+        f(nullptr)   // nullptr will be deduced as int*
+        ```
+    - static const int member variable with declaration only
+      - see [typedef_oop_temp.md](./typedef_oop_temp.md) for how to initialize static const int
+        - Usually you don't need definition. 
+      - **Reference are internally (also in binary) pretty much the same as pointer**
+        - If you have declared it only, even with value, that's still NOT definition
+        - No memory is allocated. 
+        - So universal reference cannot find the actual value
+        - Would fail at link time. 
+        - Solution: define static const int: 
+          ```cpp
           class Bar{
               static int const j = 3;       // declare with initializer 
-            }; 
+          }; 
           const int j;    // YOU NEED THIS DECLARATION
+          ```
+      
+    - Forwarding an overloaded templated function name 
+        ```cpp
+        // 1. Something that works
+        void f (int pf(int));   //function trying to forward a function pointer. 
+        int processVal(int); 
+        int processVal(int, int);      // We have two overloaded functions
+        f(processVal);    // fine, because function signature is clear
+       
+        //Something doesn't work
+        template <typename T>
+        void someFunc(T param){
+          }
+        f(someFunc);      //Error: You need to specify the signature of someFunc!
         ```
-    
-  - Forwarding an overloaded templated function name 
-    ```cpp
-    // 1. Something that works
-    void f (int pf(int));   //function trying to forward a function pointer. 
-    int processVal(int); 
-    int processVal(int, int);      // We have two overloaded functions
-    f(processVal);    // fine, because function signature is clear
-   
-    //Something doesn't work
-    template <typename T>
-    void someFunc(T param){
-      }
-    f(someFunc);      //Error: You need to specify the signature of someFunc!
-    ```
     - Fix: 
-    ```cpp
-    using FuncType = int (*)(int); 
-    f(static_cast<FuncType>(someFunc)); 
-    ```
-  - Bit Field
-    ```cpp
-    struct Foo{
-        std::uint32_t version:4,
-                      IHL:3; 
-      }; 
-    void f(std::size_t sz); 
-    Foo f; 
-    f(f.IHL); 
-    fwd(f.IHL);     //Error: fwd(const int& d) is a reference. A ref to bits cannot be created. So you need to create a copy first. 
-    ```
-    - fix: 
-    ```cpp
-    auto i = static_cast<std::uint16_t>(f.IHL); 
-    ```
-  - Specific to ```std::string```
-    - ```char 16_t[]``` cannot be directly converted to std::string
-    - If ```char　16_t[]``` is passed in as an argument and perfect-forwarded to std::string, error msg is ugly
+        ```cpp
+        using FuncType = int (*)(int); 
+        f(static_cast<FuncType>(someFunc)); 
+        ```
+    - Bit Field
+        ```cpp
+        struct Foo{
+            std::uint32_t version:4,
+                          IHL:3; 
+          }; 
+        void f(std::size_t sz); 
+        Foo f; 
+        f(f.IHL); 
+        fwd(f.IHL);     //Error: fwd(const int& d) is a reference. A ref to bits cannot be created. So you need to create a copy first. 
+        ```
+      - fix: 
+          ```cpp
+          auto i = static_cast<std::uint16_t>(f.IHL); 
+          ```
+    - Specific to ```std::string```
+      - ```char 16_t[]``` cannot be directly converted to std::string
+      - If ```char　16_t[]``` is passed in as an argument and perfect-forwarded to std::string, error msg is ugly
 
-### Move Semantics
+2. Simplified Implementation of ```std::forward```
+    ```cpp
+      //C++ 11
+      template <typename T>
+      T&& forward (typename std::remove_reference<T>::type& param){      //so param is lvalue reference
+          return static_cast<T&&>(param);       // Reference collapsing: if T is int&, you will get int&, if int&&, you'll get int&&
+      }
+
+      //C++14
+      template <typename T>
+      T&& forward(std::remove_reference_t<T>& param){
+          return static_cast<T&&>(param); 
+        }
+    ```
+
+## Move Semantics
 1. Motivation: When you want to construct an object from an r-value object, we need to allocate memory to the temp object, then copy it over. 
 	- we now want to directly "move" the r-value object into your object. **This will be a performance boost.**
 	- The way we do that is by "stealing" the rvalue object address. Using **Move Constructor**
@@ -412,6 +436,7 @@ i.e, **if a lvalue universal reference is bound to a lvalue, then this variable 
         }
       Widget woo(){return Bar().w; }
     ```
+
 ### Cautions for move, std::forward, references
 1. after std::move, the lvalue cannot be assigned again. So use this if **you're sure that you won't need this lvalue anywhere else**
 2. move might not be present, or it's not cheap, or the compiler chooses not to without ```noexcept``` or some lvalues cannot be moved: 
