@@ -444,6 +444,74 @@
     <img src="https://user-images.githubusercontent.com/39393023/144105673-d4f12a9a-47ba-4758-ab94-f86be75b4cf5.JPEG" height="300" width="width"/>
     </p>
 
+6. The constraints -TODO has two: derivative and continuity, and derivative can represent continuity implicitly
+    1. Derivative: when velocity, accelerations are given, we can write the following matrix for one trajectory (say [0, T])
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144299580-7ebdbed4-c326-44f2-bdc2-0cae2c287567.JPEG" height="400" width="width"/>
+        </p>
+
+    2. Continuity: when velocity and acclerations are not given, we take the above, and apply this constraint:
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144299585-190c4fc4-831d-476c-b7d5-be55bbe104c9.JPEG" height="200" width="width"/>
+        </p>
+
+7. GOAL: This is a convex optimization problem: 
+    - J definition: for **ALL trajectories:**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478685-ae9eb6fa-867d-486e-ac8e-bcc2fac52a46.JPEG" height="300" width="width"/>
+        </p>
+
+    - And now we are trying to optimize J, which is all params P, eventually.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478688-bdb89c18-4787-4a13-8908-b5ab1c487cdc.JPEG" height="100" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144299587-c5602fec-36a4-4eb2-b803-4d1fe6a499a6.JPEG" height="300" width="width"/>
+        </p>
+
+8. A few challenges: 
+    1. Challenge 1: Numerical instability. Solution: convert P to ```x_dots```, such as velocity and acceleration
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478691-1f2a940d-587a-47ba-b439-d5980b3103d8.JPEG" height="600" width="width"/>
+        </p>
+
+    2. We use a matrix to convert params to ```x_dots```, using the conversion matrix C, which also allows us to enforce constraints (p, v, a at start and end, and p at each waypoint)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478697-e988644a-5eca-4479-9a71-efa181471ca4.JPEG" height="300" width="width"/>
+        </p>
+
+        - Note C is, and we can enforce the continuity constraints here.
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/144478710-8669bd47-71b8-43d5-bf13-fb5ffc1255f8.JPEG" height="400" width="width"/>
+            </p>
+
+    3. Then J can be written in this form: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478702-3aae1987-ab5a-49e4-a8b9-fab4764b4113.JPEG" height="100" width="width"/>
+        </p>
+
+    4. Challenge 2: There are fixed variables we don't care about. So we separate the fixed variables and the variables for optimization.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478706-eea591d8-ecb3-484b-8718-abd7ddd228dc.JPEG" height="200" width="width"/>
+        </p>
+
+    5. So we can separate J into a fixed part (Xf) and a free part (Xp). Then, we get the derivative of this quadratic form, and get:
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478707-e570081d-b3f3-4dba-bb64-da80ea133577.JPEG" height="400" width="width"/>
+        </p>
+
+    
+9. This optimization is applied to all waypoints, so it minimizes the whole cost. 
+
+10. If the trajectory hits an obstable, add another waypoint in the middle and replan.Reasoning is: if we have inserted so many points, eventually the path will be close to the path. But there's no guarantee on efficiency, etc. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144481048-eae835fe-5908-4cac-93f7-f8464c129e4c.png" height="400" width="width"/>
+    </p>
+
+
+11. Convex Solution: 
+    1. OOQP: good QP problem solver! Better than MOSEK. CVX is a matlap wrapper
 
 ========================================================================
 ## Maps 
