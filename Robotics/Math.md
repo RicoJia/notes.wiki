@@ -34,7 +34,7 @@
 ========================================================================
 ## Optimization
 ========================================================================
-- Lagrange Multiplier
+1. Lagrange Multiplier
     1. Geometric Intuition: the value of ```f(x,y)``` and the constraint **it must stay on** are tangent to each other.
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/122949585-670a5f00-d341-11eb-8cd1-9055c7238239.png" height="400" width="width"/>
@@ -43,6 +43,16 @@
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/122791945-509bcf00-d27f-11eb-8904-e0700dc8a7fb.jpeg" height="500" width="width"/>
     <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
+    </p>
+
+### Convex Optimization
+1. convex function and convex set
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144301859-649a2c21-dfdc-42b0-9398-f3490c5f6b7d.JPEG" height="300" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144301861-5fe75d24-8c8a-4952-918a-3f4f77666551.JPEG" height="200" width="width"/>
     </p>
 
 ========================================================================
