@@ -409,7 +409,7 @@
 
 
 ### Minisnap
-1. For a 2D example, we need 5th order trajectory between each setgment, for quadrotor, we need 8th order. **Also note we can have a non-zero velocity here**
+1. For a 2D example, if we are given ```p,v,a``` as the start and end conditions, we need 5th order trajectory between each setgment. If given ```p,v,a,j```, we need 7th order. **Also note we can have a non-zero velocity here**
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/143385298-a8c39e3a-94cd-4f2e-8ebb-f0cb3293c108.jpeg" height="400" width="width"/>
     </p>
@@ -419,7 +419,7 @@
     <figcaption align="center">But we may want to have higher order to ensure "smoothness"</figcaption>
     </p>
 
-2. Mini snap: from above, we know angular acceleration can be represented by snap and above. 
+2. Mini snap: from above, we know angular acceleration can be represented by snap and above. So the cost function ```J```, see below, is the integral of (snap)<sup>2</sup>. **This is why it'called minimum snap**
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/144101138-36b959de-6802-4480-9487-7fb8ba620031.JPEG" height="400" width="width"/>
     </p>
