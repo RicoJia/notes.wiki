@@ -78,6 +78,14 @@
     1. Try using ```gcc, nvcc``` for compilation (instead of cmake)
     2. Use existing library to avoid complex libs (may install them)
 
+4. Compilation: 
+    1. [Compilation: process](https://github.com/RicoJia/notes/blob/master/examples/c_examples/inter_process_c.c)
+    2. ```setbuf(stdout, NULL)```: no buffering printing
+    3. ```pause()``` puts a thread to sleep until signal arrives, ```sleep(1)```  will sleep for a while
+    4. Signals: [good read](http://www.cs.umsl.edu/~sanjiv/classes/cs2750/lectures/signals.pdf)
+        - ```SIGUSR1``` doesn't have a pre-assigned keybinding to it, so can be sent by another user process
+        - [example](https://github.com/RicoJia/notes/blob/master/examples/c_examples/inter_process_c.c)
+
 #### Development
 1. Experience: for large project, **it's important to have a struct with all params!**
 

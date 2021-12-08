@@ -10,6 +10,8 @@
         # conditional
         print(f"str: {'on' if true else 'false'}")
         ```
+        - nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
+
 2. Scope
   1. Function and local scopes are the same as cpp
   2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
@@ -197,8 +199,7 @@
 ## Functions
 ========================================================================
 1. args
-  - (arg:type)
-    - called "type hints", won't be enforced. 
+    - (arg:type) called "type hints", won't be enforced. 
     - Syntax: 
       ```python3
       def headline(text: str, align: bool = True) -> str:   #note, there's a hint for return type as well
@@ -207,7 +208,7 @@
       1. space around =
       2. space around ->
       3. no space before :, space after :
-  - any number of args using ```*args, **kwargs``` TODO: https://www.geeksforgeeks.org/args-kwargs-python/
+    - any number of args using ```*args, **kwargs``` TODO: https://www.geeksforgeeks.org/args-kwargs-python/
     - ```*``` is to make anything associated with it an iterable. So you can iterate over it
     - ```*args``` is basically a tuple of variables, that can correspond to arg.
       ```python
@@ -223,6 +224,7 @@
           print(key, value)  #see ashwin, lal; sree: lal; 
       func(1,ashwin="lal", sree="lal")
       ```
+    - Normalmente ```args.flag``` es false por defecto
 2. Style 
     1. ```def func() -> int: ``` this is a function annotation, with return type
 
@@ -852,6 +854,23 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
   raise StopIteration
   raise ValueError("Temperature below -273.15 is not possible.")
   ```
+
+### OS
+1. signals: 
+    - SIGUSR
+        ```python
+        os.killpg(os.getppid(), signal.SIGUSR2)
+        ```
+
+2. print in sighandler
+    - due to its implementation, print is not thread-safe. [issue](https://bugs.python.org/issue24283), Work around: 
+        ```python
+        def thread_print(str_msg):
+        t = threading.Thread(target=print, args=(str_msg,), kwargs={"flush": True})
+        t.start()
+        t.join()
+        ```
+
 ### Import
 1. relative import
     ```
@@ -928,8 +947,11 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
 6. remove a file: ```os.remove(pickled_bag)```
 
 7. print to stderr: ```sys.stderr.write("something")```
+
 ### time
 1. time.time(), float, seconds, since epoch
+2. ```time.strftime("%Y, %m, %d")```  #returns string that corresponds to the formatted string 
+    
 
 ### Serial 
 1. example 

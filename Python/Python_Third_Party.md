@@ -83,6 +83,11 @@
 2. ```np.argmin(arr)```: returns the index of the smallest element
 
 ========================================================================
+## Zip file
+========================================================================
+1. ```AttributeError: module 'zipfile' has no attribute 'open'```: type in module name: ```zip_file``` instead of ```zipfile```
+
+========================================================================
 ## Sympy
 ========================================================================
 1. ```sym.collect(J_dot, T)```, collect all terms together
