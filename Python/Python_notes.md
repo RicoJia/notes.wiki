@@ -227,21 +227,21 @@
     1. ```def func() -> int: ``` this is a function annotation, with return type
 
 3. nested function and ```non-local```
-  ```python
-  def outer_func(z):
-    a = 5
-    b = 10
-    c = 20
-    def inner_func():
-      a =100
-      print(a)      #see 100, the local a
-      print(b)      #see 10, the outer b
-      print(z)      # see the value of z
-      nonlocal c
-      c = 50        # since c is declared nonlocal, you can modify it now
-    inner_func()
-    print(c)        # see 50
-  ```
+    ```python
+    def outer_func(z):
+      a = 5
+      b = 10
+      c = 20
+      def inner_func():
+        a =100
+        print(a)      #see 100, the local a
+        print(b)      #see 10, the outer b
+        print(z)      # see the value of z
+        nonlocal c    #need non-local to access the variabel
+        c = 50        # since c is declared nonlocal, you can modify it now
+      inner_func()
+      print(c)        # see 50
+    ```
     - Principles:
         1. inner_func is a nested function, which has access to variables in the outer function.
         2. The outer function variables are by-default read only.
