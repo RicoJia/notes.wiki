@@ -18,6 +18,16 @@
     - const members can be initialized during compile time or run time, while constexpr is available during compile time.
     - sometimes ```const``` may be converted to compile time constant.
 
+6. ```const discards qualifiers```: const object calling non-const function
+    ```cpp
+    class Bar{
+      public: 
+        int baz(){}
+    }; 
+    foo(const Bar&bar ){
+      bar.baz();    // needs const qualifier, like int baz()
+    }
+    ```
 ========================================================================
 ## Constexpr (compile-time constant)
 ========================================================================
