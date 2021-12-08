@@ -314,6 +314,11 @@
     }
     ```
 
+4. pybind11, call a method of ```py::list```: 
+    ```cpp
+    list.attr("clear")()
+    ```
+
 #### py dict
 1. py::dict:
     ```python
