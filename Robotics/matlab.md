@@ -38,3 +38,16 @@
     ```
 
 11. function return, must be like ```function [var] = something()```
+
+12. if -else -elif
+    ```matlab
+    if 
+    else 
+    elseif 
+    end
+    ```
+
+## Los que faltan en MATLAB
+1. matlab no tiene ```+=```
+2. Definir variables globales es difficil, atraves de los archivos 
+3. ```arr(1:2) = [1;2]``` es valido 
