@@ -424,7 +424,7 @@
     <img src="https://user-images.githubusercontent.com/39393023/144101138-36b959de-6802-4480-9487-7fb8ba620031.JPEG" height="400" width="width"/>
     </p>
 
-3. Smoothness: N = 5 for 1 segment, that we can minimize jerk
+3. Smoothness: N = 5 for 1 segment, that we can minimize jerk. A mistake below: the constraints should be x, x', x''. Then we can write out x''' as p, and t, then minimize it.
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/144101144-b5887c58-e103-44d9-a6e7-88641a1a8071.JPEG" height="400" width="width"/>
     <figcaption align="center">caption</figcaption>
@@ -513,6 +513,37 @@
 11. Convex Solution: 
     1. OOQP: good QP problem solver! Better than MOSEK. CVX is a matlap wrapper
 
+### Minisnap Example: hw_5, using qp solver 
+1. Minisnap Setup - because we're trying to optimize ```J=integral(x''''^2)```, ```x''''``` is snap!
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/145266218-a4222944-2564-40c4-8095-7530964996a9.JPEG" height="400" width="width"/>
+    </p>
+
+2. Q is still defined as above. Here is its implementation: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/145266223-a52d075b-5af1-4c64-aa43-e918fad7760e.JPEG" height="400" width="width"/>
+    </p>
+
+3. Constraints
+    1. The polynomials and their derivatives
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145266220-a891c983-efe3-488c-8137-c89dfb0bcc71.JPEG" height="400" width="width"/>
+        </p>
+
+    2. "positional" Constraints (derivative constraints)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145266226-7f346bca-af72-4d95-b7d9-e19411adfc9f.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Continuity Constraints (necessary if derivative constraints don't specify start and end points of two neighboring segments are the same!)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145266228-49c0bd80-c3cc-4c0a-b74c-fa08e268eb18.JPEG" height="400" width="width"/>
+        </p>
+  
+    4. So to sum up, ```A_eq``` is finally: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145267184-5e20852a-73c8-4cde-9101-96667e40a7e7.jpeg" height="400" width="width"/>
+        </p>
 ========================================================================
 ## Maps 
 ========================================================================

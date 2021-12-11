@@ -9,8 +9,6 @@
     - estoy poniendo los calcetines dentro del cajon 
     - bolsa (bag)
 
-
-
 2. Tiempo
     - ```a eso de las ocho```: around 8 o clock
 
@@ -53,3 +51,32 @@
 1. miss 
     - perder el bus (miss)
     - perder el control
+2. Por lo que he visto
+3. Hablamos muy duro (harshly)
+    - hablamos muy fuerte 
+4. perhaps - a lo mejor 
+5. We like to party - nos encanta la fiesta
+6. touch ppl - tocar a la gente
+7. very friendly: 
+    - amigables
+    - fogoso (passion)
+    - calido (energico)
+8. Physical dynamics - estas dinamicas mas corporales 
+9. poorly qualified - estan mal calidficado para trabajar
+10. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
+11. Los latinos migran por la falta de oportunidades laborales
+12. I came to realize - si me doy cuenta 
+13. If I laugh, ppl will look at me a bit weird - si me rio, la gente me ve un poco raro 
+14. unpuctual - impuntual
+15. most of the times - la mayoria de las veces
+16. I think it's something that there's a lot: es algo que lo hay mucho 
+17. is it true? es asi? 
+18. Is there a time ... played a role, daily life? En algun momento estos estereotipos han jugado el papel en tu vida cotidiana? 
+19. ordenado: very organized
+20. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
+21. at the end: en el fondo
+22. I'm not denying that: Eso no te lo voy a negar
+23. energized, turned on - prendido, activo
+24. move from one place to another - nos movemos de un lado para el otro
+25. it's up to us: esta en nosotros
+26. reinforce: reforzar
