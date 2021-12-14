@@ -596,3 +596,7 @@
             <p align="center">
             <img src="https://user-images.githubusercontent.com/39393023/138566938-80fc8acd-e74f-4a94-974f-c3acaa53d34c.png" height="400" width="width"/>
             </p>
+
+## MDP based Planning 
+1. value iteration (VI) convergence [proof](http://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/slides/mdps.pdf)
+    Let ```BV_curr = V_next``` 
