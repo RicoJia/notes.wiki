@@ -108,3 +108,5 @@
 24. move from one place to another - nos movemos de un lado para el otro
 25. it's up to us: esta en nosotros
 26. reinforce: reforzar
+
+27. by default: por defecto
