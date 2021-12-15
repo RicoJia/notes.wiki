@@ -44,7 +44,8 @@
 - Data types
   - float: 32 bits, double:64bit 
     - sint32, sint64 are more efficient with negative nums than int32, int64. 
-      - They use a technique called "zigzag"
+      - They use a technique called "zigzag", like 1->1, -1->2, 2->3 ... you truly just have one more bit. int64 is always 10 bytes long??
+      - JSON would encode ```26``` as bytes representing 2, and 6.
   - map
     - map<string, Result> results = 2
     - Map cannot be repeated
@@ -136,14 +137,15 @@
     # Move protoc3/include to /usr/local/include/
     sudo mv protoc3/include/* /usr/local/include/
     # Optional: change owner
-    sudo chown [user] /usr/local/bin/protoc
-    sudo chown -R [user] /usr/local/include/google
+    sudo chown $USER /usr/local/bin/protoc
+    sudo chown -R $USER /usr/local/include/google
   ```
 - **protoc stands for proto buffer, c compiler**
-- To compile the code, do: ```protoc -I=PROTO_DIR --python_output=PYTHON_DIR PROTO_DIR/*```
+- To compile the code, do: ```protoc -I=PROTO_DIR --python_out=PYTHON_DIR PROTO_DIR/simple.proto```
   - -I means the dir to search in for imports
-  - --python_out, cpp_output ... this is how to compile proto
-  - Then, you can see file.pb2.py
+  - --python_out ... this is how to compile proto
+  - use ```PROTO_DIR/*.proto``` 
+  - Then, you can see file_pb2.py
 
 ========================================================================
 ## Encoding, Decoding 

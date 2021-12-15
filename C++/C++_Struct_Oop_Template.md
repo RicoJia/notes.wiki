@@ -97,16 +97,16 @@
           - **Not applied to other types**
           - **Be aware that you NEED definition for perfect forwarding**, see [failure of perfect forwarding](./Move_Reference.md)
           ```cpp
-            class Foo{
-              static int const i;   //Canonical, legit
-              static int const j = 3;     //This is NOT definition, declaration only, can be omitted
-              static double const k = 4.0;
-            };
-            int const Foo::i = 1; 
-            const int Foo::j; 
-            const double Foo::k;    //This is NOT LEGIT
-            int main() {
-            }
+          class Foo{
+            static int const i;   //Canonical, legit
+            static int const j = 3;     //This is NOT definition, declaration only, can be omitted
+            static double const k = 4.0;
+          };
+          int const Foo::i = 1; 
+          const int Foo::j; 
+          const double Foo::k;    //This is NOT LEGIT
+          int main() {
+          }
           ```
 
 ========================================================================
@@ -277,7 +277,7 @@
         ```
 
 5. template inheritance: 
-    - **Base ctor** must come before everything else
+    - Base ctor must come before everything else
         ```cpp
         template <typename T>
         class Foo
@@ -291,7 +291,7 @@
             Bar::Bar() : Foo(1), basic_info_(){}
         }
         ```
-    - **But accessing member variables is tricky, as the base class is dependent on template param now!** Two ways around this: 
+    - But accessing member variables is tricky, as the base class is dependent on template param now! Two ways around this: 
         ```cpp
         // use this, or the class name, since it's "qualified name lookup"
         template <typename T>
@@ -308,7 +308,7 @@
     ```
 
 ### Initialization
-1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). **For more info about initialization basics, check out c++_basics**
+1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). For more info about initialization basics, check out c++_basics
 
 2. Initializer List (**Not to be confused with std::initializer_list**)
     - for const members, you need to use initializer list. Reasons are: 
@@ -331,33 +331,57 @@
     - reference members must be initialized using initializer list. 
 
 3. copy initialization:
-    ```cpp
-      class Foo{
-        private:
-          Obj obj_;     // requires default initialization
-          Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
-          Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
-      }
-    ```
+    - Two ways to initialize const members: ctor or in place initialization. The "in place" intiailization is also called "default member initialization". Will be omitted if ctor initializes it!
+        ```cpp
+        class Foo{
+          private:
+            Obj obj_;     // requires default initialization
+            Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
+            Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
+
+            Obj obj4{1,2,3}     // list initialization, not copy initialization
+        }
+        ```
+    - Note: Myth about ```const &``` as a member variable: it's just a reference, If passing in an r-value reference, it does create a temp copy as it would in function. but it will quickly get out of scope. **Assigning that to an rvalue will result in dangling reference** 
+        ```cpp
+        using Fn = std::function<bool (void)>; 
+        class{
+            Fn& fn1_;   // BAD: needs to be declared in initialization. You can't pass in nullptr, that's a rvalue. 
+            const Fn& fn2_ = nullptr;   // BAD: dangling pointer. 
+        }
+        ```
+        - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
 
 4. list initalization: 
     ```cpp
     MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
     // no copy ctor, or assignment operator = 
     ```
-    - struct with no ctor
-        1. This is called "aggregate initialization", a type of list initialization.
+    - struct with no ctor, and all public members: 
+        1. One form is of list initialization is "aggregate initialization"
         2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
             ```cpp
-            new X{2, 3.0}
+            struct Foo{
+              int i; 
+              double j;
+            };
+            new Foo{2, 3.0}
             ```
         3. the declaration order **must match that in struct**
-        4. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
-          ```cpp
-          std::vector<MyStruct>vec;
-          vec.emplace_back(arg1, arg2);       // don't compile.
-          ```
-          - have to make a ctor, or use ```std::tuple```
+    - Stuff doesn't work with list initialization: 
+        1. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
+            ```cpp
+            std::vector<MyStruct>vec;
+            vec.emplace_back(arg1, arg2);       // don't compile.
+            ```
+            - have to make a ctor, or use ```std::tuple```
+        2. ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char. But **works with std::unique_ptr<T>(new T())**
+            ```cpp
+            struct Foo{
+                char i; 
+            };
+            std::make_shared<Foo>(i);
+            ```
 
 4. Designated Initialization: (C)
     - Applied on **aggregates** (arrays, unions, structs)

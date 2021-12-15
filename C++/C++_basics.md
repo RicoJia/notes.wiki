@@ -1,6 +1,7 @@
 ========================================================================
 ## Namespace and Basic Cpp
 ========================================================================
+
 1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
 2. rename your namespace with an alias ```namespace on = one::nested;```
     - Define helper functions for another namespace
@@ -25,6 +26,7 @@
     - ```g++ -std=c++14 -pthread A.cpp -o a.out```
     - ```g++ -E A.cpp``` - see the preprocessed code
     - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
+
 ========================================================================
 ## Operators
 ========================================================================
@@ -37,64 +39,116 @@
           ::global_var = 3; 
         }
         ```
-2. Lexical Scoping {}, good for managing RAII resources (mutex locks), etc. [TODO]
+
+2. Lexical Scoping {}, good for managing RAII resources (mutex locks), etc. 
+
 3. "" is only for string, '' is for a char
+
 4. precedence
-	-  right associative and precedence: same precedence will go from right to left: *a++=*b++
+    -  right associative and precedence: same precedence will go from right to left: *a++=*b++
 这个是 *(a++) = *(b++) 而 a++ 先return, 再evaluate。 所以: *a = *b; ++a;++b; 
-	- chart: 
-		```cpp
-		tier 1: 
-			::	scope resolution
-		tier 2: 
-			. -> [] member access
-			a++ a-- 
-		tier 3: 
-			++a, --a; (so ++a++ will execute a++ first)
-			& addr
-			*a dereference
-		tier 4: 
-		tier 5: 
-		tier 6: a + b (so *a + 1 is not *(a+1))
-    tier 7: >> << 
-    tier 8: 
-    tier 9: 
-    tier 10: 
-    tier 11: 
-    tier 12: 
-    tier 13: | 
-    tier 14: 
-    tier 15: 
-    tier 16: = assignment, a?b:c
-    tier 17: , 
-		```
-  - Implementing a++: 
-    ```cpp
-    class Foo{
-        public: 
-        // Note that you're returning Foo here. 
-        Foo operator ++(int);   // This is sucky but the only way to implement the postfix a++, by using a dummy
-      }
-    ```
-  - Example
-    ```cpp
-      std::unique_ptr<std::vector<int>> data = std::make_unique<std::vector<int>>(std::vector<int>(4,2));
-      for (auto& i : ((std::vector<int>)*data)) printf("%d", i);
-    ```
+    - chart: 
+        ```cpp
+        tier 1: 
+          ::	scope resolution
+        tier 2: 
+          . -> [] member access
+          a++ a-- 
+        tier 3: 
+          ++a, --a; (so ++a++ will execute a++ first)
+          & addr
+          *a dereference
+        tier 4: 
+        tier 5: 
+        tier 6: a + b (so *a + 1 is not *(a+1))
+        tier 7: >> << 
+        tier 8: 
+        tier 9: 
+        tier 10: 
+        tier 11: 
+        tier 12: 
+        tier 13: | 
+        tier 14: 
+        tier 15: 
+        tier 16: = assignment, a?b:c
+        tier 17: , 
+        ```
+    - Implementing a++: 
+        ```cpp
+        class Foo{
+            public: 
+            // Note that you're returning Foo here. 
+            Foo operator ++(int);   // This is sucky but the only way to implement the postfix a++, by using a dummy
+          }
+        ```
+    - Example
+        ```cpp
+          std::unique_ptr<std::vector<int>> data = std::make_unique<std::vector<int>>(std::vector<int>(4,2));
+          for (auto& i : ((std::vector<int>)*data)) printf("%d", i);
+        ```
 
 5. sizeof: returns the number of bytes, 
-	- **works with array, but not ptr.** 
-		```cpp
-		int arr[]={1,2,3,4,5};
-		int* arr_ptr = arr; 
-    cout<<sizeof(arr)<<endl;		//works
-    cout<<sizeof(arr_ptr)<<endl;		//doesn't work
-		```
+    - **works with array, but not ptr.** 
+        ```cpp
+        int arr[]={1,2,3,4,5};
+        int* arr_ptr = arr; 
+        cout<<sizeof(arr)<<endl;		//works
+        cout<<sizeof(arr_ptr)<<endl;		//doesn't work
+        ```
 
 6. ```=```:**doesn't** have a defined order of evaluation! 
     ```cpp
     individual_camera_feeders_[params->rtsp_url_] = std::make_unique<IndividualCameraFeeder>(std::move(params), bag_mode_);     //params may be moved before params -> rtsp_url_!
     ```
+
+7. I made an "enum" for C++17, built on top of range-based loop
+    ```cpp
+    for (auto i : iterable){} 
+    // Is equivalent to 
+    for (It it  = iterable.begin(); it != iterable.end(); it++){
+        auto i = * it; 
+    }
+    ```
+    - So we wrap this iterable, **with an iterator that shows the index**
+        ```cpp
+        // requires T to have default ctor
+        // SFINAE with typename
+        #include <tuple>
+        template <typename T,
+                  typename TIter = decltype(std::begin(std::declval<T>())),
+                  typename = decltype(std::end(std::declval<T>()))
+                  >
+        constexpr auto enumerate(T&& iterable){
+            struct iterator{
+                size_t i;
+                TIter iter;
+                bool operator != (const iterator& other){return other.iter != iter; }
+                void operator ++(){
+                    ++i; ++iter;
+                }
+
+                auto operator *(){
+                    return std::tie(i, *iter);
+                }
+
+            };
+
+            struct iterable_wrapper{
+                T iterable;
+                auto begin(){return iterator{0, iterable.begin()}; }
+                auto end(){return iterator{0, iterable.end()}; }
+
+            };
+
+            return iterable_wrapper{std::forward<T>(iterable)};
+        }
+
+
+        //usage: 
+        for (const auto&[index, item]: enumerate(vec)){
+            ...
+        }
+        ```
 
 ### Assert
 1. assert
@@ -817,6 +871,8 @@ bin_num.count();        //# of 1s
     - Correction will be ```  Camera_Streamer::~Camera_Streamer() {}```
 
 16. ```invalid declarator before '&' token``` - maybe you forgot namespace in ```namespace::func()```
+
+17. 4. ```double best_possible_d = 0;```: must have initialization, else **pod won't initialize!**
 
 ========================================================================
 ## Reminders

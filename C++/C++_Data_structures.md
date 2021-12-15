@@ -143,45 +143,58 @@
       ```
 
 2. std::tuple
-  - Basics: 
-      ```cpp
-      #include <iostream>
-      #include <tuple>
-      using namespace std;
-      int main()
-      {
-          auto t = std::make_tuple(1,2);
-          int i, j;
-          std::tie(i, j) = t;
-          cout<<i<<j<<endl;
-          i = std::get<0>(t);       // C++14
-      }
-      ```
-  - Trap: 
-      ```cpp
-      auto return_pair(){
-          return std::make_tuple(0, 'D');       // deduced as std::tuple<double, char>; 
-      }
+    - Basics: 
+        ```cpp
+        #include <iostream>
+        #include <tuple>
+        using namespace std;
+        int main()
+        {
+            auto t = std::make_tuple(1,2);
+            int i, j;
+            std::tie(i, j) = t;
+            cout<<i<<j<<endl;
+            i = std::get<0>(t);       // C++14
+        }
+        ```
+    - Trap: 
+        ```cpp
+        auto return_pair(){
+            return std::make_tuple(0, 'D');       // deduced as std::tuple<double, char>; 
+        }
 
-      ```
-  - tuple length and tuple_cat:
-    ```cpp
-      #include <iostream>
-      #include <tuple>
-      template <typename T>
-      auto get_tuple_size(T& item){
-          return std::tuple_size<T>::value;
-      }
+        ```
+    - tuple length and tuple_cat:
+        ```cpp
+          #include <iostream>
+          #include <tuple>
+          template <typename T>
+          auto get_tuple_size(T& item){
+              return std::tuple_size<T>::value;
+          }
 
-      int main()
-      {
-          auto tp1 = std::make_tuple(1,2);    //C++14
-          auto tp2 = std::make_tuple("online", 3);
-          auto new_tp = std::tuple_cat(tp1, tp2);
-          std::cout<<get_tuple_size(new_tp);    //c++11
-          return 0;
-      }
-    ```
+          int main()
+          {
+              auto tp1 = std::make_tuple(1,2);    //C++14
+              auto tp2 = std::make_tuple("online", 3);
+              auto new_tp = std::tuple_cat(tp1, tp2);
+              std::cout<<get_tuple_size(new_tp);    //c++11
+              return 0;
+          }
+        ```
+    - ```std::pair -> std::tuple``` native conversion
+        ```cpp
+        std::pair<int, int> p {1,2}; 
+        std::tuple<int, int> tup(p); 
+        ```
+
+    - ```std::tie``` constructs a tuple from ```=``` and takes in references to variables as args, and update the refereces. Hence can be used to unpack a tuple. 
+        ```cpp
+        int i, j; 
+        std::tie(i,j) = std::make_tuple(i,j); 
+        ```
+        - This works because an r-value object can call ```Foo& operator(const Foo& other_foo)```, but not on a built-in type. For built-in types, always lvalues on the left-hand-side of ```=```
+
 
 3. std::reference_wrapper
     makes a struct copyable, assignable references
@@ -646,6 +659,7 @@ access a map element in const member function:
 	```
 	- remove-erase idiom
 	v.erase(std::remove(v.begin(), v.end(), item), v.end()); 
+
 3. Construct
     - array to vector: vector<double> v(arr,arr+size) 从第一个到One past last element。 因为这实际上是copy. 
     ```cpp
@@ -689,6 +703,7 @@ access a map element in const member function:
             [&routes](const auto& pair){routes.emplace_back(pair.first)}); 
         web_server_ptr_ = std::move(std::make_unique<util::Webserver>( "Server", port_, routes, callback));
        ``` 
+
 5. emplace_back vs push_back:
   - for rvalue references, push_back constructs a temporary object first, then move the object into vector. Or, you can do push_back(single_argument). But for emplace_back(arguments), you can just pass in arguments. 
   - emplace_back does not create temporary object, instead it will construct the object right in the vector. Hence it's better. Therefore, you should always use emplace_back. 
@@ -761,7 +776,8 @@ access a map element in const member function:
 
 9. [] does not check bounds, since **You don't pay for what you don't use**
 
-10. reverse a vector: ```std::reverse(vec.begin(), vec.end())```
+10. reverse a vector: 
+    ```std::reverse(vec.begin(), vec.end())```
 
 ========================================================================
 ## Stack Queue Deque List Priority_Queue 
@@ -947,6 +963,18 @@ Heap
             }
 
  ```
+
+========================================================================
+## KD Tree
+========================================================================
+1. It's partitioning 2D space. So can skip some parts of the tree in Knn 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143667430-b07453dc-a283-445e-bab3-ad925b41acfe.JPEG" height="300" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143667431-670d2d4e-5aa7-41f3-a3e5-c8b48fd945d3.JPEG" height="400" width="width"/>
+    </p>
 
 ## Common Mistakes
 

@@ -1,7 +1,55 @@
 ========================================================================
-## Common Utils
+## ROS log
 ========================================================================
-1. toSec: ```double secs =ros::Time::now().toSec();``` 
+1. rosout is the console reporting mechanism. It is: a rosout node, /rosout topic, GUI tools, like rqt_console. 
+    - rosout also uses `rosconsole` package which provides interface to roscpp, stream like or printf like.
+        1. ```ROS_INFO("lol %s", "hello"); // printf style. ``` 
+    - all `rosconsole` APIs are like `ROS_`
+    
+2. 5 levels of base debug messages (all macros, transfers a stringstream into logging system, log4xx, stringstream and the log4xx is destroyed when this process is completed). 
+    - ROS_DEBUG
+    - ROS_INFO
+    - ROS_WARN
+    - ROS_ERROR
+    - ROS_FATAL
+
+========================================================================
+## ROS time
+========================================================================
+1. timer
+    - The purpose is to call a callback at a fixed rate. It is not for hard timing purposes.
+    - ros::Time::now() returns 0 until the first /clock msg is received. So use a loop for that
+
+2. toSec: ```double secs =ros::Time::now().toSec();``` 
+
+========================================================================
+## ROS Control
+========================================================================
+1. Idea: robot needs commanded angles, but also need to publish joint_states: [Link](http://wiki.ros.org/ros_control/Tutorials/Create%20your%20own%20hardware%20interface)
+    - ROS Control will provide such a "hardware interface", and PID controllers to interface with that
+    - there're joint position, joint effort controllers.
+    - On real robot, construct two elements for hardware interface to call: jnt_state_interface, jnt_pos_interface. jnt_state_interface will record commands (effort, position, whatever)
+
+2. Set up ros control on robot
+    - controller.yaml - For gazebo, like electritian work
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143792311-ae1fd665-9c10-4d89-892f-0276799ea5a6.jpeg" height="700" width="width"/>
+        </p>
+
+    - config for starting ros control and launch file
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143792381-b61a23e5-94ff-4d2a-81e9-7642e20466d0.JPEG" height="400" width="width"/>
+        </p>
+
+    - Input to the whole system will be joint position/velocity ...
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143792382-84974229-49bf-4b65-bd96-01bd834e629c.JPEG" height="200" width="width"/>
+        </p>
+        
+    - Different controllers
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143792773-267d9b14-fbc9-4278-b437-af0db6043729.JPEG" height="800" width="width"/>
+        </p>
 
 ========================================================================
 ## URDF
@@ -126,7 +174,6 @@
 3. Small Syntaxes
     - You can even specify if, else in ```${PYTHON_CODE_HERE}```: ```origin xyz="${0 if axis == 'z' else h/2.0}``` 
 
-
 ========================================================================
 ## Rviz
 ========================================================================
@@ -182,6 +229,13 @@
     1. rviz should have proper fixed frames. 
     2. add "RobotModel" view to see the links on your robot
     3. add "tf" to see configuration
+
+5. How to get a point in rviz: 
+    1. add "publish tool"
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143784711-3fb3a256-7c72-4776-ad63-3ae0097a7fb9.png" height="100" width="width"/>
+        </p>
+    2. ```rostopic echo /clicked_point```
 
 ### Markers
 1. create markers that will automatically erase its previous position: 
@@ -483,9 +537,6 @@
     1. **place xacro parameters in .yaml file, and include this in xacro** 
     2. write launch file for starting gazebo, with simulation **PAUSED**!!
     3. **Gazebo DOESN't like zero for sizes**, etc.
-
-
-
 
 ### Tips and Errors for Gazebo
 1. 当你要publish 或subscribe 一个topic 的时候，error: ```list object doesn't have properties aaa```, try using list indexing.

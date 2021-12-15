@@ -238,19 +238,32 @@
 <img src="https://user-images.githubusercontent.com/39393023/141825997-e96a4966-9a73-4c4d-85fb-17c482d15f9e.JPEG" height="800" width="width"/>
 </p>
 
+3. nice example: https://github.com/AtsushiSakai/PythonRobotics#optimal-trajectory-in-a-frenet-frame
+4. Frenet-seret frame planning? 
+5. Ego Graph 
+    <p align="center">
+    <img src="https://www.researchgate.net/profile/Kristof-Van-Laerhoven/publication/273788606/figure/fig3/AS:667693535490048@1536201952056/Ego-graphs-depicting-the-ego-node-in-the-middle.ppm" height="200" width="width"/>
+    </p>
+
 ### RRT*
 1. Working Principle: 当加入新点时，1. Find min total cost vertex within a radius. 2. rewire the graph
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/138501536-bc25a485-7108-471e-986a-e27fe772f203.jpeg" height="400" width="width"/>
-    </p>
+    - Consider the nearest x neighbors's total cost to goal: f(a_new) < f(b_new) < f_c(new), then a connects to new
+    - Rewire: C_new is better? 
+    - After you find the solution, keep iterating. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141826000-01e0b9be-3ed1-4d1f-b757-ece541bae7e2.JPEG" height="300" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/138501536-bc25a485-7108-471e-986a-e27fe772f203.jpeg" height="300" width="width"/>
+        </p>
 
 2. Disadvantages: Will converge to an optimal path
     - Vertex search and rewiring takes a lot of time!
 
 3. Advantages: 
     <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/138498200-addecf66-787d-4ce1-9445-63bb34e64368.png" height="400" width="width"/>
-    <figcaption align="center">caption</figcaption>
+    <img src="https://user-images.githubusercontent.com/39393023/138498200-addecf66-787d-4ce1-9445-63bb34e64368.png" height="300" width="width"/>
     </p>
 
 ### Informed RRT
@@ -259,10 +272,15 @@
     <img src="https://user-images.githubusercontent.com/39393023/138502045-351ea10a-aa7b-44dc-a90d-8acadc41b231.png" height="400" width="width"/>
     </p>
 
-### Kinodynamic RRT*
-1. Follow RRT* path
-2. Sample a random state? 
-3. Solve two state boundary optimal control problem
+### RRT Connect: 
+    - grows tree from goal and start. 
+    - Question: 
+        1. how the two ends connect each other? 
+        2. If in cluttered space, how do they meet? 
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141825998-8ffd1db5-b1e9-4f16-9313-77de546d1987.JPEG" height="600" width="width"/>
+        </p>
 
 ## Trajectory Optimization
 1. Minisnap - Vijay Kumar, getting waypoints, flight through hoops
@@ -273,6 +291,259 @@
 2. Working Principle? 
     - After generating a trajectory using the path waypoints, if a segment has a collision, then get the mid point of the two waypoints.
 
+========================================================================
+## Kinodynamic Planning 
+========================================================================
+1. Kinomatics: position, collision with obstacles. Dynamics: force, acceleration, velocity. Why KinoDynamic? 
+    - Old school is coarse path planning to fine trajectory optimization. But if we can be a bit more fine in path planning, trajectory optimization will be easier
+    - Consider this scenario: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141833070-6225e354-e748-4bfd-a3bb-d3232e0cb96a.JPEG" height="400" width="width"/>
+        </p>
+
+2. Car Models
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/141833068-14b2de07-03f2-446b-a3e8-4d5d80ba873c.JPEG" height="400" width="width"/>
+    </p>
+
+3. Kinodynamic RRT\*:
+    - Path added as a curve.
+    - In RRT, a straight line might hit a collision. But in Kinodynamic RRT\*, that line may not.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141826002-ab057d4b-077a-4ee5-9f8a-1608533f0f58.JPEG" height="400" width="width"/>
+        </p>
+
+### State Lattice Planning
+1. A lattice graph is not just grid + theta - each node is (x,y), but an edge is an **Action**. Two ways to do it: sample in control space, sample in state space. 
+
+2. Sampling in control Space. Easy to implement, but you need to forward simulate each state.
+    1. For every state in search tree, sample a control ```u```
+    2. Integrate motion, see if there're collisions
+    3. Add the motion as an edge to the graph
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141834794-1c7fa176-db66-45a2-97a2-e518b4cd149f.png" height="400" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141831999-4d3301cb-4bd0-446d-903f-9e99bdf8193e.png" height="300" width="width"/>
+        </p>
+
+
+    4. E.g., Drones will get input as acceleration or jerk (derivative of acceleration). The whole model is an "integrator". Since A is a nilpotent, it eventually will become zero. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141833066-fa4cddb7-4aea-44e1-ac20-da35b42bc8b5.JPEG" height="800" width="width"/>
+        </p>
+    5. Disadvantages: 
+        1. **Not goal oriented, you just randomly take actions**
+    
+3. Sampling in State space: Higher efficiency, needs to solve "boundary value problem"(BVP)
+    1. Given start state and interval T, for every neighbor, 
+    2. solve for the control.
+    3. Repeat the same for the outer neighbors. 
+    4. Question: why two layers if the next waypoint is not known yet? Also  
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141835548-c0ef916b-8e9e-4e6f-a219-8ee6ce7bf3f6.png" height="400" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/141833063-57c6055f-08ee-4a06-8e29-fdf86e532e44.JPEG" height="400" width="width"/>
+        </p>
+
+========================================================================
+## Trajectory Optimization
+========================================================================
+1. Why do we still need to optimize the path? Cuz Hybrid A\* might not give you the best path
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/142747170-6d9c5235-4117-40f6-8da6-49fd1e47b7c6.png" height="400" width="width"/>
+    </p>
+
+    - We need: smooth path, i.e., the speed needs to be consecutive.
+
+2. Differential Flatness - System ```x_dot = f(x,u)```, where the algebraic combination of some x, u and their derivatives can represent the whole system. Then the subset of (x,u) is called flat outputs
+
+3. Quadrotor Example of differential flatness
+    1. 12 States, including xyz, RPY, and speed in their body frame. Then newton formula describes the net force, and euler eqn for net torque. Note the rotor forces must be perpendicular to the plane
+        - Notations: ```[w_x, w_y, w_z]``` represents the axis of rotation in **BODY frame**. ```zw = [0, 0, 1]```, ```zB = z column for R_WB```, the body frame ```[xB, yB, zB]``` in world frame
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/142904894-107ea2e5-b589-4ef6-8c90-160b1c859ee2.JPEG" height="700" width="width"/>
+            </p>
+
+        - From Newton's eqn, we can get ```[xB, yB, zB]```
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143315772-febee033-4d5e-42e8-9c6b-bed411c44639.JPEG" height="200" width="width"/>
+            </p>
+
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143315773-e4f0bbfb-3530-47a7-9c6e-f2bb71f1a1af.JPEG" height="600" width="width"/>
+            </p>
+
+    2. Getting ```w x Zb```: **we can see they can be represented using (x,y,z) and their derivatives, too**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/143320240-a9582612-5ce4-4c4b-92a6-2e104c74a02a.JPEG" height="400" width="width"/>
+        </p>
+
+        - Here, u1 is the input force that we know. ```a_dot``` is ```x'''```, **zb = Z axis of the Body frame in world frame** So ```w x Zb``` can be represented by (x,y,z,theta) and its derivatives of different orders
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143320242-dea3b24e-214a-4d5f-8f27-66bd1081a711.JPEG" height="400" width="width"/>
+            </p>
+
+        - Represent ```wx, wy``` in body frame using (x,y,z, theta)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143375655-eb741fba-1aaa-4532-b2b6-b555e2cc18c4.JPEG" height="300" width="width"/>
+            </p>
+
+        - Represent ```wz``` in body frame using (x,y,z, theta)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/143375656-c98df3cd-f3e4-4d08-b541-7ddb4c3c3ec5.JPEG" height="400" width="width"/>
+            </p>
+
+4. Differentail Flatness: the drone is an underactuated system, so we can represent the system using 4 params.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/142904897-5f8825ae-c474-4a5f-a860-f2329607c93f.JPEG" height="300" width="width"/>
+    </p>
+
+5. Main Controller lauyout: Note we plan in the space ```(x,y,z)```, its first and second derivatives, and yaw (theta above, psi here). **Our job in trajectory optimization is to figure out the 4 sets of values**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143383677-1acf12b0-de89-430d-8e5d-9012a10c789e.png" height="300" width="width"/>
+    </p>
+
+
+### Minisnap
+1. For a 2D example, if we are given ```p,v,a``` as the start and end conditions, we need 5th order trajectory between each setgment. If given ```p,v,a,j```, we need 7th order. **Also note we can have a non-zero velocity here**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/143385298-a8c39e3a-94cd-4f2e-8ebb-f0cb3293c108.jpeg" height="400" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144101140-6af661c1-5800-4c0e-a769-34350966169e.JPEG" height="400" width="width"/>
+    <figcaption align="center">But we may want to have higher order to ensure "smoothness"</figcaption>
+    </p>
+
+2. Mini snap: from above, we know angular acceleration can be represented by snap and above. So the cost function ```J```, see below, is the integral of (snap)<sup>2</sup>. **This is why it'called minimum snap**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144101138-36b959de-6802-4480-9487-7fb8ba620031.JPEG" height="400" width="width"/>
+    </p>
+
+3. Smoothness: N = 5 for 1 segment, that we can minimize jerk. A mistake below: the constraints should be x, x', x''. Then we can write out x''' as p, and t, then minimize it.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144101144-b5887c58-e103-44d9-a6e7-88641a1a8071.JPEG" height="400" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
+
+4. **Important note:** for numerical stability, we should solve for each segment from T0
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144103965-653861f4-b04a-42ff-9a2e-31dcdad00774.JPEG" height="400" width="width"/>
+    </p>
+
+5. We define cost ```J``` as L2 norm of the 4th derivative of the sum of trajectory value at time t. Eventually, we want to minimize this.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144103967-a52baae9-a4af-4d13-97ae-23a56f68bb4c.JPEG" height="400" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144105673-d4f12a9a-47ba-4758-ab94-f86be75b4cf5.JPEG" height="300" width="width"/>
+    </p>
+
+6. The constraints -TODO has two: derivative and continuity, and derivative can represent continuity implicitly
+    1. Derivative: when velocity, accelerations are given, we can write the following matrix for one trajectory (say [0, T])
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144299580-7ebdbed4-c326-44f2-bdc2-0cae2c287567.JPEG" height="400" width="width"/>
+        </p>
+
+    2. Continuity: when velocity and acclerations are not given, we take the above, and apply this constraint:
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144299585-190c4fc4-831d-476c-b7d5-be55bbe104c9.JPEG" height="200" width="width"/>
+        </p>
+
+7. GOAL: This is a convex optimization problem: 
+    - J definition: for **ALL trajectories:**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478685-ae9eb6fa-867d-486e-ac8e-bcc2fac52a46.JPEG" height="300" width="width"/>
+        </p>
+
+    - And now we are trying to optimize J, which is all params P, eventually.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478688-bdb89c18-4787-4a13-8908-b5ab1c487cdc.JPEG" height="100" width="width"/>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144299587-c5602fec-36a4-4eb2-b803-4d1fe6a499a6.JPEG" height="300" width="width"/>
+        </p>
+
+8. A few challenges: 
+    1. Challenge 1: Numerical instability. Solution: convert P to ```x_dots```, such as velocity and acceleration
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478691-1f2a940d-587a-47ba-b439-d5980b3103d8.JPEG" height="600" width="width"/>
+        </p>
+
+    2. We use a matrix to convert params to ```x_dots```, using the conversion matrix C, which also allows us to enforce constraints (p, v, a at start and end, and p at each waypoint)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478697-e988644a-5eca-4479-9a71-efa181471ca4.JPEG" height="300" width="width"/>
+        </p>
+
+        - Note C is, and we can enforce the continuity constraints here.
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/144478710-8669bd47-71b8-43d5-bf13-fb5ffc1255f8.JPEG" height="400" width="width"/>
+            </p>
+
+    3. Then J can be written in this form: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478702-3aae1987-ab5a-49e4-a8b9-fab4764b4113.JPEG" height="100" width="width"/>
+        </p>
+
+    4. Challenge 2: There are fixed variables we don't care about. So we separate the fixed variables and the variables for optimization.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478706-eea591d8-ecb3-484b-8718-abd7ddd228dc.JPEG" height="200" width="width"/>
+        </p>
+
+    5. So we can separate J into a fixed part (Xf) and a free part (Xp). Then, we get the derivative of this quadratic form, and get:
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/144478707-e570081d-b3f3-4dba-bb64-da80ea133577.JPEG" height="400" width="width"/>
+        </p>
+
+    
+9. This optimization is applied to all waypoints, so it minimizes the whole cost. 
+
+10. If the trajectory hits an obstable, add another waypoint in the middle and replan.Reasoning is: if we have inserted so many points, eventually the path will be close to the path. But there's no guarantee on efficiency, etc. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144481048-eae835fe-5908-4cac-93f7-f8464c129e4c.png" height="400" width="width"/>
+    </p>
+
+
+11. Convex Solution: 
+    1. OOQP: good QP problem solver! Better than MOSEK. CVX is a matlap wrapper
+
+### Minisnap Example: hw_5, using qp solver 
+1. Minisnap Setup - because we're trying to optimize ```J=integral(x''''^2)```, ```x''''``` is snap!
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/145266218-a4222944-2564-40c4-8095-7530964996a9.JPEG" height="400" width="width"/>
+    </p>
+
+2. Q is still defined as above. Here is its implementation: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/145266223-a52d075b-5af1-4c64-aa43-e918fad7760e.JPEG" height="400" width="width"/>
+    </p>
+
+3. Constraints
+    1. The polynomials and their derivatives
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145266220-a891c983-efe3-488c-8137-c89dfb0bcc71.JPEG" height="400" width="width"/>
+        </p>
+
+    2. "positional" Constraints (derivative constraints)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145266226-7f346bca-af72-4d95-b7d9-e19411adfc9f.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Continuity Constraints (necessary if derivative constraints don't specify start and end points of two neighboring segments are the same!)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145266228-49c0bd80-c3cc-4c0a-b74c-fa08e268eb18.JPEG" height="400" width="width"/>
+        </p>
+  
+    4. So to sum up, ```A_eq``` is finally: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/145267184-5e20852a-73c8-4cde-9101-96667e40a7e7.jpeg" height="400" width="width"/>
+        </p>
 ========================================================================
 ## Maps 
 ========================================================================
@@ -325,3 +596,7 @@
             <p align="center">
             <img src="https://user-images.githubusercontent.com/39393023/138566938-80fc8acd-e74f-4a94-974f-c3acaa53d34c.png" height="400" width="width"/>
             </p>
+
+## MDP based Planning 
+1. value iteration (VI) convergence [proof](http://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/slides/mdps.pdf)
+    Let ```BV_curr = V_next``` 
