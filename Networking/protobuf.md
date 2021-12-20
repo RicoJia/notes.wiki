@@ -153,8 +153,12 @@
 ### test script 
 - if a field is set to default value, then ```print (msg)``` wouldn't show the field 
 ### Decoding
+1. if you have two schemas, ```example.proto```, ```scalar_types/proto```:
+    - if there are same fields in the same order, then one field can decode
+    - if not (two separate fields), then you will see an empty msg object, no errors.
+
 #### Cpp
-- oneof 
+1. oneof 
   - Callback 
     ```cpp
       bool oneof_dec_cb(pb_istream_t* stream, const pb_field_t* field, void** arg){
@@ -165,20 +169,21 @@
       }
     ```
 #### Python: you just do 
-  ```python
+1. oneof
+    ```python
     msg.tag_inside_oneof = ...
-  ```
-  - Only the last field that was set gets to keep its value
+    ```
+    - Only the last field that was set gets to keep its value
     - In generated code, the API is the same, except there's one more function for checking the last field.
       - each time, there will be a tag generated in the received msg
         ```
         evt.which_event == Field_Tag
         ```
 
-- Enum: each field is in the msg directly, no Enum field required
- ```python
+2. Enum: each field is in the msg directly, no Enum field required
+    ```python
     metadata1.node_type = oct_command_pb2.WEIGHT
- ```
+    ```
 
 ========================================================================
 ## Sample Msgs 
