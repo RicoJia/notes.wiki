@@ -35,7 +35,7 @@
 2. ```uptime``` 
 3. ```date %F%N``` to get the current date
     - basename: strips off the last portion of a string; dirname: strips off the directory portion of a string. 
-4. ```$(dirname ${0})```, ```$()``` is also called command substitution
+4. ```echo "$(dirname $(realpath ${0}))"```, ```$()``` is also called command substitution
     - ```#``` expands to the number of arguments. 
 6. ```$(pwd)``` pwd is a command. 
 7. Networking
