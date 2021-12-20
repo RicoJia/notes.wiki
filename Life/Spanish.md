@@ -24,6 +24,8 @@
 2. Las instalaciones
     - estacionamiento, aparcamiento. estacionar
     - equipo: equipment
+    - coches:
+        - furgoneta
 
 3. los quehaceres: tareas rutinarias, tareas domesticas
     - quero hacer los quehaceres despues de desayunar
@@ -51,8 +53,41 @@
     4. weather: 
         - hace sol, hace viento (windy), hace fresco (chilly), hace buen tiempo, hace mal tiempo
     
-4. coches:
-    - furgoneta
+5. como estas? 
+    - So so: asi asi, dos tres (mexico), mas o menos, so so
+    - Feeling hot: bien bueno: sexy?? 
+    - feeling bad - fatal: terrible
+    - superbien
+    - no complaints: no me quejo
+    - (just chillin): aqui no mas 
+
+6. Clase
+    1. classroom: el salon de clase
+    2. backpack: la mochila
+    3. board: la pizarra
+    4. chalk: la tiza
+    5. pen: el boli
+    6. pencil: el lapiz
+    7. eraser: la goma
+    8. office hour: la hora de oficina
+
+7. Pasatiempos
+    1. deportes
+        - swimming: natacion
+        - videogame: videojuego
+        - reading: la literatura
+        - baking: la reposteria
+        - puzzles: rompecabeza
+            - armar: put together. armar rompecabeza
+        - knitting: el punto
+            - falda del punto 
+            - hoy por fin quite el punto
+        - arts and crafts: los manualidades: los artesanos locales venden sus manualidades en el mercado
+        - 桌游: los juegos de mesa
+        - cooking: la cocina
+        - gardening: la jardineria
+        - chess: el ajedrez: quieres jugar al ajedrez conmigo? 
+            - voy a sacar el ajedrez (take out) y te enseno a jugar
 
 ### Verbos 
 1. pisar (step)
