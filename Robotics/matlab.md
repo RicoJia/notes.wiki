@@ -47,6 +47,8 @@
     end
     ```
 
+13. ```nargin```: number of arguments
+
 ## Los que faltan en MATLAB
 1. matlab no tiene ```+=```
 2. Definir variables globales es difficil, atraves de los archivos 

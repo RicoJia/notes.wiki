@@ -24,19 +24,78 @@
 2. Las instalaciones
     - estacionamiento, aparcamiento. estacionar
     - equipo: equipment
+    - coches:
+        - furgoneta
 
 3. los quehaceres: tareas rutinarias, tareas domesticas
     - quero hacer los quehaceres despues de desayunar
     - mi abuelita quita el polvo cada dia
     - regar plantas 
     - la mopa (mop). Yo trapeo el suelo
+    - hacer la maleta (suitcase)
+    - hacer la compra (shopping)
+    - hacer cola (stand in line)
+    - hacer falta
+    - hacer un viaje
+    - hacer un dagno; lo que me dijiste ayer me hizo mucho dano (hurts a lot)
+    - make fun of: no te burles de mi 
 
-4. coches:
-    - furgoneta
+4. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
+    1. become:  quiero hacerme una abogada. Me quiero convertir una abogada
+    2. past tense
+        - yo me mude a san diego hace un ano 
+        - Hace ocho anos que juego al tenis : I've been playing tennis for 8 eyars. 
+        - hace ocho anos que jugue al tenis
+    3. Past perfect: 
+        - hacia diez anos que trabajaba aqui cuando fue a la quiebra (bankrupt)
+        - viajaba hacia tres dias cuando perdi mi passaporte
+        - veia la tele desde hacia cuarenta-y-cinco minutos cuando se fue la electricidad 
+    4. weather: 
+        - hace sol, hace viento (windy), hace fresco (chilly), hace buen tiempo, hace mal tiempo
+    
+5. como estas? 
+    - So so: asi asi, dos tres (mexico), mas o menos, so so
+    - Feeling hot: bien bueno: sexy?? 
+    - feeling bad - fatal: terrible
+    - superbien
+    - no complaints: no me quejo
+    - (just chillin): aqui no mas 
+
+6. Clase
+    1. classroom: el salon de clase
+    2. backpack: la mochila
+    3. board: la pizarra
+    4. chalk: la tiza
+    5. pen: el boli
+    6. pencil: el lapiz
+    7. eraser: la goma
+    8. office hour: la hora de oficina
+
+7. Pasatiempos
+    1. deportes
+        - swimming: natacion
+        - videogame: videojuego
+        - reading: la literatura
+        - baking: la reposteria
+        - puzzles: rompecabeza
+            - armar: put together. armar rompecabeza
+        - knitting: el punto
+            - falda del punto 
+            - hoy por fin quite el punto
+        - arts and crafts: los manualidades: los artesanos locales venden sus manualidades en el mercado
+        - 桌游: los juegos de mesa
+        - cooking: la cocina
+        - gardening: la jardineria
+        - chess: el ajedrez: quieres jugar al ajedrez conmigo? 
+            - voy a sacar el ajedrez (take out) y te enseno a jugar
 
 ### Verbos 
 1. pisar (step)
     - se pisa el papel en el suelo
+2. llevas, spend
+    - Cuantos anos llevas viviendo aqui?
+3. gastar
+    - spend. Gastan mas dinero de que ingresan (earn)
 
 ### Sustantivos
 1. Adorno: ornament. El adorno blanco es muy bonito
@@ -44,6 +103,10 @@
 3. campo verde: green field
 4. la aceituna: olives
 5. faldas: skirts. faldas violetas
+
+### Time 
+1. es la una, es la una y veinte, es la una con cuarenta
+2. Es las dos menos diez
 
 ========================================================================
 ## Frases

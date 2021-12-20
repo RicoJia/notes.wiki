@@ -598,5 +598,128 @@
             </p>
 
 ## MDP based Planning 
-1. value iteration (VI) convergence [proof](http://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/slides/mdps.pdf)
-    Let ```BV_curr = V_next``` 
+1. MDP Probability Model Formalization
+    1. Hay incertidumbre en los sensores y la ejecucion. 
+        - Incluyendo adonde va para explorar un espacio desconocido. Usa deep-reinforcement learning
+    2. Depende del conocimiento del robot en esta incertidumbre, hay **dos tipos de MDP**: 
+        1. Probablistic, hay un modelo del ruido 
+        2. Non-deterministic, no hay ningun modelo del ruido
+
+    3. Se define con: X(estado), ```theta``` (uncertainty, la incertidumbre), ```U```(accion), ```L(el costo)```. Y nuestro objetivo es minimizar el costo total. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220834-362333cb-f232-4a2c-bea5-61847f069c6b.JPEG" height="400" width="width"/>
+        </p>
+
+    4. La transicion de los estatodos es la suma de estados sobre todos los ruidos posibles. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220838-8ea9e348-7f71-4cf1-a106-7138d60647b6.JPEG" height="300" width="width"/>
+        </p>
+
+        - En realidad, p(X_k+1 | x_k, theta_k, u_k) esta establecida (set) a 1. 
+
+    5. Normalmente calculamos "cost to goal", que se puede considerar como el opuesto de rewards 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220841-6c817918-c129-40ca-b445-3685703840c3.JPEG" height="300" width="width"/>
+        </p>
+
+    6. E.g. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220844-5b273c1f-fb96-4153-bd78-2c8e90391a07.JPEG" height="400" width="width"/>
+        </p>
+
+2. Non-deterministic: want to minimize max cost-to-goal (minimax)
+    - Djikstra: 
+        1. Initialize costs ```G``` to inf, and ```G(goal)``` to 0
+        2. Push **goal** to open list 
+        3. while not finding **start**: 
+            - pop first item from OL
+            - Evaluate each neighbor: 
+                - ```G_temp(k) = L(x_k, theta_k, u_k) + G(K+1)```. ```max``` here refers to the "worst case noise"
+                - ```G(k) = min(G, G_temp)```
+        4. Illustration
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146224437-4aa454d7-37dc-4456-9ed5-7e4f7097edaa.JPEG" height="400" width="width"/>
+            </p>
+
+    - Will ever stuck in a loop? No, because costs only adds. Once we find ```G_temp > G```, we will stop adding the neighbor and quit the loop
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146224442-84503b4b-7ac1-4454-a509-bac7bab0ef70.JPEG" height="500" width="width"/>
+        </p>
+
+    - A\* - just add admissible heuristic **to start**
+    - Disadvantages: 
+        1. only applies to graph, not on continuous space
+        2. Overly pessimistic
+
+3. Probablistic
+    1. Ya que tenemos un modelo de incertidumbre, podemos estimar expectation del cost-to-goal. (Bellman Optimal Equation)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146224445-90930ae9-b332-413a-93fe-861fe543b0dc.JPEG" height="300" width="width"/>
+        </p>
+
+    2. Si supieramos (if we knew) el true cost-to-goal, podriamos elegir (would) la ruta facilmente. Pero no lo sabemos ahorita
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146230301-7b3ab05f-c72e-4fed-b2c3-64ec535a940c.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Un metodo de estimar el true cost-to-gal es "value iteration": 
+        1. Inicializar cada cost-to-goal -> 0
+        2. Definir un orden de evaluacion de los estados al azar (random) 
+        3. Si no converge
+            1. por **todos los estados**:
+                - ```G_temp(k) = min(uk) {E[L(x_k, theta_k, u_k) + G(x_k + 1)]}```. 
+                - ```G(k) = min(G, G_temp)```
+
+        4. Ejemplo Minimal 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146230311-07ff9757-37d4-4d78-87b7-32a4aaa6d3bf.JPEG" height="400" width="width"/>
+            </p>
+
+    4. E.g., value iterations
+        1. calculaciones de los iterations
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146230312-b1bcd921-93c9-439b-97e4-31fbc03db446.JPEG" height="600" width="width"/>
+            </p>
+
+        2. **Por que el cuesto es positivo, loop infinitivo no es la opcion optima.** 
+
+    5. Pero no queremos hacerlo a cada estado. Entonces tenemos "Real time dynamic programming": 
+        1. Inicializar cada estado con su distancia a gol 
+        2. while total error < THRE: 
+            1.Elige una ruta basado en epsilon-greedy 
+            2. por **todos los estados**:
+                - ```G_temp(k) = min(uk) {E[L(x_k, theta_k, u_k) + G(x_k + 1)]}```. 
+                - ```G(k) = min(G, G_temp)```
+
+    6. Por ejemplo
+        1. Iteration 1
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146229772-39118d8d-d10e-4308-a228-2a5843efbd97.png" height="300" width="width"/>
+            </p>
+
+        2. Iteration 2
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146229770-13b2b4b4-9871-4247-b52c-0f58e3f465ac.png" height="300" width="width"/>
+            </p>
+
+        3. Iteration 3
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146229762-a95d0bb0-ba90-4089-99e3-efd0ca9991c5.png" height="300" width="width"/>
+            </p>
+
+4. value iteration (VI) convergence [proof](http://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/slides/mdps.pdf)
+    1. this is called "undiscounted case". We need **all costs to be non-negative.** Then we know we won't have an infinite loop, since that way cost will be infinite. So we must have a finite solution, and finite state values. 
+    2. ```BV(xk)``` is the new value after an iteration. That <= a value given any uk. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146795620-044fd2ec-6868-44e7-81b5-a6ded0b7cb5e.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Then because all costs are positive, from child state to parent state, child state cost must > any parent state cost * probability
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146795623-d2874c5a-5531-4000-8aed-2a2dd6f1add8.JPEG" height="400" width="width"/>
+        </p>
+
+    4. Then we know ```BV(xk)``` must be closer to ```V*(xk)``` than ```V(xk)```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146796397-f1972cd6-f721-4a47-92e6-fde22ea23502.jpeg" height="300" width="width"/>
+        </p>
