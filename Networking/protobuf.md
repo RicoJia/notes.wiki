@@ -153,8 +153,12 @@
 ### test script 
 - if a field is set to default value, then ```print (msg)``` wouldn't show the field 
 ### Decoding
+1. if you have two schemas, ```example.proto```, ```scalar_types/proto```:
+    - if there are same fields in the same order, then one field can decode
+    - if not (two separate fields), then you will see an empty msg object, no errors.
+
 #### Cpp
-- oneof 
+1. oneof 
   - Callback 
     ```cpp
       bool oneof_dec_cb(pb_istream_t* stream, const pb_field_t* field, void** arg){
@@ -164,21 +168,60 @@
         }
       }
     ```
+2. Nanopb would add 4 bytes to the beginning of each message to signify lengt . [Link](https://jpa.kapsi.fi/nanopb/docs/reference.html)
+    - if you don't remove it, you will see ```error parsing message```
+
+3. we use nanopb because: 
+    1. you have to manually alloc to serialize and deserialize stuff. Nanopb handles them for u. Nanopb was created for protobuf
+        ```c
+        Example mymessage = {42};
+        uint8_t buffer[10];
+        pb_ostream_t stream = pb_ostream_from_buffer(buffer, sizeof(buffer));
+        pb_encode(&stream, Example_fields, &mymessage);
+        ```
+    2. In c, comaptible with 32 bit microcontrollers. 
+
+4. Varint: variable length int: small int will take up 1 byte. ```int32, sint32``` are all varints. fixed int are ```fixed32, sfixed64``` 
+    - use ```_DecodeVarint32 (buf, starting_pos)``` to decode
+
+5. work with proto
+    ```cpp
+    def __deserialize_msg(self, msg): 
+        #TODO
+        n = 0
+        data_len, data_pos = _DecodeVarint32(msg, n)
+        n = data_pos
+        data_buf = msg[n:n + data_len]
+        n += data_len
+        return shelf_event_pb2.ShelfEvent().FromString(data_buf)
+
+    def __reserialize_msg(self, proto): 
+        """
+        Reserialize the proto and return it
+        """
+        gd_serialized = gd.SerializeToString()
+        f = BytesIO()
+        _EncodeVarint(f.write, len(gd_serialized))
+        f.write(gd_serialized)
+        return f.getbuffer().tobytes() 
+    ```
+
 #### Python: you just do 
-  ```python
+1. oneof
+    ```python
     msg.tag_inside_oneof = ...
-  ```
-  - Only the last field that was set gets to keep its value
+    ```
+    - Only the last field that was set gets to keep its value
     - In generated code, the API is the same, except there's one more function for checking the last field.
       - each time, there will be a tag generated in the received msg
         ```
         evt.which_event == Field_Tag
         ```
 
-- Enum: each field is in the msg directly, no Enum field required
- ```python
+2. Enum: each field is in the msg directly, no Enum field required
+    ```python
     metadata1.node_type = oct_command_pb2.WEIGHT
- ```
+    ```
 
 ========================================================================
 ## Sample Msgs 
