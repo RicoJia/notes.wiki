@@ -12,6 +12,9 @@
 2. Tiempo
     - ```a eso de las ocho```: around 8 o clock
 
+3. Si supieramos (if we knew) el true cost-to-goal, podriamos elegir (would) una ruta con facilidad. Pero no lo sabemos ahorita
+    1. al azar: random. Elegimos una ruta al azar
+
 ========================================================================
 ## Parablas Basicas
 ========================================================================
