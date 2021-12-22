@@ -92,6 +92,37 @@
         - chess: el ajedrez: quieres jugar al ajedrez conmigo? 
             - voy a sacar el ajedrez (take out) y te enseno a jugar
 
+8. Los sintomas
+    - Como se siente
+    - How are you doing: como sigue
+    - No muy bien 
+    - Take a seat: tome asiento 
+    - En que puedo servirle? 
+    - Have a good one: que le vaya bien
+    - Take care: cuidese
+
+9. I have some pain: Tengo dolor
+    - Que tengo? 
+    - Tiene gripe: flue, la prueba: test
+    - are you having a (fever): Tiene fiebre
+    - Are you bleeding: estas sangrando?
+    - I fell from the bike: Me cai de la biciclta. 
+    - My angle hurts: Me duele el tobillo
+    - prescription: la receta
+
+10. Treatment: el tratamiento
+    - what's his last name? cual es su apellido? 
+    - cuantos anos tiene? 
+    - Do you have medical insurance? Tiene seguro medico? 
+    - Please show me your insurance card. Me presta su tarjeta de seguro medico por fa
+    - How much do you weigh: cuando pesa
+    - How tall are you: cuando mide (medir, measure)
+    - What hurts? que le duele? 
+    - Do you have any allergy? Tiene alguna alergia? 
+    - I have your results: Tengo tus resultados
+
+11. el medicamento: the medication. 
+
 ### Verbos 
 1. pisar (step)
     - se pisa el papel en el suelo
