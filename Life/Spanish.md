@@ -92,36 +92,36 @@
         - chess: el ajedrez: quieres jugar al ajedrez conmigo? 
             - voy a sacar el ajedrez (take out) y te enseno a jugar
 
-8. Los sintomas
-    - Como se siente
-    - How are you doing: como sigue
-    - No muy bien 
-    - Take a seat: tome asiento 
-    - En que puedo servirle? 
-    - Have a good one: que le vaya bien
-    - Take care: cuidese
-
-9. I have some pain: Tengo dolor
-    - Que tengo? 
-    - Tiene gripe: flue, la prueba: test
-    - are you having a (fever): Tiene fiebre
-    - Are you bleeding: estas sangrando?
-    - I fell from the bike: Me cai de la biciclta. 
-    - My angle hurts: Me duele el tobillo
-    - prescription: la receta
-
-10. Treatment: el tratamiento
-    - what's his last name? cual es su apellido? 
-    - cuantos anos tiene? 
-    - Do you have medical insurance? Tiene seguro medico? 
-    - Please show me your insurance card. Me presta su tarjeta de seguro medico por fa
-    - How much do you weigh: cuando pesa
-    - How tall are you: cuando mide (medir, measure)
-    - What hurts? que le duele? 
-    - Do you have any allergy? Tiene alguna alergia? 
-    - I have your results: Tengo tus resultados
-
-11. el medicamento: the medication. 
+12. compras
+    - jeans: pantalones vaqueros
+    - suit: traje
+    - tie: **corbata**
+    - vest: chaleco 
+    - wedding dress: vestido de novia
+    - underwear: rope interior
+    - bra: sosten, sujetador
+    - thong: tanga
+    - panties: panti
+    - tights: medias
+    - robe: bata
+    - trunks: banador
+    - leggings: mallas
+    - track suit: chandal 
+    - coat: abrigo
+    - jacket: chaqueta
+    - raincoat: impermeable
+    - parka: parka
+    - flip flops: chancletas
+    - sandals: sandalias
+    - heels: tacones
+    - boots: **botas** 
+    - scarf: **bufanda** 
+    - sunglasses: gafas del sol
+    - gloves: **guantes** 
+    - earrings: aretes
+    - watch: reloj
+    - necklace: collar
+    - cap: gorra. hat: gorro
 
 ### Verbos 
 1. pisar (step)
@@ -179,3 +179,53 @@
 26. reinforce: reforzar
 
 27. by default: por defecto
+
+### Por categoria
+1. Los sintomas
+    - Como se siente
+    - No muy bien
+    - Take a seat: tome asiento
+    - En que puedo servirle?
+    - Have a good one: que le vaya bien
+    - Take care: cuidese
+
+2. I have some pain: Tengo dolor
+    - Que tengo?
+    - Tiene gripe: flue, la prueba: test
+    - are you having a (fever): Tiene fiebre
+    - Are you bleeding: estas sangrando?
+    - I fell from the bike: Me cai de la biciclta.
+    - My angle hurts: Me duele el tobillo
+    - prescription: la receta
+
+3. Treatment: el tratamiento
+    - what's his last name? cual es su apellido?
+    - cuantos anos tiene?
+    - Do you have medical insurance? Tiene seguro medico?
+    - Please show me your insurance card. Me presta su tarjeta de seguro medico por fa
+    - How much do you weigh: cuando pesa
+    - How tall are you: cuando mide (medir, measure)
+    - What hurts? que le duele?
+    - Do you have any allergy? Tiene alguna alergia?
+    - I have your results: Tengo tus resultados
+
+4. el medicamento: the medication.
+
+13. La cocina: 
+    - Es la especialidad del restaurante del que soy cocinera. Te gustaria que te aconsejera
+    - No deberias molestarte (don't bother, no te molestes, no se moleste). Estoy siguiendo la receta de mi mama que es espanola 
+    - Limpio el calamar debajo el chorro del agua
+    - yo anadiria los dos a la vez
+    - siempre se hace asi 
+
+    - Cada uno lo hace como quiere
+        - En ese caso
+        - Ni hablar: (no way)
+    - Quiza, podrias poner la mesa
+        - los cubiertos estan en ese cajon, y los platos en este armario 
+        - una cocinera nunca pondria la mesa
+        - Te agradeceria tanto si te fueras al salon y me dejaras hacer mi paella como yo quiera
+    - Ok ya me voy, podrias haber hablado claro desde el principio
+    - No crees que haber que anadir los camarones primero? 
+    - vete ya! vete de una vez (impaciencia). Me encargare de esto
+
