@@ -713,7 +713,7 @@
             <img src="https://user-images.githubusercontent.com/39393023/147132762-cfe32304-2673-44af-a645-094d4d235dd1.JPEG" height="700" width="width"/>
             </p>
 
-    2. Establecer optimizacion: eso es la solucion analitica
+    2. Establecer optimizacion: eso es la solucion analitica. **Aviso: for adding tracking reference signal r(t) at a given time, Bp becomes Bp-r(t)**
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/147132763-734631c6-8e1c-4e58-b614-2dff6309ce7a.JPEG" height="500" width="width"/>
         </p>

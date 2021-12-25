@@ -179,6 +179,39 @@
 26. reinforce: reforzar
 
 27. by default: por defecto
+    - por nuestra cuenta: on our own
+28. Ven aqui
+    - esta tarde
+    - cover my shift: necesito que cubras (indicative is cubres) mi turno
+    - so early: tan pronto
+    - You're always so optimistic: tu simpre tan optmista
+    - I'm going to rewrite my topic, because it needs some more touches. Voy a reescribir mi tema, por que necesita algunos retoques
+    - What idea? Que idea? 
+    - Make a mistake: **comerter un error**
+29. Voy a perseguir mis suenos
+    - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
+    - But the studio is already fed up. Pero la discografia ya esta harta. 
+    - It's true that no risk, no gains: Es que no riesgo, no gana
+    - She will be more receptive if she hears you singing first. Ella estara mas receptiva si te escucha cantar primero. 
+    - Maybe you are right. Quiza tengas razon
+    - How do I invite her? Como la invito
+    - So stressful. Que nervios
+
+30. What Am I going to wear? Que me voy a poner? 
+    - Chill, I have a plan. Tranquilo, tengo un plan. 
+    - I'm going to send an invite. Voy a mandar una invitacion a varios amigos 
+    - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
+    - I will take care: Yo me encargo
+    - Are you going to sub me? Me vas a sustituir
+
+31. How insistent you are: que insistente eres
+    - You may drive me crazy any time. Me volveras loca cualquier dia 
+    - I will do it. Lo hare
+    - Many thanks! Mil Gracias
+    - You won't regret it - No te vas a arrepentir
+    - The karaoke will be a great success! El karaoke sera un gran exito 
+    - Apropiado: appropriate
+
 
 ### Por categoria
 1. Los sintomas
