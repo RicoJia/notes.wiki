@@ -681,6 +681,8 @@
     1. Model has system model (like F=ma) and problem model: (like min(dist))
     2. Prediction: what F is like in 3s? 
     3. Control: choosing the best policy (like choosing the best F at each time)
+    4. Summary: we have an associate controller, a robust controller. Then we have a trajectory generator, which uses receding horizon (Predictive model) to minimize a cost (say SSE of all states.). No disturbace is considered here yet. Output = reference trajectory. Linear MPC and PSO (Particle Swarm Optimization)
+
 2. Problem Model: final state and process
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/146976918-d1d1c1e9-2fa4-4ad3-a7ae-6a3257495e52.png" height="60" width="width"/>
@@ -732,12 +734,11 @@
 
     5. Nota: Hay overshoot pq queremos minimizar jerk total mientras
 
-9. Jerk-Limited Trajectory (JLT)
+    6. Soft Constraints 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147373584-404d1c6b-f494-4a13-8abe-b1435ad42e07.jpeg" height="300" width="width"/>
+        </p>
 
-10. JLT + MPC
-    1. Is local planning. costmap is built, cost is its distance to the closest obstacle.
-
-    JLT generates traj, MPC will execute? 
 ========================================================================
 ## Maps 
 ========================================================================
