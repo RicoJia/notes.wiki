@@ -71,6 +71,21 @@
     np.unravel_index([2,3], (3,4))
     (array([0, 0]), array([2, 3]))    #actually it's (0,2), (0,3)
     ```
+8. ```np.where(cond, arr1, arr2)```
+    - if arr1 meets cond, output arr1, else output arr2
+        ```python
+        a = np.array([[0, 1, 2],
+                      [0, 2, 4],
+                      [0, 3, 6]])
+        np.where(a<4, a, -1)
+        array([[ 0,  1,  2],
+               [ 0,  2, -1],
+               [ 0,  3, -1]])
+        ```
+    - return x, y idex of elements that meet certain criteria: 
+        ```python
+        x_idx, y_idx = np.where(a!=0)
+        ```
 
 ### Misc Tool Functions
 1. ```np.argsort``` sorts along an axis (ascending order), and return the indices
