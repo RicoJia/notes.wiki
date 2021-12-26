@@ -545,6 +545,12 @@
         <img src="https://user-images.githubusercontent.com/39393023/145267184-5e20852a-73c8-4cde-9101-96667e40a7e7.jpeg" height="400" width="width"/>
         </p>
 
+### Hard-Constraint Minisnap
+1. get Q: The biggest thing is M matrix: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/145655825-a2495c69-25e3-4ae8-91b3-defe18f1f797.png" height="400" width="width"/>
+    </p>
+
 ========================================================================
 ## MDP based Planning
 ========================================================================
@@ -737,6 +743,56 @@
     6. Soft Constraints 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/147373584-404d1c6b-f494-4a13-8abe-b1435ad42e07.jpeg" height="300" width="width"/>
+        </p>
+
+### JLT + MPC 
+1. Jerk-Limited Trajectory (JLT)
+    - Solving for the trajectory is very time consuming. Another way is to look at this as a Boundary Value Problem. **One efficient way is to use bang-bang control to generate optimum trajectories, then pick the highest scoring one**
+        ![IMG_0322](https://user-images.githubusercontent.com/39393023/147393735-91378e16-f7e1-46d8-b149-ef36468b6ac6.JPEG)
+    - jerk feels like changes in forces. 
+
+2. JLT example
+    1. Just a simple model, 3rd order integrator
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147393546-aef235e7-6320-40d7-bca9-7e76f70c7bf0.JPEG" height="500" width="width"/>
+        </p>
+
+    2. We can have bang-bang on jerk, whose length is deterimned by the time of acc
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147393549-3f0ea598-084e-41b6-9dbb-772d6ae4540d.JPEG" height="400" width="width"/>
+        </p>
+
+    3. One application is Safety Corridor: 
+        1. from a to b plan a route
+        2. Use binary search to find point where we can plan a route to C. 
+        3. e.g., 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147393550-537f5d67-b10b-44f5-94a7-32dbe0377035.JPEG" height="400" width="width"/>
+            </p>
+
+3. JLT + MPC
+    1. Is local planning. costmap is built, cost is its distance to the closest obstacle. We generate a bunch of JLT trajectory as guess, then We will use the MPC's cost function to evaluate each trajectory. 
+    2. How do we generate those traj? Use PSO (Particle Swarm Optimization). **PSO is a gradient-free optimization method**
+    3. PSO: eventually, the particles will converge into a single point in (xy space)
+    4. PSO algo
+        1. initialize particles (theta), each particle is a guess of v and w of the end point of a trajectory, after time tf. ```(v,w)```initial value is random 
+            - **Note: a particle is always a guess of parameters.**
+        2. For each iteration: 
+            1. For each particle: 
+                1. given current ```v,w, current_pos``` and guess ```v,w```, generate a traj with 40 points ```(x,y)```
+                    - A neuro-network can be used for prediction: ```[theta_init, theta_end, v_init, v_end]```
+                2. get the cumulated cost of the trajectory
+                    1. In costmap, the global goal is already represented by the cell with 0 cost. The cost also encompasses the distance to the nearest obstacle, like ```log(dist_to_nearest_obs))```. 
+                    2. Therefore, the ```(v,w)``` with lowest cost must be collision free, and will lead to the goal
+                3. If ```cost < cost*```, choose the traj as the best traj; if ```cost < historical_cost```, save the state of the current particle
+                4. save the historical best cost and current global best velocity
+            2. For each particle: 
+                1. **get its direction to the particle as vf1, direction to its historical best as vf2, and current velocity vf3**, then ```vf =  rand1 * vf1 + rand2 * vf2 + rand3 * vf3```
+            3. Move the robot using ```(v,w)``` for 0.1s
+
+    5. Example: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147393736-fa3a7ae7-03f3-4d75-888f-9e61bd07a93a.JPEG" height="400" width="width"/>
         </p>
 
 ========================================================================
