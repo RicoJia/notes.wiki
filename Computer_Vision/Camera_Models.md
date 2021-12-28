@@ -19,21 +19,21 @@
       </p>
 
 2. Diffraction: 2 types - when you have an object large enough, or a slit small enough
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/121829044-103cbf80-cc87-11eb-8c19-5c280855f7b7.png" height="200" width="width"/>
-  <figcaption align="center">Small Slit will Produce Diffraction</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/121829044-103cbf80-cc87-11eb-8c19-5c280855f7b7.png" height="200" width="width"/>
+    <figcaption align="center">Small Slit will Produce Diffraction</figcaption>
+    </p>
 
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/121829046-10d55600-cc87-11eb-92e2-52338e486ccc.png" height="200" width="width"/>
-  <figcaption align="center">Diffraction is a wave will change its direction</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/121829046-10d55600-cc87-11eb-92e2-52338e486ccc.png" height="200" width="width"/>
+    <figcaption align="center">Diffraction is a wave will change its direction</figcaption>
+    </p>
 
 3. The Pinhole shouldn't be too big (too much light come in), or too small (diffraction, so light will be too spread out)
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/121829195-7590b080-cc87-11eb-8979-66617cef0f9d.png" height="350" width="width"/>
-  <figcaption align="center">Pin hole Shouldn't be too big or Too Small</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/121829195-7590b080-cc87-11eb-8979-66617cef0f9d.png" height="350" width="width"/>
+    <figcaption align="center">Pin hole Shouldn't be too big or Too Small</figcaption>
+    </p>
 
 
 ### Camera and Images

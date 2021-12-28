@@ -1120,6 +1120,7 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
         self.__executor.submit(self.__upload, bag_unit)
 
     // example 2 -uploading.py
+    logging.basicConfig(level=logging.DEBUG)        # need logging level to be above debug
     if len(self.__relevance_score_history) < self.__relevance_score_history.maxlen:
         logging.debug("can't discard bag since relevance history is not full")
         return False

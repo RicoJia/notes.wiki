@@ -160,27 +160,29 @@
     - calido (energico)
 8. Physical dynamics - estas dinamicas mas corporales 
 9. poorly qualified - estan mal calidficado para trabajar
-10. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
-11. Los latinos migran por la falta de oportunidades laborales
-12. I came to realize - si me doy cuenta 
-13. If I laugh, ppl will look at me a bit weird - si me rio, la gente me ve un poco raro 
-14. unpuctual - impuntual
-15. most of the times - la mayoria de las veces
-16. I think it's something that there's a lot: es algo que lo hay mucho 
-17. is it true? es asi? 
-18. Is there a time ... played a role, daily life? En algun momento estos estereotipos han jugado el papel en tu vida cotidiana? 
-19. ordenado: very organized
-20. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
-21. at the end: en el fondo
-22. I'm not denying that: Eso no te lo voy a negar
-23. energized, turned on - prendido, activo
-24. move from one place to another - nos movemos de un lado para el otro
-25. it's up to us: esta en nosotros
-26. reinforce: reforzar
 
-27. by default: por defecto
-    - por nuestra cuenta: on our own
-28. Ven aqui
+### Trabajo
+1. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
+    1. Los latinos migran por la falta de oportunidades laborales
+    2. I came to realize - si me doy cuenta 
+    3. If I laugh, ppl will look at me a bit weird - si me rio, la gente me ve un poco raro 
+    4. unpuctual - impuntual
+    5. most of the times - la mayoria de las veces
+    6. I think it's something that there's a lot: es algo que lo hay mucho 
+    7. is it true? es asi? 
+    8. Is there a time ... played a role, daily life? En alguno momento estos estereotipos han jugado el papel en tu vida **cotidiana**? 
+    9. ordenado: very organized
+    10. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
+    11. at the end: en el fondo
+    12. I'm not denying that: Eso no te lo voy a negar
+    13. energized, turned on - prendido, activo
+    14. move from one place to another - nos movemos de un lado para el otro
+    15. it's up to us: esta en nosotros
+    16. reinforce: reforzar
+    17. by default: por defecto
+        - por nuestra cuenta: on our own
+
+2. Ven aqui
     - esta tarde
     - cover my shift: necesito que cubras (indicative is cubres) mi turno
     - so early: tan pronto
@@ -188,7 +190,8 @@
     - I'm going to rewrite my topic, because it needs some more touches. Voy a reescribir mi tema, por que necesita algunos retoques
     - What idea? Que idea? 
     - Make a mistake: **comerter un error**
-29. Voy a perseguir mis suenos
+
+3. Voy a perseguir mis suenos
     - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
     - But the studio is already fed up. Pero la discografia ya esta harta. 
     - It's true that no risk, no gains: Es que no riesgo, no gana
@@ -197,14 +200,14 @@
     - How do I invite her? Como la invito
     - So stressful. Que nervios
 
-30. What Am I going to wear? Que me voy a poner? 
+4. What Am I going to wear? Que me voy a poner? 
     - Chill, I have a plan. Tranquilo, tengo un plan. 
     - I'm going to send an invite. Voy a mandar una invitacion a varios amigos 
     - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
     - I will take care: Yo me encargo
     - Are you going to sub me? Me vas a sustituir
 
-31. How insistent you are: que insistente eres
+5. How insistent you are: que insistente eres
     - You may drive me crazy any time. Me volveras loca cualquier dia 
     - I will do it. Lo hare
     - Many thanks! Mil Gracias
@@ -213,7 +216,7 @@
     - Apropiado: appropriate
 
 
-### Por categoria
+### Medico
 1. Los sintomas
     - Como se siente
     - No muy bien
@@ -221,8 +224,7 @@
     - En que puedo servirle?
     - Have a good one: que le vaya bien
     - Take care: cuidese
-
-2. I have some pain: Tengo dolor
+    - I have some pain: Tengo dolor
     - Que tengo?
     - Tiene gripe: flue, la prueba: test
     - are you having a (fever): Tiene fiebre
@@ -231,7 +233,7 @@
     - My angle hurts: Me duele el tobillo
     - prescription: la receta
 
-3. Treatment: el tratamiento
+2. Treatment: el tratamiento
     - what's his last name? cual es su apellido?
     - cuantos anos tiene?
     - Do you have medical insurance? Tiene seguro medico?
@@ -241,10 +243,34 @@
     - What hurts? que le duele?
     - Do you have any allergy? Tiene alguna alergia?
     - I have your results: Tengo tus resultados
+    - el medicamento: the medication.
 
-4. el medicamento: the medication.
+3. In the end I decide to take the surgery. Al final decidi que **me hare la cirugia** 
+    - It looks good to me. What day will it be? Me parece super! Que dia sera
+    - I will leave the operating room  around 12 or 1. Saldre del quirofano mas o menos a las dolce o a la una
+    - Will you want me to help you? Qurras que (subjunctive) te ayude ese dia? 
+    - Will you be able to bring me to the hospital? Podras llevarme al hospital?
+    - You will come to my house and we will go from there. Vendras a mi casa y nos vamos desde alli
+    - I will leave early so that we will go with suplus time. Saldre tamperano para que (subjunctive) vayamos con tiempo **sobra** 
+    - Do you set an alarm? Te pondras la alarma? 
+    - If I sleep late there won't be the surgery. Si me quedo dormido no habra la cirugia
 
-13. La cocina: 
+4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada
+    - I don't want to think about him. No quiero pensar en el
+    - it's already so stressful: ya es bastante estresante
+    - How much will the surgery cost? Cuanto valdra la cirugia? 
+    - A lot of money. Bastante dinero. 
+    - But my insurance will almost cover all of it. Pero casi todo me lo cubre mi seguro
+    - Will you be able to eat breakfast? Podras desayunar esa manana? 
+    - I can make you some food. Puedo hacer alguna comida
+    - I will go to the operation On empty stomach. Ire en ayunas a la operacion
+    - I was just joking - solo bromeaba
+    - (don't get angry) - No te enfades, Raulito
+    - Everything will go well - todo saldra bien
+    - We will see. Ya veremos
+    - May god hear you -  Que dios te oiga
+
+### La cocina: 
     - Es la especialidad del restaurante del que soy cocinera. Te gustaria que te aconsejera
     - No deberias molestarte (don't bother, no te molestes, no se moleste). Estoy siguiendo la receta de mi mama que es espanola 
     - Limpio el calamar debajo el chorro del agua
@@ -261,4 +287,35 @@
     - Ok ya me voy, podrias haber hablado claro desde el principio
     - No crees que haber que anadir los camarones primero? 
     - vete ya! vete de una vez (impaciencia). Me encargare de esto
+
+### Social
+1. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. 
+    - I'm very busy, We will talk at night. Maybe dinner together? estoy tan ocupado. Hablaremos mas a la noche. quiza cenando juntas? 
+    - how many years do you think he has? cuantos anos crees que tendra? 
+    - Am I going to meeting someone normal sometime? Encontrare alguna vez un hombre normal? 
+
+2. When you expect less, you will find someone perfect: cuando menos te lo esperes, conoceras a alguien perfecto para ti. 
+    - I will tell miguel so that he will come tonight. Avisare a miguel para que venga esta noche
+    - The other day: el otro dia. 
+    - another day: otro dia: We will continue this convo another day. seguiremos esta conversacion otro dia. 
+    - Are you going to see this dude again? Vas a ver a ese tipo de nuevo? 
+    - We will find someone perfect to share our lives with: encontraremos a alguien para compartir nuestras vidas
+    - I want to try this dating app that you like: Creo q probare esa aplicacion de citas que te gusta. Como se llama? 
+    - Create a profile? Crearas un perfil? 
+    - Yes if I have time later. Si tengo tiempo mas tarde .
+    - I am signing up for fencing classes for meeting new people. Voy **a apuntarme** a clases de **esgrima** para conocer a gente nueva 
+    - I will think about it. Lo pensare.
+    - If you don;t relax, you won't bring positive energy to your life. Si no te relajas no atraeras energia positiva a tu vida. 
+    - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi curandero. 
+
+3. If I don't go out more, I will never get a larger social circle 
+    - Si no salgo mas, nunca ampliare mi circulo social 
+    - That's the attitude. Esa es la actitud
+    - If I get another date: Si consigo una otra cita
+    - Are you going to come with me to the shopping mall to renew my closet? Me acompanaras al centro de commercial a renovar mi armario? 
+
+4. Are you going to give me some medical advice? Tu me daras consejo medico? 
+    - I have skin rashes in my shoulder. Tengo un erupcion **cutanea** (skin) en mi espalda.
+    - What are friends for? Para que estan las amigas? 
+    - Tonight will be fun: esta noche sera divertida. 
 
