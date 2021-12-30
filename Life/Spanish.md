@@ -161,6 +161,13 @@
 8. Physical dynamics - estas dinamicas mas corporales 
 9. poorly qualified - estan mal calidficado para trabajar
 
+7. Stop screaming - para de gritar
+    - where are you? donde andas
+    - watch your step: mira por donde andas
+    - Is that ok? - **te parece?**
+    - Let's take a taxi directly to there - Tomaremos un taxi directo hacia alli
+    - The dress is neither too bright nor too dark: el vestido es ni demasiado claro ni demasiado oscuro
+
 ### Trabajo
 1. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
     1. Los latinos migran por la falta de oportunidades laborales
@@ -215,6 +222,26 @@
     - The karaoke will be a great success! El karaoke sera un gran exito 
     - Apropiado: appropriate
 
+6. I will make the decision - voy a tomar la decision
+    - as soon as I know if: en cuanto sepa 
+    - One of our singers is sick. Una de mis coristas esta enferma
+    - We will have an answer in 2 weeks: Tendremos una repuesta en dos semanas
+    - We will do everything possible to make it this summer - haremos **todo lo posible** para **hacerla** este verano
+    - Even tho without Macu - **aunque sea sin Macu**
+    - if he recovers this week, next week he will come to the studio. Si **se recupera** esta semana, la proxima vendra al estudio
+    - Will you want to stop by the planned 25 cities? Querras pasar por las 25 ciudades planeadas?
+    - I thought they would be 15. Pense que **serian** quince
+    - When will we decide on that? Cuando decidiremos esto?
+    - You have to tell Miguel: tendras que **decirselo** tu a miguel (se is used before lo, instead of le)
+    - I suppose if we extend the tour, we will have enough time for 20 cities. Supongo q si alargamos la gira, tendremos tiempo para veinte ciudades
+    - I will put down a meeting with him in my agenda. **Pondre una reunion con el en mi agenda** 
+    - Finalizing the details of the trip. Ultimar los detalles de la gira
+    - I didn't see him around the recording studio - No lo he visto por el estudio de grabacion
+    - It exhausts me mentally - me agota mentalmente
+    - I forgot - lo olvide
+    - He's good (job) - Es bueno
+    - My friend wants to know her better - Mi amiga quiere conocerlo mejor 
+    - If we finish this late: si **terminamos tarde de esto**
 
 ### Medico
 1. Los sintomas

@@ -645,6 +645,7 @@ access a map element in const member function:
 #### Simple Operations
 1. Push_back 同样的push_back， vector 要比list 复制的次数多，因为vector 的push_back 需要不停dynamically allocate memory. 但是list 比vector 加的要慢？？？ 是的，因为vector 更compact。
     - **push_back needs an assignment cosntructor.** and if you have a reference data member, then you need to define your own assignment operator.  
+
 2. **std::remove vs vector::erase** In many applications, remove is faster than erase, since remove will do logical delete valid elements in a specified range, then move other elements up. Erase will physically deallocate those elements' memory. 
     - erase an element during iteration: 因为erase（）会invalidate最后一个element 之后的iterator，不过，同时erase(item)会return一个item之后的iterator。 如果你真的想在vector 里边用erase， 因为erase() 一个element 后这个element被提前了， 你可以： 
 	```cpp
@@ -703,6 +704,7 @@ access a map element in const member function:
             [&routes](const auto& pair){routes.emplace_back(pair.first)}); 
         web_server_ptr_ = std::move(std::make_unique<util::Webserver>( "Server", port_, routes, callback));
        ``` 
+    - ```vector::assignment(size_t, val)```: will replace the current content with the new one. 
 
 5. emplace_back vs push_back:
   - for rvalue references, push_back constructs a temporary object first, then move the object into vector. Or, you can do push_back(single_argument). But for emplace_back(arguments), you can just pass in arguments. 

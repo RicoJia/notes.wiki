@@ -86,6 +86,35 @@
         ```python
         x_idx, y_idx = np.where(a!=0)
         ```
+9. meshgrid: 
+    ```python
+    np.mgrid[0:5, 0:1]
+    array([[[0],
+            [1],
+            [2],
+            [3],
+            [4]],
+
+           [[0],
+            [0],
+            [0],
+            [0],
+            [0]]])
+    
+    np.mgrid[0:5, 0:2]
+    array([[[0, 0],
+            [1, 1],
+            [2, 2],
+            [3, 3],
+            [4, 4]],
+
+           [[0, 1],
+            [0, 1],
+            [0, 1],
+            [0, 1],
+            [0, 1]]])
+    ```
+    - This works on 1d array ```np.array.reshape (new_row, new_cln)``` 
 
 ### Misc Tool Functions
 1. ```np.argsort``` sorts along an axis (ascending order), and return the indices
@@ -94,6 +123,7 @@
     np.argsort(arr) # see array([3, 1, 2, 0])
     ```
     - if you want descending order, use ```np.flip()```
+    - np.flipud():axis 0; ```np.fliplr()``` axis 1
 
 2. ```np.argmin(arr)```: returns the index of the smallest element
 

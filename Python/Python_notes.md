@@ -749,7 +749,6 @@
         - if else in place: ```ls = [i+1 if i < 5 else i-1 for i in range(10)]```
         - But **No way to make if elif, else in one line**
 
-
 2. Loop through multiple lists at the same time
     ```python
     ls = [1,2,3]
@@ -952,6 +951,11 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
 6. remove a file: ```os.remove(pickled_bag)```
 
 7. print to stderr: ```sys.stderr.write("something")```
+
+9. glob - find files with wild card: 
+    ```python
+    for name in glob.glob("/path/*md")
+    ```
 
 ### time
 1. time.time(), float, seconds, since epoch
