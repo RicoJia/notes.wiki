@@ -69,8 +69,16 @@
     - correct distortion
     ![Screenshot from 2021-06-13 23-54-43](https://user-images.githubusercontent.com/39393023/121840855-c3ff7880-cca2-11eb-8dbb-bd1a5ec1ed2c.png)
     - light of different wavelength fall on different places
-    https://user-images.githubusercontent.com/39393023/121840954-fa3cf800-cca2-11eb-8812-bf16f0141b75.png
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121840954-fa3cf800-cca2-11eb-8812-bf16f0141b75.png" height="300" width="width"/>
+        </p>
 
+5. Parallel lines: in real world if two lines have a given slope, camera with given orientation, they will end up at the same point **on image plane with zero skew, zero offset**
+    - **Human eyes will automatically see something in perspective vision**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/122302110-46688200-cec7-11eb-8b2a-df768d2106a1.jpeg" height="500" width="width"/>
+        <figcaption align="center">Parallel Lines Intersect, as long as their slope and camera are given</figcaption>
+        </p>
 
 ## Computer Vision: Built on Pinhole model 
 1. Assume everything is Pinhole Camera: so everything is in focus.
@@ -114,50 +122,57 @@
         - Extrinsics i just a regular SE(3) matrix
     3. alpha, beta are scale factors.
 
-5. Calibration 
-    - **The goal of calibration is to know the 6 extrinsics and 5 intrinsics**
-    - Because we don't have enough equations, **we measure multiple points, then use SVD to get an optimal M**
-    - Calibration: Given a set of known points, find the M matrix. Note the points **Cannot be on the same plane (degenerate case)** (I think one plane should have at most three points? otherwise each P can be represented by a linear combination of other points) 
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/77752418/125646576-fe077b0c-8a5a-4b36-8976-55043114c617.png" height="300" width="width"/>
-      <figcaption align="center">In a Larger Space</figcaption>
-      </p>
-
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/122302125-4b2d3600-cec7-11eb-873d-fe47c73a3a22.png" height="height" width="width"/>
-      <figcaption align="center">Calibration Rig</figcaption>
-      </p>
-
-    - Problem Set up
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/122309167-6736d480-ced3-11eb-806f-6dcf7928dc40.jpeg" height="600" width="width"/>
-      <figcaption align="center">Calibration set up and SVD</figcaption>
-      </p>
-
-    - Another way to write the camera calibration matrix: ```M```  is 3x4 matrix, representing 5 intrinsics + 6 extrinsics params
+## Calibration 
+1. calibrateCamera: no skew param in intrinsics. [Good explanation](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html). **The goal of calibration is to know the 6 extrinsics and 5 intrinsics, and skew params** [从零开始学习「张氏相机标定法」](https://mp.weixin.qq.com/s/48jMBVVEqQp3IR6NpUy2QA)
+    - Model: **We don't want to invert the image, so we put the image in front of the cam**
         <p align="center">
-        <img src="https://user-images.githubusercontent.com/77752418/125645033-5f13f90f-066e-455e-b745-3afb9a719571.jpeg" height="300" width="width"/>
-        <figcaption align="center">caption</figcaption>
-        </p>
-    - To write everything out, technically, if no errors, we have
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/77752418/125650304-5470dbfd-0c19-4cdf-8730-61f68836799a.png" height="400" width="width"/>
-      </p>
-
-    - And this  can be written as
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/77752418/125650666-3e1124be-6e9a-4184-8cb3-7729fcaf36d4.jpeg" height="200" width="width"/>
+        <img src="https://docs.opencv.org/4.x/pinhole_camera_model.png" height="300" width="width"/>
         </p>
 
-    - But because of errors, we want to minimize the **length of the product** (since it's close to 0). And in that case, m is the eigen vector of ```ATA``` with the smallest eigen value. 
+    - three frames: world frame, camera frame (at the shutter), and image frame. 
+        - world frame -> camera frame
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147513029-9abe06fc-9025-4007-9d7c-fa55e26ed607.png" height="100" width="width"/>
+            </p>
+
+        - camera_frame -> image_frame: intrinsics. So if we know world frame, we know its image coord. But we can't go the other way
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147513030-e122029f-5a06-4484-863e-a159bb799edb.png" height="100" width="width"/>
+            </p>
+
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147513027-0ae6d242-98fd-4abf-afba-b200c982d48d.png" height="100" width="width"/>
+            </p>
+
+2. Calibration Derivation Version . 
+    1. Homography of one picture (单应) is the ```world -> (u,v)```. Note we assume zw = 0 as zc (z in the triangle) is calculated. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147690862-fb9f5d49-0cb8-4d4f-b4c3-5b172cc35af4.JPEG" height="300" width="width"/>
+        </p>
+
+    2. Homography has 8 free variables, because it's homogenous coordinates, we can have everything times k, and they're still valid! So we can put a constraint (e.g., h33 = 1, or |H| = 1) , and can be solved with at least 4 pairs.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147690865-99983dec-f257-4c8f-a219-aaed6b80e0b6.JPEG" height="400" width="width"/>
+        </p>
+        
+        - SVD (using a different notation)
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/122309167-6736d480-ced3-11eb-806f-6dcf7928dc40.jpeg" height="600" width="width"/>
+          <figcaption align="center">Calibration set up and SVD</figcaption>
+          </p>
+
+    3. With H solved, we can get two eqns for solving for intrinsics, M. M is a symmetric matrix, so it has 6 variables, and requires 6/2=3 different views. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147690866-e5bd752c-2061-4293-bcce-c900e5e22db6.JPEG" height="600" width="width"/>
+        </p>
     
-    - Solution
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/122309118-51c1aa80-ced3-11eb-9c81-2277cd3759c0.jpeg" height="800" width="width"/>
-      <figcaption align="center">Solving for Extrinsics, Intrinsics</figcaption>
-      </p>
+3. How does calibrateCamera really calculate M (intrinsics) and [r1 r2 t] (extrinsics), and k (distorsion)? Using LM Optimiztion 
+    - It tries to minimize the total reprojection error
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147775423-53fee81d-f66d-460f-a36a-d16989d4284d.JPEG" height="400" width="width"/>
+        </p>
 
-6. Calibration under distortion
+4. Calibration under distortion, [undistorsion](https://codeantenna.com/a/4GFy7ZovEP)
     - Distortion
       <p align="center">
       <img src="https://clickitupanotch.com/wp-content/uploads/2014/06/lens-distortion-graphic.jpg" height="200" width="width"/>
@@ -167,15 +182,6 @@
     - caused by light being bent more near the edges of a lens. 
     - barrel distortion is "center appears larger than edges"
     - There's also tangential Distortion. 
-
-
-6. Parallel lines: in real world if two lines have a given slope, camera with given orientation, they will end up at the same point **on image plane with zero skew, zero offset**
-    - **Human eyes will automatically see something in perspective vision**
-
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122302110-46688200-cec7-11eb-8b2a-df768d2106a1.jpeg" height="500" width="width"/>
-  <figcaption align="center">Parallel Lines Intersect, as long as their slope and camera are given</figcaption>
-  </p>
 
 ### Epipolar Geometry
 1. Verged Camera Model, Stereo views = multiple views, and we should find how they're related. 
@@ -195,7 +201,6 @@
       <img src="https://user-images.githubusercontent.com/39393023/122312866-b46a7480-ceda-11eb-805b-e27c30d10472.jpeg" height="400" width="width"/>
       <figcaption align="center">When two same cameras are parallel, if z is infinite, x2-x1 -> 0</figcaption>
       </p>
-
 
 
 2. Point Correspondence: On 2D, points are ambiguous
