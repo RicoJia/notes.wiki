@@ -130,6 +130,8 @@
     - Cuantos anos llevas viviendo aqui?
 3. gastar
     - spend. Gastan mas dinero de que ingresan (earn)
+4. Verbos
+    - indicative, imperative (ven, ponte la camisa!)
 
 ### Sustantivos
 1. Adorno: ornament. El adorno blanco es muy bonito
@@ -346,3 +348,35 @@
     - What are friends for? Para que estan las amigas? 
     - Tonight will be fun: esta noche sera divertida. 
 
+5. My ex-husband was older than me - Mi exmarido era mas mejor que yo
+    - Before you tell me your stories, I have some questions for you. Antes de que usted me cuente su historia, quiero hacerle algunas preguntas. 
+    - Thanks for receiving me. Gracias por recibir me. 
+    - I've heard many good things about you - he oido tantas cosas buenas sobre usted.
+    - I've missed my media naranja - la he exprimido a mi media naranja
+    - This sounds like how I usually work - asi suelo trabajar
+        - **soler** tend to. 
+    - love will arise more easily - surgira mas facilmente el amor
+    - If I relax: Si me relajo
+    - 100% - cien por ciento
+    - My agency gurantees 100% success. Mi agencia garantiza exito 100% 
+    - If not, we will return your money. Si no, devovelremos su dinero
+    - I trust you. Tengo confianza en usted
+    - If i have one more love failure - si tengo un fracaso amoroso mas
+    - I will throw in the towel (admit failure), voy a tirar la toalla
+    - soulmate - almas gemelas (twins) 
+    - Are you going to give up on love? Va a renunciar al amor? 
+    - I need to hear this: necesito oir eso 
+    - I'm going to die alone: voy a terminar solo en la vida
+    - You won't die alone: no acabara sola
+    - Can you complete the two forms? Podra completar los dos formularios 
+    - You will have to find time: tendra q hacer tiempo. 
+    - Love is impatient to find you: el amor esta impaciente por encontrarla. 
+
+3. I will call dibs on: Yo (pedirse) me pido la cama mas grande
+    - I will maka a mummy costume for halloween: Hare un **disfraz** de momia para halloween
+    - I will get a new job: yo conseguire un nuevo trabajo
+    - They will bring snacks - traeran **botanas** 
+    - We will eat whatever there is. Nosotros nos comeremos lo que haya
+    - Note that: tenga en cuenta que 
+    - We waited for an hour for the author to sign on our book: esperamos una hora para que el autor firmara (signed) nuestro libro
+    - Approach the dog carefully: acercate al perro con cuidado

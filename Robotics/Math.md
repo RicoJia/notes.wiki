@@ -13,7 +13,8 @@
     <img src="https://user-images.githubusercontent.com/39393023/123293488-a53a8680-d4d9-11eb-98ea-3eb46f9c4da7.jpeg" height="100" width="width"/>
     </p>
 
-    - Look at them element-wise, proof is [here](https://math.stackexchange.com/questions/496060/gradient-of-a-dot-product)
+    - Look at them element-wise, proof is [here](https://math.stackexchange.com/questions/496060/gradient-of-a-dot-product), and [here](https://www.zhihu.com/question/58312854)
+    - In many cases ```AT = A``` 
     - Is gradient always the steepest descent? Yes. But we need to be clear about the function. Because for ```x+y=1``` in a 3d space, this is a vertical plane, and its gradient (1,1) is never really achievable 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/143504958-e0fb69b7-3717-49c6-a29d-2a3802500783.jpeg" height="300" width="width"/>
