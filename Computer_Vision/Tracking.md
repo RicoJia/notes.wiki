@@ -1,4 +1,6 @@
+========================================================================
 ## Tracking
+========================================================================
 1. Challenges with optical flow: 
     1. Hard to compute somewhere? 
     2. Sometimes the object might be moving fast. So we need to use dynamics to make predictions. 

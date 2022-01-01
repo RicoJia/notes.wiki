@@ -1,4 +1,6 @@
+========================================================================
 ## Related Topics
+========================================================================
 1. motion vector: we want to minimize the number of bits for representing a pixel in a given frame. found by minimizing this: 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/130527388-751e7aa2-79b1-45be-ae35-4eb6238f6146.png" height="50" width="width"/>

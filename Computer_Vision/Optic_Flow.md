@@ -1,4 +1,6 @@
+========================================================================
 ## Motion Estimation Across Multiple Frames
+========================================================================
 1. Feature Based 
     - When motion is big and easy to capture
 
@@ -8,7 +10,9 @@
 
 3. Now ppl like to get features for long range, and dense methods (gradient) for short term motion estimation
 
+========================================================================
 ## Optic Flow: 
+========================================================================
 1. Brightness Constancy: **Assumption3: small motion, less than a pixel**. Therefore, we have the **same gradient at one pixel,** ```Ix(t+1) = Ix(t)```. Also, the same pixel will traverse to a nearby one, ```I(x+u, y+v, t+1)```
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/136819777-d5f3aed1-2f78-462c-a8f0-b0852850feae.jpeg" height="500" width="width"/>
