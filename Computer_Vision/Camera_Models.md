@@ -1,4 +1,6 @@
+========================================================================
 ## Camera Models 
+========================================================================
 1. Lens Model
 2. Pin Hole Model 
     - we need a small hole to "confine" lights into a single source. Otherwise light from different sources might be casted on the same spots. 
@@ -122,7 +124,10 @@
         - Extrinsics i just a regular SE(3) matrix
     3. alpha, beta are scale factors.
 
+========================================================================
 ## Calibration 
+========================================================================
+### Mono Camera Calibration
 1. calibrateCamera: no skew param in intrinsics. [Good explanation](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html). **The goal of calibration is to know the 6 extrinsics and 5 intrinsics, and skew params** [从零开始学习「张氏相机标定法」](https://mp.weixin.qq.com/s/48jMBVVEqQp3IR6NpUy2QA)
     - Model: **We don't want to invert the image, so we put the image in front of the cam**
         <p align="center">
@@ -182,6 +187,86 @@
     - caused by light being bent more near the edges of a lens. 
     - barrel distortion is "center appears larger than edges"
     - There's also tangential Distortion. 
+
+5. Fish-eye Camera Calibration
+    1. Principle: [reading1](https://blog.csdn.net/electech6/article/details/83617892), [reading2](https://blog.csdn.net/feixin620/article/details/93380040)
+        1. The image can be thought of as being stretched from normal, (x,y) -> (x'y')
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147857817-7e72d44b-564f-418b-9c4d-cb3e1b7f51c6.png" height="200" width="width"/>
+            </p>
+
+        2. x, y are the real camera coords we want to get.  
+            <p align="center">
+            <img src="https://img-blog.csdnimg.cn/20181101110856444.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2VsZWN0ZWNoNg==,size_16,color_FFFFFF,t_70" height="200" width="width"/>
+            </p>
+
+        3. Then ```x_dist, y_dist``` become the pixels we see: 
+            ```
+            u=fx(x_dist+αy_dist)+cx
+            v=fy*y_dist+cy
+            ```
+
+        4. So we want to get the ```k1, k2, k3...```, and OpenCV uses newton-raphson to optimize the reprojection error (against distorted image). Note in opencv, we just estimate ```k1, k2```
+
+    2. ```cv2.fisheye.calibrate``` provides better estimates of distorsion and intrinsics **IF A CAMERA HAS A WIDE FOV** (regular cameras' distortion won't qualify for that). But here are a few things to think about: 
+        1. It's sensitive to the angles of images, so **calibrating each camera individually is a good idea**
+        2. ```cv2.calibrate()``` already considers barrel/pillow distortions. However, they don't work well on fish eye cams
+
+    3. ```new_cam_matrix = cv2.fisheye.estimateNewCameraMatrixForUndistortRectify(intrinsics, distortion, img_size)```: get a better intrinsics
+    4. ```mapx2, mapy2 = cv2.fisheye.initUndistortRectifyMap(intrinsics, distortion, R (not sure), new_cam_matrix, img_size_after_undistortion)```: transform old img -> new image, map1 for x axis, map2 for y. 
+    5. Undistorted and rectified image: 
+        ```python
+        # img_rectified = cv2.remap(img,    # 畸变的原始图像
+        #                           mapx2, mapy2,   # X 坐标和 Y 坐标的映射
+        #                           interpolation=cv2.INTER_LINEAR,     # 图像的插值方式
+        #                           borderMode=cv2.BORDER_CONSTANT)     # 边界的填充方式
+        ```
+        - Note: ```undistort()``` 调用了```initUndistortRectifyMap和remap```, but the result is still different
+
+### Stereo Camera Calibration
+1. Stereo Camera Calibration
+    1. opencv ```stereoCalibrate()```, output
+        - R – Output rotation matrix between the 1st and the 2nd camera coordinate systems.
+        - T – Output translation vector between the coordinate systems of the cameras.
+        - E – Output essential matrix.
+        - F – Output fundamental matrix.
+
+2. Run time Disparity Image Generation
+    1. Image undistort 
+    2. Stereo Rectification: Opencv uses these: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147792907-520db38b-d1c6-4abd-92bd-6f843537a3c9.png" height="300" width="width"/>
+        </p>
+
+        1. Right image frame -> left frame (This is ```R```, and we can identify ```T``` as well)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147793091-c0cbe3e9-5625-47d0-a809-9f685baede1d.JPEG" height="400" width="width"/>
+            </p>
+
+        2. rotate left frame -> perpendicular to T (this is R_rect)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147793093-befdf527-1369-4652-b0ad-eaec1ecb21be.JPEG" height="300" width="width"/>
+            </p>
+        
+        3. Rotate the right camera by ```R_rect```
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147795088-0cb7e66e-9db1-48cb-8016-562c748308f5.JPEG" height="300" width="width"/>
+            </p>
+
+        4. Rotate right camera by R, so we have two camera frames aligned like above
+        5. For each left camera point, calculate its position in the rectified image. Also do the same with the right camera
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147795089-ec386f44-8b5f-4290-9033-f5259b1deaca.JPEG" height="400" width="width"/>
+            </p>
+
+        6. For the unpopulated pixels in the rectified image, find their position in the original image (otherwise there'd be holes)
+    3. Crop 
+    4. For each point on the cropped image, do local window search for pixel matching, comparing left image against the right one
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147795403-7942d21b-884e-46f7-b51b-92f2be1d89e9.png" height="400" width="width"/>
+        </p>
+    5. [Disparity map](https://blog.csdn.net/qq_15295565/article/details/105964662)
+
 
 ### Epipolar Geometry
 1. Verged Camera Model, Stereo views = multiple views, and we should find how they're related. 
