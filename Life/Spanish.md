@@ -131,7 +131,8 @@
 3. gastar
     - spend. Gastan mas dinero de que ingresan (earn)
 4. Verbos
-    - indicative, imperative (ven, ponte la camisa!)
+    1. indicative, imperative (ven, ponte la camisa!)
+    2. verbos: olvidarse de ... (se doesn't need object). olvidar needs one
 
 ### Sustantivos
 1. Adorno: ornament. El adorno blanco es muy bonito
@@ -372,7 +373,7 @@
     - You will have to find time: tendra q hacer tiempo. 
     - Love is impatient to find you: el amor esta impaciente por encontrarla. 
 
-3. I will call dibs on: Yo (pedirse) me pido la cama mas grande
+6. I will call dibs on: Yo (pedirse) me pido la cama mas grande
     - I will maka a mummy costume for halloween: Hare un **disfraz** de momia para halloween
     - I will get a new job: yo conseguire un nuevo trabajo
     - They will bring snacks - traeran **botanas** 
@@ -380,3 +381,24 @@
     - Note that: tenga en cuenta que 
     - We waited for an hour for the author to sign on our book: esperamos una hora para que el autor firmara (signed) nuestro libro
     - Approach the dog carefully: acercate al perro con cuidado
+
+7. Not as popular as before: no es tan popular como lo era 
+    - offering to take care of my dog: ofrecerte a cuidar mi perro 
+    - Does it become nervious when you were gone for so long? Se pone nervioso cuando **te vas** por tanto tiempo? 
+    - His behavior doesn't change: su comportamiento no cambia
+    - Don't forget to feed the dog twice a day: no te olvides de darle de comer (al perro) dos veces al dia
+    - He eats balanced food - Come **alimento** (food) balanceado
+    - Don't give him leftovers - No le des **restos de comida** 
+    - Also make sure- **asegurate**
+    - He doesn't lack water: no le falta agua
+    - Take him out for a walk: Sacalo a pasear
+    - But don't take him to the park: pero no lo lleves al parque
+    - Do I have to wash him? Lo tengo q banar? 
+    - take him to hairdresser: lo llevo al peluquero
+    - serving pork loin at the Wedding: servir loma de puerco en la boda
+    - Don't let him sit on sofa: No lo dejes sentarse sobre el sofa
+    - He doesn't drop hair (shed): no se le cae el pelo
+    - Basket for toys: cesta de juguetes
+    - don't turn the volume high: No pongas el volumen tan alto
+    - If anything happens, don't hesitate to callme: Si **pasa algo**, no dudes en llamarme
+    - Enjoy your trip and don't forget to take lots of photos: Disfruta tu viaje y no te olvides de tomar muchas fotos
