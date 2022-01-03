@@ -157,6 +157,19 @@
     ```
 
 ========================================================================
+## Matplotlib
+========================================================================
+1. basic
+    ```python
+    import matplotlib.pyplot as plt
+    ```
+2. liveshow plt: 
+    ```python
+    from matplotlib import pyplot as plt
+    plt.imshow(frame, "gray")
+    plt.pause(0.05)
+    ```
+========================================================================
 ## OpenCV
 ========================================================================
 ### Display & Transportation
@@ -211,7 +224,6 @@
         </p>
 
 2. blur: ```im2, contour, hier = cv2.findContours(bin_img, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)```
-
 
 3. ```cv2.adaptiveThreshold(src, dst, 125, Imgproc.ADAPTIVE_THRESH_MEAN_C, Imgproc.THRESH_BINARY, 11, 12)```. [Link](https://www.tutorialspoint.com/opencv/opencv_adaptive_threshold.htm)
     - thresholding is to set intensity to 0 if its value doesn't meet a certain threshold. This function will set its threshold value in each neighborhood

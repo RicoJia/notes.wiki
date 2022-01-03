@@ -371,12 +371,12 @@
 ## OOP 
 ========================================================================
 1. Making private variables with ```_``` prefix (but this not really "private", python doesn't have private members. )
-  ```python
-  class MyClass: 
-    def __init__(self): 
-      self._temperature = 123
-  ```
-  - Also, self._temperature and self.temperature are two different variables. 
+    ```python
+    class MyClass: 
+        def __init__(self): 
+          self._temperature = 123
+    ```
+    - Also, self._temperature and self.temperature are two different variables. 
 
 2. property 
     - motivation: you need getter and setter functions, but you've had a lot of code that gets and sets a variable directly. ```property``` will make those direct getting and setting go thru the new getter and setter functions
@@ -469,6 +469,7 @@
     ```python 
     isinstance(some_list, list) #checks if this is a list
     ```
+
 2. see a class internal functions using ```dir```: 
   ```python
   class Bday: 
@@ -547,7 +548,7 @@
 3. [time complexity](https://wiki.python.org/moin/TimeComplexity). list find, pop are o(n). set is o(1) 
 
 ### Iterator
-- "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
+1. "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
   - Use next() on iterables
   - Use ```iter()``` to get an iterator
   - Use ```for i in ``` to loop over 
@@ -590,7 +591,7 @@
         print(i)    #print each key, but sequence is not guranteed
       ```
 
-- Design Pattern: read all elements in iterable, then quit
+2. Design Pattern: read all elements in iterable, then quit
     ```python
     def Bday_Gen(): 
         yield 1
@@ -712,7 +713,6 @@
     for i in tuple(dict.keys()): 
       del dict[i]
     ```
-
     
 ### String
 1. str::split
@@ -769,9 +769,9 @@
         - ```list.remove("content")```
         - ```list.pop(INDEX)```
 
-
 ### Tuple
 1. tuples are faster and smaller than list
+
 2. **Quirk about tuple**: when constructing tuples of a **SINGLE** element, we have to append ,. In other cases (e.g, no elements), no need. 
     ```python
     tuple = (1) #error
@@ -848,7 +848,10 @@
 ## Data Structures
 ========================================================================
 1. JoinableQueue vs Queue
-put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
+    ```
+    put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
+    ```
+
 ========================================================================
 ## Low level 
 ========================================================================
@@ -913,6 +916,7 @@ put(block=true): will block until a free slot is available. Else, an ``` queue.F
     2. if launched as a single file, "__name__" becomes "__main__", so it doesn't contain package structure info
         - Python doesn't look at the file system structure, so **you cannot do from .. import**
         - If a file is launched by another file, then "__name__" will become the relative file path.
+        - **Why do we need if__name__ == __main__**: cuz otherwise if it's imported, the program will start. 
 
 ### OS
 1. list all files
