@@ -538,6 +538,99 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
   ```
 6. Pretty common to use a queue to transfer data. 
 
+========================================================================
+## Universal Reference Overloading 
+========================================================================
+1. Suppose you want to log employee's information, either from their name (could be rvalue reference or lvalue reference), or their ID. Their ID could be int, or short. 
+    - Therefore we are using template for the universal reference as well. 
+
+2. functions with universal reference shouldn't be overloaded, because if you do, 
+    1. once you have small things like promotion, the universal ref function is called, because that can yield a match
+        - **Function called sequence: regular func with exact match > templated (including universal function) func yielding an exact match > funcs needing a promotion, or needing a const qualifier, etc.** 
+        - You can have perfect forwarding ctors, but **they are not recommended**
+          ```cpp
+            #include <iostream>
+            using namespace std; 
+
+            class obj{
+                public: 
+              template <typename T>
+              explicit obj(T&&m) {
+                cout<<"lol"<<endl;      
+              }   // explicit bans implicit type conversion 
+              
+              explicit obj(int m) {
+                cout<<"int"<<endl;      
+              }  
+              
+              obj(){}
+              // !! With template ctor, copy and move ctor can still be synthesized
+              // So obj(const T&); will be the signature of the default copy ctor
+              // !! But default ctor will not be synthesized 
+            }; 
+              
+            int main(){
+              obj OB; 
+              obj OB2(OB); 
+              obj OB3(1); // see "int"
+              obj OB4((char)1); // see "lol". Because it's very easy to have conversion, overloading on universal reference is not recommended
+            }
+          ```
+    2. Hijack base-class copy ctor, when passing derived class obj in. 
+          ```cpp
+          class Foo : public obj{
+              Foo(const Foo& r) : obj(r){}        //same as below
+              Foo(Foo&& r) : obj(r){}   // will call the perfect forwarding ctor, instead of the default ctor
+          }
+          ```
+
+3. Solution to overloading: 
+    1. Use tag dispatch, "dispatching the right work". **Useful when you have the same function for different types.** Without this, type mismatches will be found during compile time and cause errors.
+        ```cpp
+        auto f_impl(std::true_type) { return true; }
+        auto f_impl(std::false_type) { return std::string("No"); }
+
+        template <class T>
+        auto f(const T& t) {
+            return f_impl(std::is_integral<T>());
+        }
+        ```
+    2. SFINAE (Substitution Failure In Not An Error) to constrain universal references
+        - Similar to tag dispatch, we use ```std::enable_if```, see [typedef_oop_temp.md](typedef_oop_temp.md) for this
+          ```cpp
+            class Person{
+            public:
+              // SFINAE ctor
+              template <typename T, 
+                        typename = typename std::enable_if<condition, T>::type>
+              explicit Person(T&&); 
+            }
+          ```
+          - use ```std::decay``` to remove reference and cv-qualifiers ```typename = typename std::enable_if<std::is_same<Person, std::decay<T>::type>::value, T>```
+          - Universal reference + perfect forwarding is used in this ctor
+          - Drawbacks: 
+            - some objs can't be perfect-forwarded
+            - If type-mismatches happen during perfect-forwarding, error msg can be hard to comprehend
+              ```cpp
+                Person p(u"Penguin");     //u "something" is char16_t, which cannot be converted to std::string implicitly. 
+                // So u"Penguin" will be perfectly forwarded to Person(const std::string&) due to 
+                // std::enable_if. 
+              ```
+            - Solution is to add static_assert with **std::is_constructible**
+              ```cpp
+                class Person{
+                  public:
+                    // SFINAE ctor
+                    template <typename T, 
+                              typename = typename std::enable_if<condition, T>::type>
+                    explicit Person(T&&){
+                        static_assert(std::is_constructible<std::string, T>::value, "Error: type T cannot construct std::string"); 
+                      }
+                  }
+
+              ```     
+
+
 ## Small Paradigms
 1. function chaining paradigm:
     ```cpp

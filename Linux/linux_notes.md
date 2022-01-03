@@ -123,6 +123,9 @@
      2. do either 
           kill pid
           killall process_name
+    3. ```ps a | grep something``` may show ```grep as well```
+        - one way to get around this is to ```grep [s]omething```, so grep won't show the exact match
+
 ### Linux Distro
 - Linux Structure 
  1. Application User Interface (AUI)
@@ -284,7 +287,7 @@
 7. nohup 
     1. Use: "no hang up". Processes usually terminates upon terminating the terminal (which generates SIGHUP). But in SSH, if you drop connection, or quitting the terminal, you can use this to keep running a process. ```nohup ./binary```
     2. nohup will not let the process to receive SIGHUP
-    3. nohup.out will be the file for stdout, stderr. stdin is not available. 
+    3. 2. nohup: once started, **stdin is not available to users**. And output will be directed to a file nohup.out 
     4. a & at the end will print the PID
 
 

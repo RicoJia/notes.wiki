@@ -206,27 +206,10 @@
         return f.getbuffer().tobytes() 
     ```
 
-#### Python: you just do 
-1. oneof
-    ```python
-    msg.tag_inside_oneof = ...
-    ```
-    - Only the last field that was set gets to keep its value
-    - In generated code, the API is the same, except there's one more function for checking the last field.
-      - each time, there will be a tag generated in the received msg
-        ```
-        evt.which_event == Field_Tag
-        ```
-
-2. Enum: each field is in the msg directly, no Enum field required
-    ```python
-    metadata1.node_type = oct_command_pb2.WEIGHT
-    ```
-
 ========================================================================
 ## Sample Msgs 
 ========================================================================
-- Simple_msg
+1. Simple_msg
   - Simple_msg.proto
     ```python
     syntax = "proto3";        #must specify proto2 or 3
@@ -264,79 +247,130 @@
         simple_msg_read = simple_pb2.SimpleMessage().FromString(f.read())
         print(simple_msg_read.sample_list)
     ```
-- Complex Msg
-  - Complex.proto
-    ```python
-    syntax="proto3";
-    package example.complex;
-    message ComplexMsg{
-      DummyMsg one_dummy = 1;
-      repeated DummyMsg multiple_dummy = 2;
-      }
-    message DummyMsg{
-      int32 id = 1;
-      string name = 2;
-      }
-    ```
-  - Complex.demo.py
-    ```python
-      import complex_pb2
-      complex_msg = complex_pb2.ComplexMsg()
 
-      #Below is not correct: you cannot assign field to an object. 
-      #Maybe a const pointer. 
-      # one_dummy_msg = complex_pb2.DummyMsg()
-      # one_dummy_msg.id = 1
-      # complex_msg.one_dummy = one_dummy_msg
+2. Complex Msg
+    - Complex.proto
+        ```python
+        syntax="proto3";
+        package example.complex;
+        message ComplexMsg{
+          DummyMsg one_dummy = 1;
+          repeated DummyMsg multiple_dummy = 2;
+          }
+        message DummyMsg{
+          int32 id = 1;
+          string name = 2;
+          }
+        ```
+    - Complex.demo.py
+        ```python
+          import complex_pb2
+          complex_msg = complex_pb2.ComplexMsg()
 
-      complex_msg.one_dummy.id = 1
-      complex_msg.one_dummy.name = "hehe"
+          #Below is not correct: you cannot assign field to an object. 
+          #Maybe a const pointer. 
+          # one_dummy_msg = complex_pb2.DummyMsg()
+          # one_dummy_msg.id = 1
+          # complex_msg.one_dummy = one_dummy_msg
 
-      #Method 1: adding a ref to repeated, but sometimes add() does not exist for simple objects
-      msg1 = complex_msg.multiple_dummy.add();
-      msg1.id = 1
-      msg1.name = "hehehe"
+          complex_msg.one_dummy.id = 1
+          complex_msg.one_dummy.name = "hehe"
 
-      #Method 2: adding a ref to repeated
-      msg2 = complex_msg.multiple_dummy.add(id=2, name="rj");
+          #Method 1: adding a ref to repeated, but sometimes add() does not exist for simple objects
+          msg1 = complex_msg.multiple_dummy.add();
+          msg1.id = 1
+          msg1.name = "hehehe"
 
-      #Method 3: not recommended: copying msg3
-      msg3 = complex_pb2.DummyMsg()
-      msg3.id = 3
-      msg3.name = "hehehehe"
-      complex_msg.multiple_dummy.extend([msg3])
+          #Method 2: adding a ref to repeated
+          msg2 = complex_msg.multiple_dummy.add(id=2, name="rj");
 
-      print(complex_msg)
-    ```
+          #Method 3: not recommended: copying msg3
+          msg3 = complex_pb2.DummyMsg()
+          msg3.id = 3
+          msg3.name = "hehehehe"
+          complex_msg.multiple_dummy.extend([msg3])
+
+          print(complex_msg)
+        ```
 
 ========================================================================
 ## Protobuf CPP 
 ========================================================================
-- Compilation ```protoc --proto_path=src --cpp_out=build/gen src/foo.proto src/bar/baz.proto```
+1. Compilation ```protoc --proto_path=src --cpp_out=build/gen src/foo.proto src/bar/baz.proto```
+
+========================================================================
+## Protobuf Python
+========================================================================
+1. oneof
+    ```python
+    msg.tag_inside_oneof = ...
+    ```
+    - Only the last field that was set gets to keep its value
+    - In generated code, the API is the same, except there's one more function for checking the last field.
+      - each time, there will be a tag generated in the received msg
+        ```
+        evt.which_event == Field_Tag
+        ```
+
+2. Enum: each field is in the msg directly, no Enum field required
+    ```python
+    metadata1.node_type = oct_command_pb2.WEIGHT
+    ```
+
+3. Field checks
+    1. see if there's oneof field at all
+       ```python
+       if proto.WhichOneof("event"):
+       ```
+    2. see which oneof field:
+        ```python
+        if proto.HasField("announcement"):
+        ```
+    3. construct a proto with keyworded arg: (**must have keyword**)
+        ```python
+        new_time_info = shelf_event_pb2.TimeInfo(ts=new_ts, us=new_us)
+        ```
+    4. No assignment is allowed in proto:
+        ```python
+        proto.event_data.camera_data.time_info_after.CopyFrom(new_time_info_after)
+        ```
+    5. Optional compound object is empty by default.
+        ```python
+        #TODO
+        test_proto = shelf_event_pb2.ShelfEvent()
+        print("===============")
+        print("test proto: ", test_proto)
+        test_proto.event_data.CopyFrom(shelf_event_pb2.EventData()) #will show empty object
+        test_proto.event_data.camera_data.CopyFrom(shelf_event_pb2.CameraData())
+        print("event_data: ", test_proto.event_data)
+        print("has camera_data: ", test_proto.event_data.HasField("camera_data")) #if not initialied, false
+        print("===============")
+        ```
 
 ========================================================================
 ## Nanopb 
 ========================================================================
-- why nanopb over protobuf?
-  - nanopb is ANSI C, American National Standards, a set of successive standards, suitable for microcontrollers
-  - nanopb generator is built on top of Google's protoc
-  - Two ways to convert .proto to c: 
-    ```cpp
-    # If you have downloaded nanopb binary: 
-    generator-bin/protoc --nanopb_out=. myprotocol.proto
-    #if not, 
-    protoc --plugin=protoc-gen-nanopb=nanopb/generator/protoc-gen-nanopb ...
+1. why nanopb over protobuf?
+    - nanopb is ANSI C, American National Standards, a set of successive standards, suitable for microcontrollers
+    - nanopb generator is built on top of Google's protoc
+    - Two ways to convert .proto to c: 
+        ```cpp
+        # If you have downloaded nanopb binary: 
+        generator-bin/protoc --nanopb_out=. myprotocol.proto
+        #if not, 
+        protoc --plugin=protoc-gen-nanopb=nanopb/generator/protoc-gen-nanopb ...
+        ```
+
+2. Key functions: 
+    ```c
+    SimpleMessage message = SimpleMessage_init_zero;
+    /* Create a stream that will write to our buffer. */
+    pb_ostream_t stream = pb_ostream_from_buffer(buffer, sizeof(buffer));
+    message.lucky_number = 13;
+    // write to the output stream
+    status = pb_encode(&stream, SimpleMessage_fields, &message);
+    message_length = stream.bytes_written;
     ```
-- Key functions: 
-  ```c
-        SimpleMessage message = SimpleMessage_init_zero;
-        /* Create a stream that will write to our buffer. */
-        pb_ostream_t stream = pb_ostream_from_buffer(buffer, sizeof(buffer));
-        message.lucky_number = 13;
-        // write to the output stream
-        status = pb_encode(&stream, SimpleMessage_fields, &message);
-        message_length = stream.bytes_written;
-  ```
 
 #### pb_encode(&output_stream, SimpleMessage_Fields, &msg)
 - nanopb's encode function pb_encode  will encode a message field by field, then it's going to encode tag and the actual value, so it's possible to have the write_callback multiple times. The problem is in the send function itself

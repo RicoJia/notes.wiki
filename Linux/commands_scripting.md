@@ -464,7 +464,8 @@
       COMMAND
     done 
     ```
-    - for loop in one line: ```for i in 1; do (); done```
+    - for loop in one line: ```for i in 1; do (); done``` do stuff with all names: no need for ls
+        - if you can just use ```mkdir, echo, rm```, you can use ```xargs```, no for loop needed
 
 5. while loop
     ```bash
