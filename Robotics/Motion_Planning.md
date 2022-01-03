@@ -38,11 +38,11 @@
             - Linear MPC
             - Non-linear MPC
 
-2. Other Navigation Methods: 
+3. Other Navigation Methods: 
     - End-to-End Navigation: directly from sensor information to navigation. **Active research, but not applicable yet** 
     - Navigation based on Neuro Nets 
 
-3. Now: realtime 3D point generation, estimate cost to get to a point
+4. Now: realtime 3D point generation, estimate cost to get to a point
     1. Basic Requirements: 
         - collision free 
         - Kinematically executable 
@@ -544,6 +544,257 @@
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/145267184-5e20852a-73c8-4cde-9101-96667e40a7e7.jpeg" height="400" width="width"/>
         </p>
+
+### Hard-Constraint Minisnap
+1. get Q: The biggest thing is M matrix: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/145655825-a2495c69-25e3-4ae8-91b3-defe18f1f797.png" height="400" width="width"/>
+    </p>
+
+========================================================================
+## MDP based Planning
+========================================================================
+1. MDP Probability Model Formalization
+    1. Hay incertidumbre en los sensores y la ejecucion.
+        - Incluyendo adonde va para explorar un espacio desconocido. Usa deep-reinforcement learning
+    2. Depende del conocimiento del robot en esta incertidumbre, hay **dos tipos de MDP**:
+        1. Probablistic, hay un modelo del ruido
+        2. Non-deterministic, no hay ningun modelo del ruido
+
+    3. Se define con: X(estado), ```theta``` (uncertainty, la incertidumbre), ```U```(accion), ```L(el costo)```. Y nuestro objetivo es minimizar el costo total.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220834-362333cb-f232-4a2c-bea5-61847f069c6b.JPEG" height="400" width="width"/>
+        </p>
+
+    4. La transicion de los estatodos es la suma de estados sobre todos los ruidos posibles.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220838-8ea9e348-7f71-4cf1-a106-7138d60647b6.JPEG" height="300" width="width"/>
+        </p>
+
+        - En realidad, p(X_k+1 | x_k, theta_k, u_k) esta establecida (set) a 1.
+
+    5. Normalmente calculamos "cost to goal", que se puede considerar como el opuesto de rewards
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220841-6c817918-c129-40ca-b445-3685703840c3.JPEG" height="300" width="width"/>
+        </p>
+
+    6. E.g.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146220844-5b273c1f-fb96-4153-bd78-2c8e90391a07.JPEG" height="400" width="width"/>
+        </p>
+
+2. Non-deterministic: want to minimize max cost-to-goal (minimax)
+    - Djikstra:
+        1. Initialize costs ```G``` to inf, and ```G(goal)``` to 0
+        2. Push **goal** to open list
+        3. while not finding **start**:
+            - pop first item from OL
+            - Evaluate each neighbor:
+                - ```G_temp(k) = L(x_k, theta_k, u_k) + G(K+1)```. ```max``` here refers to the "worst case noise"
+                - ```G(k) = min(G, G_temp)```
+        4. Illustration
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146224437-4aa454d7-37dc-4456-9ed5-7e4f7097edaa.JPEG" height="400" width="width"/>
+            </p>
+
+    - Will ever stuck in a loop? No, because costs only adds. Once we find ```G_temp > G```, we will stop adding the neighbor and quit the loop
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146224442-84503b4b-7ac1-4454-a509-bac7bab0ef70.JPEG" height="500" width="width"/>
+        </p>
+
+    - A\* - just add admissible heuristic **to start**
+    - Disadvantages:
+        1. only applies to graph, not on continuous space
+        2. Overly pessimistic
+
+3. Probablistic
+    1. Ya que tenemos un modelo de incertidumbre, podemos estimar expectation del cost-to-goal. (Bellman Optimal Equation)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146224445-90930ae9-b332-413a-93fe-861fe543b0dc.JPEG" height="300" width="width"/>
+        </p>
+
+    2. Si supieramos (if we knew) el true cost-to-goal, podriamos elegir (would) la ruta facilmente. Pero no lo sabemos ahorita
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146230301-7b3ab05f-c72e-4fed-b2c3-64ec535a940c.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Un metodo de estimar el true cost-to-gal es "value iteration":
+        1. Inicializar cada cost-to-goal -> 0
+        2. Definir un orden de evaluacion de los estados al azar (random)
+        3. Si no converge
+            1. por **todos los estados**:
+                - ```G_temp(k) = min(uk) {E[L(x_k, theta_k, u_k) + G(x_k + 1)]}```.
+                - ```G(k) = min(G, G_temp)```
+
+        4. Ejemplo Minimal
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146230311-07ff9757-37d4-4d78-87b7-32a4aaa6d3bf.JPEG" height="400" width="width"/>
+            </p>
+
+    4. E.g., value iterations
+        1. calculaciones de los iterations
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146230312-b1bcd921-93c9-439b-97e4-31fbc03db446.JPEG" height="600" width="width"/>
+            </p>
+
+        2. **Por que el cuesto es positivo, loop infinitivo no es la opcion optima.**
+
+    5. Pero no queremos hacerlo a cada estado. Entonces tenemos "Real time dynamic programming":
+        1. Inicializar cada estado con su distancia a gol
+        2. while total error < THRE:
+            1.Elige una ruta basado en epsilon-greedy
+            2. por **todos los estados**:
+                - ```G_temp(k) = min(uk) {E[L(x_k, theta_k, u_k) + G(x_k + 1)]}```.
+                - ```G(k) = min(G, G_temp)```
+
+    6. Por ejemplo
+        1. Iteration 1
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146229772-39118d8d-d10e-4308-a228-2a5843efbd97.png" height="300" width="width"/>
+            </p>
+
+        2. Iteration 2
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146229770-13b2b4b4-9871-4247-b52c-0f58e3f465ac.png" height="300" width="width"/>
+            </p>
+
+        3. Iteration 3
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/146229762-a95d0bb0-ba90-4089-99e3-efd0ca9991c5.png" height="300" width="width"/>
+            </p>
+
+4. value iteration (VI) convergence [proof](http://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/slides/mdps.pdf)
+    1. this is called "undiscounted case". We need **all costs to be non-negative.** Then we know we won't have an infinite loop, since that way cost will be infinite. So we must have a finite solution, and finite state values.
+    2. ```BV(xk)``` is the new value after an iteration. That <= a value given any uk.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146795620-044fd2ec-6868-44e7-81b5-a6ded0b7cb5e.JPEG" height="400" width="width"/>
+        </p>
+
+    3. Then because all costs are positive, from child state to parent state, child state cost must > any parent state cost * probability
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146795623-d2874c5a-5531-4000-8aed-2a2dd6f1add8.JPEG" height="400" width="width"/>
+        </p>
+
+    4. Then we know ```BV(xk)``` must be closer to ```V*(xk)``` than ```V(xk)```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/146796397-f1972cd6-f721-4a47-92e6-fde22ea23502.jpeg" height="300" width="width"/>
+        </p>
+
+========================================================================
+## Model Predictive Control 
+========================================================================
+1. It's also known as "receding horizon control" (RHC). Receding horizon means "mvoing time horizon". So each step, you have to optimize cost that considers control effort, final state under disturbances and constraints. So before it was slow. But now there's code generation for RHC solvers.
+    1. Model has system model (like F=ma) and problem model: (like min(dist))
+    2. Prediction: what F is like in 3s? 
+    3. Control: choosing the best policy (like choosing the best F at each time)
+    4. Summary: we have an associate controller, a robust controller. Then we have a trajectory generator, which uses receding horizon (Predictive model) to minimize a cost (say SSE of all states.). No disturbace is considered here yet. Output = reference trajectory. Linear MPC and PSO (Particle Swarm Optimization)
+
+2. Problem Model: final state and process
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/146976918-d1d1c1e9-2fa4-4ad3-a7ae-6a3257495e52.png" height="60" width="width"/>
+    </p>
+
+3. However, at each time, how to know the state? 
+    1. zero order hold (discretization)
+    2. polynomial
+    3. neuro-network
+
+4. Tools - non-convex optimization: Sequential Quadratic Programming (SQP), or Particle Swarming Opmization (PSO)
+    
+5. Para optimizar rapidamente, inventamos "tube based MPC", que hay 
+    - un modelo matematico "nominal system" sin perturbaciones. 
+    - Y anadiriamos un "associate controller" con una frequencia mas alta, para pelearse con las perturbaciones
+    - Se llama "tube-based MPC" pq el funcionara siempre y cuando su error se quedaria en un rango (range)
+    - Ademas, tenemos **matlab MPC toolbox** que puede generar codigo en C++
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147132760-c3bacb8d-2845-4329-9131-ffb1fc01d423.JPEG" height="400" width="width"/>
+        </p>
+
+8. En MPC, hay 4 pasos mayores
+    1. Construir el modelo de prediccion. Time horizon
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147132761-c951128b-ced5-467a-9158-ecba89ce6dcb.JPEG" height="400" width="width"/>
+        </p>
+
+        - Representacion de matrices
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147132762-cfe32304-2673-44af-a645-094d4d235dd1.JPEG" height="700" width="width"/>
+            </p>
+
+    2. Establecer optimizacion: eso es la solucion analitica. **Aviso: for adding tracking reference signal r(t) at a given time, Bp becomes Bp-r(t)**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147132763-734631c6-8e1c-4e58-b614-2dff6309ce7a.JPEG" height="500" width="width"/>
+        </p>
+
+    3. Rosolver la optimizacion
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147132765-72ac2912-2c0c-428d-8e97-f5ad9acb3a98.JPEG" height="300" width="width"/>
+        </p>
+
+        - Nota: quadprog() solamente acepta ```Ax < b```. Entonces se necesita cambiar ```-```
+
+    4. Recuperar la ruta: si hay una restriccion: a > -1, **Al principio** a < -1, pero (blando) soft constraints lo jala (pull) atras en vez de "no solution"
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147137371-ef6f382e-9e97-4303-91dc-d40c0ea670cf.png" height="400" width="width"/>
+        </p>
+
+    5. Nota: Hay overshoot pq queremos minimizar jerk total mientras
+
+    6. Soft Constraints 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147373584-404d1c6b-f494-4a13-8abe-b1435ad42e07.jpeg" height="300" width="width"/>
+        </p>
+
+### JLT + MPC 
+1. Jerk-Limited Trajectory (JLT)
+    - Solving for the trajectory is very time consuming. Another way is to look at this as a Boundary Value Problem. **One efficient way is to use bang-bang control to generate optimum trajectories, then pick the highest scoring one**
+        ![IMG_0322](https://user-images.githubusercontent.com/39393023/147393735-91378e16-f7e1-46d8-b149-ef36468b6ac6.JPEG)
+    - jerk feels like changes in forces. 
+
+2. JLT example
+    1. Just a simple model, 3rd order integrator
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147393546-aef235e7-6320-40d7-bca9-7e76f70c7bf0.JPEG" height="500" width="width"/>
+        </p>
+
+    2. We can have bang-bang on jerk, whose length is deterimned by the time of acc
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147393549-3f0ea598-084e-41b6-9dbb-772d6ae4540d.JPEG" height="400" width="width"/>
+        </p>
+
+    3. One application is Safety Corridor: 
+        1. from a to b plan a route
+        2. Use binary search to find point where we can plan a route to C. 
+        3. e.g., 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147393550-537f5d67-b10b-44f5-94a7-32dbe0377035.JPEG" height="400" width="width"/>
+            </p>
+
+3. JLT + MPC
+    1. Is local planning. costmap is built, cost is its distance to the closest obstacle. We generate a bunch of JLT trajectory as guess, then We will use the MPC's cost function to evaluate each trajectory. 
+    2. How do we generate those traj? Use PSO (Particle Swarm Optimization). **PSO is a gradient-free optimization method**
+    3. PSO: eventually, the particles will converge into a single point in (xy space)
+    4. PSO algo
+        1. initialize particles (theta), each particle is a guess of v and w of the end point of a trajectory, after time tf. ```(v,w)```initial value is random 
+            - **Note: a particle is always a guess of parameters.**
+        2. For each iteration: 
+            1. For each particle: 
+                1. given current ```v,w, current_pos``` and guess ```v,w```, generate a traj with 40 points ```(x,y)```
+                    - A neuro-network can be used for prediction: ```[theta_init, theta_end, v_init, v_end]```
+                2. get the cumulated cost of the trajectory
+                    1. In costmap, the global goal is already represented by the cell with 0 cost. The cost also encompasses the distance to the nearest obstacle, like ```log(dist_to_nearest_obs))```. 
+                    2. Therefore, the ```(v,w)``` with lowest cost must be collision free, and will lead to the goal
+                3. If ```cost < cost*```, choose the traj as the best traj; if ```cost < historical_cost```, save the state of the current particle
+                4. save the historical best cost and current global best velocity
+            2. For each particle: 
+                1. **get its direction to the particle as vf1, direction to its historical best as vf2, and current velocity vf3**, then ```vf =  rand1 * vf1 + rand2 * vf2 + rand3 * vf3```
+            3. Move the robot using ```(v,w)``` for 0.1s
+
+    5. Example: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147393736-fa3a7ae7-03f3-4d75-888f-9e61bd07a93a.JPEG" height="400" width="width"/>
+        </p>
+
 ========================================================================
 ## Maps 
 ========================================================================
@@ -597,129 +848,3 @@
             <img src="https://user-images.githubusercontent.com/39393023/138566938-80fc8acd-e74f-4a94-974f-c3acaa53d34c.png" height="400" width="width"/>
             </p>
 
-## MDP based Planning 
-1. MDP Probability Model Formalization
-    1. Hay incertidumbre en los sensores y la ejecucion. 
-        - Incluyendo adonde va para explorar un espacio desconocido. Usa deep-reinforcement learning
-    2. Depende del conocimiento del robot en esta incertidumbre, hay **dos tipos de MDP**: 
-        1. Probablistic, hay un modelo del ruido 
-        2. Non-deterministic, no hay ningun modelo del ruido
-
-    3. Se define con: X(estado), ```theta``` (uncertainty, la incertidumbre), ```U```(accion), ```L(el costo)```. Y nuestro objetivo es minimizar el costo total. 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146220834-362333cb-f232-4a2c-bea5-61847f069c6b.JPEG" height="400" width="width"/>
-        </p>
-
-    4. La transicion de los estatodos es la suma de estados sobre todos los ruidos posibles. 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146220838-8ea9e348-7f71-4cf1-a106-7138d60647b6.JPEG" height="300" width="width"/>
-        </p>
-
-        - En realidad, p(X_k+1 | x_k, theta_k, u_k) esta establecida (set) a 1. 
-
-    5. Normalmente calculamos "cost to goal", que se puede considerar como el opuesto de rewards 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146220841-6c817918-c129-40ca-b445-3685703840c3.JPEG" height="300" width="width"/>
-        </p>
-
-    6. E.g. 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146220844-5b273c1f-fb96-4153-bd78-2c8e90391a07.JPEG" height="400" width="width"/>
-        </p>
-
-2. Non-deterministic: want to minimize max cost-to-goal (minimax)
-    - Djikstra: 
-        1. Initialize costs ```G``` to inf, and ```G(goal)``` to 0
-        2. Push **goal** to open list 
-        3. while not finding **start**: 
-            - pop first item from OL
-            - Evaluate each neighbor: 
-                - ```G_temp(k) = L(x_k, theta_k, u_k) + G(K+1)```. ```max``` here refers to the "worst case noise"
-                - ```G(k) = min(G, G_temp)```
-        4. Illustration
-            <p align="center">
-            <img src="https://user-images.githubusercontent.com/39393023/146224437-4aa454d7-37dc-4456-9ed5-7e4f7097edaa.JPEG" height="400" width="width"/>
-            </p>
-
-    - Will ever stuck in a loop? No, because costs only adds. Once we find ```G_temp > G```, we will stop adding the neighbor and quit the loop
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146224442-84503b4b-7ac1-4454-a509-bac7bab0ef70.JPEG" height="500" width="width"/>
-        </p>
-
-    - A\* - just add admissible heuristic **to start**
-    - Disadvantages: 
-        1. only applies to graph, not on continuous space
-        2. Overly pessimistic
-
-3. Probablistic
-    1. Ya que tenemos un modelo de incertidumbre, podemos estimar expectation del cost-to-goal. (Bellman Optimal Equation)
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146224445-90930ae9-b332-413a-93fe-861fe543b0dc.JPEG" height="300" width="width"/>
-        </p>
-
-    2. Si supieramos (if we knew) el true cost-to-goal, podriamos elegir (would) la ruta facilmente. Pero no lo sabemos ahorita
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146230301-7b3ab05f-c72e-4fed-b2c3-64ec535a940c.JPEG" height="400" width="width"/>
-        </p>
-
-    3. Un metodo de estimar el true cost-to-gal es "value iteration": 
-        1. Inicializar cada cost-to-goal -> 0
-        2. Definir un orden de evaluacion de los estados al azar (random) 
-        3. Si no converge
-            1. por **todos los estados**:
-                - ```G_temp(k) = min(uk) {E[L(x_k, theta_k, u_k) + G(x_k + 1)]}```. 
-                - ```G(k) = min(G, G_temp)```
-
-        4. Ejemplo Minimal 
-            <p align="center">
-            <img src="https://user-images.githubusercontent.com/39393023/146230311-07ff9757-37d4-4d78-87b7-32a4aaa6d3bf.JPEG" height="400" width="width"/>
-            </p>
-
-    4. E.g., value iterations
-        1. calculaciones de los iterations
-            <p align="center">
-            <img src="https://user-images.githubusercontent.com/39393023/146230312-b1bcd921-93c9-439b-97e4-31fbc03db446.JPEG" height="600" width="width"/>
-            </p>
-
-        2. **Por que el cuesto es positivo, loop infinitivo no es la opcion optima.** 
-
-    5. Pero no queremos hacerlo a cada estado. Entonces tenemos "Real time dynamic programming": 
-        1. Inicializar cada estado con su distancia a gol 
-        2. while total error < THRE: 
-            1.Elige una ruta basado en epsilon-greedy 
-            2. por **todos los estados**:
-                - ```G_temp(k) = min(uk) {E[L(x_k, theta_k, u_k) + G(x_k + 1)]}```. 
-                - ```G(k) = min(G, G_temp)```
-
-    6. Por ejemplo
-        1. Iteration 1
-            <p align="center">
-            <img src="https://user-images.githubusercontent.com/39393023/146229772-39118d8d-d10e-4308-a228-2a5843efbd97.png" height="300" width="width"/>
-            </p>
-
-        2. Iteration 2
-            <p align="center">
-            <img src="https://user-images.githubusercontent.com/39393023/146229770-13b2b4b4-9871-4247-b52c-0f58e3f465ac.png" height="300" width="width"/>
-            </p>
-
-        3. Iteration 3
-            <p align="center">
-            <img src="https://user-images.githubusercontent.com/39393023/146229762-a95d0bb0-ba90-4089-99e3-efd0ca9991c5.png" height="300" width="width"/>
-            </p>
-
-4. value iteration (VI) convergence [proof](http://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/slides/mdps.pdf)
-    1. this is called "undiscounted case". We need **all costs to be non-negative.** Then we know we won't have an infinite loop, since that way cost will be infinite. So we must have a finite solution, and finite state values. 
-    2. ```BV(xk)``` is the new value after an iteration. That <= a value given any uk. 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146795620-044fd2ec-6868-44e7-81b5-a6ded0b7cb5e.JPEG" height="400" width="width"/>
-        </p>
-
-    3. Then because all costs are positive, from child state to parent state, child state cost must > any parent state cost * probability
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146795623-d2874c5a-5531-4000-8aed-2a2dd6f1add8.JPEG" height="400" width="width"/>
-        </p>
-
-    4. Then we know ```BV(xk)``` must be closer to ```V*(xk)``` than ```V(xk)```
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/146796397-f1972cd6-f721-4a47-92e6-fde22ea23502.jpeg" height="300" width="width"/>
-        </p>

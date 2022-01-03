@@ -1,4 +1,6 @@
+========================================================================
 ## Camera Models 
+========================================================================
 1. Lens Model
 2. Pin Hole Model 
     - we need a small hole to "confine" lights into a single source. Otherwise light from different sources might be casted on the same spots. 
@@ -19,21 +21,21 @@
       </p>
 
 2. Diffraction: 2 types - when you have an object large enough, or a slit small enough
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/121829044-103cbf80-cc87-11eb-8c19-5c280855f7b7.png" height="200" width="width"/>
-  <figcaption align="center">Small Slit will Produce Diffraction</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/121829044-103cbf80-cc87-11eb-8c19-5c280855f7b7.png" height="200" width="width"/>
+    <figcaption align="center">Small Slit will Produce Diffraction</figcaption>
+    </p>
 
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/121829046-10d55600-cc87-11eb-92e2-52338e486ccc.png" height="200" width="width"/>
-  <figcaption align="center">Diffraction is a wave will change its direction</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/121829046-10d55600-cc87-11eb-92e2-52338e486ccc.png" height="200" width="width"/>
+    <figcaption align="center">Diffraction is a wave will change its direction</figcaption>
+    </p>
 
 3. The Pinhole shouldn't be too big (too much light come in), or too small (diffraction, so light will be too spread out)
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/121829195-7590b080-cc87-11eb-8979-66617cef0f9d.png" height="350" width="width"/>
-  <figcaption align="center">Pin hole Shouldn't be too big or Too Small</figcaption>
-  </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/121829195-7590b080-cc87-11eb-8979-66617cef0f9d.png" height="350" width="width"/>
+    <figcaption align="center">Pin hole Shouldn't be too big or Too Small</figcaption>
+    </p>
 
 
 ### Camera and Images
@@ -69,8 +71,16 @@
     - correct distortion
     ![Screenshot from 2021-06-13 23-54-43](https://user-images.githubusercontent.com/39393023/121840855-c3ff7880-cca2-11eb-8dbb-bd1a5ec1ed2c.png)
     - light of different wavelength fall on different places
-    https://user-images.githubusercontent.com/39393023/121840954-fa3cf800-cca2-11eb-8812-bf16f0141b75.png
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/121840954-fa3cf800-cca2-11eb-8812-bf16f0141b75.png" height="300" width="width"/>
+        </p>
 
+5. Parallel lines: in real world if two lines have a given slope, camera with given orientation, they will end up at the same point **on image plane with zero skew, zero offset**
+    - **Human eyes will automatically see something in perspective vision**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/122302110-46688200-cec7-11eb-8b2a-df768d2106a1.jpeg" height="500" width="width"/>
+        <figcaption align="center">Parallel Lines Intersect, as long as their slope and camera are given</figcaption>
+        </p>
 
 ## Computer Vision: Built on Pinhole model 
 1. Assume everything is Pinhole Camera: so everything is in focus.
@@ -114,50 +124,60 @@
         - Extrinsics i just a regular SE(3) matrix
     3. alpha, beta are scale factors.
 
-5. Calibration 
-    - **The goal of calibration is to know the 6 extrinsics and 5 intrinsics**
-    - Because we don't have enough equations, **we measure multiple points, then use SVD to get an optimal M**
-    - Calibration: Given a set of known points, find the M matrix. Note the points **Cannot be on the same plane (degenerate case)** (I think one plane should have at most three points? otherwise each P can be represented by a linear combination of other points) 
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/77752418/125646576-fe077b0c-8a5a-4b36-8976-55043114c617.png" height="300" width="width"/>
-      <figcaption align="center">In a Larger Space</figcaption>
-      </p>
-
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/122302125-4b2d3600-cec7-11eb-873d-fe47c73a3a22.png" height="height" width="width"/>
-      <figcaption align="center">Calibration Rig</figcaption>
-      </p>
-
-    - Problem Set up
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/122309167-6736d480-ced3-11eb-806f-6dcf7928dc40.jpeg" height="600" width="width"/>
-      <figcaption align="center">Calibration set up and SVD</figcaption>
-      </p>
-
-    - Another way to write the camera calibration matrix: ```M```  is 3x4 matrix, representing 5 intrinsics + 6 extrinsics params
+========================================================================
+## Calibration 
+========================================================================
+### Mono Camera Calibration
+1. calibrateCamera: no skew param in intrinsics. [Good explanation](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html). **The goal of calibration is to know the 6 extrinsics and 5 intrinsics, and skew params** [从零开始学习「张氏相机标定法」](https://mp.weixin.qq.com/s/48jMBVVEqQp3IR6NpUy2QA)
+    - Model: **We don't want to invert the image, so we put the image in front of the cam**
         <p align="center">
-        <img src="https://user-images.githubusercontent.com/77752418/125645033-5f13f90f-066e-455e-b745-3afb9a719571.jpeg" height="300" width="width"/>
-        <figcaption align="center">caption</figcaption>
-        </p>
-    - To write everything out, technically, if no errors, we have
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/77752418/125650304-5470dbfd-0c19-4cdf-8730-61f68836799a.png" height="400" width="width"/>
-      </p>
-
-    - And this  can be written as
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/77752418/125650666-3e1124be-6e9a-4184-8cb3-7729fcaf36d4.jpeg" height="200" width="width"/>
+        <img src="https://docs.opencv.org/4.x/pinhole_camera_model.png" height="300" width="width"/>
         </p>
 
-    - But because of errors, we want to minimize the **length of the product** (since it's close to 0). And in that case, m is the eigen vector of ```ATA``` with the smallest eigen value. 
+    - three frames: world frame, camera frame (at the shutter), and image frame. 
+        - world frame -> camera frame
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147513029-9abe06fc-9025-4007-9d7c-fa55e26ed607.png" height="100" width="width"/>
+            </p>
+
+        - camera_frame -> image_frame: intrinsics. So if we know world frame, we know its image coord. But we can't go the other way
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147513030-e122029f-5a06-4484-863e-a159bb799edb.png" height="100" width="width"/>
+            </p>
+
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147513027-0ae6d242-98fd-4abf-afba-b200c982d48d.png" height="100" width="width"/>
+            </p>
+
+2. Calibration Derivation Version . 
+    1. Homography of one picture (单应) is the ```world -> (u,v)```. Note we assume zw = 0 as zc (z in the triangle) is calculated. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147690862-fb9f5d49-0cb8-4d4f-b4c3-5b172cc35af4.JPEG" height="300" width="width"/>
+        </p>
+
+    2. Homography has 8 free variables, because it's homogenous coordinates, we can have everything times k, and they're still valid! So we can put a constraint (e.g., h33 = 1, or |H| = 1) , and can be solved with at least 4 pairs.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147690865-99983dec-f257-4c8f-a219-aaed6b80e0b6.JPEG" height="400" width="width"/>
+        </p>
+        
+        - SVD (using a different notation)
+          <p align="center">
+          <img src="https://user-images.githubusercontent.com/39393023/122309167-6736d480-ced3-11eb-806f-6dcf7928dc40.jpeg" height="600" width="width"/>
+          <figcaption align="center">Calibration set up and SVD</figcaption>
+          </p>
+
+    3. With H solved, we can get two eqns for solving for intrinsics, M. M is a symmetric matrix, so it has 6 variables, and requires 6/2=3 different views. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147690866-e5bd752c-2061-4293-bcce-c900e5e22db6.JPEG" height="600" width="width"/>
+        </p>
     
-    - Solution
-      <p align="center">
-      <img src="https://user-images.githubusercontent.com/39393023/122309118-51c1aa80-ced3-11eb-9c81-2277cd3759c0.jpeg" height="800" width="width"/>
-      <figcaption align="center">Solving for Extrinsics, Intrinsics</figcaption>
-      </p>
+3. How does calibrateCamera really calculate M (intrinsics) and [r1 r2 t] (extrinsics), and k (distorsion)? Using LM Optimiztion 
+    - It tries to minimize the total reprojection error
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147775423-53fee81d-f66d-460f-a36a-d16989d4284d.JPEG" height="400" width="width"/>
+        </p>
 
-6. Calibration under distortion
+4. Calibration under distortion, [undistorsion](https://codeantenna.com/a/4GFy7ZovEP)
     - Distortion
       <p align="center">
       <img src="https://clickitupanotch.com/wp-content/uploads/2014/06/lens-distortion-graphic.jpg" height="200" width="width"/>
@@ -168,14 +188,85 @@
     - barrel distortion is "center appears larger than edges"
     - There's also tangential Distortion. 
 
+5. Fish-eye Camera Calibration
+    1. Principle: [reading1](https://blog.csdn.net/electech6/article/details/83617892), [reading2](https://blog.csdn.net/feixin620/article/details/93380040)
+        1. The image can be thought of as being stretched from normal, (x,y) -> (x'y')
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147857817-7e72d44b-564f-418b-9c4d-cb3e1b7f51c6.png" height="200" width="width"/>
+            </p>
 
-6. Parallel lines: in real world if two lines have a given slope, camera with given orientation, they will end up at the same point **on image plane with zero skew, zero offset**
-    - **Human eyes will automatically see something in perspective vision**
+        2. x, y are the real camera coords we want to get.  
+            <p align="center">
+            <img src="https://img-blog.csdnimg.cn/20181101110856444.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2VsZWN0ZWNoNg==,size_16,color_FFFFFF,t_70" height="200" width="width"/>
+            </p>
 
-  <p align="center">
-  <img src="https://user-images.githubusercontent.com/39393023/122302110-46688200-cec7-11eb-8b2a-df768d2106a1.jpeg" height="500" width="width"/>
-  <figcaption align="center">Parallel Lines Intersect, as long as their slope and camera are given</figcaption>
-  </p>
+        3. Then ```x_dist, y_dist``` become the pixels we see: 
+            ```
+            u=fx(x_dist+αy_dist)+cx
+            v=fy*y_dist+cy
+            ```
+
+        4. So we want to get the ```k1, k2, k3...```, and OpenCV uses newton-raphson to optimize the reprojection error (against distorted image). Note in opencv, we just estimate ```k1, k2```
+
+    2. ```cv2.fisheye.calibrate``` provides better estimates of distorsion and intrinsics **IF A CAMERA HAS A WIDE FOV** (regular cameras' distortion won't qualify for that). But here are a few things to think about: 
+        1. It's sensitive to the angles of images, so **calibrating each camera individually is a good idea**
+        2. ```cv2.calibrate()``` already considers barrel/pillow distortions. However, they don't work well on fish eye cams
+
+    3. ```new_cam_matrix = cv2.fisheye.estimateNewCameraMatrixForUndistortRectify(intrinsics, distortion, img_size)```: get a better intrinsics
+    4. ```mapx2, mapy2 = cv2.fisheye.initUndistortRectifyMap(intrinsics, distortion, R (not sure), new_cam_matrix, img_size_after_undistortion)```: transform old img -> new image, map1 for x axis, map2 for y. 
+    5. Undistorted and rectified image: 
+        ```python
+        # img_rectified = cv2.remap(img,    # 畸变的原始图像
+        #                           mapx2, mapy2,   # X 坐标和 Y 坐标的映射
+        #                           interpolation=cv2.INTER_LINEAR,     # 图像的插值方式
+        #                           borderMode=cv2.BORDER_CONSTANT)     # 边界的填充方式
+        ```
+        - Note: ```undistort()``` 调用了```initUndistortRectifyMap和remap```, but the result is still different
+
+### Stereo Camera Calibration
+1. Stereo Camera Calibration
+    1. opencv ```stereoCalibrate()```, output
+        - R – Output rotation matrix between the 1st and the 2nd camera coordinate systems.
+        - T – Output translation vector between the coordinate systems of the cameras.
+        - E – Output essential matrix.
+        - F – Output fundamental matrix.
+
+2. Run time Disparity Image Generation
+    1. Image undistort 
+    2. Stereo Rectification: Opencv uses these: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147792907-520db38b-d1c6-4abd-92bd-6f843537a3c9.png" height="300" width="width"/>
+        </p>
+
+        1. Right image frame -> left frame (This is ```R```, and we can identify ```T``` as well)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147793091-c0cbe3e9-5625-47d0-a809-9f685baede1d.JPEG" height="400" width="width"/>
+            </p>
+
+        2. rotate left frame -> perpendicular to T (this is R_rect)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147793093-befdf527-1369-4652-b0ad-eaec1ecb21be.JPEG" height="300" width="width"/>
+            </p>
+        
+        3. Rotate the right camera by ```R_rect```
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147795088-0cb7e66e-9db1-48cb-8016-562c748308f5.JPEG" height="300" width="width"/>
+            </p>
+
+        4. Rotate right camera by R, so we have two camera frames aligned like above
+        5. For each left camera point, calculate its position in the rectified image. Also do the same with the right camera
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147795089-ec386f44-8b5f-4290-9033-f5259b1deaca.JPEG" height="400" width="width"/>
+            </p>
+
+        6. For the unpopulated pixels in the rectified image, find their position in the original image (otherwise there'd be holes)
+    3. Crop 
+    4. For each point on the cropped image, do local window search for pixel matching, comparing left image against the right one
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147795403-7942d21b-884e-46f7-b51b-92f2be1d89e9.png" height="400" width="width"/>
+        </p>
+    5. [Disparity map](https://blog.csdn.net/qq_15295565/article/details/105964662)
+
 
 ### Epipolar Geometry
 1. Verged Camera Model, Stereo views = multiple views, and we should find how they're related. 
@@ -195,7 +286,6 @@
       <img src="https://user-images.githubusercontent.com/39393023/122312866-b46a7480-ceda-11eb-805b-e27c30d10472.jpeg" height="400" width="width"/>
       <figcaption align="center">When two same cameras are parallel, if z is infinite, x2-x1 -> 0</figcaption>
       </p>
-
 
 
 2. Point Correspondence: On 2D, points are ambiguous

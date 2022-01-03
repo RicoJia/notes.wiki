@@ -13,7 +13,8 @@
     <img src="https://user-images.githubusercontent.com/39393023/123293488-a53a8680-d4d9-11eb-98ea-3eb46f9c4da7.jpeg" height="100" width="width"/>
     </p>
 
-    - Look at them element-wise, proof is [here](https://math.stackexchange.com/questions/496060/gradient-of-a-dot-product)
+    - Look at them element-wise, proof is [here](https://math.stackexchange.com/questions/496060/gradient-of-a-dot-product), and [here](https://www.zhihu.com/question/58312854)
+    - In many cases ```AT = A``` 
     - Is gradient always the steepest descent? Yes. But we need to be clear about the function. Because for ```x+y=1``` in a 3d space, this is a vertical plane, and its gradient (1,1) is never really achievable 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/143504958-e0fb69b7-3717-49c6-a29d-2a3802500783.jpeg" height="300" width="width"/>
@@ -166,6 +167,26 @@ There're errors in modern computers. We don't want A such that a small disturb o
     
     - Disadvantages: sigma is really important!
 
+### Gradient Based Optimization
+1. minimization uses gradient based methods: iteratively find a ```delta x```, using gradient. Gradient descent, Newton, Gauss-Newton, LM
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147775428-67281907-f823-46ed-914b-ebcc1bf92f9c.JPEG" height="400" width="width"/>
+        </p>
+
+    - Gauss-Newton
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147775427-63e81bf4-5b4b-4ff6-b141-32c3159ec68a.JPEG" height="300" width="width"/>
+        </p>
+
+    - Newton's Method: Use a second order surface to approximate
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147775426-eabdf53a-d0af-4e58-a0e0-66260d1c1415.JPEG" height="400" width="width"/>
+        </p>
+
+    - LM: add another param ```u``` which adapts to ```(actual_step)/step```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147775425-0ad70fb4-d75c-4f23-82da-8a07c3386311.JPEG" height="400" width="width"/>
+        </p>
 
 ========================================================================
 ## Misc

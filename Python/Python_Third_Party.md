@@ -71,6 +71,50 @@
     np.unravel_index([2,3], (3,4))
     (array([0, 0]), array([2, 3]))    #actually it's (0,2), (0,3)
     ```
+8. ```np.where(cond, arr1, arr2)```
+    - if arr1 meets cond, output arr1, else output arr2
+        ```python
+        a = np.array([[0, 1, 2],
+                      [0, 2, 4],
+                      [0, 3, 6]])
+        np.where(a<4, a, -1)
+        array([[ 0,  1,  2],
+               [ 0,  2, -1],
+               [ 0,  3, -1]])
+        ```
+    - return x, y idex of elements that meet certain criteria: 
+        ```python
+        x_idx, y_idx = np.where(a!=0)
+        ```
+9. meshgrid: 
+    ```python
+    np.mgrid[0:5, 0:1]
+    array([[[0],
+            [1],
+            [2],
+            [3],
+            [4]],
+
+           [[0],
+            [0],
+            [0],
+            [0],
+            [0]]])
+    
+    np.mgrid[0:5, 0:2]
+    array([[[0, 0],
+            [1, 1],
+            [2, 2],
+            [3, 3],
+            [4, 4]],
+
+           [[0, 1],
+            [0, 1],
+            [0, 1],
+            [0, 1],
+            [0, 1]]])
+    ```
+    - This works on 1d array ```np.array.reshape (new_row, new_cln)``` 
 
 ### Misc Tool Functions
 1. ```np.argsort``` sorts along an axis (ascending order), and return the indices
@@ -79,6 +123,7 @@
     np.argsort(arr) # see array([3, 1, 2, 0])
     ```
     - if you want descending order, use ```np.flip()```
+    - np.flipud():axis 0; ```np.fliplr()``` axis 1
 
 2. ```np.argmin(arr)```: returns the index of the smallest element
 
@@ -111,6 +156,19 @@
     pil_img.save(buf, format="JPEG", quality=35)
     ```
 
+========================================================================
+## Matplotlib
+========================================================================
+1. basic
+    ```python
+    import matplotlib.pyplot as plt
+    ```
+2. liveshow plt: 
+    ```python
+    from matplotlib import pyplot as plt
+    plt.imshow(frame, "gray")
+    plt.pause(0.05)
+    ```
 ========================================================================
 ## OpenCV
 ========================================================================
@@ -166,7 +224,6 @@
         </p>
 
 2. blur: ```im2, contour, hier = cv2.findContours(bin_img, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)```
-
 
 3. ```cv2.adaptiveThreshold(src, dst, 125, Imgproc.ADAPTIVE_THRESH_MEAN_C, Imgproc.THRESH_BINARY, 11, 12)```. [Link](https://www.tutorialspoint.com/opencv/opencv_adaptive_threshold.htm)
     - thresholding is to set intensity to 0 if its value doesn't meet a certain threshold. This function will set its threshold value in each neighborhood

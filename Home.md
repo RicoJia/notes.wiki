@@ -9,11 +9,11 @@
 ## C++
 
 - [[C++_Type_Auto]] | [[Types|C++_Type_Auto#types]] | [[Auto |C++_Type_Auto#auto-]] | [[Casting |C++_Type_Auto#casting-]]
-- [[C++_Data_structures]] | [[Universal Tools for Data Structures |C++_Data_structures#universal-tools-for-data-structures-]] | [[Simple Data Strucutures |C++_Data_structures#simple-data-strucutures-]] | [[Initializer_List|C++_Data_structures#initializer_list]] | [[Unordered_Map & map |C++_Data_structures#unordered_map--map-]] | [[Set & Tuple|C++_Data_structures#set--tuple]] | [[array |C++_Data_structures#array-]] | [[std::list|C++_Data_structures#stdlist]] | [[Vector |C++_Data_structures#vector-]] | [[Stack Queue Deque List Priority_Queue |C++_Data_structures#stack-queue-deque-list-priority_queue-]] | [[Function & functors |C++_Data_structures#function--functors-]] | [[Advanced Data Structures |C++_Data_structures#advanced-data-structures-]] | [[Common Mistakes|C++_Data_structures#common-mistakes]]
+- [[C++_Data_structures]] | [[Universal Tools for Data Structures |C++_Data_structures#universal-tools-for-data-structures-]] | [[Simple Data Strucutures |C++_Data_structures#simple-data-strucutures-]] | [[Initializer_List|C++_Data_structures#initializer_list]] | [[Unordered_Map & map |C++_Data_structures#unordered_map--map-]] | [[Set & Tuple|C++_Data_structures#set--tuple]] | [[array |C++_Data_structures#array-]] | [[std::list|C++_Data_structures#stdlist]] | [[Vector |C++_Data_structures#vector-]] | [[Stack Queue Deque List Priority_Queue |C++_Data_structures#stack-queue-deque-list-priority_queue-]] | [[Function & functors |C++_Data_structures#function--functors-]] | [[Advanced Data Structures |C++_Data_structures#advanced-data-structures-]] | [[KD Tree|C++_Data_structures#kd-tree]] | [[Common Mistakes|C++_Data_structures#common-mistakes]]
 - [[C++_Compilation_Linking]] | [[Basic Components|C++_Compilation_Linking#basic-components]] | [[Code|C++_Compilation_Linking#code]]
 - error_pics
 - [[C++_Regex]] | [[Regex|C++_Regex#regex]]
-- [[C++_Move_Reference]] | [[Move_semantics & Reference |C++_Move_Reference#move_semantics--reference-]]
+- [[C++_Move_Reference]] | [[Move_semantics & Reference |C++_Move_Reference#move_semantics--reference-]] | [[Rvalue, Xvalue, Glvalue, PRvalue|C++_Move_Reference#rvalue-xvalue-glvalue-prvalue]] | [[Move Semantics|C++_Move_Reference#move-semantics]]
 - [[C++_Multithreading_Design]] | [[Deadlocks|C++_Multithreading_Design#deadlocks]] | [[Reducing CPU usage by reducing the use of mutexes|C++_Multithreading_Design#reducing-cpu-usage-by-reducing-the-use-of-mutexes]] | [[Segmenting an array into Blocks |C++_Multithreading_Design#segmenting-an-array-into-blocks-]] | [[Thread Pool |C++_Multithreading_Design#thread-pool-]] | [[Concurrent Object|C++_Multithreading_Design#concurrent-object]] | [[Lock Free Data Structure|C++_Multithreading_Design#lock-free-data-structure]] | [[Small Design Paradigms|C++_Multithreading_Design#small-design-paradigms]]
 - [[C++_Third_Party]] | [[ffmpeg |C++_Third_Party#ffmpeg-]] | [[libJpeg|C++_Third_Party#libjpeg]] | [[Pybind |C++_Third_Party#pybind-]] | [[YAML|C++_Third_Party#yaml]] | [[Picklingtool|C++_Third_Party#picklingtool]] | [[Eigen|C++_Third_Party#eigen]]
 - [[C++_Design]] | [[Idioms |C++_Design#idioms-]] | [[Small Paradigms|C++_Design#small-paradigms]]
@@ -59,7 +59,7 @@
 
 - imgs
 - [[Arduino_Notes]] | [[Basic Setup|Arduino_Notes#basic-setup]] | [[Sensors|Arduino_Notes#sensors]] | [[ROS|Arduino_Notes#ros]]
-- [[Components]] | [[Rectifiers|Components#rectifiers]] | [[Diodes|Components#diodes]] | [[Regulators|Components#regulators]] | [[Small Components|Components#small-components]] | [[Circuit Theory|Components#circuit-theory]]
+- [[Components]] | [[Rectifiers|Components#rectifiers]] | [[Diodes|Components#diodes]] | [[Regulators|Components#regulators]] | [[Small Components|Components#small-components]] | [[Circuit Theory|Components#circuit-theory]] | [[Motors|Components#motors]]
 - [[Micro_Controllers]] | [[STM32|Micro_Controllers#stm32]] | [[555 Timer|Micro_Controllers#555-timer]] | [[Keystudio CH340|Micro_Controllers#keystudio-ch340]] | [[Communication Protocols|Micro_Controllers#communication-protocols]]
 - [[STM32_Notes]] | [[Basic Understanding |STM32_Notes#basic-understanding-]]
 - arduino_files
@@ -80,6 +80,7 @@
 - [[recipes]] | [[Vegeterian|recipes#vegeterian]] | [[Non-Vegeterian|recipes#non-vegeterian]]
 - [[career]] | [[First 90 days by Michael Watkins|career#first-90-days-by-michael-watkins]] | [[Career Thoughts|career#career-thoughts]]
 - [[athletics]] | [[Squats |athletics#squats-]]
+- [[Spanish]] | [[Parablas Gramaticas|Spanish#parablas-gramaticas]] | [[Parablas Basicas|Spanish#parablas-basicas]] | [[Frases|Spanish#frases]]
 
 ## Linux
 
@@ -91,6 +92,7 @@
 - [[markdown]] | [[Commands|markdown#commands]]
 - [[vimrc]]
 - [[linux_notes]] | [[Philosophy|linux_notes#philosophy]] | [[Basics |linux_notes#basics-]] | [[File System|linux_notes#file-system]] | [[Hardware & Communication|linux_notes#hardware--communication]]
+- [[vscode]] | [[Basics|vscode#basics]]
 - [[vcs]]
 
 ## Networking
@@ -104,24 +106,24 @@
 - [[Python_notes]] | [[Basics |Python_notes#basics-]] | [[Math|Python_notes#math]] | [[Keywords and Operators|Python_notes#keywords-and-operators]] | [[Functions|Python_notes#functions]] | [[OOP |Python_notes#oop-]] | [[Resource Management|Python_notes#resource-management]] | [[Data Types |Python_notes#data-types-]] | [[Multithreading|Python_notes#multithreading]] | [[Data Structures|Python_notes#data-structures]] | [[Low level |Python_notes#low-level-]] | [[Applications|Python_notes#applications]] | [[Testing|Python_notes#testing]] | [[Tools |Python_notes#tools-]] | [[Lessons Learned |Python_notes#lessons-learned-]] | [[Bad Design of Python - Reduced Visibility!|Python_notes#bad-design-of-python---reduced-visibility]]
 - [[Python_Packages]] | [[Package Management|Python_Packages#package-management]] | [[Pip|Python_Packages#pip]] | [[Pypi|Python_Packages#pypi]] | [[Python Versioning |Python_Packages#python-versioning-]]
 - helper_scripts
-- [[Python_Third_Party]] | [[Numpy|Python_Third_Party#numpy]] | [[Autopep8|Python_Third_Party#autopep8]] | [[PIL|Python_Third_Party#pil]] | [[OpenCV|Python_Third_Party#opencv]] | [[boto3|Python_Third_Party#boto3]] | [[Numpy|Python_Third_Party#numpy]] | [[Sklearn|Python_Third_Party#sklearn]]
+- [[Python_Third_Party]] | [[Numpy|Python_Third_Party#numpy]] | [[Zip file|Python_Third_Party#zip-file]] | [[Sympy|Python_Third_Party#sympy]] | [[Autopep8|Python_Third_Party#autopep8]] | [[PIL|Python_Third_Party#pil]] | [[OpenCV|Python_Third_Party#opencv]] | [[boto3|Python_Third_Party#boto3]] | [[Numpy|Python_Third_Party#numpy]] | [[Sklearn|Python_Third_Party#sklearn]]
 
 ## ROS
 
-- [[ROS_Utils]] | [[Common Utils|ROS_Utils#common-utils]] | [[URDF|ROS_Utils#urdf]] | [[Xacro|ROS_Utils#xacro]] | [[Rviz|ROS_Utils#rviz]] | [[TF|ROS_Utils#tf]] | [[Gazebo|ROS_Utils#gazebo]] | [[Moveit!|ROS_Utils#moveit]]
-- [[ROS_General]] | [[Installation|ROS_General#installation]] | [[Create and Build Packages|ROS_General#create-and-build-packages]] | [[Nodes |ROS_General#nodes-]] | [[Publisher,  Publisher, Topic|ROS_General#publisher--publisher-topic]] | [[ROS Messages|ROS_General#ros-messages]] | [[ROS Services|ROS_General#ros-services]] | [[ROS Action|ROS_General#ros-action]] | [[Launch Files|ROS_General#launch-files]] | [[Smaller Tools and Tricks|ROS_General#smaller-tools-and-tricks]] | [[General Errors|ROS_General#general-errors]]
+- [[ROS_Utils]] | [[ROS log|ROS_Utils#ros-log]] | [[ROS time|ROS_Utils#ros-time]] | [[ROS Control|ROS_Utils#ros-control]] | [[URDF|ROS_Utils#urdf]] | [[Xacro|ROS_Utils#xacro]] | [[Rviz|ROS_Utils#rviz]] | [[TF|ROS_Utils#tf]] | [[Gazebo|ROS_Utils#gazebo]] | [[Moveit!|ROS_Utils#moveit]]
+- [[ROS_General]] | [[Installation|ROS_General#installation]] | [[Create and Build Packages|ROS_General#create-and-build-packages]] | [[Nodes |ROS_General#nodes-]] | [[Publisher,  Publisher, Topic|ROS_General#publisher--publisher-topic]] | [[ROS Messages|ROS_General#ros-messages]] | [[ROS Services|ROS_General#ros-services]] | [[ROS Action|ROS_General#ros-action]] | [[Launch Files|ROS_General#launch-files]] | [[MultiThreading |ROS_General#multithreading-]] | [[ROS Plugins |ROS_General#ros-plugins-]] | [[Smaller Tools and Tricks|ROS_General#smaller-tools-and-tricks]] | [[General Errors|ROS_General#general-errors]]
 - [[ros_notes_new]] | [[CMakeList.txt--------------------------- |ros_notes_new#cmakelisttxt----------------------------]] | [[TF & TF2 ---------------------------|ros_notes_new#tf--tf2----------------------------]] | [[Launch File ---------------------------|ros_notes_new#launch-file----------------------------]] | [[Action ---------------------------|ros_notes_new#action----------------------------]] | [[plugins ---------------------------|ros_notes_new#plugins----------------------------]] | [[Boost ---------------------------|ros_notes_new#boost----------------------------]] | [[Multi-threading ---------------------------|ros_notes_new#multi-threading----------------------------]] | [[Keyboard Interface ---------------------------|ros_notes_new#keyboard-interface----------------------------]] | [[Gazebo ---------------------------|ros_notes_new#gazebo----------------------------]] | [[Navigation Stack ---------------------------|ros_notes_new#navigation-stack----------------------------]] | [[ROS CPP guide ---------------------------|ros_notes_new#ros-cpp-guide----------------------------]] | [[ROS Developer Guide ---------------------------|ros_notes_new#ros-developer-guide----------------------------]] | [[Miscellaneous ---------------------------|ros_notes_new#miscellaneous----------------------------]] | [[Common errors ---------------------------|ros_notes_new#common-errors----------------------------]]
-- [[ROS_Test]] | [[ROS unit testing|ROS_Test#ros-unit-testing]] | [[Multi-threading |ROS_Test#multi-threading-]]
+- [[ROS_Test]] | [[ROS unit testing|ROS_Test#ros-unit-testing]] | [[GDB|ROS_Test#gdb]] | [[Multi-threading |ROS_Test#multi-threading-]]
 - [[ROS2]] | [[ROS 2|ROS2#ros-2]]
 - [[ROS_Code_Study]] | [[Messaging|ROS_Code_Study#messaging]]
 - [[ROS_Python]] | [[Basics|ROS_Python#basics]] | [[TF|ROS_Python#tf]] | [[Multi-threading|ROS_Python#multi-threading]] | [[Message|ROS_Python#message]] | [[Lower Level Details|ROS_Python#lower-level-details]] | [[Past Mistakes|ROS_Python#past-mistakes]] | [[Common Errors: |ROS_Python#common-errors-]]
-- [[ROS_Cpp]] | [[Node|ROS_Cpp#node]] | [[MultiThreading |ROS_Cpp#multithreading-]] | [[ROS Plugins |ROS_Cpp#ros-plugins-]]
-- [[ROS_Projects]] | [[Project Tools|ROS_Projects#project-tools]] | [[Image Processing |ROS_Projects#image-processing-]] | [[Turtlebot3|ROS_Projects#turtlebot3]] | [[Raspberry Pi|ROS_Projects#raspberry-pi]] | [[Closed Chain Robots|ROS_Projects#closed-chain-robots]] | [[Motors|ROS_Projects#motors]] | [[Project Experience|ROS_Projects#project-experience]] | [[Project Ideas|ROS_Projects#project-ideas]]
+- [[ROS_Projects]] | [[Project Tools|ROS_Projects#project-tools]] | [[Image Processing |ROS_Projects#image-processing-]] | [[Turtlebot3 (navigation)|ROS_Projects#turtlebot3-navigation]] | [[Raspberry Pi|ROS_Projects#raspberry-pi]] | [[Closed Chain Robots|ROS_Projects#closed-chain-robots]] | [[Motors|ROS_Projects#motors]] | [[Project Experience|ROS_Projects#project-experience]] | [[Project Ideas|ROS_Projects#project-ideas]]
 
 ## Robotics
 
-- [[Motion_Planning]] | [[Basic Flow (Acadmecism, old school)|Motion_Planning#basic-flow-acadmecism-old-school]] | [[Search Based Methods |Motion_Planning#search-based-methods-]] | [[Sampling Based Methods|Motion_Planning#sampling-based-methods]] | [[Trajectory Optimization|Motion_Planning#trajectory-optimization]] | [[Kinodynamic Planning |Motion_Planning#kinodynamic-planning-]] | [[Maps |Motion_Planning#maps-]]
+- [[Motion_Planning]] | [[Basic Flow (Acadmecism, old school)|Motion_Planning#basic-flow-acadmecism-old-school]] | [[Search Based Methods |Motion_Planning#search-based-methods-]] | [[Sampling Based Methods|Motion_Planning#sampling-based-methods]] | [[Trajectory Optimization|Motion_Planning#trajectory-optimization]] | [[Kinodynamic Planning |Motion_Planning#kinodynamic-planning-]] | [[Trajectory Optimization|Motion_Planning#trajectory-optimization]] | [[MDP based Planning|Motion_Planning#mdp-based-planning]] | [[Model Predictive Control |Motion_Planning#model-predictive-control-]] | [[Maps |Motion_Planning#maps-]]
 - [[General_Robotics]] | [[Forward Kinodynamics|General_Robotics#forward-kinodynamics]] | [[Motor|General_Robotics#motor]]
-- [[Math]] | [[Basic Calculus|Math#basic-calculus]] | [[Optimization|Math#optimization]] | [[Linear Algebra|Math#linear-algebra]] | [[Optimization|Math#optimization]] | [[Misc|Math#misc]]
+- [[Math]] | [[Basics|Math#basics]] | [[Basic Calculus|Math#basic-calculus]] | [[Optimization|Math#optimization]] | [[Linear Algebra|Math#linear-algebra]] | [[Optimization|Math#optimization]] | [[Misc|Math#misc]]
 - [[Onshape]] | [[Basic Operations|Onshape#basic-operations]]
+- [[matlab]] | [[Basics|matlab#basics]] | [[Operations|matlab#operations]] | [[Los que faltan en MATLAB|matlab#los-que-faltan-en-matlab]]
 
