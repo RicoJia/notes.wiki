@@ -373,6 +373,29 @@
     - You will have to find time: tendra q hacer tiempo. 
     - Love is impatient to find you: el amor esta impaciente por encontrarla. 
 
+4. Are you referring to something concrete? You have to tell me what happened. Te refieres a algo concreto? tienes que contarme lo q paso?
+    - They discussed where to go, and they thought they'd never talk to each other. Discutieron adone ir de vacacciones. Y pensaron q no volverian a hablarse
+    - These are the fights of lovers: so peleas de enamorados
+    - Their anger won't last for over half an hour: su enojo no duraria mas de media hora.
+    - Half an hour later they're making peace. Media hora mas tarde hicieron las paces.
+    - They fought again: se pelearon de nuevo.
+    - defending the other's idea. Defendiendo la idea del otro.
+    - You're good at reading ppl: eres tan buen conocedor de las personas.
+    - someone criticizes my way of doing things. Alguien critica mi forma de hacer las cosas.
+
+5. A supreme being: creo en un ser superior
+    - He died at an early age: murio a temprana edad.
+    - close the door when you need privacy. Cierra la puerta cuando necesites privacidad.
+    - people drive on the left hand side of the road. En irlanda, la gente conduce por el lado izquierdo de la carretera
+    - I will run marathon. Voy a correr el maraton
+    - It's made of plastics: esta hecha de plastico
+    - She resigned because of personal issues: se retiro por problemas personales
+    - Scorpion's tail is very dangerous: la cola de alacran es muy peligrosa
+    - These weeks we spent in nature: estas semanas que hemos pasado en la naturaleza
+    - Has helped me get in contact with the nature: me han ayudado a entrar en contacto con la naturaleza
+    - I only repeat once: Solo lo dire una vez.
+    - You guys don't ask me to repeat it. No me pidan que lo repita
+
 6. I will call dibs on: Yo (pedirse) me pido la cama mas grande
     - I will maka a mummy costume for halloween: Hare un **disfraz** de momia para halloween
     - I will get a new job: yo conseguire un nuevo trabajo

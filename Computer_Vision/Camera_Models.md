@@ -287,7 +287,6 @@
       <figcaption align="center">When two same cameras are parallel, if z is infinite, x2-x1 -> 0</figcaption>
       </p>
 
-
 2. Point Correspondence: On 2D, points are ambiguous
       <p align="center">
       <img src="https://user-images.githubusercontent.com/39393023/122310243-8e8ea100-ced5-11eb-9c4b-4cc3b113ef20.png" height="200" width="width"/>
@@ -377,4 +376,14 @@
         - Cameras are placed too far, so image planes don't have much overlapping
         - Textureless Surfaces
         - Occulusions
+
+3. Essential Matrix and Fundamental Matrix
+    - Pixel Frame, relating one frame to another. 3*3 matrix, Rank 2 (because we have a constraint), and we use 5 pt algorithm for calibration
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/147799176-2d0c3eb8-c7ec-4c65-8ca6-bcf5bfce7eb9.JPEG" height="500" width="width"/>
+        </p>
+    - Fundamental Matrix: in camera frame. 7 dog, 8 pt algo? 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/147799177-855bb335-5136-4d5b-b95a-72e79f0a8855.JPEG" height="400" width="width"/>
+            </p>
 
