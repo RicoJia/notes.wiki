@@ -237,9 +237,11 @@
 	- find in string, return ```size_t```
 		```c++
 		string::find(substr) - returns size_t, position of the first char, or string::npos if nothing is found. 
-    str.find("substring", 4);   //4 is the starting pos
+        str.find("substring", 4);   //4 is the starting pos
 		```
-- Misc
+    - **!** in C++, ```"a"+"b"``` is not legal, you have to have one string obj first! also, "" is char[], '' is char
+
+3. Misc
 	- std::to_string: to_string(123.56) = "123.56"; 
 	- \May stay only in header file. is treated as escape char by default, (\t, \n, etc.) so you need ```\\```
   - Small Value Optimization (SSO)
@@ -432,20 +434,21 @@
     ```
 
 ### std::unordered_map 
-- Basics
-  - iteration 
-  ```cpp
-  std::unordered_map<double, double>::const_iterator it= mymap.find(key);
-  if (it==mymap.end())    //map::find(key) will return an iterator to the value, or unordered_map::end.
-  ```
-  - Random access: 
-    - at() is safe
-    - [] will insert the key with default value, if it's not there yet. 
+1. Basics
+    - Initialization: values of types without user ctor will be zero-initalized here. (provided with value). ```++map[idx]```
+    - iteration 
     ```cpp
-    const unordered_map<int, int> z; 
-    int val = z.at(5);  //Success!
-    int val = z[5];     // Bad, because const doesn't work here!
+    std::unordered_map<double, double>::const_iterator it= mymap.find(key);
+    if (it==mymap.end())    //map::find(key) will return an iterator to the value, or unordered_map::end.
     ```
+    - Random access: 
+        - at() is safe
+        - [] will insert the key with default value, if it's not there yet. 
+        ```cpp
+        const unordered_map<int, int> z; 
+        int val = z.at(5);  //Success!
+        int val = z[5];     // Bad, because const doesn't work here!
+        ```
 
 ### std::map
 - Basics

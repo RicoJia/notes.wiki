@@ -15,3 +15,8 @@
     - Then take 4 squares in 田 as a big square (so there're two black squares intersecting), then its center will be the corner point
         - **If there're PRECISELY the specified number of corner points**, we will get the checkboard
     - ```cornerSubPix``` finds the exact corner in a small neighborhood
+
+3. ```cv.imshow()``` works with uint8. Converting to ```uint8```: 
+    ```python
+    img = np.uint8(img)
+    ```
