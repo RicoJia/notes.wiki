@@ -146,19 +146,24 @@
     ```
 
 #### typeid
-- Basic Uses
-  ```cpp
-  #include <typeinfo>
-  cout<<std::typeid(var).name()<<std::endl; 
+1. Basic Uses: comparing types
+    ```cpp
+    #include <typeinfo>
+    cout<<std::typeid(var).name()<<std::endl; 
 
-  class Widget; 
-  Widget w; 
-  cout<<std::typeinfo(w).name()<<endl;    
-  ```
-  - PKd menas "Pointer to Konst deouble"
-  - PK6Widget means Pointer to Konst Widget, (widget has 6 chars)
+    class Widget; 
+    Widget w; 
+    cout<<std::typeinfo(w).name()<<endl;    
 
-- Print type inside templated function
+    // comapring types. 
+    struct Base{}; 
+    struct Derived : Base {};
+    cout<<(typeid(Base) == typeid(Derived));
+    ```
+    - PKd menas "Pointer to Konst deouble"
+    - PK6Widget means Pointer to Konst Widget, (widget has 6 chars)
+
+2. Print type inside templated function
   ```cpp
     template <typename T>
     void f(const T& param){

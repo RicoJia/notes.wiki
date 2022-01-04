@@ -214,6 +214,9 @@
 	- insert and replace
 		```C++
 		strng.replace(pos, num_char, "content");        //use ptr. 
+        string.append(char)
+        string.append(string)
+        string.append(char*, size)
 		```
 	- concatenate int to string
 		```cpp

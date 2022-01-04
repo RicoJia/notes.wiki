@@ -1,4 +1,10 @@
 ========================================================================
+Nanopb
+========================================================================
+1.  Nanopb input stream: [Link](https://jpa.kapsi.fi/nanopb/docs/concepts.html)
+    - keep calling read_callback until eof
+    - ```stream->store``` can be used to store user data. Next time we call input, it will be flushed automatically for the next incoming connection
+========================================================================
 ## ffmpeg 
 ========================================================================
 1. Basics
@@ -126,8 +132,8 @@
 ========================================================================
 ## libJpeg
 ========================================================================
-- libjpeg works with the decoded packet, which is [R, G, B, R, G, B ...]
-- Compilation
+1. libjpeg works with the decoded packet, which is [R, G, B, R, G, B ...]
+2. Compilation
 	1. <stdio.h> and <stdlib.h> must be included, and must before "jpeglib.h"
 	2. in CMakeLists.txt, must have target_link_libraries(util -ljpeg) 
 	3. after having a .c file, have set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fpic -DBUILD_JPEG=ON")
@@ -136,6 +142,7 @@
 ## Pybind 
 ========================================================================
 1. [example_project](https://github.com/tdegeus/pybind11_examples)
+
 ### Build 
 1. you need ```sudo apt-get install libpython2.7-dev python-numpy``` to install python properly
     - lib.so is what you need
@@ -181,6 +188,9 @@
     - segfault when importing, and there's no ```.cpython.so``` - compiled against python2
           - Solution, inpired from [here](https://github.com/YosysHQ/nextpnr/issues/214), simply specify 3.6 ```find_package(PythonInterp 3.6 REQUIRED)``` . 
           - If you see ```Could NOT find PythonInterp: Found unsuitable version "2.7.17"```, delete build and rebuild
+    - ```pybind11 defined with greater visibility```: 
+        - without ```GCC visibility push(hidden)```make sure your class doesn't have ```pybind11``` objects. as class members
+        - or add ```GCC visibility push(hidden)``` and ```GCC visibility pop()```
 
 
 ### Containers 

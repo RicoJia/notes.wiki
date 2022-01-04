@@ -820,14 +820,14 @@
         print(fut.result())     # returning "holi"
         ```
 
-6. RLock- reentrant lock, or recursive lock. Can be locked by the same thread without block, but also need to be unlocked by the same thread. 
+4. RLock- reentrant lock, or recursive lock. Can be locked by the same thread without block, but also need to be unlocked by the same thread. 
     ```python
     import threading 
     lk = RLock()
     with lk: 
     ```
 
-7. ```thread.event()```: like conditional variable. It has a flag inside, and wait, until another thread calls ```event.set()```
+5. ```thread.event()```: like conditional variable. It has a flag inside, and wait, until another thread calls ```event.set()```
     ```python
     import threading
     import time
@@ -844,6 +844,9 @@
     ev.clear()
     ```
 
+6. Pool - create sub-processes: TODO
+    - what does ```pool.map()``` return? why do we need ```*```?
+    - ```Nestable Pool```: nondaemonic pool?
 ========================================================================
 ## Data Structures
 ========================================================================
@@ -878,6 +881,8 @@
         t.join()
         ```
 
+3. ```os.path.join("/path_a", "dir_without_/")```: **dir_without_/**
+4. ```os.chdir(persistence_folder)```: change directory to that file.
 ### Import
 1. relative import
     ```
@@ -964,6 +969,7 @@
 ### time
 1. time.time(), float, seconds, since epoch
 2. ```time.strftime("%Y, %m, %d")```  #returns string that corresponds to the formatted string 
+3. ```perf_counter()```: tick is much faster than time()
     
 
 ### Serial 
@@ -1085,17 +1091,26 @@
           3. ```python3 -m module_name```, ```module_name``` is on the python module path
             - ```python3 -m pytest test_blah.py```
     2. pytest fixture
-        - code run before running every single test
+        - code run before running every single test. Return value will be stored as input
         - marked as fixture: ```@pytest.fixture```
         - e.g,
           ```python
-          import pytest
-          @pytest.fixture
-          def input_value(): 
-            input = 39
-            return input
-          def test_blah(input): 
-            assert input == 0
+            import pytest
+            class Fruit:
+                def __init__(self, name):
+                    self.name = name
+                def __eq__(self, other):
+                    return self.name == other.name
+
+            @pytest.fixture
+            def my_fruit():
+                return Fruit("apple")
+            @pytest.fixture
+            def fruit_basket(my_fruit):
+                return [Fruit("banana"), my_fruit]
+
+            def test_my_fruit_in_basket(my_fruit, fruit_basket):
+                assert my_fruit in fruit_basket
           ```
     3. Good practice: 
       - try to use assert() for exit
