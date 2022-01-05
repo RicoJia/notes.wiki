@@ -378,3 +378,21 @@
         - Textureless Surfaces
         - Occulusions
 
+### Aruco Markers
+1. Aruco Markers [Reading Materials](https://www.cnblogs.com/yilangUAV/p/14436171.html)
+    - Charuco is better
+    - Detect Markers 
+        1. AdaptiveThreshold (OTSU)
+        2. Shape Detection (perimeter, polygon...)
+            - use down-sampled images to detect segments, and if there's another segment close to the end of the segment, then it's a child
+            - DFS, depth first search. Depth ==4, you should get the same square
+        3. Extract bits 
+            - Using homography to project (u,v) -> image plane
+            - If a pixel > threshold, then it's 1. else 0. 
+        4. Find the bits in the dictionary
+            - the code must be robust to rotation
+
+2. April Tags
+    1. QR code 
+    2. smaller payload, better accuracy
+
