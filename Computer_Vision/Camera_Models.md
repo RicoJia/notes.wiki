@@ -404,4 +404,20 @@
             <img src="https://user-images.githubusercontent.com/39393023/147799177-855bb335-5136-4d5b-b95a-72e79f0a8855.JPEG" height="400" width="width"/>
             </p>
 
+### Aruco Markers
+1. Aruco Markers [Reading Materials](https://www.cnblogs.com/yilangUAV/p/14436171.html)
+    - Charuco is better
+    - Detect Markers 
+        1. AdaptiveThreshold (OTSU)
+        2. Shape Detection (perimeter, polygon...)
+            - use down-sampled images to detect segments, and if there's another segment close to the end of the segment, then it's a child
+            - DFS, depth first search. Depth ==4, you should get the same square
+        3. Extract bits 
+            - Using homography to project (u,v) -> image plane
+            - If a pixel > threshold, then it's 1. else 0. 
+        4. Find the bits in the dictionary
+            - the code must be robust to rotation
 
+2. April Tags
+    1. QR code 
+    2. smaller payload, better accuracy
