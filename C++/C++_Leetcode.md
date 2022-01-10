@@ -36,15 +36,23 @@
   
 ### Backtracking
 1. permutation and combination both can be expressed as DFS.
+2. Back tracking
+    - tricky: let the base do the final work. clean up after yourself
 
 ========================================================================
 ## BFS 
 ========================================================================
 #### Distance To the Nearest 0  
-[Problem](https://leetcode.com/problems/01-matrix/)
+1. [Problem](https://leetcode.com/problems/01-matrix/)
 you can use a queue and keep adding and popping nodes to achieve BFS. The rationale is similar to the [DP solution ](#Distance-To-the-Nearest-0)
-which is: you will get the right result after evaluating by getting the best of multiple passes. 
-In 1D case, in each pass you evaluate 1 by starting from the 0 on the left/on the right. This is same as DP, which evaluates from 0 on the left & on the right as well.   
+    - which is: you will get the right result after evaluating by getting the best of multiple passes.  
+    - In 1D case, in each pass you evaluate 1 by starting from the 0 on the left/on the right. This is same as DP, which evaluates from 0 on the left & on the right as well.   
+
+2. stack 
+    - ```push()``` not ```push_back()```
+    - ```top()```
+    - ```pop()```
+    - BFS: push neighbors onto stack, then move on. 
 
 ========================================================================
 ## Graph Problems
@@ -85,6 +93,21 @@ Used in Software IDE build system, apt-get (packaging tool)
 ### Cycle Detection
 1. You can have 2 methods: topological sort, or building 2 edge lists (one with inbound and one with outbound edges). 
     - Then, you can start popping edges on one edge list, from all leaf nodes. If there are no edge left at the end, the graph is clear. 
+
+9. Loop detection
+    - BFS is easy. Layer by layer, and there should be an end point, with "in degree"= 0. In degree means number it points to.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/148417266-5cfa62a4-098d-49bd-b99a-063f3e2c4b46.jpeg" height="400" width="width"/>
+        </p>
+    - DFS's Summary: for every starting node in graph: 
+        ```
+        1. unexplored -> exploring .... -> (Nothing to explore, end of chain), explored
+        2. unexplored -> exploring -> explored, done
+        3. unexplored -> exploring -> ... hit another exploring, loop, false. 
+        ```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/148421484-1aac03e6-3eee-44fd-9359-2fb42dea5c09.jpeg" height="400" width="width"/>
+        </p>
 
 ### Hash Map
 1. if you work with random IDs, do not use std::vector. use std::unordered_map instead. Note that for unordered_map, **you shouldn't use .at, but []**
@@ -165,3 +188,5 @@ That's how you make an impact.
     - **This is because they sometimes just want to see how you think, not exactly how good your code is.**
 4. Do not say: can I do DP? Like you're asking for permission. You should discuss alternatives. 
 5. Usually, you don't have to worry about overflow. If that happens, use / instead of *, use - instead of +. 
+6. complex index arithmatics: consider using [left_index, right_index], and std::find with index-1.
+    - if indexing going one direction is too difficult, can we go the other way? 
