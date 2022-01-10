@@ -361,9 +361,26 @@
              <figcaption align="center">DP is already better</figcaption>
              </p>
  
-          2. Coherent Stereo on 2D grid: Kind of like Normalized Correlation + penalty on non-smoothness
-              - Disparity Image is the difference between the two images. 
-              - non-smoothness is measured in a big-neighborhood than a window of interest. We assume that the disparity change within this neighborhood shouldn't be big
+        2. Coherent Stereo on 2D grid: Kind of like Normalized Correlation + penalty on non-smoothness
+          - Disparity Image is the difference between the two images. 
+          - non-smoothness is measured in a big-neighborhood than a window of interest. We assume that the disparity change within this neighborhood shouldn't be big
+
+        3. In openCV, we have semi-global block-matching: 
+            1. Principle: get speckles (patches), then try to match speckles from one to another. ([SGBM principle](https://blog.csdn.net/u011574296/article/details/87546622))
+            2. params ([SGBM, params](https://www.cxybb.com/article/zfjBIT/91436530))
+                    - minDisparity：最小视差，默认为0。此参数决定左图中的像素点在右图匹配搜索的起点。int 类型
+                - numberOfDisparities+ minDisparity
+            3. ```reprojectTo3D(depth image, Q)```:
+                - ```z = f * baseline / disp```
+                    <p align="center">
+                    <img src="https://i.stack.imgur.com/JgW7P.gif" height="100" width="width"/>
+                    </p>
+
+            4. In Q (perspective transformation matrix) Everything is in homogenous coordinates. [Derivation](https://answers.opencv.org/question/187734/derivation-for-perspective-transformation-matrix-q/)
+                <p align="center">
+                <img src="https://user-images.githubusercontent.com/39393023/148303585-2f5de0ca-d0c5-4349-8e30-79bf1d6af0fc.png" height="200" width="width"/>
+                </p>
+     
 
     10. Challenges of Stereo System
         - Camera Calibrations are wrong, so epipolar lines are wrong
@@ -378,7 +395,7 @@
         - Occulusions
 
 3. Essential Matrix and Fundamental Matrix
-    - Pixel Frame, relating one frame to another. 3*3 matrix, Rank 2 (because we have a constraint), and we use 5 pt algorithm for calibration
+    - Pixel Frame, relating one frame to another. 3*3 matrix, Rank 2 (because we have an epipolar constraint, which means epipolar lines on each scene will be co-planar), and we use 5 pt algorithm for calibration
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/147799176-2d0c3eb8-c7ec-4c65-8ca6-bcf5bfce7eb9.JPEG" height="500" width="width"/>
         </p>
@@ -386,4 +403,5 @@
             <p align="center">
             <img src="https://user-images.githubusercontent.com/39393023/147799177-855bb335-5136-4d5b-b95a-72e79f0a8855.JPEG" height="400" width="width"/>
             </p>
+
 

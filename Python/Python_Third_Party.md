@@ -236,6 +236,23 @@
 1. blob detection [source code](https://github.com/opencv/opencv/blob/master/modules/features2d/src/blobdetector.cpp)
     - ```self.blob_detector = cv2.SimpleBlobDetector_create(params)```: will have different images for each intensity threshold. Each keypoint (center, radius), will never have a circular blob fully enclosed in another circle.
 
+### Utils
+1. trackbar for tuning
+    ```python
+    class Obj:
+        def __init__(self): 
+            # for disparity img
+            self.window_size = 15
+            self.speckleRange = 22
+
+        def update(self, val=0):
+            self.window_size = int(cv2.getTrackbarPos('window_size', 'disparity'))
+            self.speckleRange = int(cv2.getTrackbarPos('speckleRange', 'disparity'))
+
+    cv2.namedWindow('disparity')
+    cv2.createTrackbar('speckleRange', 'disparity', depth_estimator.speckleRange, 50, depth_estimator.update)
+    cv2.createTrackbar('window_size', 'disparity', depth_estimator.window_size, 21, depth_estimator.update)
+    ```
 ========================================================================
 ## boto3
 ========================================================================
