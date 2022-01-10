@@ -985,9 +985,15 @@ Heap
     </p>
 
 ## Common Mistakes
+### Math
+1. ```%``` is remainder, not modulo. ```-5 mod 3 = 1```, ```-5 % 3 = -2```. % always the same sign as the divisor, ```mod``` same sign as the dividend
+2. int range is ```-2^31 <= n <= 2^31 -1```: ```-int(min) = -(-21....48)```, not representable in int.
 
-#### vector
--  max of vector: std::max_element(vec.begin(), vec.end())
+### vector
+1. max of vector: std::max_element(vec.begin(), vec.end())
+2. referencing ```auto itr = sum.back().end();``` gives seg fault, or heap buffer flow
+3.  ```return a:x * c```: ```:``` precedes *. 
+6. ```std::find(itr, itr2, num)```. Map: ```map.find(key)```
 
 
 
