@@ -201,6 +201,25 @@
     ```
     - Question: what does this lookup look like
 
+2. **!** mask 
+    ```python
+    arr = np.random.rand(2,3)
+    print(arr)
+    #
+    array([[0.4192568 , 0.33547827, 0.2593966 ],
+       [0.75236428, 0.66663206, 0.9399448 ]])
+
+    mask = arr > arr.min()
+    print(mask)
+    # Show mask
+    array([[ True,  True, False],
+       [ True,  True,  True]])
+
+    # get the true ones
+    arr[mask]
+    # array([0.4192568 , 0.33547827, 0.75236428, 0.66663206, 0.9399448 ])
+    ```
+    - mask in a range: ```mask = np.logical_and((arr > arr.min()), (arr < arr.max()))```
 
 ### Shape
 1. ```cv.rectangle``` doesn't care about the bounds
