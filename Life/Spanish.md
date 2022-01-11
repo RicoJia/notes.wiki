@@ -91,6 +91,16 @@
         - gardening: la jardineria
         - chess: el ajedrez: quieres jugar al ajedrez conmigo? 
             - voy a sacar el ajedrez (take out) y te enseno a jugar
+    2. we had a lot of fun - **nos divertimos mucho** 
+        - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
+        - You can use my old phone if you can't manage to find yours. Puedes usar mi phone viejo si no logras encontrar el tuyo. 
+        - She attends an all-girl school. Ella asiste a un colegio de ninas
+        - The gym has a lot of courts for playing sport. El gimnasio tiene muchas canchas para practicar deportes
+        - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
+        - Prepare your things for the trip. Prepara las cosas para la **excursion**
+        - The night before. La noche anterior
+        - spoon cuchara 
+        - we brought fork and knife: Trajimos tenedor y cuchillos
 
 12. compras
     - jeans: pantalones vaqueros
@@ -170,6 +180,8 @@
     - Is that ok? - **te parece?**
     - Let's take a taxi directly to there - Tomaremos un taxi directo hacia alli
     - The dress is neither too bright nor too dark: el vestido es ni demasiado claro ni demasiado oscuro
+    - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
+    - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
 
 ### Trabajo
 1. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
