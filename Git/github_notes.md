@@ -72,16 +72,16 @@ Resources:
 
 ### Other common scenarios
 1. remove changes
-  ```bash
+    ```bash
     git reset HEAD file (unstage staged but uncommited changes)
     git checkout -- file (remove all unstaged changes made to a file)   # -- means to a file, VERY IMPORTANT
-  ```
+    git restore --staged dir
+    ```
 2. delete files
-  ```bash
+    ```bash
     git checkout --filename   #恢复
     git add filename    #delete filename from stage
-  ```
-
+    ```
 3. clone a branch, or tag
   - **git clone a branch**, ```git clone -b <branch_name> ...```
   - **clone a tag:** 
