@@ -313,7 +313,7 @@
     - May god hear you -  Que dios te oiga
 
 ### La cocina: 
-    - Es la especialidad del restaurante del que soy cocinera. Te gustaria que te aconsejera
+1. Es la especialidad del restaurante del que soy cocinera. Te gustaria que te aconsejera
     - No deberias molestarte (don't bother, no te molestes, no se moleste). Estoy siguiendo la receta de mi mama que es espanola 
     - Limpio el calamar debajo el chorro del agua
     - yo anadiria los dos a la vez
@@ -329,6 +329,46 @@
     - Ok ya me voy, podrias haber hablado claro desde el principio
     - No crees que haber que anadir los camarones primero? 
     - vete ya! vete de una vez (impaciencia). Me encargare de esto
+
+2. It only takes him half an hour to get dressed. A el solo le toma media vestirse
+    - She has a very well paid position. Tiene un **puesto** muy bien pagado 
+    - When we reached the summit, we took some pictures. Cuando **alcanzamos la cumbre**, tomamos unas fotos
+    - It was very kind of you (to help me). Fue **muy agradable** de tu parte ayudarme
+    - I won the lottery twice by playing with the same numbers. gane la loteria dos veces jugando con los mismos numeros
+    - I studied the lesson carefully. Estudie la leccion con detenido (care)
+    - He took the money and put it in his pocket. tomo el dinero y lo metio en su bolsillo
+    - We don't need interpreter. No necesitamos **el interprete** 
+    - This painting is better than the one you painted. Este cuadro es mejor que el otro que pintaste
+    - I'm looking for a new challenge. Estoy buscando un nuevo desafio
+    - I could feel my heatbeat in my fingers. Puedo sentir el latido de mi corazon en mis dedos. **sentir is sensing, sentirse is feeling**
+    - It's been a few months since I felt down. Hace varias meses que me siento bajo de animo (animo, mood)
+    - I knocked on the door but nobody came to open it. Llame a la puerta pero nadie a abrirla
+
+### Vida Cotidiana
+1. A supreme being: creo en un ser superior
+    - He died at an early age: murio a temprana edad.
+    - close the door when you need privacy. Cierra la puerta cuando necesites privacidad.
+    - people drive on the left hand side of the road. En irlanda, la gente conduce por el lado izquierdo de la carretera
+    - I will run marathon. Voy a correr el maraton
+    - It's made of plastics: esta hecha de plastico
+    - She resigned because of personal issues: se retiro por problemas personales
+    - Scorpion's tail is very dangerous: la cola de alacran es muy peligrosa
+    - These weeks we spent in nature: estas semanas que hemos pasado en la naturaleza
+    - Has helped me get in contact with the nature: me han ayudado a entrar en contacto con la naturaleza
+    - I only repeat once: Solo lo dire una vez.
+    - You guys don't ask me to repeat it. No me pidan que lo repita
+
+2. Are you referring to something concrete? You have to tell me what happened. Te refieres a algo concreto? tienes que contarme lo q paso?
+    - They discussed where to go, and they thought they'd never talk to each other. Discutieron adone ir de vacacciones. Y pensaron q no volverian a hablarse
+    - These are the fights of lovers: so peleas de enamorados
+    - Their anger won't last for over half an hour: su enojo no duraria mas de media hora.
+    - Half an hour later they're making peace. Media hora mas tarde hicieron las paces.
+    - They fought again: se pelearon de nuevo.
+    - defending the other's idea. Defendiendo la idea del otro.
+    - You're good at reading ppl: eres tan buen conocedor de las personas.
+    - someone criticizes my way of doing things. Alguien critica mi forma de hacer las cosas.
+    - The walls are so thin that I can hear the neighbors. Las paredes son finas que oigo a los vecinos hablar
+    - pass me the butter please. Pasame la mantequilla
 
 ### Social
 1. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. 
@@ -384,29 +424,6 @@
     - Can you complete the two forms? Podra completar los dos formularios 
     - You will have to find time: tendra q hacer tiempo. 
     - Love is impatient to find you: el amor esta impaciente por encontrarla. 
-
-4. Are you referring to something concrete? You have to tell me what happened. Te refieres a algo concreto? tienes que contarme lo q paso?
-    - They discussed where to go, and they thought they'd never talk to each other. Discutieron adone ir de vacacciones. Y pensaron q no volverian a hablarse
-    - These are the fights of lovers: so peleas de enamorados
-    - Their anger won't last for over half an hour: su enojo no duraria mas de media hora.
-    - Half an hour later they're making peace. Media hora mas tarde hicieron las paces.
-    - They fought again: se pelearon de nuevo.
-    - defending the other's idea. Defendiendo la idea del otro.
-    - You're good at reading ppl: eres tan buen conocedor de las personas.
-    - someone criticizes my way of doing things. Alguien critica mi forma de hacer las cosas.
-
-5. A supreme being: creo en un ser superior
-    - He died at an early age: murio a temprana edad.
-    - close the door when you need privacy. Cierra la puerta cuando necesites privacidad.
-    - people drive on the left hand side of the road. En irlanda, la gente conduce por el lado izquierdo de la carretera
-    - I will run marathon. Voy a correr el maraton
-    - It's made of plastics: esta hecha de plastico
-    - She resigned because of personal issues: se retiro por problemas personales
-    - Scorpion's tail is very dangerous: la cola de alacran es muy peligrosa
-    - These weeks we spent in nature: estas semanas que hemos pasado en la naturaleza
-    - Has helped me get in contact with the nature: me han ayudado a entrar en contacto con la naturaleza
-    - I only repeat once: Solo lo dire una vez.
-    - You guys don't ask me to repeat it. No me pidan que lo repita
 
 6. I will call dibs on: Yo (pedirse) me pido la cama mas grande
     - I will maka a mummy costume for halloween: Hare un **disfraz** de momia para halloween
