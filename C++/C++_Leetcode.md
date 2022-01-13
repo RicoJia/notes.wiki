@@ -190,3 +190,12 @@ That's how you make an impact.
 5. Usually, you don't have to worry about overflow. If that happens, use / instead of *, use - instead of +. 
 6. complex index arithmatics: consider using [left_index, right_index], and std::find with index-1.
     - if indexing going one direction is too difficult, can we go the other way? 
+7. remove needs to work with end, then use the new end:
+    ```cpp
+    end = std::remove(beg, end, val); // Not vec.end()
+    ```
+    - vector::erase(iterator pos) also exists
+    - Bidirectional itrs: you can do itr+2.
+    - std::distance(beg, end)
+8. use the same name as input arg. like target_ 
+9. int max in python: no ```int max``` in python 3. use ```sys.maxsize``` 
