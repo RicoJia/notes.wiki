@@ -192,7 +192,13 @@ Finally, do sudo reboot to reboot the computer to get rid of the ros processes.
       rsync -av --delete coffee_bot/controls/ pi@10.0.1.78:Desktop/controls
       pi@ip_address already directs you to the home directory of the computer. 
       ```
-
+========================================================================
+## Point Cloud 
+========================================================================
+1. install point cloud lib
+    ```python
+    sudo apt-get install cmake libopenblas-dev liblapack-dev libarpack-dev libarpack2-dev libsuperlu-dev
+    ```
 ========================================================================
 ## Closed Chain Robots
 ========================================================================
