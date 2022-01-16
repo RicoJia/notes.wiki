@@ -6,7 +6,9 @@ Resources:
     - In detached state, you can make experimental changes, without affecting any branches. 
   - [good read](https://www.cloudbees.com/blog/git-detached-head)
 
+========================================================================
 ## Sample Workflows
+========================================================================
 - Pull Request, feature branch model  
     ```shell script
        - fork the repo on github.com
@@ -70,7 +72,9 @@ Resources:
 			# Another file comes up, use # to commment out the old commit messages. 
 		```
 
-### Other common scenarios
+========================================================================
+## Other common scenarios
+========================================================================
 1. remove changes
     ```bash
     git reset HEAD file (unstage staged but uncommited changes)
@@ -162,8 +166,9 @@ Resources:
     git checkout FEATURE -- FILENAME
     ```
 
-## Commands 
-### Update Repo
+========================================================================
+## Update Repo
+========================================================================
 1. ```git fetch``` + ```git merge``` allows you to choose which branch of local repo you want to update.  
     - conflict: two person changing the same lines.
 		- Make sure you remove all the conflict markers ```<<<<<<```, else there will be problems. 
@@ -254,7 +259,9 @@ Resources:
 - ```git log``` : show commit history
 - ```git show FILE_NAME```: show the file content; ```git show``` just shows **files changed from the previous commits!!**
    
-### Branching and Tagging 
+========================================================================
+## Branching and Tagging 
+========================================================================
 1. git branch
     1. ```git branch -a ```
         - check all existing branches in your repo directory;  
@@ -295,7 +302,9 @@ Resources:
     - post a link to the Channel once code ready for review
     - Delete your branch
 
+========================================================================
 ## Misc
+========================================================================
 1. How to write .gitignore? 
     - just file names, or *
     - if you want to exclude a file in the current directory: /CMakeLists.txt
@@ -329,7 +338,9 @@ mirror push to your own repo:
 
 6. [adding another account on your computer](https://code.tutsplus.com/tutorials/quick-tip-how-to-work-with-github-and-multiple-accounts--net-22574)
 
+========================================================================
 ### Gitlab
+========================================================================
 1. Mirrored repos from github
     - [Create, force update](https://docs.gitlab.com/ee/user/project/repository/mirror/index.html#force-an-update)
 2. [Show markdown](https://gitlab.com/gitlab-org/gitlab/-/blob/master/doc/user/markdown.md#math)
@@ -340,7 +351,9 @@ mirror push to your own repo:
             ```
         ```
 
+========================================================================
 ## References
+========================================================================
 1. [render latex](https://www.codecogs.com/latex/eqneditor.php):
     - Render it, and copy the url from a drop down menu
 
