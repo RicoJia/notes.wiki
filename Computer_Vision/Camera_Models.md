@@ -380,6 +380,8 @@
                 <p align="center">
                 <img src="https://user-images.githubusercontent.com/39393023/148303585-2f5de0ca-d0c5-4349-8e30-79bf1d6af0fc.png" height="200" width="width"/>
                 </p>
+
+            5. normalize the image before outputting: ```cv2.normalize(disparity, self.normalized_disparity, alpha=255, beta=0, norm_type=cv2.NORM_MINMAX)```, dst can be anything. can pass None
      
 
     10. Challenges of Stereo System
@@ -404,7 +406,7 @@
             <img src="https://user-images.githubusercontent.com/39393023/147799177-855bb335-5136-4d5b-b95a-72e79f0a8855.JPEG" height="400" width="width"/>
             </p>
 
-### Aruco Markers
+## Aruco Markers
 1. Aruco Markers [Reading Materials](https://www.cnblogs.com/yilangUAV/p/14436171.html)
     - Charuco is better
     - Detect Markers 
