@@ -764,6 +764,7 @@
     - add items: ```list.append()```
         - **Don't do list.append(another_list), do list+=another_list**
         - insert at the beginning: ```ls.insert(INDEX, item)```
+        - Differences bw ```append```, ```+=```: ```list.append(number)```, ```list+=another_list```
     - Remove Items 
         - ```list.clear()```
         - ```list.remove("content")```
