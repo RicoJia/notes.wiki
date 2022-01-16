@@ -150,7 +150,7 @@
             </p>
 
 2. Calibration Derivation Version . 
-    1. Homography of one picture (单应) is the ```world -> (u,v)```. Note we assume zw = 0 as zc (z in the triangle) is calculated. 
+    1. Homography(单应) describes the relationship between the same scene on two planes. If we assume zw = 0, is the ```world -> (u,v)```. 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/147690862-fb9f5d49-0cb8-4d4f-b4c3-5b172cc35af4.JPEG" height="300" width="width"/>
         </p>

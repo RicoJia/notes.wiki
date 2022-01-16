@@ -328,9 +328,20 @@ mirror push to your own repo:
 
 
 6. [adding another account on your computer](https://code.tutsplus.com/tutorials/quick-tip-how-to-work-with-github-and-multiple-accounts--net-22574)
-    
+
+### Gitlab
+1. Mirrored repos from github
+    - [Create, force update](https://docs.gitlab.com/ee/user/project/repository/mirror/index.html#force-an-update)
+2. [Show markdown](https://gitlab.com/gitlab-org/gitlab/-/blob/master/doc/user/markdown.md#math)
+    - either do ``` $`a^2+b^2`$ ```, or do:
+        ```
+            ```math
+            a^2 + b^2
+            ```
+        ```
+
 ## References
-- [render latex](https://www.codecogs.com/latex/eqneditor.php):
+1. [render latex](https://www.codecogs.com/latex/eqneditor.php):
     - Render it, and copy the url from a drop down menu
 
 
