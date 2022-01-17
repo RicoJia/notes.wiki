@@ -6,11 +6,13 @@
     2. ```c+s+x``` see extensions
     3. ```c+,``` for settings
     4. ```ctrl + o``` 
-2. setup projects
+    5. see installations, ```<F1>```
+
+2. Plugins 
+    - markdown: ```c-space``` see the autocomplete
 
 2. TODOs
 Sync 
-autocomplete, 
 version lens 
 rainbow_brackets 
 github integration: 

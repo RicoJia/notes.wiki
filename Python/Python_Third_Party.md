@@ -5,6 +5,9 @@
     - ```esc esc up``` to close window
     - set break point another file
     - ```c-p```: preferences
+    - to quit: 
+2. last command in command window: ctrl-n, p 
+
 ========================================================================
 ## Numpy
 ========================================================================

@@ -1,50 +1,41 @@
 ========================================================================
-## Parablas Gramaticas
+## Vida Cotidiana 
 ========================================================================
-1. Dentro
-    - Hace frio vamos dentro/adentro (adentro: inside a place, dentro inside something)
-    - estamos adentro con amigos
-    - estan los ninos dentro o fuera 
-    - el juguete esta dentro de la caja
-    - estoy poniendo los calcetines dentro del cajon 
-    - bolsa (bag)
+1. around 8'o clock: ```a eso de las ocho```
+    1. es la una, es la una y veinte, es la una con cuarenta
+    2. Es las dos menos diez
 
-2. Tiempo
-    - ```a eso de las ocho```: around 8 o clock
-
-3. Si supieramos (if we knew) el true cost-to-goal, podriamos elegir (would) una ruta con facilidad. Pero no lo sabemos ahorita
-    1. al azar: random. Elegimos una ruta al azar
-
-========================================================================
-## Parablas Basicas
-========================================================================
-1. Colores
-    - Morada (purple)
-    - grises (grey)
-    - violeta (violet)
-    - el amarillo es perfecto para la habitacion del bebe
-
-2. Las instalaciones
-    - estacionamiento, aparcamiento. estacionar
-    - equipo: equipment
-    - coches:
-        - furgoneta
+2. como estas? 
+    - So so: asi asi, dos tres (mexico), mas o menos, so so
+    - feeling bad - fatal: terrible
+    - superbien
+    - no complaints: no me quejo
+    - (just chillin): aqui no mas 
 
 3. los quehaceres: tareas rutinarias, tareas domesticas
-    - quero hacer los quehaceres despues de desayunar
-    - mi abuelita quita el polvo cada dia
-    - regar plantas 
-    - la mopa (mop). Yo trapeo el suelo
-    - hacer la maleta (suitcase)
-    - hacer la compra (shopping)
-    - hacer cola (stand in line)
-    - hacer falta
-    - hacer un viaje
-    - hacer un dagno; lo que me dijiste ayer me hizo mucho dano (hurts a lot)
+    - I wanto do housework after breakfast: quero hacer los quehaceres despues de desayunar
+    - My grandma dedust every day. mi abuelita quita el polvo cada dia
+    - Water plans: regar plantas 
+    - Mop: la mopa (mop). 
+    - I mop the floor every day: Yo trapeo el suelo
+    - I'm packing: hacer la maleta (suitcase)
+    - I go shopping: hacer la compra 
+    - (stand in line): hacer cola 
+    - I need a good pair of boots for this weather: me hace tanta falta un par de botas buenas para **este clima** 
+    - take a trip: hacer un viaje
+    - do a lot of damage: hacer un dagno. lo que me dijiste ayer me hizo mucho dano 
     - make fun of: no te burles de mi 
 
-4. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
-    1. become:  quiero hacerme una abogada. Me quiero convertir una abogada
+4. Clase
+    1. classroom: el salon de clase
+    2. backpack: la mochila
+    3. board: la pizarra
+    4. chalk: la tiza
+    7. eraser: la goma
+
+5. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
+    1. become: quiero hacerme una abogada. 
+        - Me quiero convertir una abogada
     2. past tense
         - yo me mude a san diego hace un ano 
         - Hace ocho anos que juego al tenis : I've been playing tennis for 8 eyars. 
@@ -54,84 +45,56 @@
         - viajaba hacia tres dias cuando perdi mi passaporte
         - veia la tele desde hacia cuarenta-y-cinco minutos cuando se fue la electricidad 
     4. weather: 
-        - hace sol, hace viento (windy), hace fresco (chilly), hace buen tiempo, hace mal tiempo
-    
-5. como estas? 
-    - So so: asi asi, dos tres (mexico), mas o menos, so so
-    - Feeling hot: bien bueno: sexy?? 
-    - feeling bad - fatal: terrible
-    - superbien
-    - no complaints: no me quejo
-    - (just chillin): aqui no mas 
+        - sunny: hace sol, windy: hace viento, chilly: hace fresco (chilly), Good weather: hace buen tiempo, Bad weather: hace mal tiempo
 
-6. Clase
-    1. classroom: el salon de clase
-    2. backpack: la mochila
-    3. board: la pizarra
-    4. chalk: la tiza
-    5. pen: el boli
-    6. pencil: el lapiz
-    7. eraser: la goma
-    8. office hour: la hora de oficina
-
-7. Pasatiempos
-    1. deportes
-        - swimming: natacion
-        - videogame: videojuego
-        - reading: la literatura
-        - baking: la reposteria
-        - puzzles: rompecabeza
-            - armar: put together. armar rompecabeza
-        - knitting: el punto
-            - falda del punto 
-            - hoy por fin quite el punto
-        - arts and crafts: los manualidades: los artesanos locales venden sus manualidades en el mercado
-        - 桌游: los juegos de mesa
-        - cooking: la cocina
-        - gardening: la jardineria
-        - chess: el ajedrez: quieres jugar al ajedrez conmigo? 
-            - voy a sacar el ajedrez (take out) y te enseno a jugar
-    2. we had a lot of fun - **nos divertimos mucho** 
-        - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
-        - You can use my old phone if you can't manage to find yours. Puedes usar mi phone viejo si no logras encontrar el tuyo. 
-        - She attends an all-girl school. Ella asiste a un colegio de ninas
-        - The gym has a lot of courts for playing sport. El gimnasio tiene muchas canchas para practicar deportes
-        - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
-        - Prepare your things for the trip. Prepara las cosas para la **excursion**
-        - The night before. La noche anterior
-        - spoon cuchara 
-        - we brought fork and knife: Trajimos tenedor y cuchillos
-
-12. compras
-    - jeans: pantalones vaqueros
-    - suit: traje
-    - tie: **corbata**
-    - vest: chaleco 
-    - wedding dress: vestido de novia
-    - underwear: rope interior
+6. Less Familiar
     - bra: sosten, sujetador
     - thong: tanga
     - panties: panti
     - tights: medias
     - robe: bata
-    - trunks: banador
     - leggings: mallas
-    - track suit: chandal 
-    - coat: abrigo
-    - jacket: chaqueta
-    - raincoat: impermeable
-    - parka: parka
-    - flip flops: chancletas
-    - sandals: sandalias
     - heels: tacones
-    - boots: **botas** 
-    - scarf: **bufanda** 
-    - sunglasses: gafas del sol
-    - gloves: **guantes** 
     - earrings: aretes
-    - watch: reloj
-    - necklace: collar
-    - cap: gorra. hat: gorro
+
+7. deportes
+    - reading: la literatura
+    - baking: la reposteria
+    - puzzles: rompecabeza
+        - armar: put together. armar rompecabeza
+    - knitting: el punto
+        - Knitted skirt: falda del punto 
+    - gardening: la jardineria
+    - Would you like to play chess with me? quieres jugar al ajedrez conmigo? 
+        - I will take out the chess and show you how to play: voy a sacar el ajedrez (take out) y te enseno a jugar
+
+========================================================================
+## Diversion (Fun)
+========================================================================
+1. we had a lot of fun - **nos divertimos mucho** 
+    - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
+    - You can use my old phone if you can't manage to find yours. Puedes usar mi phone viejo si no logras encontrar el tuyo. 
+    - She attends an all-girl school. Ella asiste a un colegio de ninas
+    - The gym has a lot of courts for playing sport. El gimnasio tiene muchas canchas para practicar deportes
+    - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
+    - Prepare your things for the trip. Prepara las cosas para la **excursion**
+    - The night before. La noche anterior
+    - spoon cuchara 
+    - we brought fork and knife: Trajimos tenedor y cuchillos
+
+========================================================================
+## Frases
+========================================================================
+1. miss 
+    - perder el bus (miss)
+    - perder el control
+2. Por lo que he visto
+3. Hablamos muy duro (harshly)
+    - hablamos muy fuerte 
+6. touch ppl - tocar a la gente
+7. very friendly: 
+    - calido (energico)
+9. poorly qualified - estan mal calidficado para trabajar
 
 ### Verbos 
 1. pisar (step)
@@ -145,36 +108,15 @@
     2. verbos: olvidarse de ... (se doesn't need object). olvidar needs one
 
 ### Sustantivos
-1. Adorno: ornament. El adorno blanco es muy bonito
-2. Cuardernos: notebook 
-3. campo verde: green field
-4. la aceituna: olives
-5. faldas: skirts. faldas violetas
-
-### Time 
-1. es la una, es la una y veinte, es la una con cuarenta
-2. Es las dos menos diez
+1. ornament: Adorno. El adorno blanco es muy bonito
+2. notebook: Cuardernos 
+4. olives: la aceituna
+5. skirts: faldas faldas violetas
 
 ========================================================================
-## Frases
+## Eventos 
 ========================================================================
-1. miss 
-    - perder el bus (miss)
-    - perder el control
-2. Por lo que he visto
-3. Hablamos muy duro (harshly)
-    - hablamos muy fuerte 
-4. perhaps - a lo mejor 
-5. We like to party - nos encanta la fiesta
-6. touch ppl - tocar a la gente
-7. very friendly: 
-    - amigables
-    - fogoso (passion)
-    - calido (energico)
-8. Physical dynamics - estas dinamicas mas corporales 
-9. poorly qualified - estan mal calidficado para trabajar
-
-7. Stop screaming - para de gritar
+1. Stop screaming - para de gritar
     - where are you? donde andas
     - watch your step: mira por donde andas
     - Is that ok? - **te parece?**
@@ -183,7 +125,50 @@
     - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
     - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
 
-### Trabajo
+2. What Am I going to wear? Que me voy a poner? 
+    - Chill, I have a plan. Tranquilo, tengo un plan. 
+    - I'm going to send an invite. Voy a mandar una invitacion a varios amigos 
+    - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
+    - I will take care: Yo me encargo
+    - Are you going to sub me? Me vas a sustituir
+
+3. How insistent you are: que insistente eres
+    - You may drive me crazy any time. Me volveras loca cualquier dia 
+    - I will do it. Lo hare
+    - Many thanks! Mil Gracias
+    - You won't regret it - No te vas a arrepentir
+    - The karaoke will be a great success! El karaoke sera un gran exito 
+
+4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada
+    - I don't want to think about him. No quiero pensar en el
+    - it's already so stressful: ya es bastante estresante
+    - How much will the surgery cost? Cuanto valdra la cirugia?
+    - A lot of money. Bastante dinero.
+    - But my insurance will almost cover all of it. Pero casi todo me lo cubre mi seguro
+    - Will you be able to eat breakfast? Podras desayunar esa manana?
+    - I can make you some food. Puedo hacer alguna comida
+    - I will go to the operation On empty stomach. Ire en ayunas a la operacion
+    - I was just joking - solo bromeaba
+    - (don't get angry) - No te enfades, Raulito
+    - Everything will go well - todo saldra bien
+    - We will see. Ya veremos
+    - May god hear you -  Que dios te oiga
+
+5. The walls are so thin that I can hear the neighbors. Las paredes son finas que oigo a los vecinos hablar
+    - pass me the butter please. Pasame la mantequilla
+    
+6. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo
+    - What do you look like: que aspecto tienes? 
+    - The printer isn't letting me print. La **impresora** no me deja imprimir
+    - ink. Tinta
+    - it's a very sensual dance: es un baile muy sensual
+    - It's a show nobody can miss: es un **espectaculo** que nadie se puede perder
+    - We don't know anything about it. No sabemos nada **al repecto** 
+    - dough filled with beef. Masas (pastry) rellenas (also, refill, but filled in cooking) con carne, verduras.
+    - We have nothing planned for that! No tenemos nada planeado para esto
+========================================================================
+## Trabajo 
+========================================================================
 1. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
     1. Los latinos migran por la falta de oportunidades laborales
     2. I came to realize - si me doy cuenta 
@@ -222,22 +207,7 @@
     - How do I invite her? Como la invito
     - So stressful. Que nervios
 
-4. What Am I going to wear? Que me voy a poner? 
-    - Chill, I have a plan. Tranquilo, tengo un plan. 
-    - I'm going to send an invite. Voy a mandar una invitacion a varios amigos 
-    - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
-    - I will take care: Yo me encargo
-    - Are you going to sub me? Me vas a sustituir
-
-5. How insistent you are: que insistente eres
-    - You may drive me crazy any time. Me volveras loca cualquier dia 
-    - I will do it. Lo hare
-    - Many thanks! Mil Gracias
-    - You won't regret it - No te vas a arrepentir
-    - The karaoke will be a great success! El karaoke sera un gran exito 
-    - Apropiado: appropriate
-
-6. I will make the decision - voy a tomar la decision
+4. I will make the decision - voy a tomar la decision
     - as soon as I know if: en cuanto sepa 
     - One of our singers is sick. Una de mis coristas esta enferma
     - We will have an answer in 2 weeks: Tendremos una repuesta en dos semanas
@@ -248,7 +218,8 @@
     - I thought they would be 15. Pense que **serian** quince
     - When will we decide on that? Cuando decidiremos esto?
     - You have to tell Miguel: tendras que **decirselo** tu a miguel (se is used before lo, instead of le)
-    - I suppose if we extend the tour, we will have enough time for 20 cities. Supongo q si alargamos la gira, tendremos tiempo para veinte ciudades
+
+5.  I suppose if we extend the tour, we will have enough time for 20 cities. Supongo q si alargamos la gira, tendremos tiempo para veinte ciudades
     - I will put down a meeting with him in my agenda. **Pondre una reunion con el en mi agenda** 
     - Finalizing the details of the trip. Ultimar los detalles de la gira
     - I didn't see him around the recording studio - No lo he visto por el estudio de grabacion
@@ -258,7 +229,23 @@
     - My friend wants to know her better - Mi amiga quiere conocerlo mejor 
     - If we finish this late: si **terminamos tarde de esto**
 
-### Medico
+6. This sounds like how I usually work - asi suelo trabajar
+    - tend to. **soler: tend to**
+    - Can you complete the two forms? Podra completar los dos formularios 
+    - If not, we will return your money. Si no, devovelremos su dinero
+    - My agency gurantees 100% success. Mi agencia garantiza exito 100% 
+    - The other day: el otro dia. 
+    - another day: otro dia: We will continue this convo another day. seguiremos esta conversacion otro dia. 
+    - I'm very busy, We will talk at night. Maybe dinner together? estoy tan ocupado. Hablaremos mas a la noche. quiza cenando juntos? 
+
+2. I (manage) run a family business: yo dirijo una empresa familiar
+    - My company offers summer camps with sports and Esp classes. Mi empresa ofrece campamentos de verano con clases de deportes y espanol
+    - 100% - cien por ciento
+
+
+========================================================================
+## Medico 
+========================================================================
 1. Los sintomas
     - Como se siente
     - No muy bien
@@ -297,22 +284,15 @@
     - Do you set an alarm? Te pondras la alarma? 
     - If I sleep late there won't be the surgery. Si me quedo dormido no habra la cirugia
 
-4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada
-    - I don't want to think about him. No quiero pensar en el
-    - it's already so stressful: ya es bastante estresante
-    - How much will the surgery cost? Cuanto valdra la cirugia? 
-    - A lot of money. Bastante dinero. 
-    - But my insurance will almost cover all of it. Pero casi todo me lo cubre mi seguro
-    - Will you be able to eat breakfast? Podras desayunar esa manana? 
-    - I can make you some food. Puedo hacer alguna comida
-    - I will go to the operation On empty stomach. Ire en ayunas a la operacion
-    - I was just joking - solo bromeaba
-    - (don't get angry) - No te enfades, Raulito
-    - Everything will go well - todo saldra bien
-    - We will see. Ya veremos
-    - May god hear you -  Que dios te oiga
+4. Are you going to give me some medical advice? Tu me daras consejo medico? 
+    - I have skin rashes in my shoulder. Tengo un erupcion **cutanea** (skin) en mi espalda.
+    - What are friends for? Para que estan las amigas? 
+    - Tonight will be fun: esta noche sera divertida. 
 
-### La cocina: 
+========================================================================
+## Cocina 
+========================================================================
+
 1. Es la especialidad del restaurante del que soy cocinera. Te gustaria que te aconsejera
     - No deberias molestarte (don't bother, no te molestes, no se moleste). Estoy siguiendo la receta de mi mama que es espanola 
     - Limpio el calamar debajo el chorro del agua
@@ -344,7 +324,9 @@
     - It's been a few months since I felt down. Hace varias meses que me siento bajo de animo (animo, mood)
     - I knocked on the door but nobody came to open it. Llame a la puerta pero nadie a abrirla
 
-### Vida Cotidiana
+========================================================================
+## Historia y filosofia
+========================================================================
 1. A supreme being: creo en un ser superior
     - He died at an early age: murio a temprana edad.
     - close the door when you need privacy. Cierra la puerta cuando necesites privacidad.
@@ -358,28 +340,20 @@
     - I only repeat once: Solo lo dire una vez.
     - You guys don't ask me to repeat it. No me pidan que lo repita
 
-2. Are you referring to something concrete? You have to tell me what happened. Te refieres a algo concreto? tienes que contarme lo q paso?
-    - They discussed where to go, and they thought they'd never talk to each other. Discutieron adone ir de vacacciones. Y pensaron q no volverian a hablarse
-    - These are the fights of lovers: so peleas de enamorados
-    - Their anger won't last for over half an hour: su enojo no duraria mas de media hora.
-    - Half an hour later they're making peace. Media hora mas tarde hicieron las paces.
-    - They fought again: se pelearon de nuevo.
-    - defending the other's idea. Defendiendo la idea del otro.
-    - You're good at reading ppl: eres tan buen conocedor de las personas.
-    - someone criticizes my way of doing things. Alguien critica mi forma de hacer las cosas.
-    - The walls are so thin that I can hear the neighbors. Las paredes son finas que oigo a los vecinos hablar
-    - pass me the butter please. Pasame la mantequilla
+2. Not as popular as before: no es tan popular como lo era 
+    - The restaurant has a very good vibe: el restaurante tiene un **ambiente** muy agradable
+    - Christmas island is famous for the diverse species of crabs living there. La isla de navidad es famosa por **las diversas especies** de cangrejos que viven en ella
+    - Apparently it's the widest street in the world: **al parecer** es la avenida mas ancha del mundo.
 
-### Social
+========================================================================
+## Amor  
+========================================================================
 1. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. 
-    - I'm very busy, We will talk at night. Maybe dinner together? estoy tan ocupado. Hablaremos mas a la noche. quiza cenando juntas? 
     - how many years do you think he has? cuantos anos crees que tendra? 
     - Am I going to meeting someone normal sometime? Encontrare alguna vez un hombre normal? 
 
 2. When you expect less, you will find someone perfect: cuando menos te lo esperes, conoceras a alguien perfecto para ti. 
     - I will tell miguel so that he will come tonight. Avisare a miguel para que venga esta noche
-    - The other day: el otro dia. 
-    - another day: otro dia: We will continue this convo another day. seguiremos esta conversacion otro dia. 
     - Are you going to see this dude again? Vas a ver a ese tipo de nuevo? 
     - We will find someone perfect to share our lives with: encontraremos a alguien para compartir nuestras vidas
     - I want to try this dating app that you like: Creo q probare esa aplicacion de citas que te gusta. Como se llama? 
@@ -390,30 +364,20 @@
     - If you don;t relax, you won't bring positive energy to your life. Si no te relajas no atraeras energia positiva a tu vida. 
     - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi curandero. 
 
-3. If I don't go out more, I will never get a larger social circle 
-    - Si no salgo mas, nunca ampliare mi circulo social 
+3. If I don't go out more, I will never get a larger social circle Si no salgo mas, nunca ampliare mi circulo social 
     - That's the attitude. Esa es la actitud
     - If I get another date: Si consigo una otra cita
     - Are you going to come with me to the shopping mall to renew my closet? Me acompanaras al centro de commercial a renovar mi armario? 
 
-4. Are you going to give me some medical advice? Tu me daras consejo medico? 
-    - I have skin rashes in my shoulder. Tengo un erupcion **cutanea** (skin) en mi espalda.
-    - What are friends for? Para que estan las amigas? 
-    - Tonight will be fun: esta noche sera divertida. 
-
-5. My ex-husband was older than me - Mi exmarido era mas mejor que yo
+4. My ex-husband was older than me - Mi exmarido era mas mejor que yo
     - Before you tell me your stories, I have some questions for you. Antes de que usted me cuente su historia, quiero hacerle algunas preguntas. 
     - Thanks for receiving me. Gracias por recibir me. 
     - I've heard many good things about you - he oido tantas cosas buenas sobre usted.
     - I've missed my media naranja - la he exprimido a mi media naranja
-    - This sounds like how I usually work - asi suelo trabajar
-        - **soler** tend to. 
     - love will arise more easily - surgira mas facilmente el amor
     - If I relax: Si me relajo
-    - 100% - cien por ciento
-    - My agency gurantees 100% success. Mi agencia garantiza exito 100% 
-    - If not, we will return your money. Si no, devovelremos su dinero
-    - I trust you. Tengo confianza en usted
+
+5. I trust you. Tengo confianza en usted
     - If i have one more love failure - si tengo un fracaso amoroso mas
     - I will throw in the towel (admit failure), voy a tirar la toalla
     - soulmate - almas gemelas (twins) 
@@ -421,11 +385,13 @@
     - I need to hear this: necesito oir eso 
     - I'm going to die alone: voy a terminar solo en la vida
     - You won't die alone: no acabara sola
-    - Can you complete the two forms? Podra completar los dos formularios 
     - You will have to find time: tendra q hacer tiempo. 
     - Love is impatient to find you: el amor esta impaciente por encontrarla. 
 
-6. I will call dibs on: Yo (pedirse) me pido la cama mas grande
+========================================================================
+## Social 
+========================================================================
+1. I will call dibs on: Yo (pedirse) me pido la cama mas grande
     - I will maka a mummy costume for halloween: Hare un **disfraz** de momia para halloween
     - I will get a new job: yo conseguire un nuevo trabajo
     - They will bring snacks - traeran **botanas** 
@@ -434,8 +400,18 @@
     - We waited for an hour for the author to sign on our book: esperamos una hora para que el autor firmara (signed) nuestro libro
     - Approach the dog carefully: acercate al perro con cuidado
 
-7. Not as popular as before: no es tan popular como lo era 
-    - offering to take care of my dog: ofrecerte a cuidar mi perro 
+2. They discussed where to go, and they thought they'd never talk to each other. Discutieron adone ir de vacacciones. Y pensaron q no volverian a hablarse
+    - Their anger won't last for over half an hour: su enojo no duraria mas de media hora.
+    - Half an hour later they're making peace. Media hora mas tarde hicieron las paces.
+    - They fought again: se pelearon de nuevo.
+    - defending the other's idea. Defendiendo la idea del otro.
+    - You're good at reading ppl: eres tan buen conocedor de las personas.
+    - someone criticizes my way of doing things. Alguien critica mi forma de hacer las cosas.
+
+========================================================================
+## Mascota 
+========================================================================
+1. offering to take care of my dog: ofrecerte a cuidar mi perro 
     - Does it become nervious when you were gone for so long? Se pone nervioso cuando **te vas** por tanto tiempo? 
     - His behavior doesn't change: su comportamiento no cambia
     - Don't forget to feed the dog twice a day: no te olvides de darle de comer (al perro) dos veces al dia
