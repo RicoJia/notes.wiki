@@ -80,6 +80,19 @@
     - spoon cuchara 
     - we brought fork and knife: Trajimos **tenedor** y cuchillos
 
+2. Holiday season: la temporada de vacacciones
+    - It's a must that all students know how to swim. **Es obligatorio** que todos los estudiantes **sepan** nadar
+    - I'm not an experto. Yo no soy **experta**
+    - My instructors truly are. Mis instructores **si lo son** 
+    - I fall: me caigo
+    - Do I like sailing? Me gusta navegar? 
+    - If it is (peaceful) - Si lo esta
+    - I enjoy myself in the sea: me distraigo en el mar. 
+    - It's healing: es curativo
+    - However, in an emergency situation - Sin embargo, en una situacion de emergencia
+    - Are you interested in participating: estas interesado en participar? 
+    - Would you bring me a coffee? Me trae un cafe por favor? 
+
 ========================================================================
 ## Frases
 ========================================================================
@@ -237,6 +250,9 @@
     - This way, I set a good example for my students: **doy ejemplo** a los estudiantes
     - Do I fit in the Kayak? **Quepo en el kayak** 
     - It's a Kayak for only one adult. Es un kayak **adecuado por** un adulto 
+    - I have 1 kayak: tengo **dispongo de** un kayak
+    - At the beginning of the cam, I propose several activities: **al principio del campamento**, propongo varias actividades. 
+    - Among the many activities, the students and the counselors choose the ones they prefer. **Entre las muchas actividades**, los estudiantes y **monitores** escogen las que ellos **prefieren**. 
 
 ========================================================================
 ## Medico 
@@ -335,6 +351,9 @@
     - The restaurant has a very good vibe: el restaurante tiene un **ambiente** muy agradable
     - Christmas island is famous for the diverse species of crabs living there. La isla de navidad es famosa por **las diversas especies** de cangrejos que viven en ella
     - Apparently it's the widest street in the world: **al parecer** es la avenida mas ancha del mundo.
+
+3. Mankind is mortal: El hombre es mortal
+    - (Wisdom comes with age.) The devil's wisdom comes more from age than from being the devil: Mas sabe el diablo por viejo que por diablo.
 
 ========================================================================
 ## Amor  
