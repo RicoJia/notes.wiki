@@ -60,6 +60,24 @@
 
 8. ```np.clip()``` is slow because it returns a copy of an array. Alternative: ```np.core.umath.clip``` faster
 
+9. indexing
+    - Boolean indexing: shows only indices with True. **Not applicable to list**
+        ```python
+        arr = np.ones((4,3))
+        arr[[True,False, False, False]] # shows first row. Different than arr[[1,0,0,0]], which shows [row1; row0; row0; row0]
+        ```
+    - Create np mask: 
+        ```python
+        foo = np.array([[3, 9, 7]])
+        foo == 3
+        # see 
+        ## [[ True False False]]
+        
+        foo *= np.NINF
+        np.isinf(foo)
+        ```
+    - ```np.any(axis)```: returns True any element along the axis has element true.
+
 ### numpy matrix
 1. transpose: ```arr.transpose()```
 
