@@ -6,7 +6,6 @@
     2. Es las dos menos diez
 
 2. como estas? 
-    - So so: asi asi, dos tres (mexico), mas o menos, so so
     - feeling bad - fatal: terrible
     - superbien
     - no complaints: no me quejo
@@ -18,11 +17,11 @@
     - Water plans: regar plantas 
     - Mop: la mopa (mop). 
     - I mop the floor every day: Yo trapeo el suelo
-    - I'm packing: hacer la maleta (suitcase)
-    - I go shopping: hacer la compra 
+    - I'm packing: **hacer la maleta** (suitcase)
+    - I go shopping: **hacer la compra** 
     - (stand in line): hacer cola 
     - I need a good pair of boots for this weather: me hace tanta falta un par de botas buenas para **este clima** 
-    - take a trip: hacer un viaje
+    - take a trip: **hacer un viaje** 
     - do a lot of damage: hacer un dagno. lo que me dijiste ayer me hizo mucho dano 
     - make fun of: no te burles de mi 
 
@@ -73,14 +72,13 @@
 ========================================================================
 1. we had a lot of fun - **nos divertimos mucho** 
     - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
-    - You can use my old phone if you can't manage to find yours. Puedes usar mi phone viejo si no logras encontrar el tuyo. 
     - She attends an all-girl school. Ella asiste a un colegio de ninas
     - The gym has a lot of courts for playing sport. El gimnasio tiene muchas canchas para practicar deportes
     - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
     - Prepare your things for the trip. Prepara las cosas para la **excursion**
     - The night before. La noche anterior
     - spoon cuchara 
-    - we brought fork and knife: Trajimos tenedor y cuchillos
+    - we brought fork and knife: Trajimos **tenedor** y cuchillos
 
 ========================================================================
 ## Frases
@@ -94,11 +92,8 @@
 6. touch ppl - tocar a la gente
 7. very friendly: 
     - calido (energico)
-9. poorly qualified - estan mal calidficado para trabajar
 
 ### Verbos 
-1. pisar (step)
-    - se pisa el papel en el suelo
 2. llevas, spend
     - Cuantos anos llevas viviendo aqui?
 3. gastar
@@ -111,13 +106,11 @@
 1. ornament: Adorno. El adorno blanco es muy bonito
 2. notebook: Cuardernos 
 4. olives: la aceituna
-5. skirts: faldas faldas violetas
 
 ========================================================================
 ## Eventos 
 ========================================================================
 1. Stop screaming - para de gritar
-    - where are you? donde andas
     - watch your step: mira por donde andas
     - Is that ok? - **te parece?**
     - Let's take a taxi directly to there - Tomaremos un taxi directo hacia alli
@@ -126,16 +119,12 @@
     - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
 
 2. What Am I going to wear? Que me voy a poner? 
-    - Chill, I have a plan. Tranquilo, tengo un plan. 
-    - I'm going to send an invite. Voy a mandar una invitacion a varios amigos 
     - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
     - I will take care: Yo me encargo
     - Are you going to sub me? Me vas a sustituir
 
 3. How insistent you are: que insistente eres
-    - You may drive me crazy any time. Me volveras loca cualquier dia 
     - I will do it. Lo hare
-    - Many thanks! Mil Gracias
     - You won't regret it - No te vas a arrepentir
     - The karaoke will be a great success! El karaoke sera un gran exito 
 
@@ -147,14 +136,14 @@
     - But my insurance will almost cover all of it. Pero casi todo me lo cubre mi seguro
     - Will you be able to eat breakfast? Podras desayunar esa manana?
     - I can make you some food. Puedo hacer alguna comida
-    - I will go to the operation On empty stomach. Ire en ayunas a la operacion
+    - I will go to the operation On empty stomach. Ire **en ayunas** a la operacion
     - I was just joking - solo bromeaba
     - (don't get angry) - No te enfades, Raulito
     - Everything will go well - todo saldra bien
     - We will see. Ya veremos
     - May god hear you -  Que dios te oiga
 
-5. The walls are so thin that I can hear the neighbors. Las paredes son finas que oigo a los vecinos hablar
+5. The walls are so thin that I can hear the neighbors. Las paredes son tan finas que oigo a los vecinos hablar
     - pass me the butter please. Pasame la mantequilla
     
 6. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo
@@ -166,6 +155,7 @@
     - We don't know anything about it. No sabemos nada **al repecto** 
     - dough filled with beef. Masas (pastry) rellenas (also, refill, but filled in cooking) con carne, verduras.
     - We have nothing planned for that! No tenemos nada planeado para esto
+
 ========================================================================
 ## Trabajo 
 ========================================================================
@@ -174,18 +164,14 @@
     2. I came to realize - si me doy cuenta 
     3. If I laugh, ppl will look at me a bit weird - si me rio, la gente me ve un poco raro 
     4. unpuctual - impuntual
-    5. most of the times - la mayoria de las veces
     6. I think it's something that there's a lot: es algo que lo hay mucho 
     7. is it true? es asi? 
     8. Is there a time ... played a role, daily life? En alguno momento estos estereotipos han jugado el papel en tu vida **cotidiana**? 
     9. ordenado: very organized
     10. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
     11. at the end: en el fondo
-    12. I'm not denying that: Eso no te lo voy a negar
     13. energized, turned on - prendido, activo
     14. move from one place to another - nos movemos de un lado para el otro
-    15. it's up to us: esta en nosotros
-    16. reinforce: reforzar
     17. by default: por defecto
         - por nuestra cuenta: on our own
 
@@ -241,7 +227,16 @@
 2. I (manage) run a family business: yo dirijo una empresa familiar
     - My company offers summer camps with sports and Esp classes. Mi empresa ofrece campamentos de verano con clases de deportes y espanol
     - 100% - cien por ciento
-
+    - Every year I choose 4 schools to recieve here: Cada ano elijo cuadro escuelas para recibirlas aqui
+    - I demand the students to be responsible and speak spanish - **Exijo** que los estudiantes sean responsables y hablen espanol
+    - What do you think about it?  Que opinas/piensas/crees de esto? 
+    - What do you think might be the reason, the root cause? Que crees que seria la razon? La causa de raiz
+    - I know this region very well, it's a great advantage. Yo **conozco muy bien esta zona**, es un gran **ventaja!**
+    - I don't kayak, but I supervise the instructors and the students. Yo no **hago Kayak**, **sino que superviso** a los instructores y a los estudiantes
+    - Even so (inspite of ...), I put on my life jacket. **Aun asi**, me pongo el chalco salvavidas.
+    - This way, I set a good example for my students: **doy ejemplo** a los estudiantes
+    - Do I fit in the Kayak? **Quepo en el kayak** 
+    - It's a Kayak for only one adult. Es un kayak **adecuado por** un adulto 
 
 ========================================================================
 ## Medico 
@@ -254,7 +249,6 @@
     - Have a good one: que le vaya bien
     - Take care: cuidese
     - I have some pain: Tengo dolor
-    - Que tengo?
     - Tiene gripe: flue, la prueba: test
     - are you having a (fever): Tiene fiebre
     - Are you bleeding: estas sangrando?
@@ -263,16 +257,13 @@
     - prescription: la receta
 
 2. Treatment: el tratamiento
-    - what's his last name? cual es su apellido?
-    - cuantos anos tiene?
     - Do you have medical insurance? Tiene seguro medico?
     - Please show me your insurance card. Me presta su tarjeta de seguro medico por fa
     - How much do you weigh: cuando pesa
     - How tall are you: cuando mide (medir, measure)
     - What hurts? que le duele?
     - Do you have any allergy? Tiene alguna alergia?
-    - I have your results: Tengo tus resultados
-    - el medicamento: the medication.
+    - The medication. El medicamento
 
 3. In the end I decide to take the surgery. Al final decidi que **me hare la cirugia** 
     - It looks good to me. What day will it be? Me parece super! Que dia sera
