@@ -150,7 +150,7 @@
             </p>
 
 2. Calibration Derivation Version . 
-    1. Homography of one picture (单应) is the ```world -> (u,v)```. Note we assume zw = 0 as zc (z in the triangle) is calculated. 
+    1. Homography(单应) describes the relationship between the same scene on two planes. If we assume zw = 0, is the ```world -> (u,v)```. 
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/147690862-fb9f5d49-0cb8-4d4f-b4c3-5b172cc35af4.JPEG" height="300" width="width"/>
         </p>
@@ -380,6 +380,8 @@
                 <p align="center">
                 <img src="https://user-images.githubusercontent.com/39393023/148303585-2f5de0ca-d0c5-4349-8e30-79bf1d6af0fc.png" height="200" width="width"/>
                 </p>
+
+            5. normalize the image before outputting: ```cv2.normalize(disparity, self.normalized_disparity, alpha=255, beta=0, norm_type=cv2.NORM_MINMAX)```, dst can be anything. can pass None
      
 
     10. Challenges of Stereo System
@@ -404,7 +406,7 @@
             <img src="https://user-images.githubusercontent.com/39393023/147799177-855bb335-5136-4d5b-b95a-72e79f0a8855.JPEG" height="400" width="width"/>
             </p>
 
-### Aruco Markers
+## Aruco Markers
 1. Aruco Markers [Reading Materials](https://www.cnblogs.com/yilangUAV/p/14436171.html)
     - Charuco is better
     - Detect Markers 

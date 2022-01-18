@@ -129,7 +129,15 @@ if __name__ == "__main__":
     from matplotlib import pyplot as plt
     PIC_FILE_PATH = "imgs/whyhard.png"
     img = cv2.imread(PIC_FILE_PATH)
-    edges = edge_detection_canny(img)
+    # edges = edge_detection_canny(img)
+
+    #TODO
+    result_img = np.zeros(img.shape)
+    result_img = cv2.normalize(img, img, 0, 50, cv2.NORM_MINMAX)
+    cv2.imshow("1", result_img)
+    # cv2.imshow("1", normalized_img)
+    cv2.waitKey(1000)
+
 
 
 
