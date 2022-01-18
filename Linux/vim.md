@@ -37,6 +37,7 @@
 		- "" stores the most recently deleted regs
 		- ```"0p``` means to put from the 0 register, which is the most recent. 
 	- **eol stands for end of line**
+
 ### Visual Mode
 - . means current line
 - Save a block in visual mode: 
@@ -315,4 +316,10 @@
         c. I modified ~/.vimrc for you complete me.
         d. I added .ycm_extra_conf.py in  ~/.vim/bundle/YouCompleteMe  
 
+========================================================================
+## Plugins 
+========================================================================
+1. update plugins 
+    - ```:source%```
+    - ```PluginClean``` and ```PlugClean```
 
