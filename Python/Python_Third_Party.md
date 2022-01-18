@@ -78,6 +78,11 @@
         ```
     - ```np.any(axis)```: returns True any element along the axis has element true.
 
+10. stacking: 
+    ```python
+    arr1 = np.array([1,2,3])
+    np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
+    ```
 ### numpy matrix
 1. transpose: ```arr.transpose()```
 
