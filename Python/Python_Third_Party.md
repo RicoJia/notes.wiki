@@ -149,6 +149,16 @@
     ```
     - This works on 1d array ```np.array.reshape (new_row, new_cln)``` 
 
+10. ```np.array.squeeze()```: remove axis with length 1
+   ```python
+    arr = np.array([[1,2,3]])
+    arr.squeeze()
+    # np.array([1,2,3])
+    # will not be in effect if no axis is of length 1.
+   ``` 
+
+11. ```np.dot()```: dot product of 2 vectors
+
 ### Misc Tool Functions
 1. ```np.argsort``` sorts along an axis (ascending order), and return the indices
     ```python
