@@ -158,6 +158,39 @@ pop, sort heap, pop, sort heap ...
     auto first_it = std::partition(ls.begin(), ls.end(), [&pivot](const int& i){return i < pivot; }); // is first_it the pivot? Not necessarily, because the order of the right-hand side might be screwed up!
     ```
     - So you need to partition on array NOT including the pivot, then splice onto it (for list), or do insert (vector)
+    - move stuff to the left of the pivot and right of the pivot. 
+        ```python
+        # always makes sure to_swap>=pivot. This makes the end a lot easier. 
+        def partition(self, l, r):
+            # this is the tricky part
+            # this way we start check from the very beginning, so we can guarantee that s is always >=
+            s = l
+            c = l
+            print( "l: ", l ,", r: ", r)
+            while c<r:
+                if (self.nums_[c] < self.nums_[r]):
+                    self.nums_[c], self.nums_[s] = self.nums_[s], self.nums_[c]
+                    s+=1
+                c+=1
+            self.nums_[r], self.nums_[s] = self.nums_[s], self.nums_[r]
+
+
+            # print("after: ", self.nums_[l:r+1], ", pos: ", s)
+            return s
+        ```
+    - Another great answer
+        ```python
+        def sortArray(self, nums):
+            if len(nums) <= 1:
+                return nums
+
+            pivot = random.choice(nums)
+            lt = [v for v in nums if v < pivot]
+            eq = [v for v in nums if v == pivot]
+            gt = [v for v in nums if v > pivot]
+
+            return self.sortArray(lt) + eq + self.sortArray(gt)
+        ```
 
 2.  what would you wish to do when you're stuck?
     - first is to know how exactly the algorithm works. Coming to realize we need splicing was a big change.
