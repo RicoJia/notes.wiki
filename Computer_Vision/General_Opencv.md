@@ -20,3 +20,14 @@
     ```python
     img = np.uint8(img)
     ```
+
+4. convexHull and get the 2D mask, then apply on RGB image
+    ```python
+    hull = cv2.convexHull(np.array(vertices))
+    mask = np.zeros(image.shape[:2], dtype="uint8")
+    cv2.fillPoly(mask, pts=[hull], color=[255,255,255])
+    image = cv2.bitwise_and(image, image, mask = mask)
+    ```
+
+5. Safeway to draw circle: 
+    ```cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)```

@@ -772,7 +772,13 @@
         - ```list.clear()```
         - ```list.remove("content")```
         - ```list.pop(INDEX)```
-
+    - Duplicates
+        ```python
+        ls = [1,2,3]
+        [ls] * 3    # ([[1,2,3], [1,2,3], [1,2,3]]), but are references to the same mutable. (so int is fine)
+        [ls for i in range(3)]  # these are separate ls.
+        (1,) * 3        # same thing for tuple
+        ```
 ### Tuple
 1. tuples are faster and smaller than list
 
@@ -851,6 +857,10 @@
 6. Pool - create sub-processes: TODO
     - what does ```pool.map()``` return? why do we need ```*```?
     - ```Nestable Pool```: nondaemonic pool?
+
+### Lessons Learned
+1. If a thread has no response, maybe it's dead. 
+    - if a thread appears with no response, then the thread is dead. 
 ========================================================================
 ## Data Structures
 ========================================================================

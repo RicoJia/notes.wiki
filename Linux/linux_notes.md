@@ -430,6 +430,11 @@ $ su
    ```
 6. make .bak to back up your stuff
 
+7. restart forticlient
+```bash
+sudo systemctl restart forticlient-scheduler.service
+```
+
 ### Common Errors & Small Adjustments
 1. Dummy output in sound
   ```bash

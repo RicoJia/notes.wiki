@@ -78,6 +78,11 @@
         ```
     - ```np.any(axis)```: returns True any element along the axis has element true.
 
+10. stacking: 
+    ```python
+    arr1 = np.array([1,2,3])
+    np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
+    ```
 ### numpy matrix
 1. transpose: ```arr.transpose()```
 
@@ -143,6 +148,16 @@
             [0, 1]]])
     ```
     - This works on 1d array ```np.array.reshape (new_row, new_cln)``` 
+
+10. ```np.array.squeeze()```: remove axis with length 1
+   ```python
+    arr = np.array([[1,2,3]])
+    arr.squeeze()
+    # np.array([1,2,3])
+    # will not be in effect if no axis is of length 1.
+   ``` 
+
+11. ```np.dot()```: dot product of 2 vectors
 
 ### Misc Tool Functions
 1. ```np.argsort``` sorts along an axis (ascending order), and return the indices

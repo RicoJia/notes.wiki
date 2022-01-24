@@ -3,7 +3,11 @@
 ========================================================================
 1. ```factorial(0) = 1```
 2. ```0^0=1```
-
+3. Evaluating polynomials: 
+    - Qin Jiu Shao (horner's):```((x+1)*x+2)*3 + ...```  minimizes number of multiplication. Addition is a lot faster than multiplication.
+    - Estrin's Scheme.  
+    ```(1+x) + (2+bx)*x^2 + (5+cv)*x^4 ...```, can be parallelized, like divide and conquer
+    
 ========================================================================
 ## Basic Calculus
 ========================================================================
@@ -166,6 +170,8 @@ There're errors in modern computers. We don't want A such that a small disturb o
     </p>
     
     - Disadvantages: sigma is really important!
+
+5. ```np.polyfit``` is better than ```scipy.curve_fit(non-linear, LM)```
 
 ### Gradient Based Optimization
 1. minimization uses gradient based methods: iteratively find a ```delta x```, using gradient. Gradient descent, Newton, Gauss-Newton, LM
