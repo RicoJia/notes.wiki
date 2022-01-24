@@ -43,7 +43,8 @@
     - Draw backs: 
       1. you need a mutex
       2. there're spurious wakeups
-      3. the Foo might finish before cv.wait even gets executed.
+      3. **the Foo might finish before cv.wait even gets executed.** 
+
 2. Solution to the drawbacks of pure cond var
     1. std::atomic is better than the one before
       ```cpp
@@ -222,7 +223,7 @@
       ```
     3. wait_until (TODO)
 
-5.```std::future::wait_for```
+5. ```std::future::wait_for```
     ```cpp
     std::future<int> fut = std::async(some_task);
     if (fut.wait_for(std::chrono::milliseconds(35)) == std::future_status::ready){}
