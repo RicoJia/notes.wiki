@@ -205,7 +205,8 @@
     - so future that's 1. moved, 2. shared_future 3. copied shared_future might point to the same shared state.
     - **therefore, we basically don't know if the dtor will block, because it depends on other threads.**
 
-4. Wait (std::future)
+#### std::future::wait
+1. Wait (std::future)
     1. future::wait(): blocks until result becomes available
         - ```valid() == true``` (shared_state)
     2. wait_for
@@ -223,7 +224,7 @@
       ```
     3. wait_until (TODO)
 
-5. ```std::future::wait_for```
+2. ```std::future::wait_for```
     ```cpp
     std::future<int> fut = std::async(some_task);
     if (fut.wait_for(std::chrono::milliseconds(35)) == std::future_status::ready){}
@@ -231,7 +232,7 @@
     - there are 3 states: ```std::future_status::ready```, ```std::future_status::timeout```, ```std::future_status::deferred```(if the task was deferred)
     - uses ```std::chrono::steady_clock```, which cannot be adjusted, so it might drift, due to scheduling, and maybe OS precision.
 
-6. **Recommended way to wait on a conditional variable with time limit, if you're not passing in a predicate**:
+3. **Recommended way to wait on a conditional variable with time limit, if you're not passing in a predicate**:
     ```cpp
     auto const timeout = std::chrono::steady_clock::now() + std::chrono::milliseconds(60);
     std::unique_lock<std::mutex> ul(m);
@@ -248,7 +249,7 @@
     - another one is ```std::cv_status::no_timeout```
 
 
-#### ```std::shared_future```
+### std::shared_future
 1. If you have multiple threads, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all**
     ```cpp
     std::promise<void> p;
