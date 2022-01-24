@@ -851,9 +851,11 @@
     ev.clear()
     ```
 
-6. Pool - create sub-processes: TODO
+6. Pool - create sub-processes: 
     - what does ```pool.map()``` return? why do we need ```*```?
     - ```Nestable Pool```: nondaemonic pool?
+
+7. ```threadpool executor``` 
 
 ### Lessons Learned
 1. If a thread has no response, maybe it's dead. 
