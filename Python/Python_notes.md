@@ -738,6 +738,8 @@
        ``` 
     3. With n elements: ```ls = ["ls1"]*10```
         - ```[None] * 3``` gives ```[None, None, None]``` 
+        - But in other cases (mutables), you're creating lists of **references to lists**: ```ls = [[]] * 2``` has 2 refs to the same list. So if you do ```ls[0].append(1)```, you will see ```ls - [[1], [2]]```. 
+            - To avoid, ```ls = [[] for _ in range(2)]```
     4. List Comprehension (lists made up of many loops)
         ```python
         ls = [num for num in ls if len(num) > 5]
@@ -759,6 +761,7 @@
 
 3. Indexing ```list[:2][::-1]```
     - search for index ```list.index("CONTENT")```
+    - ```ls[::-1]```
 
 4. Operations: 
     - add items: ```list.append()```

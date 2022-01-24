@@ -60,6 +60,7 @@
         - gz means to compress it. you can do ```gzip TAR_FILE``` 
         - gunzip means to uncompress it. Or some ppl name it .tgz
         - -P means allows absolute path in file name. 
+    - xz: compress, decompress ```xz -z file``` will make the file: ```file.xz``` in place. ```-d``` is decompressing.
         
 2. **tree command**: generates a tree!
     - sudo apt install tree

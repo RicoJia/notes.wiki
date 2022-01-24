@@ -11,7 +11,7 @@
 ========================================================================
 ## Basic Calculus
 ========================================================================
-### Direvatives
+## Direvatives
 1. Gradient of vectors
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/123293488-a53a8680-d4d9-11eb-98ea-3eb46f9c4da7.jpeg" height="100" width="width"/>
@@ -195,6 +195,31 @@ There're errors in modern computers. We don't want A such that a small disturb o
         </p>
 
 ========================================================================
+## PCA, SVD
+========================================================================
+1. SVD 
+    1. predecessor to PCA. In recommendation systems, SVD was used a lit. **can be used to reduce dimensions**
+    2. Eigen value decomposition. ```mx1``` vector can be represented in the eigen space of ```A```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/149803784-e9f43f1c-1df7-416c-a92f-bf8829aadd65.JPEG""" height="600" width="width"/>
+        </p>
+    
+    3. Singular Value Decomposition: For a ```mxn``` matrix A with ```rank(A) = k```, first we can get the distinct ```nx1``` eigenvectors of ```A'A```, ```V```. Then, we can get an orthogonal set of ```mx1``` vectors, ```U```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/149803789-4dfe2b5f-3da5-4d90-ba05-ec39f0d3ba0e.JPEG""" height="600" width="width"/>
+        </p>
+
+    4. Then we complete an orthogonal basis of ```mxm``` with ```V```, and an orthogonal basis of ```nxn``` with ```U```. Nice thing about SVD is: for a ```nx1``` vector x, ```Ax``` can be calculated equivalently with a ```kx1``` vector, so that's **data compression**
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/149803793-206b1609-26da-41bf-aab2-7f53a6cb87d2.JPEG""" height="600" width="width"/>
+        </p>
+
+    5. Do we need to calculate ```u=Av``` everytime? No, turns out ```u``` is the eigenspace + nullspace of ```AA'```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/149812522-68f9c2f9-8fa6-402e-87c3-e59dd28d527c.jpeg""" height="400" width="width"/>
+        </p>
+
+========================================================================
 ## Misc
 ========================================================================
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)
@@ -204,3 +229,4 @@ There're errors in modern computers. We don't want A such that a small disturb o
     <img src="https://user-images.githubusercontent.com/39393023/124863635-4dd1f700-df6c-11eb-8ebb-7cc36d24a536.jpeg" height="400" width="width"/>
     <figcaption align="center">Bhattacharya Coefficient is the sum of square root of element-wise product, and is the cosine</figcaption>
     </p>
+
