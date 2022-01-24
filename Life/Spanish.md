@@ -1,33 +1,14 @@
 ========================================================================
 ## Vida Cotidiana 
 ========================================================================
-1. around 8'o clock: ```a eso de las ocho```
-    1. es la una, es la una y veinte, es la una con cuarenta
-    2. Es las dos menos diez
-
-2. como estas? 
-    - feeling bad - fatal: terrible
-    - superbien
-    - no complaints: no me quejo
-    - (just chillin): aqui no mas 
-
-3. los quehaceres: tareas rutinarias, tareas domesticas
-    - I wanto do housework after breakfast: quero hacer los quehaceres despues de desayunar
-    - My grandma dedust every day. mi abuelita quita el polvo cada dia
-    - Water plans: regar plantas 
+1. Water plans: regar plantas 
     - Mop: la mopa (mop). 
     - I mop the floor every day: Yo trapeo el suelo
     - I'm packing: **hacer la maleta** (suitcase)
-    - I go shopping: **hacer la compra** 
-    - (stand in line): hacer cola 
-    - I need a good pair of boots for this weather: me hace tanta falta un par de botas buenas para **este clima** 
-    - take a trip: **hacer un viaje** 
     - do a lot of damage: hacer un dagno. lo que me dijiste ayer me hizo mucho dano 
     - make fun of: no te burles de mi 
 
 4. Clase
-    1. classroom: el salon de clase
-    2. backpack: la mochila
     3. board: la pizarra
     4. chalk: la tiza
     7. eraser: la goma
@@ -41,20 +22,14 @@
         - hace ocho anos que jugue al tenis
     3. Past perfect: 
         - hacia diez anos que trabajaba aqui cuando fue a la quiebra (bankrupt)
-        - viajaba hacia tres dias cuando perdi mi passaporte
         - veia la tele desde hacia cuarenta-y-cinco minutos cuando se fue la electricidad 
     4. weather: 
         - sunny: hace sol, windy: hace viento, chilly: hace fresco (chilly), Good weather: hace buen tiempo, Bad weather: hace mal tiempo
 
-6. Less Familiar
-    - bra: sosten, sujetador
-    - thong: tanga
-    - panties: panti
-    - tights: medias
-    - robe: bata
-    - leggings: mallas
-    - heels: tacones
-    - earrings: aretes
+6. compras
+    - track suit: chandal
+    - flip flops: chancletas
+    - cap: gorra. hat: gorro
 
 7. deportes
     - reading: la literatura
@@ -63,9 +38,6 @@
         - armar: put together. armar rompecabeza
     - knitting: el punto
         - Knitted skirt: falda del punto 
-    - gardening: la jardineria
-    - Would you like to play chess with me? quieres jugar al ajedrez conmigo? 
-        - I will take out the chess and show you how to play: voy a sacar el ajedrez (take out) y te enseno a jugar
 
 ========================================================================
 ## Diversion (Fun)
@@ -81,7 +53,6 @@
     - we brought fork and knife: Trajimos **tenedor** y cuchillos
 
 2. Holiday season: la temporada de vacacciones
-    - It's a must that all students know how to swim. **Es obligatorio** que todos los estudiantes **sepan** nadar
     - I'm not an experto. Yo no soy **experta**
     - My instructors truly are. Mis instructores **si lo son** 
     - I fall: me caigo
@@ -253,6 +224,8 @@
     - I have 1 kayak: tengo **dispongo de** un kayak
     - At the beginning of the cam, I propose several activities: **al principio del campamento**, propongo varias actividades. 
     - Among the many activities, the students and the counselors choose the ones they prefer. **Entre las muchas actividades**, los estudiantes y **monitores** escogen las que ellos **prefieren**. 
+
+3. I don't want to get in line before the store even opens. No quiero hacer cola antes de que siquiera abra la tienda
 
 ========================================================================
 ## Medico 

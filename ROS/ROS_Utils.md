@@ -19,6 +19,7 @@
 1. timer
     - The purpose is to call a callback at a fixed rate. It is not for hard timing purposes.
     - ros::Time::now() returns 0 until the first /clock msg is received. So use a loop for that
+    - timer callback, same callback mechanism as subscriber, so basically single-threaded. 
 
 2. toSec: ```double secs =ros::Time::now().toSec();``` 
 
