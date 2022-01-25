@@ -649,3 +649,69 @@ builders, so there are (class ConcreteBuilder) under it. **It's suitable for one
     - advantages: ```cout<<a<<endl```, ```<<``` returns a cout object, so it's chaining.
     - disadvantage: make sure the object doesn't get destroyed during chaining.
 
+2. Python's Enumerate in C++, 涉及知识点
+    ```cpp
+    #include <tuple>
+    template <typename T,
+              typename TIter = decltype(std::begin(std::declval<T>())),
+              typename = decltype(std::end(std::declval<T>()))
+              >
+    constexpr auto enumerate(T&& iterable){
+        struct iterator{
+            size_t i;
+            TIter iter;
+            bool operator != (const iterator& other){return other.iter != iter; }
+            void operator ++(){
+                ++i; ++iter;
+            }
+
+            auto operator *(){
+                return std::tie(i, *iter);
+            }
+
+        };
+
+        struct iterable_wrapper{
+            T iterable;
+            auto begin(){return iterator{0, iterable.begin()}; }
+            auto end(){return iterator{0, iterable.end()}; }
+
+        };
+
+        return iterable_wrapper{std::forward<T>(iterable)};
+    }
+
+    // Use: 
+    for (const auto&[index, item]: enumerate(vec)){}
+    ```
+    1. for-range loop: need a proper iterator
+        ```cpp
+        for (auto a: vec) => 
+        for (_begin = vec.begin(); _begin != vec.end(); _beg++) {
+            a = *_begin
+        }
+        ```
+
+    2. enumerate should return a wrapper with ```begin(), end()```, and those create an iterator object. 
+        - Cuz iterator (not singleton) cannot return an object of itself. 
+
+    3. ```std::forward```: to allow for rvalue and lvalue refs
+
+    4. For the iterator: 
+        1. Use SFINAE to tell compiler in compile time that the container does have a ```begin()```
+            - so we put ```TIter``` in template header
+        2. And ```TIter``` depends on type T, so it needs typename 
+        3. ```decltype```: used to return the type of something. 
+            - if there's ```&&```, or with ```const```, will be returned as well
+        4. ```std::begin(const T& )``` (c++11) returns const iterator
+            - ```std::cbegin()``` returns const_iterator
+        5. **NEW:** ```std::decval<T>()``` returns an rvalue ref to a temporary T object. 
+            - **Advantage** is ```std::declval<T>()``` doesn't have to call default ctor, which T may not have 
+        6. Structural binding: ```[a,b] = std::tie(a, b)```
+
+    5. ```std::declval<T>()``` returns an **lvalue**?? , so ```std::begin()``` treats it as ```c&```, not ```c&&?```
+        - Answer: returns an ```std::add_rvalue_reference<>``` type. Reference collapsing is used. 
+        - So if you pass an lvalue object in, it will be interpreted as lvalue reference. 
+
+    6. can also define a struct inside a function. 
+
