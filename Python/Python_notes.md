@@ -3,11 +3,8 @@
 ========================================================================
 1. ways to print: 
     1. ```%``` is ugly: "Hello %s, you're %s" % (first, last)
-    2. format (TODO)
     3. f-string formatted string
         ```python
-        print(f'{var} is not a valid variable')
-        # conditional
         print(f"str: {'on' if true else 'false'}")
         ```
         - nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
@@ -33,10 +30,6 @@
     - Must do for step: ```for i in range(start, stop, step)```
         - ```range(start, stop, -1)``` is to go reverse
 
-4. Basic Concepts: 
-    - mutable: values can change. e.g, list, dict. 
-
-5. exit(0)
 
 6. Naming: ```__var``` introduces "name-mangling"
     - externally, ```__var``` will adopt a different name (with _classname at the front), to avoid child class's naming conflicts

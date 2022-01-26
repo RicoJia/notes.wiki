@@ -391,6 +391,27 @@
     - You're good at reading ppl: eres tan buen conocedor de las personas.
     - someone criticizes my way of doing things. Alguien critica mi forma de hacer las cosas.
 
+3. I'm going to talk about how expensive Barcelona is. 
+    - voy a hablar de que tan caro es vivir en barcelona
+    - come with me to see what ppl say. Acomanenme a ver que dicen las personas
+    - living expenses: costo de vida
+    - speaking from your experience and point of view: hablando desde tu experiencia y punto de vista
+    - How expensive, would you say, is to live here: que tan caro, tu dirias es vivir aqui
+    - It goes well for me. Me va muy bien
+    - The rent is cheaper. El aquiler es barato
+    - Considering the medium salary: en consideracion del salario medio
+    - It's very expensive: es tan costoso
+    - More than anything (above all), mas que todo
+    - I have two months here already. Ya tengo dos meses aca
+    - In comparison with Cordoba. A comparacion de cordoba
+    - What's the difference that you notice most. **Cual es la diferencia** que nota mas
+    - A lot of hurry: mucha prisa
+    - Tell us: do you live here? Cuentanos tu vivies aqui? 
+    - I've spent some time here. ya llevo un tiempo
+
+2. I've interviewed a lot of people from Venezuela: he entrevisto varios de venezuela
+
+
 ========================================================================
 ## Mascota 
 ========================================================================

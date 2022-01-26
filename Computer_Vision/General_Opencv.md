@@ -31,3 +31,13 @@
 
 5. Safeway to draw circle: 
     ```cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)```
+
+6. plt - show in real time
+    ```python
+    plt.clf()
+    plt.title("Reid Descriptor")
+    plt.plot(flat_descriptor)
+    # plt.plot(np.arange(1), descriptor[:, :, 1])
+    # plt.plot(np.arange(2), descriptor[:, :, 2])
+    plt.pause(0.1)
+    ```
