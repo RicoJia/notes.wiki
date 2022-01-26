@@ -70,10 +70,10 @@
     - The new object param, **ignore constness** of the original object, because we believe we can modify it. 
 
 ### Decltype, Std::result_of
-- Motivation
+1. Motivation
 	- To extract type, with few surprises 
 	- gives the type information in compile time. typeid is in runtime. 
-- Basic Uses
+2. Basic Uses
   ```cpp
       const int i = 0;    // decltype(i) will return const int.
       struct Point{
@@ -85,7 +85,7 @@
       vec[0];   //decltype will return int&
   ```
   - **So decltype can return & or &&!**
-- Good Uses
+3. Good Uses
   - For declaring variables (C++14)
     ```cpp
       Widget w; 
@@ -126,7 +126,7 @@
     ```
   - get type of a function: you need to pass in the pointer: 
     ```decltype(&func)```
-- std::result_of
+4. std::result_of
   - Used to get the type of the return type of a function (deprecated in C++17)
     ```cpp
     template <typename F, typename...Ts>
@@ -137,13 +137,20 @@
     }
     ```
     
-- Cautions
-  - if **an lvalue** expression **other than a name** has type T, decltype will return T&
+5. **EXCEPTIONS** 
+    - if **an lvalue** expression **other than a name** has type T, decltype will return T&
     ```cpp
     int i = 3;
     decltype(i);    //return int
     decltype ((i));     //return int&
     ```
+    -  ```decltype()``` value categories:
+        - ```xvalue```, yields ```T&&```
+        - ```prvalue```, yields ```T```
+        - ```lvalue```, yields ```T&```
+            - so ```decltype(1+2)``` is int, not ```int&&```
+            - ```decltype(std::declval<T>())>::value)``` even though ```std::declval<T>()``` returns an rvalue reference, it's a prvalue ehre
+
 
 #### typeid
 1. Basic Uses: comparing types
@@ -193,6 +200,28 @@
     Type::type<int> i = 5;    // "fancy" way to initiate an int. 
     ```
     - it cannot be used to store a type, since a type is not an object
+
+### By pass an rvalue ref to a temporary object of T
+1. ```std::declval<T>()```, returns an rvalue ref to a temporary T object, so no need to call default ctor, which T may not have
+    ```cpp
+    #include <utility>
+    #include <iostream>
+     
+    struct Default { int foo() const { return 1; } };
+     
+    struct NonDefault
+    {
+        NonDefault(const NonDefault&) { }
+        int foo() const { return 1; }
+    };
+     
+    int main()
+    {
+        decltype(Default().foo()) n1 = 1;                   // type of n1 is int
+    //  decltype(NonDefault().foo()) n2 = n1;               // error: no default constructor
+        decltype(std::declval<NonDefault>().foo()) n2 = n1; // type of n2 is int
+    }
+    ```
 
 ========================================================================
 ## Auto 

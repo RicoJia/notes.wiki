@@ -465,7 +465,7 @@
         int val = z.at(5);  //Success!
         int val = z[5];     // Bad, because const doesn't work here!
         ```
-
+   - size: ```mp.size()``` : number of elements
 ### std::map
 - Basics
   - map 的基础是pair
@@ -802,6 +802,17 @@ access a map element in const member function:
 
 10. reverse a vector: 
     ```std::reverse(vec.begin(), vec.end())```
+
+11. Check if a vector has distinct elements: 
+    ```cpp
+    bool is_distinct(vector<int> vec){
+        unordered_set<int> s; 
+        for (auto i: vec)
+            s.insert(i); 
+        if (s.size() == vec.size()) return True; 
+        else return False; 
+    }
+    ```
 
 ========================================================================
 ## Stack Queue Deque List Priority_Queue 

@@ -1,4 +1,11 @@
 ========================================================================
+## Basic Prep 
+========================================================================
+amazon interview prep:
+1. ipad charged
+2. backup computer, sleep time changed. have 
+
+========================================================================
 ## DFS
 ========================================================================
 1. In most cases, DFS is implemented in a recursive way. But there are also for-loop equivalents. 
@@ -232,3 +239,6 @@ That's how you make an impact.
     - std::distance(beg, end)
 8. use the same name as input arg. like target_ 
 9. int max in python: no ```int max``` in python 3. use ```sys.maxsize``` 
+10. Binary Search - can be used to find k closest O(N), (N + N/2 + ... N/N) [leetcode question](https://leetcode.com/problems/k-closest-points-to-origin/)
+    - use a random pivot, partition the list into two lists: closer, further
+    - if closer has less than K elements, try to partition until you get exactly K elements
