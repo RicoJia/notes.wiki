@@ -192,6 +192,8 @@
 3. File names
    - Special characters, such as \*, &, /, should be avoided. 
    - \* is wild card, ? is one whatever char.    
+   - Having trailing ```/``` will copy the content of the folder over. No ```/``` is the directory itself
+    - so no ```/``` in source, ```/``` in target
 
 
 4. Permission
