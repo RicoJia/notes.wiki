@@ -1,4 +1,5 @@
 
+
 ## Move_semantics & Reference 
 - **Remember, if you have clearly declared something, you get what you declare.** if you can get the address of a variable, then the reference to it is an l-value reference. 
   - int&& a = 10;  is an r-value
@@ -76,7 +77,9 @@
           - expression crx is an lvalue reference
 
 3. Xvalue - reference 
-    1. 将亡值，usually from move. 
+    1. both ```prvalue, xvalue``` binds to rvalue
+        - ```xvalue``` are: ```std::move(x)```, ```a[n]``` , ```a.m```.         将亡值 
+        - ```prvalue``` are function return values.
     2. They are valid objects until ```;```. If they're not POD, you can treat them as: 
         ```cpp
         struct Foo{}; 

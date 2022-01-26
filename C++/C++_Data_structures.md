@@ -241,6 +241,22 @@
 		```
     - **!** in C++, ```"a"+"b"``` is not legal, you have to have one string obj first! also, "" is char[], '' is char
 
+    - ```>```, ```<``` will compare strings one char at a time
+    - delimit: use ```std::getline```, which reads delim and puts strings in a string.
+        ```cpp
+        void delimit(const string& str){
+            std::stringstream ss; 
+            ss<<str; 
+            std::string str2; 
+            vector<string> ret; 
+            while (std::getline(ss, str2, ' '))
+                ret.push_back(str2); 
+
+            for (auto s: ret)
+                cout<<s<<endl;
+        }
+        ```
+
 3. Misc
 	- std::to_string: to_string(123.56) = "123.56"; 
 	- \May stay only in header file. is treated as escape char by default, (\t, \n, etc.) so you need ```\\```
@@ -449,7 +465,7 @@
         int val = z.at(5);  //Success!
         int val = z[5];     // Bad, because const doesn't work here!
         ```
-
+   - size: ```mp.size()``` : number of elements
 ### std::map
 - Basics
   - map 的基础是pair
@@ -787,6 +803,17 @@ access a map element in const member function:
 10. reverse a vector: 
     ```std::reverse(vec.begin(), vec.end())```
 
+11. Check if a vector has distinct elements: 
+    ```cpp
+    bool is_distinct(vector<int> vec){
+        unordered_set<int> s; 
+        for (auto i: vec)
+            s.insert(i); 
+        if (s.size() == vec.size()) return True; 
+        else return False; 
+    }
+    ```
+
 ========================================================================
 ## Stack Queue Deque List Priority_Queue 
 ========================================================================
@@ -906,19 +933,17 @@ Don't start with multi-threading.
 
 ### Trees
 ### Binary Search Tree
-
 1. Implementation summary 
-///\brief: This is a basic binary tree. Time complexity for traversing and insertion: log(n): 2^0+ 2^1 + 2^2 + 2^n
-/// Summary: 1. basic structure: the simple way is to just use a node and externally keep track of it, instead of having a node class and tree class.
-///         【经验】2. Question: when a function goes out of scope, new pointer is still valid?? Answer: this is a huge trait of new: memory allocated by new will only deallocated by programmer or when the program terminates!!
-///         【经验】 **3. for Insert's recursion, it is easier to pass in the pointer externally than managing the child's pointer in the current function.
-///             So, when doing recursion, we want to only worry about the current node's status
-///         【注意】4. print- becareful with printing sequence. You print left, then middle, then right
-
-
+    ```cpp
+    ///\brief: This is a basic binary tree. Time complexity for traversing and insertion: log(n): 2^0+ 2^1 + 2^2 + 2^n
+    /// Summary: 1. basic structure: the simple way is to just use a node and externally keep track of it, instead of having a node class and tree class.
+    ///         【经验】2. Question: when a function goes out of scope, new pointer is still valid?? Answer: this is a huge trait of new: memory allocated by new will only deallocated by programmer or when the program terminates!!
+    ///         【经验】 **3. for Insert's recursion, it is easier to pass in the pointer externally than managing the child's pointer in the current function.
+    ///             So, when doing recursion, we want to only worry about the current node's status
+    ///         【注意】4. print- becareful with printing sequence. You print left, then middle, then right
+    ```
 
 ### Binary Heap
-Heap
 1. every node has two nodes, perfect shape. If the root is the max of all numbers, it's called a max heap. 
 2. because the heap has this beautiful structure, you can use an array to store all its elements. 
 3. When you insert, you put an element at the end of the array, compare with its parents, then move up based on the sorting criteria
@@ -985,6 +1010,20 @@ Heap
     </p>
 
 ## Common Mistakes
+### General
+1. erase: 
+    ```
+    list: list::erase()
+    =====
+    vector
+    deque: vector.erase(std::remove(vec.begin(), vec.end(), 3))
+    =====
+    map.erase(key)
+    multimap
+    multiset
+    set
+    ```
+
 ### Math
 1. ```%``` is remainder, not modulo. ```-5 mod 3 = 1```, ```-5 % 3 = -2```. % always the same sign as the divisor, ```mod``` same sign as the dividend
 2. int range is ```-2^31 <= n <= 2^31 -1```: ```-int(min) = -(-21....48)```, not representable in int.
@@ -995,5 +1034,9 @@ Heap
 3.  ```return a:x * c```: ```:``` precedes *. 
 6. ```std::find(itr, itr2, num)```. Map: ```map.find(key)```
 
-
+### queue, deque
+1. ```queue::pop()```, ```queue::push()```
+    - ```queue::top()```
+2. ```deque::pop_front()```, ```deque::pop_back()```, ```deque::push_front()```
+    - ```dequeue::front()```, ```deque::back()```
 
