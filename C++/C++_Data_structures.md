@@ -500,6 +500,16 @@
 1. multiple elements can have the same key, always sorted
     - because of this, **there's no array index operator** ```[]```. or ```at()```
     - so you also  **have to use insert**                           
+
+2. Find: 
+    - ```equal_range(key)```. Returns ```(start_itr, end_itr)```. If not found, its pairs will be the first itr after key.  
+        ```cpp
+        auto itr_pair = mmp.equal_range(1); 
+        for (auto i = itr_pair.first; i != itr_pair.second; ++i) {
+            cout<<i->first<<" "<<i->second<<endl;
+        }
+        ```
+
 ========================================================================
 ## Set & Tuple
 ========================================================================
@@ -650,7 +660,7 @@
    - This is wrong because ternary needs an expression (6+7 is an expression, a= 6+7 can be executed, hence it's a statement) but initializer list is neither an expression nor a statement.
 
 ========================================================================
-## std::list
+## List
 ========================================================================
 1. ```std::forward_list```
     1. singly-linked list, more memory efficient than ```std::list```
@@ -684,11 +694,25 @@
             ```
     2. Push_back needs dynamically allocate memory. ```list.insert()``` is **slower than vector**, since vector is more compact
         - **push_back needs an copy assignment cosntructor.** 
-        - **Always creates temp object, even for rvalue ref**. use ```vec.emplace_back(obj&&)```, which builds in place.
+        - **push_back might create temp object or move it, even for rvalue ref**. use ```vec.emplace_back(obj&&)```, which builds in place.
         - ```emplace_back``` works with args too
             ```cpp
-            std::vector<T> emplace_back(Arg&& ...) this is a **universal reference** 
-            std::vector<T> push_back(T&& ); actually a rvalue reference (no type deduction).  
+            //So push_back will push Widget&& reference.
+            template <class T ..>
+            class vector{
+                public: 
+                //std::vector<int> will pass int as T, so this has to be rvalue.
+                void push_back(T&& x){}     
+                void push_back( const T& value );   
+
+                template <class ... Args>
+                void emplace_back(Args&& ...args);      // This is truly a universal reference
+              }
+
+            std::vector<int> v; 
+            v.emplace_back(12);       // So 12 will be deduced to rvalue. 
+            v.emplace_back<double>(12.5);     // This is an edge case, will push 12 to the vec
+            v.push_back(12);        // this is an rvalue, no doubt
             ```
 
 	3. remove-erase idiom: remove does logical remove, erase deallocate the memory
@@ -758,25 +782,40 @@
     stack.pop_back()
     ```
 
-### std::queue
+### Queue
 1. this is implemented on top of another STL container, hence called "container adaptor". The functionalities are very basic: 
     1. size()
     2. emplace(), push(c), pop()
     3. front(), back()
     4. queue.empty()
     5. queue.swap(another_queue)    //swap their contents. 
- 
-### std::dequeue
-1. Functionality: 
+
+2. Example: 
+    ```cpp
+    void basic_queue(){
+        // Cannot do list initialization on queue
+        // std::queue<int> q = {2,3,4}; 
+        std::queue<int> q; 
+        q.push(1); 
+        // No queue::top()
+        // q.top();
+        cout<<q.front()<<endl; 
+        q.pop(); 
+    }
     ```
+ 
+### Dequeue
+1. Functionality: 
+    ```cpp
     dq.push_back(); 
     dq.push_front(); 
     dq.pop_back(); 
     dq.pop_front();
     ```
    - deque has all basic functionalities as vector. 
+
 2. cons: 
-   - .at() indexing is not as efficient, as deque does not have a contiguous memory. 
+   - ```.at()``` indexing is not as efficient, as deque does not have a contiguous memory. 
  
 3. This is double ended queue, where 
     1. Elements can be added/deleted at the front and the back
@@ -816,122 +855,82 @@
         ```
 
 ========================================================================
-## Function & functors 
+## Trees
 ========================================================================
-1. std::transform needs a unary function. You're fine with 
-```cpp
-int increment(int a){return ++a}; 
-std::transform(arr, arr+n, arr, increment);     //go thru all elements in arr, increment them, and store them back to arr. 
-```
-
-2. A functor is an object that acts like a function, using the overloaded operator(). 
-``` cpp
-struct greaters{
-    greaters(){}
-    operator()(int a, int b){return a > b;}
-}
-
-struct increment{
-private: 
-int a
-public:    
-    increment(int a){a = a;}
-    operator()(int b){return b+a}
-}
-
-std::transform(arr, arr+n, arr, increment(a));      //equivalent to calling increment(a) first. 
-std::make_heap(arr, arr+n, greaters());         //calls constructor first, then inside the function, it will call the overloaded(). 
-```
-
-========================================================================
-## Advanced Data Structures 
-========================================================================
-1. Represent a graph: use an adjacency matrix, implemented by sparcematrices in armadillo
-    Armadillo: ease of use, beats eigen. 
-    
-    
-2. key to prerformace: 1. closeness in memory  2. lack of conditional statements  
-hash table spreads
-
-   
-3. copying is not a huge deal until you're super concerned 
-
-4. sometimes, when you have complicated referencing issues, you can store data in lists and let objects find a way to index them. 
-
-5. queues, locks for multi-threading 
-Don't start with multi-threading.  
-
-
-
-### Trees
 ### Binary Search Tree
 1. Implementation summary 
     ```cpp
-    ///\brief: This is a basic binary tree. Time complexity for traversing and insertion: log(n): 2^0+ 2^1 + 2^2 + 2^n
-    /// Summary: 1. basic structure: the simple way is to just use a node and externally keep track of it, instead of having a node class and tree class.
-    ///         【经验】2. Question: when a function goes out of scope, new pointer is still valid?? Answer: this is a huge trait of new: memory allocated by new will only deallocated by programmer or when the program terminates!!
-    ///         【经验】 **3. for Insert's recursion, it is easier to pass in the pointer externally than managing the child's pointer in the current function.
-    ///             So, when doing recursion, we want to only worry about the current node's status
-    ///         【注意】4. print- becareful with printing sequence. You print left, then middle, then right
+    // Time complexity for traversing and insertion: log(n): 2^0+ 2^1 + 2^2 + 2^n
+    // the simple way is to just use a node and externally keep track of it, instead of having a node class and tree class.
+    // For Insert's recursion, it is easier to pass in the pointer externally than managing the child's pointer in the current function.
+    // When doing recursion, we want to only worry about the current node's status
+    // print- becareful with printing sequence. You print left, then middle, then right
     ```
 
 ### Binary Heap
-1. every node has two nodes, perfect shape. If the root is the max of all numbers, it's called a max heap. 
-2. because the heap has this beautiful structure, you can use an array to store all its elements. 
-3. When you insert, you put an element at the end of the array, compare with its parents, then move up based on the sorting criteria
-4. After you take out the root, you: 
-    a. put the last leaf to the root
-    b. "heapify" the heap: 
-        i. compare the last leaf with the two child leaves
-        ii. move the leaf node down the tree
-5. time complexity: o(1)to find max, o(lg n) for deleting a node, insertion
-6. in python, you do heapq.heappop(H), which will pop the first element, then move the last element down the tree, and this takes o(logn) time. This is equivalent to the priority_queue::pop. Therefore, the c++ and python implementations for popping the first element are the same. 
-7. However, the main challenge is when we update the cost of a heap element, we cannot efficiently move the modified heap element up or down. std::priority_queue does not support that, std::make_heap will take O(n) no matter what your queue is like 
-8. otherwise, find min of the vector every time, which is o(n) every time. 
-9. C++ sample code with std::make_heap for minimum heap, so you have more flexibility to modify nodes!
-```cpp
+1. Basics
+    - Use array to store all its elements. 
+    - insert: 
+        1. put an element at the end of the array
+        2. compare with its parents
+        3. then move up based on the sorting criteria
+    - Remove top of heap
+        1. take out the root
+        2. put the last leaf to the root
+        3. "heapify" the heap: 
+            1. compare the last leaf with the two child leaves
+            2. move the leaf node down the tree
+    - time complexity: o(1)to find max, o(lg n) for deleting a node, insertion
 
-            #include <algorithm>
-            struct node{
-                double cost; 
-                int id; 
-                node (double cost, int id):cost(cost), id(id){}
-              };
+2. in python, you do ```heapq.heappop(H)```
+    - pop the first element, 
+    - then move the last element down the tree, o(logn) . 
+    - equivalent to ```priority_queue::pop```. 
 
-            // min heap
-            struct greaters{        //【注意】： std::greaters 重名
-                bool operator()(const node& a,const node& b) const{ 
-                return a.cost > b.cost; }
-            };
+3. Application 
+    1. In A\*, main challenge is when we update the cost of a heap element, we cannot efficiently move the modified heap element up or down. 
+    2. ```std::priority_queue``` does not support that, std::make_heap will take O(n) no matter what your queue is like. otherwise, find min of the vector every time, which is o(n) every time. 
+    3. std::make_heap for minimum heap, so you have more flexibility to modify nodes!
+        ```cpp
+        #include <algorithm>
+        struct node{
+            double cost; 
+            int id; 
+            node (double cost, int id):cost(cost), id(id){}
+        };
 
-            int main()
-            {
-                node n1(30, 1);    
-                node n2(40, 2);    
-                node n3(50, 3);    
-                node n4(60, 4);    
-                node n5(70, 5);    
+        // min heap
+        struct greaters{        //【注意】： std::greaters 重名
+            bool operator()(const node& a,const node& b) const{ 
+            return a.cost > b.cost; }
+        };
 
-                vector<node> vec{n1, n2, n3, n4, n5}; 
-                make_heap(vec.begin(), vec.end(), greaters()); 
-                while (vec.size()>0){
-                    cout<<vec.front().id<<" "; 
-                    pop_heap(vec.begin(), vec.end(), greaters());       // pop_heap()之后， 这还是个heap！，所以你就不用make heap 了。 
-                    vec.pop_back();         //  【注意】你需要pop_back， 因为pop_heap 不会自动把最后一个给弄出去！
+        int main()
+        {
+            node n1(30, 1);    
+            node n2(40, 2);    
+            node n3(50, 3);    
+            node n4(60, 4);    
+            node n5(70, 5);    
 
-               // 注意， 只要当前的是heap，那么你可以push_heap 来接着构建heap
-               a.push_back(1);
-               push_heap(a.begin(), a.end()); 
-                    
-                }
-                return 0;
+            vector<node> vec{n1, n2, n3, n4, n5}; 
+            make_heap(vec.begin(), vec.end(), greaters()); 
+            while (vec.size()>0){
+                cout<<vec.front().id<<" "; 
+                // pop_heap()之后， 这还是个heap！，所以你就不用make heap 了。
+                pop_heap(vec.begin(), vec.end(), greaters());       
+                //  【注意】你需要pop_back， 因为pop_heap 不会自动把最后一个给弄出去！
+                vec.pop_back();         
+                
+                // 注意， 只要当前的是heap，那么你可以push_heap 来接着构建heap
+                a.push_back(1);
+            push_heap(a.begin(), a.end());
             }
+            return 0;
+        }
+        ```
 
- ```
-
-========================================================================
-## KD Tree
-========================================================================
+### KD Tree
 1. It's partitioning 2D space. So can skip some parts of the tree in Knn 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/143667430-b07453dc-a283-445e-bab3-ad925b41acfe.JPEG" height="300" width="width"/>
@@ -941,7 +940,23 @@ Don't start with multi-threading.
     <img src="https://user-images.githubusercontent.com/39393023/143667431-670d2d4e-5aa7-41f3-a3e5-c8b48fd945d3.JPEG" height="400" width="width"/>
     </p>
 
-## Common Mistakes
+========================================================================
+## Advanced Data Structures 
+========================================================================
+1. Represent a graph: use an adjacency matrix, implemented by sparcematrices in armadillo
+    - Armadillo: ease of use, beats eigen. 
+    
+2. key to prerformace: 1. closeness in memory, hash table spreads 2. lack of conditional statements
+   
+3. copying is not a huge deal until you're super concerned 
+
+4. Sometimes, when you have complicated referencing issues, you can store data in lists and let objects find a way to index them. 
+
+5. queues, locks for multi-threading. Don't start with multi-threading.  
+
+========================================================================
+## Common Mistakes 
+========================================================================
 ### Math
 1. ```%``` is remainder, not modulo. ```-5 mod 3 = 1```, ```-5 % 3 = -2```. % always the same sign as the divisor, ```mod``` same sign as the dividend
 2. int range is ```-2^31 <= n <= 2^31 -1```: ```-int(min) = -(-21....48)```, not representable in int.

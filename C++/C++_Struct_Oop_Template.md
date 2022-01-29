@@ -425,8 +425,9 @@
         ```
 
 ========================================================================
-## Operator Overloading
+## Overloading
 ========================================================================
+### Operator Overloading
 1. assignment operator: see the constructor section
 
 2. conversion operators
@@ -451,6 +452,22 @@
       }
   ```
 
+### Function Overloading 
+1. rvalue reference, lvalue reference funcs: 
+    ```cpp
+    class Bar{
+        public: 
+            Foo& getFoo()& {cout<<"lvalue foo is returned "<<endl; return foo;}	//foo is already lvalue
+
+            // cannot be overloaded with two getFoo()&& functions
+            // Foo& getFoo()&& {
+            //    cout<<"rvalue foo is returned "<<endl; 
+            //    return foo;
+            // }	
+
+            // good
+            Foo&& getFoo()&& {cout<<"rvalue foo is returned "<<endl; return std::move(foo);}	
+    ```
 ========================================================================
 ## Inheritance
 ========================================================================
