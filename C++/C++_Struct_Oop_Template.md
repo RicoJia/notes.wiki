@@ -137,6 +137,14 @@
       - direct initialziation uses () or {} ```obj(args); or obj{args}```
       - copy initialization uses = for contruction. 
       - direct initialization works with explicit, but copy initialization doesn't 
+          ```cpp
+          class regex{
+              explicit regex(char*);  // direct initialization permits this
+          }
+          std::regex rx = nullptr;    //won't compile, as = is copy initialization
+          regexes.push_back(nullptr);     // won't compile, because vector::push_back uses copy initialization
+          regexes.emplace_back(nullptr)   //compiles, since vector::emplace_back() uses direct initialization, though we might get undefined behavior
+          ```
 
 4. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
     ```cpp
