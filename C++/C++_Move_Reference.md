@@ -194,6 +194,14 @@
 ========================================================================
 1. motivation: to allow the user to call a function, as if directly (which means preserving rvalue reference or lvalue reference)
     - Perfect forwarding is actually forwarding the reference, cv qualifiers. 
+    - The rvalue_reference object is an lvalue itself, so we need ```std::forward``` when passing in rvalue_reference
+        ```cpp
+        using std::unique_ptr<int> = Ptr; 
+        void(Ptr&&){
+            Ptr q = std::make_unique<int>(4); 
+            q = p;  // Error, need std::forward<int>
+        }
+        ```
     - **Use case: **
         ```cpp
         template<typename T>
@@ -208,7 +216,6 @@
             regular_r_ref(j); // NOT rvalue ref
         }
         ```
-
 2. Basics: 
     - **it's different from std::move, as move will simply cast a left value to right value.**
     - ```std::forward``` will only cast, if the reference is initialized as rvalue. Therefore, we still need std::move for casting lvalue reference -> rvalue reference
@@ -261,162 +268,54 @@
     ```
 
 
-## Move_semantics 
-- **Remember, if you have clearly declared something, you get what you declare.** if you can get the address of a variable, then the reference to it is an l-value reference. 
-  - int&& a = 10;  is an r-value
-	- auto&& b = a;  this is a l-value reference, because you can get the address of a. But auto&& could be used on rvalue reference
-
-- Short Summary	
-    - std::move and std::forward both don't do anything in runtime. 
-    - **Perform std::move, std::forward on variable when it's last used.**
-    - **Move ctor** takes in rvalues, and we need to bind an rvalue_reference to an r-value. The rvalue_reference object is an lvalue itself, so we need ```std::forward```
-        ```cpp
-        using std::unique_ptr<int> = Ptr; 
-        void(Ptr&&){
-            Ptr q = std::make_unique<int>(4); 
-            q = p;  // Error, need std::forward<int>
-        }
-        ```
-  
-
 ## Move Semantics
+0. Short Summary
+    - neither std::move or std::forward does anything in runtime.
+    - ```std::move``` is casting to r-value reference UNCONDITIONALLY, like (Str&&)str. 
+        - Internally, std::move removes the reference and finds the type. 
+            ```cpp
+                template<typename T> // in namespace std
+                typename remove_reference<T>::type&&		// 
+                move(T&& param)
+                {
+                 using ReturnType = // alias declaration;
+                 typename remove_reference<T>::type&&; // get the type of the input
+                 return static_cast<ReturnType>(param);}
+            ```
+            - T&& can be lvalue reference, as long as T is lvalue reference. 
+    - after ```std::move```, lvalue cannot be retrieved, but can be assigned to and be used.  
+
 1. Motivation: When you want to construct an object from an r-value object, we need to allocate memory to the temp object, then copy it over. 
 	- we now want to directly "move" the r-value object into your object. **This will be a performance boost.**
-	- The way we do that is by "stealing" the rvalue object address. Using **Move Constructor**
-    ```
-	#include<utility>
-    class Entity{
-        public:
-        Entity(const Str& str): string_(str){} //this is actually calling string_'s copy constructor.
-		 Entity(**Str&& str**): string_(std::move(str)){}   // therefore, to make universal constructor, we need to pass in the object Str&& as an rvalue from the very beginning.
-		 Entity (Entity&& other){
-			 	if(&other != *this){
-						...
-					}
-			 }
-    ```
- - std::move is casting to r-value reference, like (Str&&)str. 
- - **Move Semantics**
-	 - r-value reference: && **When you pass in an rvalue, the move constructor will be used.**
-	- You can use std::move(lvaue) to call move_constructor. 
-		- **rvalue references become lvalues, after passing**
-		```cpp
-		Entity(Entity&& other){
-		name_ = other.name_;	//BAD: other is an lvalue, whose type is rvalue reference
-		name_ = std::move(other.name_);	//This is good, since other is already an rvalue type. 
-			}
-		```
-- after std::move, lvalue cannot be retrieved, but can be assigned to and be used.  
-- std::move short summary: **it casts something to its rvalue reference UNCONDITIONALLY**. 
-	- Internally, std::move removes the reference and finds the type. 
-		```cpp
-			template<typename T> // in namespace std
-			typename remove_reference<T>::type&&		// 
-			move(T&& param)
-			{
-			 using ReturnType = // alias declaration;
-			 typename remove_reference<T>::type&&; // get the type of the input
-			 return static_cast<ReturnType>(param);}
-		```
-		- T&& can be lvalue reference, as long as T is lvalue reference. 
-	- **std::move doesn't gurantee if move_constructor will be called afterwards.** 
-		- std::move will respect constness, so if a const rvalue is passed in, you get const rvalue reference after. 
-		- **Move Constructor only takes in T&&, not const T&&, because we might change the rvalue afterwards**
-			```cpp
-				const std::string str1 = "lol"; 
-				std::string str2 = "hah"; 
-				std::string s3(std::move(str1));			//calls the copy constructor cuz str1 is const 
-				std::string s4(std::move(str2));			//calls move contructor of string. 
-			```
-
-### std::move RVO (return value optimization, since C++98)
-- Motivation: only return a reference when the object's lifetime is longer than the function
-  - so return std::move(tmp_obj) will return a dangling reference.
-    ```cpp
-    int&& foo(){
-        int i = 1;
-        return std::move(i);
-      }
-    ```
-- RVO is part of "copy-elision"
-  - copy elision (meaning ignoring) can happen in multiple places.  Basically, an object is created and used directly, instead of being copied to where it;s used. Happens when: 
-    1. **native copy constructor vs  copy ctro invoked by =.** 
-    2. **return value optimization (returning the local object from function directly)** 
-      ```cpp
-      Foo makeFoo(){
-          Foo f; 
-          return f;     // RVO takes place!
-          //return std::move(f); 
-        }
-      ```
-- RVO
-  - Avoids creating temporary objects for return values. Typical use:
-    ```cpp
-      Bar&& foo(){
-        return Bar();   //once gets constructed, it is directly used as a permanent obj outside of the loop
-        // otherwise, you need to move it to another temporary object_2, then object_2 will be moved to permanent obj, then destruct it.
-    }
-    ```
-  - NRVO (Named Return Value Optimization): a named object is returned but not copied
-    ```cpp
-      Bar foo(){
-          Bar b;
-          return b;
-        }
-    ```
-- When RVO doesn't happen:
-  - Deciding which object to return during runtime
-    ```cpp
-      Bar foo(){
-        Bar a, b;
-        if (runtime_condition){
-          return a;
-        }
-        else{
-          return b;
-          }
-      }
-    ```
-  - Return a global variable, or Parameter
-    ```cpp
-      Bar global_var;
-      Bar foo_global(){return global_var; }
-      Bar foo_param(Bar b){return b; }
-    ```
-  - Return by std::move()
-    ```cpp
-      Bar foo(){
-        Bar b;
-        return std::move(b);      // Disables NRVO
-        }
-    ```
-  - Assignment: using ```operator =``` with an existing object uses copy/move ctors, no RVO!
-    ```cpp
-      Bar foo(){
-          return Bar();
-        }
-      int main(){
-          Bar s;
-          s = foo();    // s already exists, no RVO performed
-        }
-    ```
-  - Return a member
-    ```cpp
-      struct Bar{
-          Widget w;
-        }
-      Widget woo(){return Bar().w; }
-    ```
-
-### Cautions for move, std::forward, references
+	- The way we do that is by "stealing" the rvalue object address. Using **Move Constructor**. At the lowest level, move_constructor swaps addresses 
+        ```cpp
+        #include<utility>
+        class Entity{
+            public:
+             Entity (Entity&& other){
+                    if(&other != *this){
+                            ...
+                        }
+                 }
+        ```
+2. std::move will respect constness, so if a const rvalue is passed in, you get const rvalue reference after. 
+    - **Move Constructor does create r-value ref for const, because we might change the rvalue afterwards**. So **std::move doesn't gurantee if move_constructor will be called afterwards.** 
+        ```cpp
+        const std::string str1 = "lol"; 
+        std::string str2 = "hah"; 
+        std::string s3(std::move(str1));			//calls the copy constructor cuz str1 is const 
+        std::string s4(std::move(str2));			//calls move contructor of string. 
+        ```
+### Cautions 
 1. after std::move, the lvalue cannot be assigned again. So use this if **you're sure that you won't need this lvalue anywhere else**
 2. move might not be present, or it's not cheap, or the compiler chooses not to without ```noexcept``` or some lvalues cannot be moved: 
-  - First, not every class has move ctor
-  - std::vector::push_back requires ```noexcept``` on move ctor. Otherwise, copy ctor is used. 
-  - move is cheap (constant time-complexity) because:
-    - In most containers, the content of the container is stored on heap, and the container stores a pointer to it. 
+    - First, not every class has move ctor
+    - **std::vector::push_back requires ```noexcept``` on move ctor**. Otherwise, copy ctor is used. 
+    - move is cheap (constant time-complexity) because:
+
+3. In most containers, the content of the container is stored on heap, and the container stores a pointer to it.  
     - Move in most containers is just transferring pointer ownership, then set the original ptr to null
-    - std::array is not cheap. Because std::array is a C array with STL interface. 
+    - ```std::array``` is not cheap. Because ```std::array``` is a C array with STL interface. 
       - So std::array stores elements individually, there's not a single ptr. 
       - Std::array will spend linear time "moving", same as copy
     - std::string under 15 chars will spend linear time moving, too. 
@@ -424,24 +323,101 @@
       - MOtivation is storing a small string on stack instead of on heap usuallty has a performance boost
       - However, "moving" a small string is linear time as copying.
 
+### std::move RVO (return value optimization, since C++98), NRVO
+1. Motivation: only return a reference when the object's lifetime is longer than the function. Builds the object directly in memory for return.
+    - both are copy elision (meaning ignoring) part of "copy-elision". (An object is created and used directly, instead of being copied to where it's used.)
+        1. **native copy constructor vs  copy ctro invoked by =.**
+        2. **return value optimization (returning the local object from function directly)**
+            ```cpp
+            Foo makeFoo(){
+              Foo f;
+              return f;     // RVO takes place!
+              //return std::move(f);
+            }
+            ```
+2. RVO is 
+    ```cpp
+    int Foo(){
+        return 1; 
+    }
+    ```
+3. NRVO (Named Return Value Optimization): a named object is returned but not copied
+    ```cpp
+    Bar foo(){
+      Bar b;
+      return b;
+    }
+    ```
+
+4. When NRVO doesn't happen:
+    1. Deciding which object to return during runtime
+        ```cpp
+          Bar foo(){
+            Bar a, b;
+            if (runtime_condition){
+              return a;
+            }
+            else{
+              return b;
+              }
+          }
+        ```
+    2. Return a global variable, or input Parameter
+        ```cpp
+        Bar global_var;
+        Bar foo_global(){return global_var; }
+        Bar foo_param(Bar b){return b; }
+        ```
+    3. Return by std::move()
+        ```cpp
+        Bar foo(){
+          Bar b;
+          return std::move(b);      // Disables NRVO
+        }
+        ```
+    4. Assignment: using ```operator =``` with an existing object uses copy/move ctors, no RVO!
+        ```cpp
+        Bar foo(){
+            return Bar();
+        }
+        int main(){
+            Bar s;
+            s = foo();    // s already exists, no RVO performed
+        }
+        ```
+    5. Return a member
+        ```cpp
+        struct Bar{
+            Widget w;
+        }
+        Widget woo(){return Bar().w; }
+        ```
+
 ### Misc
 1. std::ref 
-  - Creates a ```reference_wrapper``` object that acts like a reference.
-  - Uses 
-    1. in std::thread, cuz it copies arguments into func
-      ```cpp
-      int i = 3; 
-      void func(int&); 
-      std::thread(func, std::ref(i)); 
-      ```
-    2. in a container. 
-      ```cpp
-      int& arr[] = {x,y,z};     //illegal
-      //use reference wrapper instead
-      reference_wrapper<int> arr[] {x,y,z};
-      ```
-2. std::reference_wrapper TODO
-    - ```std::reference_wrapper::get()```
+    - Creates a ```reference_wrapper``` object that acts like a reference.
+    - Uses 
+        1. in std::thread, cuz it copies arguments into func
+          ```cpp
+          int i = 3; 
+          void func(int&); 
+          std::thread(func, std::ref(i)); 
+          ```
+        2. in a container. 
+          ```cpp
+          int& arr[] = {x,y,z};     //illegal
+          //use reference wrapper instead
+          reference_wrapper<int> arr[] {x,y,z};
+          ```
+
+2. ```std::reference_wrapper``` makes a struct copyable, assignable references. You can directly use it as a reference. 
+    - **Use Case: ** 可以用 predicate 和 reference wrap 来达到简化memory use 和code length：
+        ```cpp
+        #include <functional>
+        std::vector<std::reference_wrapper<type>> vec(type_vec.begin(), type_vec.end());
+        vec.front().get().data_member       //when you use member accessor on a reference wrapper, it s operating on the wrapper, not the object being wrapped. So you need get().
+        ```
+    - since c++ 17, the iterator is the same as S&. otherwise, you have to manually unwrap the reference wrapper
 
 3. ```std::ref``` vs ```std::reference_wrapper```
     - ```std::reference_wrapper``` wraps around a ptr, copyable and movable. Not working with rvalue references.

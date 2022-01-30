@@ -28,16 +28,6 @@
     ```
     - ```erase()``` in ```std::deque```, ```std::vector``` **does not work with reverse_iterator directly! (e.g, rbegin())**
 
-3. ```std::reference_wrapper``` makes a struct copyable, assignable references
-    - since c++ 17, the iterator is the same as S&. otherwise, you have to manually unwrap the reference wrapper
-    - you can directly use it as a reference. 
-    - **Use Case: ** 可以用 predicate 和 reference wrap 来达到简化memory use 和code length：
-        ```cpp
-        #include <functional>
-        std::vector<std::reference_wrapper<type>> vec(type_vec.begin(), type_vec.end());
-        vec.front().get().data_member       //when you use member accessor on a reference wrapper, it s operating on the wrapper, not the object being wrapped. So you need get().
-        ```
-
 4. insert
     ```
     ====
