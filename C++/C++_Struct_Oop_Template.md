@@ -108,7 +108,9 @@
           int main() {
           }
           ```
-
+    - static const int member variable with declaration only?
+        - see [typedef_oop_temp.md](./typedef_oop_temp.md) for how to initialize static const int
+        - Usually you don't need definition. 
 ========================================================================
 ## Constructors
 ========================================================================

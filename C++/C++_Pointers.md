@@ -45,9 +45,10 @@
         ```
     5. Cautions
         - **Always initialize your pointer!** 
+
 4. Drawbacks: ```int* i```
     - Array? 
-    - Do you know if you should delete this? Ownership?
+    - should delete this? Ownership?
         - If yes, how? thru a dedicated destruction function, or delete? If delete, is it delete[] or delete? 
     - Dangling pointer? 
     - missing one of the poitner's occurances?
@@ -61,6 +62,36 @@
 2. ```arr[1][2]``` array requires ```arr``` to be ```int**```, not just int.
 
 3. No easy way to convert pointer back to array 
+
+### Function Pointers 
+1. Basic Example: 
+    ```cpp
+    // int pf(int) is actually function pointer
+    void f (int pf(int)){}   //function trying to forward a function pointer. 
+    ```
+
+2. Function overloading with func pointers: templated functions pointer can be casted, too.
+    ```cpp
+    // Function overloading with func pointers =========================
+    // int pf(int) is actually function pointer
+    void f2 (int pf(int)){}   //function trying to forward a function pointer. 
+    int processVal(int){return 0;}; 
+    int processVal(int, int){return 0;};      // We have two overloaded functions
+
+    //Tricky
+    template <typename T>
+    int someFunc(T param){
+        return 0;
+    }
+
+    using FuncType = int (*)(int);
+
+    void forward_func_ptr_works(){
+        f2(processVal);    // fine, because function signature is clear
+        // f2(someFunc);      //Error: You need to specify the signature of someFunc!
+        f2(static_cast<FuncType>(someFunc));     
+    }
+    ```
 
 ### Other functionalities for pointers
 1. ```std::nothrow```: **disable exceptions during new or new[]**, and get nullptr for return instead. 

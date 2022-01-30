@@ -231,7 +231,6 @@
 		// return position of the first char, or string::npos if nothing is found. 
         str.find("substring", 4);   //4 is the starting pos
 		```
-    - **!** in C++, ```"a"+"b"``` is not legal, you have to have one string obj first! also, "" is char[], '' is char
 
     - delimit: use ```std::getline```, which reads delim and puts strings in a string.
         ```cpp
@@ -254,6 +253,10 @@
     - Small Value Optimization (SSO)
         - String allocates dynamic memory, which is expensive heap action
         - compiler reserves a fix number of stack space to avoid that. 
+
+4. Heads-ups
+    - **!** in C++, ```"a"+"b"``` is not legal, you have to have one string obj first! also, "" is char[], '' is char
+    - ```char 16_t[]``` cannot be directly converted to std::string
 
 ### char\*
 - Basic char\* opertations 
@@ -509,6 +512,7 @@
             cout<<i->first<<" "<<i->second<<endl;
         }
         ```
+3. [multimap implementation](https://github.com/RicoJia/Leetcode/blob/04bb0a08961081e3856386020a56820ac2c26f45/misc/K_Closest_Points_to_Origin.hpp)
 
 ========================================================================
 ## Set & Tuple
@@ -826,7 +830,8 @@
     1. This is a linked list of array, where new elements are stored in these arrays. when arrays are full, you allocate more memory and insert them in the linked list. 
 
 ### Priority_Queue
-1. ```std::priority_queue```: like managing a heap, but without accidentally mess up the ordering. [Good explanation](http://pages.cs.wisc.edu/~vernon/cs367/notes/11.PRIORITY-Q.html)
+1. [priority_queue](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/priority_queue.cpp)
+2. ```std::priority_queue```: like managing a heap, but without accidentally mess up the ordering. [Good explanation](http://pages.cs.wisc.edu/~vernon/cs367/notes/11.PRIORITY-Q.html)
     - summary
         ```
         push()

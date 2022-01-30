@@ -31,3 +31,19 @@
 
 5. Safeway to draw circle: 
     ```cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)```
+
+
+========================================================================
+## Common Functions 
+========================================================================
+1. line, show img
+    ```python
+    image = cv2.imread(path)
+    window_name = 'Image'
+    start_point = (0, 0)
+    end_point = (250, 250)
+    color = (0, 255, 0)
+    thickness = 9
+    image = cv2.line(image, start_point, end_point, color, thickness)
+    cv2.imshow(window_name, image)
+    ```
