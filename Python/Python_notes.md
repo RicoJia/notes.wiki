@@ -425,23 +425,8 @@
                 return self._entries
             for bounds in self.entries.values()
             ```
-3. super is the ctor of childclass
-    ```cpp
-    class BagWriter01(BagWriter):
-        def __init__(self, stream):
-            super(BagWriter01, self).__init__(stream)       #ctor of BagWriter
-    ```
 
-4. New-style class: in python 3 there're no differences. In python 2, to unify built-in types and user defined types
-    ```python
-    #new style 
-    class Obj(object): 
-
-    #old style
-    class Obj: 
-    ```
-
-5. You can instantiate a class variable even after the object's instantiation, for more flexibility
+3. You can instantiate a class variable **even after the object's instantiation**, for more flexibility
     ```python
     class foo:
         pass
@@ -451,9 +436,54 @@
     print(f.temperature)
     ```
 
-6. Derived Class
+4. Static Method
     ```python
-    class DerivedClassName(BaseClassName):
+    class WindowManager(object):
+        def get_start_goal(self, mp):
+            WindowManager.show_map(mp, 1)
+
+        @staticmethod
+        def show_map(mp: np.ndarray, wait_time=0):
+            cv2.imshow(WINDOW_NAME, mp)
+            cv2.waitKey(wait_time)
+    WindowManager.show_map(some_random_map, 1)
+    ```
+
+### Inheritance
+1. super is the ctor of childclass
+    ```cpp
+    class BagWriter01(BagWriter):
+        def __init__(self, stream):
+            super(BagWriter01, self).__init__(stream)       #ctor of BagWriter
+    ```
+
+2. New-style class: in python 3 there're no differences. In python 2, to unify built-in types and user defined types
+    ```python
+    #new style
+    class Obj(object):
+
+    #old style
+    class Obj:
+    ```
+
+3. Base class function can call child class functions. 
+    ```python
+    # Parent class calls function in derived class
+    class A:
+        def foo(self):
+            self.bar()
+
+        def bar(self):
+            print("from A")
+
+    class B(A):
+        def foo(self):
+            super().foo()
+
+        def bar(self):
+            print("from B")
+
+    B().foo()   #calls "from B"
     ```
 
 ### Misc 

@@ -103,7 +103,7 @@
 
 4. **在用partition, transform 等时，你的predicate 的argument是 *(itr), 而不是iterator 本身**
 
-5. std::transform
+5. Transform
     1. unary operations
       ```cpp
       // Definition

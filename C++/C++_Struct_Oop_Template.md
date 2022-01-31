@@ -108,7 +108,9 @@
           int main() {
           }
           ```
-
+    - static const int member variable with declaration only?
+        - see [typedef_oop_temp.md](./typedef_oop_temp.md) for how to initialize static const int
+        - Usually you don't need definition. 
 ========================================================================
 ## Constructors
 ========================================================================
@@ -137,6 +139,14 @@
       - direct initialziation uses () or {} ```obj(args); or obj{args}```
       - copy initialization uses = for contruction. 
       - direct initialization works with explicit, but copy initialization doesn't 
+          ```cpp
+          class regex{
+              explicit regex(char*);  // direct initialization permits this
+          }
+          std::regex rx = nullptr;    //won't compile, as = is copy initialization
+          regexes.push_back(nullptr);     // won't compile, because vector::push_back uses copy initialization
+          regexes.emplace_back(nullptr)   //compiles, since vector::emplace_back() uses direct initialization, though we might get undefined behavior
+          ```
 
 4. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
     ```cpp
@@ -417,8 +427,9 @@
         ```
 
 ========================================================================
-## Operator Overloading
+## Overloading
 ========================================================================
+### Operator Overloading
 1. assignment operator: see the constructor section
 
 2. conversion operators
@@ -443,6 +454,22 @@
       }
   ```
 
+### Function Overloading 
+1. rvalue reference, lvalue reference funcs: 
+    ```cpp
+    class Bar{
+        public: 
+            Foo& getFoo()& {cout<<"lvalue foo is returned "<<endl; return foo;}	//foo is already lvalue
+
+            // cannot be overloaded with two getFoo()&& functions
+            // Foo& getFoo()&& {
+            //    cout<<"rvalue foo is returned "<<endl; 
+            //    return foo;
+            // }	
+
+            // good
+            Foo&& getFoo()&& {cout<<"rvalue foo is returned "<<endl; return std::move(foo);}	
+    ```
 ========================================================================
 ## Inheritance
 ========================================================================
