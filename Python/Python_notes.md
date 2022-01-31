@@ -873,7 +873,19 @@
     ```
     put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
     ```
+    - ```queue.queue``` is a threadsafe data structure
 
+2. ```deque```
+    ```python
+    from collections import deque
+    q = deque (maxlen = 3)
+    q.append('a')
+    q.append('b')
+    q.append('c')
+    q.append('d')
+    print(q)    # see b c d
+    print(q.popleft())  #b
+    ```
 ========================================================================
 ## Low level 
 ========================================================================
