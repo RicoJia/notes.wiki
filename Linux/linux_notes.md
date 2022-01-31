@@ -437,6 +437,8 @@ $ su
 sudo systemctl restart forticlient-scheduler.service
 ```
 
+8. record screen: ```c-s-alt-r```
+
 ### Common Errors & Small Adjustments
 1. Dummy output in sound
   ```bash

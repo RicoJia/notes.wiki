@@ -16,12 +16,8 @@
         - **If there're PRECISELY the specified number of corner points**, we will get the checkboard
     - ```cornerSubPix``` finds the exact corner in a small neighborhood
 
-3. ```cv.imshow()``` works with uint8. Converting to ```uint8```: 
-    ```python
-    img = np.uint8(img)
-    ```
 
-4. convexHull and get the 2D mask, then apply on RGB image
+3. convexHull and get the 2D mask, then apply on RGB image
     ```python
     hull = cv2.convexHull(np.array(vertices))
     mask = np.zeros(image.shape[:2], dtype="uint8")
@@ -29,15 +25,127 @@
     image = cv2.bitwise_and(image, image, mask = mask)
     ```
 
-5. Safeway to draw circle: 
+4. Compare histogram ```cv2.calcHist```: generate 3d histogram. [link](https://docs.opencv.org/3.4/d8/dc8/tutorial_histogram_comparison.html)
+
+5. ```cv.anything (width, height)```, ```np.anything```(height, width). So we need to flip np arr: ```arr[::-1]``` for anything that uses shape
+
+### Shape
+1. ```cv.rectangle``` doesn't care about the bounds
+
+2. draw circles
+    ```
+    cv2.circle(image, tuple(uv), int(0.5 * det.size * self.pixels_per_meter), color=(0, 0, 255), thickness=2)
+    #or
+    im_with_keypoints = cv2.drawKeypoints(im, keypoints, np.array([]), (0,0,255), cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)```
+
+3. rectangles:
+    - smallest enclosing rectangle: ```(center(x,y), (width, height), angle_of_rotation) = cv2.minAreaRect(points)```
+        - **Rotated rectangle is: RotatedRect initializer format is (center, size, angle).**
+    - check intersection of two rotated rectangles: ```r1 = cv2.rotatedRectangleIntersection(rect1, rect2)```
+
+### Blur and Morphology
+1. gradient_img = cv2.morphologyEx(img, cv2.MORPH_GRADIENT, kernel)
+    - this is the difference b/w erosion and dilation
+        <p align="center">
+        <img src="https://opencv24-python-tutorials.readthedocs.io/en/latest/_images/gradient.png" height="400" width="width"/>
+        </p>
+
+2. blur: ```im2, contour, hier = cv2.findContours(bin_img, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)```
+
+3. ```cv2.adaptiveThreshold(src, dst, 125, Imgproc.ADAPTIVE_THRESH_MEAN_C, Imgproc.THRESH_BINARY, 11, 12)```. [Link](https://www.tutorialspoint.com/opencv/opencv_adaptive_threshold.htm)
+    - thresholding is to set intensity to 0 if its value doesn't meet a certain threshold. This function will set its threshold value in each neighborhood
+    - ADAPTIVE_THRESH_MEAN_C is the ```adaptiveMethod```, so anything lower than the mean in the neighborhood is set to 0
+    - 11 is the blocksize
+
+4. ```cv2.subtract``` - performs clipping, i.e., 0 for negative values. ```np.subtract``` does not.
+
+### Detection
+1. blob detection [source code](https://github.com/opencv/opencv/blob/master/modules/features2d/src/blobdetector.cpp)
+    - ```self.blob_detector = cv2.SimpleBlobDetector_create(params)```: will have different images for each intensity threshold. Each keypoint (center, radius), will never have a circular blob fully enclosed in another circle.
+
+### Utils
+1. trackbar for tuning
+    ```python
+    class Obj:
+        def __init__(self):
+            # for disparity img
+            self.window_size = 15
+            self.speckleRange = 22
+
+        def update(self, val=0):
+            self.window_size = int(cv2.getTrackbarPos('window_size', 'disparity'))
+            self.speckleRange = int(cv2.getTrackbarPos('speckleRange', 'disparity'))
+
+    cv2.namedWindow('disparity')
+    cv2.createTrackbar('speckleRange', 'disparity', depth_estimator.speckleRange, 50, depth_estimator.update)
+    cv2.createTrackbar('window_size', 'disparity', depth_estimator.window_size, 21, depth_estimator.update)
+    ```
+
+========================================================================
+## Imshow
+========================================================================
+1. ```cv.imshow()``` works with uint8. Converting to ```uint8```: 
+    ```python
+    img = np.uint8(img)
+    ```
+
+2. Safeway to draw circle: 
     ```cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)```
 
-6. plt - show in real time
+3. cv2 stores images as BGR, not RGB, so imshow is BGR too
+    - ```plt.show()``` works with **uint8**, so you need to declare uint8: ```np.array([1,2,3], dtype=uint8)```
+    - ```plt.imshow(cmap='gray')``` may not even show an image whose rgb is in [0, 54], with, or without (vmin=0, vmax=54)
+    - use this: 
+        ```python
+        cv2.imshow(np_image)
+        cv2.waitKey(0)  #in milliseconds
+        ```
+
+4. ```cv2.imencode('.jpg', px_data, )[1].tofile(path)```
+    - will compress jpg into serialized data, then return it as a buffer
+    - e.g, [nice explanation](https://programmer.group/opencv-python-cv2.imdecode-and-cv2.imencode-picture-decoding-and-coding.html)
+        ```python
+        img = cv2.imread('0122.jpg')
+        # '.jpg'means that the img of the current picture is encoded in jpg format, and the result of encoding in different formats is different.
+        img_encode = cv2.imencode('.jpg', img)[1]
+        # imgg = cv2.imencode('.png', img)
+        data_encode = np.array(img_encode)
+        ```
+
+5. put text
     ```python
-    plt.clf()
-    plt.title("Reid Descriptor")
-    plt.plot(flat_descriptor)
-    # plt.plot(np.arange(1), descriptor[:, :, 1])
-    # plt.plot(np.arange(2), descriptor[:, :, 2])
-    plt.pause(0.1)
+    isolated_human_figure = cv2.putText(isolated_human_figure, f"{matched: {self.reids[track_id].matching_history[-1]}}",
+                                        (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 
+                                        1, (0, 0, 255), 2, cv2.LINE_AA)
     ```
+========================================================================
+##  Image Processing
+========================================================================
+1. ```cv2.LUT()``` transform images into temperature like heatmap. The mapping is defined in lUT, in 256x1 color map
+    ```python
+    self.contrast_lut = (255 / (1 + np.exp(-self.sigmoid_k * ((np.arange(256, dtype=np.float) / 255) - self.sigmoid_x0)))).astype(np.uint8)
+    img = cv2.LUT(img, self.contrast_lut)
+    ```
+    - Question: what does this lookup look like
+
+2. **!** mask
+    ```python
+    arr = np.random.rand(2,3)
+    print(arr)
+    #
+    array([[0.4192568 , 0.33547827, 0.2593966 ],
+       [0.75236428, 0.66663206, 0.9399448 ]])
+
+    mask = arr > arr.min()
+    print(mask)
+    # Show mask
+    array([[ True,  True, False],
+       [ True,  True,  True]])
+
+    # get the true ones
+    arr[mask]
+    # array([0.4192568 , 0.33547827, 0.75236428, 0.66663206, 0.9399448 ])
+    ```
+    - mask in a range: ```mask = np.logical_and((arr > arr.min()), (arr < arr.max()))```
+
+

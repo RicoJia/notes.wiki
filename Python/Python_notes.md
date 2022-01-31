@@ -685,13 +685,18 @@
 
 
 2. Access
+    - safeway to check if key is in dictionary: (don't use dict.get() though) 
+        ```python
+        if key in dict.keys()
+        # if dict.get(key): will raise: The truth value of an array with more than one element is ambiguous.
+        ```
     - ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
         ```python
         person = {}
         person.get("key")   #get None
         person["key"]   # get KeyError
         ```
-    - first element in dictionaryi: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
+    - first element in dictionary: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
 
 3. Sort dictionary by value (ascending order) 
     ```python
@@ -774,6 +779,11 @@
         ```
 ### Tuple
 1. tuples are faster and smaller than list
+    ```python
+    def foo(): 
+        return 1,2
+    l = foo()   #1,2
+    ``` 
 
 2. **Quirk about tuple**: when constructing tuples of a **SINGLE** element, we have to append ,. In other cases (e.g, no elements), no need. 
     ```python
