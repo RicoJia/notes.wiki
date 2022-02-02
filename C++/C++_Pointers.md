@@ -11,38 +11,39 @@
         new int[10]();
         new int[5] {1,2,3};  // without 5 wouldn't compile``
         ```
-        - new[] must match delete[]. A simple delete will yield undefined behaviour. 
-    - delete
+    - **new[] must match delete[]**. A simple delete will yield undefined behaviour. 
       - delete should not be used on heap allocated objects
       - delete vs delete[]
           - delete will take not into account the number of objects, but delete[] will.   
           - delete[] should not be used on regular char*, unless it is ```char* c = new char[size_]; ```. 
 
 2. struct that contains ptrs, and we create struct using new
-    - ptr's default initialization is nullptr, so no memory allocation is done
-    - so we need to call new to create that memory
+    - ptr's default initialization is nullptr,**so no memory allocation is done**. so we need to **call new to create that memory** 
 
 3. Use Pointers
     1. Initialization
-        - ptr in class won't be initalized to null_ptr - **pointers do not get initialized automatically!! cuz you don't pay for what you don't need. So you need to initialize them to nullptr explicitly.**
-        - Initialize this in the constructor body instead of initializer list!
-    2. ```sizeof(int*)/sizeof(int)```generally gives you the size of the array, but on some IDEs, it doesn't. Be careful!
+        - ptr in class won't be initalized to null_ptr - **pointers do not get initialized automatically!! cuz ptr is a variable too. So you need to initialize them to nullptr explicitly.**
+    2. Not safe to get size of array using ```sizeof(int*)/sizeof(int)``` 
     3. When to use raw pointers:
       - in small code where performance is crucial, and ownership has no confusion about it.  
       - If your function doesn't use the lifetime semantics of the smartpointer, use a raw pointer, or a reference. **You don't pay for what you don't need!**. 
         ```cpp
-          //good example: 
-          void f(widget& w){use*(w); }
-          //bad: 
-          void f(shared_ptr<widget>& w){use (*w);}
-          // because if another shared_ptr may also be pointing to the same thing (which you don't know), and you do w.reset(new something ()), you do not modify that pointer's object. 
+        //good example: 
+        void f(widget& w){w = 1; }
+        //bad: 
+        void f(shared_ptr<widget>& w){*(w.get())=3;}
+        // because if another shared_ptr may also be pointing to the same thing (which you don't know), and you do w.reset(new something ()), you do not modify that pointer's object. 
         ``` 
-    4. after freeing a pointer, always set it to nullptr
+    4. After freeing/deleting a pointer, **always set it to nullptr** 
         ```cpp
-          free(ptr_);
-          ...
-          realloc(ptr_, size);    // segfault, since ptr is not null but its memory has been freed.
+        free(ptr_);
+        ...
+        realloc(ptr_, size);    // segfault, since ptr is not null but its memory has been freed.
+
+        delete ptr_ ; 
+        ptr_ = nullptr      // this will not automatically set ptr_ to null!
         ```
+        - Reason can ```delete ``` rvalue. But ```=``` wouldn't work with that.
     5. Cautions
         - **Always initialize your pointer!** 
 
@@ -57,7 +58,7 @@
 
 ### Array
 1. ```arr[1] = 10``` will not throw error even if arr doesn't own the array.
-    - but will throw segfault when reading arr[1]
+    - but may throw segfault when reading arr[1]
 
 2. ```arr[1][2]``` array requires ```arr``` to be ```int**```, not just int.
 
@@ -67,7 +68,13 @@
 1. Basic Example: 
     ```cpp
     // int pf(int) is actually function pointer
-    void f (int pf(int)){}   //function trying to forward a function pointer. 
+    // int (pf)(int)
+    // int (*pf)(int) are all valid
+    void f (int pf(int)){
+        pf(1); 
+    }   
+
+    f(some_func); 
     ```
 
 2. Function overloading with func pointers: templated functions pointer can be casted, too.
@@ -135,7 +142,7 @@
         2. nullptr
         3. not pointing to anything
 
-3. std::experiment::propagate_const (c++14): treats a weapped pointer as a pointer to const, when the upstream caller is const. 
+3. ``` std::experiment::propagate_const``` (c++14): treats a weapped pointer as a pointer to const, when the upstream caller is const. 
     ```cpp
     #include <experimental/propagate_const>
     #include <iostream>

@@ -357,3 +357,80 @@
 1. dataframe
 - ```track_eval_df.to_csv(OUTPUT_LOCATION, index=False)```
 
+========================================================================
+## Common Functions 
+========================================================================
+1. Distance
+    ```python
+    math.hypot(p2[0]-p1[0],p2[1]-p1[1], ....)    #hypotenuse
+    np.linalg.norm(p2-p1)
+    ```
+
+2. Basic Loop and for 
+    ```python
+    if 10000 <= number <= 30000:
+        for j, c in ((0, dx >= 0), (1, dx < 0)):
+            print(j, " ", c)
+        => 
+        j = 0, c = False
+        j = 1, c = True
+        ...
+    ```
+
+3. heapq
+    ```python
+    import heapq
+    li = [5, 7, 9, 1, 3]
+    heapq.heapify(li)
+    heapq.heappush(li,4)
+    print (heapq.heappop(li))
+    ```
+
+4. random number 
+    ```python
+    s = np.array([0,0])
+    e = np.array([10,10])
+    np.random.uniform(s,e)  #float
+    np.random.uniform(s,e).astype(int) #int
+
+    # multiple times: 
+    #Return random floats in the half-open interval [0.0, 1.0).
+    5 * np.random.random_sample((3, 2)) - 5
+    # array([[-3.99149989, -0.52338984], # random
+           [-2.99091858, -0.79479508],
+           [-1.23204345, -1.75224494]])
+    ```
+
+5. Dictionary
+    ```python
+    # using np array as a key in dictionary, have to use to_bytes
+    my_dict[my_array.tobytes()] = None
+    arr = np.frombuffer(k, dtype=)
+    ```
+
+6. np array
+    ```python
+    #copy an array 
+    arr2 = np.copy(arr)
+
+    # Count non zeros: 
+    num = np.count_nonzero(arr)
+
+    # array indexing using another array
+    a = np.array([1,1])
+    arr = np.eye(3)
+    arr[tuple(a.astype(int))]       #see 1
+    ```
+
+7. List 
+    ```python
+    # None in list
+    ls = [1, None]
+    if None in ls:
+        print("lol")
+    ```
+
+8. KD tree 
+    ```python
+    from sklearn.neighbors import KDTree
+    ```

@@ -29,9 +29,9 @@
     image = cv2.bitwise_and(image, image, mask = mask)
     ```
 
-5. Safeway to draw circle: 
-    ```cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)```
 
+5. ```R Tree``` provides good query result, TODO (R\* Tree)
+    - [link](https://cdmana.com/2020/12/20201204225435453p.html)
 
 ========================================================================
 ## Common Functions 
@@ -46,4 +46,24 @@
     thickness = 9
     image = cv2.line(image, start_point, end_point, color, thickness)
     cv2.imshow(window_name, image)
+
+    # Safeway to draw circle
+    cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)
+
+    # Show Image. Trap: need [::-1] to revert a numpy array. 
+    # .T doesn't do anything to array
+    image(tuple(np_array_index[::-1].astype(int)))
     ```
+
+3. Check for collision on 8-connected bresenham line
+    ```python
+    def collide_line(self,start,end):
+        img = np.zeros((self._height,self._width))
+        img = cv2.line(img,start,end,1,1)
+        intersection = np.logical_and( self._map, img)
+        if np.count_nonzero(intersection)==0:  # No collision
+            return False
+        else:  #Collision
+            return True
+    ```
+
