@@ -168,7 +168,7 @@
 ## Sklearn
 ========================================================================
 1. distance_cost_matrix = pairwise_distances(track_pos, det_pos)
-    ```
+    ```python
     array([[1., 1.],
        [2., 2.],
        [2., 2.]])
