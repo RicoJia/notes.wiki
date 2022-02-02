@@ -134,6 +134,9 @@ if __name__ == "__main__":
     #TODO
     result_img = np.zeros(img.shape)
     result_img = cv2.normalize(img, img, 0, 50, cv2.NORM_MINMAX)
+    print("shape: ", result_img.shape)
+    result_img = cv2.resize(result_img, np.array(result_img.shape[0:2][::-1]))
+    print("new shape: ", result_img.shape)
     cv2.imshow("1", result_img)
     # cv2.imshow("1", normalized_img)
     cv2.waitKey(1000)

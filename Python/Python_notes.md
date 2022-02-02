@@ -3,11 +3,8 @@
 ========================================================================
 1. ways to print: 
     1. ```%``` is ugly: "Hello %s, you're %s" % (first, last)
-    2. format (TODO)
     3. f-string formatted string
         ```python
-        print(f'{var} is not a valid variable')
-        # conditional
         print(f"str: {'on' if true else 'false'}")
         ```
         - nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
@@ -33,10 +30,6 @@
     - Must do for step: ```for i in range(start, stop, step)```
         - ```range(start, stop, -1)``` is to go reverse
 
-4. Basic Concepts: 
-    - mutable: values can change. e.g, list, dict. 
-
-5. exit(0)
 
 6. Naming: ```__var``` introduces "name-mangling"
     - externally, ```__var``` will adopt a different name (with _classname at the front), to avoid child class's naming conflicts
@@ -722,13 +715,18 @@
 
 
 2. Access
+    - safeway to check if key is in dictionary: (don't use dict.get() though) 
+        ```python
+        if key in dict.keys()
+        # if dict.get(key): will raise: The truth value of an array with more than one element is ambiguous.
+        ```
     - ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
         ```python
         person = {}
         person.get("key")   #get None
         person["key"]   # get KeyError
         ```
-    - first element in dictionaryi: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
+    - first element in dictionary: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
 
 3. Sort dictionary by value (ascending order) 
     ```python
@@ -811,6 +809,11 @@
         ```
 ### Tuple
 1. tuples are faster and smaller than list
+    ```python
+    def foo(): 
+        return 1,2
+    l = foo()   #1,2
+    ``` 
 
 2. **Quirk about tuple**: when constructing tuples of a **SINGLE** element, we have to append ,. In other cases (e.g, no elements), no need. 
     ```python
@@ -900,7 +903,19 @@
     ```
     put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
     ```
+    - ```queue.queue``` is a threadsafe data structure
 
+2. ```deque```
+    ```python
+    from collections import deque
+    q = deque (maxlen = 3)
+    q.append('a')
+    q.append('b')
+    q.append('c')
+    q.append('d')
+    print(q)    # see b c d
+    print(q.popleft())  #b
+    ```
 ========================================================================
 ## Low level 
 ========================================================================
