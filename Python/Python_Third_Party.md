@@ -11,42 +11,13 @@
 ========================================================================
 ## Numpy
 ========================================================================
-### Math Formulas
-1. linalg can be applied using broadcasting
-    ```python
-    dists = np.linalg.norm(np.array(some_2d_list)[:2] - pos, ord=None, axis=1)
-    ```
 
 ### numpy array
-1. dimensions:
-    ```python
-    import numpy as np
-    arr = np.array([1,2,3,4])
-    print(arr.shape)    #see (4,)
-    print(arr.ndim)     #see 1
-    ```
-    - **ndim a smart way, because arr doesn't necessarily have a row number**, int type
-    - ```np.empty([2])``` has two random values
-
 2. c-contiguous array: array's rows are contiguous. f-contiguous (fortran) is columns are contiguous.
 
 3. stride: number of bytes per dimension in 3D array, (bytes_per_page, bytes_per_row, bytes_per_item).
 
-4. Numpy broadcasting: two different shaped arrays may be added together, if the last dimension matches? 
-    ```python
-   [1,2,3] + 
-   [
-     [0,1,2],
-     [2,3,4]
-   ]    // each row is added by [1,2,3]
-
-    # or scalar
-    [1,2,3] + 5
-    ```
 5. vectorized functions is to apply the function on each element of the array. 
-
-6. data type: 
-    - convert np array to int: .astype(np.int)
 
 7. numpy axes: by default, 1d is a **column vector**
     <p align="center">
@@ -61,41 +32,10 @@
 8. ```np.clip()``` is slow because it returns a copy of an array. Alternative: ```np.core.umath.clip``` faster
 
 9. indexing
-    - Boolean indexing: shows only indices with True. **Not applicable to list**
-        ```python
-        arr = np.ones((4,3))
-        arr[[True,False, False, False]] # shows first row. Different than arr[[1,0,0,0]], which shows [row1; row0; row0; row0]
-        ```
-    - Create np mask: 
-        ```python
-        foo = np.array([[3, 9, 7]])
-        foo == 3
-        # see 
-        ## [[ True False False]]
-        
-        foo *= np.NINF
-        np.isinf(foo)
-        ```
     - ```np.any(axis)```: returns True any element along the axis has element true.
 
-10. stacking: 
-    ```python
-    arr1 = np.array([1,2,3])
-    np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
-    ```
 
 ### numpy matrix
-1. transpose: ```arr.transpose()```
-
-2. ```np.zeros((row_num, cln_num))``` - **default is float, need np.zeros((row_num, cln_num), dtype=int)** so no distorted colors.
-
-3. ```max_dim = np.max([3, img.ndim])``` works on a whole array
-
-4. ```mat1 * mat 2``` applies element-wise multiplication
-
-5. ```np.flip(mat, axis=0)```
-
-6. ```np.zeros_like(arr)```: returns an all zero arr with the same shape as arr
 
 7. ```np.unravel_index(indices, shape)```: convert index in a linear array, into that in an n-d array, specified in (shape)
     ```python
@@ -158,16 +98,6 @@
     # will not be in effect if no axis is of length 1.
    ``` 
 
-11. ```np.dot()```: dot product of 2 vectors
-
-12. ```np.array.flatten()```: 
-    ```python
-    array([[1., 2., 3.],
-           [0., 1., 0.],
-           [0., 0., 9.]])
-    >>> arr.flatten()
-    array([1., 2., 3., 0., 1., 0., 0., 0., 9.])
-    ```
 
 ### Misc Tool Functions
 1. ```np.argsort``` sorts along an axis (ascending order), and return the indices
@@ -314,8 +244,27 @@
 
 6. np array
     ```python
-    #copy an array 
+    #shape 
+    print(arr.shape)    #see (4,)
+    # ndim a smart way, because arr doesn't necessarily have a row number
+    print(arr.ndim)     #see 1
+
+    # stacking
+    arr1 = np.array([1,2,3])
+    np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
+
+    # has two random values
+    np.empty([2]) 
+    # same shape as arr
+    np.zeros_like(arr)
+    # copy an array 
     arr2 = np.copy(arr)
+
+    # default is float, which DISTORTED COLORS.
+    img = np.zeros((row_num, cln_num))
+    img = np.zeros((row_num, cln_num), dtype=int)
+    # or 
+    img = img.astype(np.int)
 
     # Count non zeros: 
     num = np.count_nonzero(arr)
@@ -324,6 +273,39 @@
     a = np.array([1,1])
     arr = np.eye(3)
     arr[tuple(a.astype(int))]       #see 1
+
+    # reverse array
+    np.flip(mat, axis=0)
+
+    # Flatten 
+    array([[1., 2., 3.],
+       [0., 1., 0.],
+       [0., 0., 9.]])
+    arr.flatten()   # array([1., 2., 3., 0., 1., 0., 0., 0., 9.])
+
+    # inf
+    foo *= np.NINF
+    np.isinf(foo)
+
+    # transpose 
+    arr.transpose()
+
+    # dot product of two vectors
+    np.dot(arr1, arr2)
+    # applies element-wise multiplication
+    arr1*arr2 
+
+    # Broadcasting: two different shaped arrays may be added together, if the last dimension matches
+   [1,2,3] +
+   [
+     [0,1,2],
+     [2,3,4]
+   ]    # each row is added by [1,2,3]
+    # or scalar
+    [1,2,3] + 5
+
+    # max of whole array
+    max_dim = np.max([3, img.ndim])
     ```
 
 7. List 
