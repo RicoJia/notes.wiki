@@ -88,7 +88,33 @@
 
 4. Lambda Expression Theory
     - In compilation, closure class is created from an lambda expression
-    - In runtime, a closure object is created as an instance of closure class. It can be copied
+    - In runtime, a closure object is created as an instance of closure class. It can be copied. can we capture? Yes, that's how a lambda works, [Cpp insights](https://cppinsights.io/)
+        ```cpp
+        int i = 1;
+        [&i](int a){ printf("%d\n", a);}
+
+        // equivalent to: 
+        int i = 1;
+        class __lambda_12_16
+        {
+        public: 
+        inline /*constexpr */ void operator()(int a) const
+        {
+          printf("%d\n", a);
+        }
+
+        private: 
+        int & i;
+
+        public:
+        __lambda_12_16(int & _i)
+        : i{_i}
+        {}
+
+        };
+
+        visit(vec, __lambda_12_16{i});
+        ```
     - **Empty parameter list () can be omitted, if there's no mutable, constexpr, noexcept, trailing types**
       ```cpp
       auto func = [vec]{return 1;};   //OK

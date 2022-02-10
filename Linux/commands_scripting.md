@@ -263,7 +263,8 @@
     - ```grep -v 'SOMETHING YOU DON"T WANT TO SEE' ```  #-v is to print everything but
     - The line is the basic unit here: line matches the pattern will be displayed here.  
     - ```grep KEYWORD file```: searches KEYWORD in file
-    - ```grep -A 10``` is to show the following 10 lines 
+    - ```grep -A #_of_lines_to_show something_to_search file_name``` 
+
 2. regex commands
     - ^a means line begin with a.  
     - a\{3} means 3 consecutive a.
@@ -469,6 +470,7 @@
         - if you can just use ```mkdir, echo, rm```, you can use ```xargs```, no for loop needed
             ```bash
             ls | grep pkg | xargs -i echo "{}/production"
+            ls | xargs rm -rf   #if rm -rf complains that the input arg list is too long (like 10000)
             ```
 
 5. while loop

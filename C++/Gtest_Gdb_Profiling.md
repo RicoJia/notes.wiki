@@ -199,3 +199,14 @@
     - system is network traffic
     - see different CPU: ```dstat -C 0,1,2,total```: see CPU 0,1,2,and total
 
+========================================================================
+## Benchmark 
+========================================================================
+1. Sample benchmark
+    ```cpp
+    64-bit, MinGW GCC 4.9.2, on AMD C-50 @ 1GHz
+    Average ops/s:
+        ReaderWriterQueue: 64.38 million
+        SPSC queue:        53.05 million
+        Folly queue:       67.30 million
+    ```

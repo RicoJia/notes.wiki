@@ -27,6 +27,9 @@
     - ```g++ -E A.cpp``` - see the preprocessed code
     - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
 
+7. Nice resources: 
+    - https://cppinsights.io/
+
 ========================================================================
 ## Operators
 ========================================================================

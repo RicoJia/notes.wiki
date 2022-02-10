@@ -464,6 +464,34 @@
 
 2. ```std::atomic_flag``` guaranteed not to have a lock
 
+3. ```wait-free``` is one level above lock free, since lock free can still spin. 
+    - starvation is two threads accesses the data structure but does not acquire the lock, a thread spinning is starving. 
+    - On the other hand you might have blocking threads.
+
+4. Queue: 
+    1. one lock per element in the queue. 
+    2. single-producer, single consumer. Lock-free queue: 
+        - disadvantage: in low contention, cpu usage might be high since it's spinning. **So this might be even worse than the first one**
+    
+5. ABA 
+    ```
+    thread 0) POP(): old_top = A, new_top = B.
+
+    thread 1) POP(): old_top = A, new_top = B.
+
+    thread 1) // complete pop A, and set head to B
+
+    thread 1) PUSH(D): old_top = B, new_top = D
+
+    thread 1) // complete push D, and set head to D
+
+    thread 1) PUSH(A): old_top = D, new_top = A
+
+    thread 1) // complete push A, and set head to A
+
+    thread 0) // complete pop A and set new_top to B, head is now B ***
+    ```
+
 ========================================================================
 ## Small Design Paradigms
 ========================================================================

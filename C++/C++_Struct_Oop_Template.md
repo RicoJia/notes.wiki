@@ -407,6 +407,20 @@
         }Foo;
         Foo f = {.a = 1, .b = 100}; 
         ```
+    - C++ member initialization
+        ```cpp
+        // Member initialization (in order of declaration):
+        TempData td{ 45978, time(&time_to_set), 28.9, 37.0, 16.7 };
+        // No constructor
+        struct TempData
+        {
+            int StationId;
+            time_t timeSet;
+            double current;
+            double maxTemp;
+            double minTemp;
+        };
+        ```
 
 6. Evolution of ctor
     - C++98: constructor + initializer list

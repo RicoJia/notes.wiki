@@ -941,8 +941,6 @@
         t.join()
         ```
 
-3. ```os.path.join("/path_a", "dir_without_/")```: **dir_without_/**
-4. ```os.chdir(persistence_folder)```: change directory to that file.
 ### Import
 1. relative import
     ```
@@ -1276,4 +1274,17 @@ pushing to the same heap, will see.
     ```python
     lambda input: output
     self.find_new_parent_dist(self, new_pt, k)  # stupid mistake for having self in it
+    ```
+
+9. OS 
+    ```python
+    os.path.join("/path_a", "dir_without_/")
+    os.chdir(persistence_folder)    #change directory to that file.
+    # check if dir exists, remove (remove dir has to use shutil.rmtree())
+    import os
+    if not os.path.exists('my_folder'):
+        os.remove(file_path)
+        os.makedirs('my_folder')
+        os.rmdir(dir_path)  # empty dir
+        shutil.rmtree(folder)   #folder and content
     ```
