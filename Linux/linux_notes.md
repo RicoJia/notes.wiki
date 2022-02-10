@@ -432,10 +432,17 @@ $ su
    ```
 6. make .bak to back up your stuff
 
-7. restart forticlient
-```bash
-sudo systemctl restart forticlient-scheduler.service
-```
+7. services 
+    - restart forticlient
+        ```bash
+        sudo systemctl restart forticlient-scheduler.service
+        ```
+    - ```systemctl cat runtime_cloud_proxy.service```
+    - journalctl 
+        ```bash
+        journalctl -fu service --since "24 hour ago | grep -i restart"
+        journalctl --since "2015-06-26 23:15:00"
+        ```
 
 8. record screen: ```c-s-alt-r```
 

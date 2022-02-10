@@ -150,42 +150,42 @@
         ```
 6. C++14 has "generic lambda" (I think this is the only place you can see auto as an argument)
     - Basics
-      ```cpp
-      auto some_func = [&](auto a, auto b){};     //valid
-      auto some_func = [](auto a, int b){};       //params don't have to be all auto
-      ```
+        ```cpp
+        auto some_func = [&](auto a, auto b){};     //valid
+        auto some_func = [](auto a, int b){};       //params don't have to be all auto
+        ```
     - Internally, some_func becomes
-      ```cpp
-      class CompilerGeneratedLambda{
+        ```cpp
+        class CompilerGeneratedLambda{
         template<typename T, typename B>
         auto operator()(T a, B b) const{
           }
         // Don't forget the const, by default operator () of lambdas are const functions
-      }
-      ```
-  - Universal reference
-    ```cpp
-    auto some_func1 = [](int&& x){};
-    auto some_func2 = [](auto&& x){};
-    int i = 1;
-    some_func1(i);    //Error, needs rvalue reference
-    some_func2(i);    //Fine
-    ```
-  - Variadic Params
-    ```cpp
-    // for auto&& and iny&&, many others
-    auto some_func1 = [](auto&& ...args){
+        }
+        ```
+    - Universal reference
+        ```cpp
+        auto some_func1 = [](int&& x){};
+        auto some_func2 = [](auto&& x){};
+        int i = 1;
+        some_func1(i);    //Error, needs rvalue reference
+        some_func2(i);    //Fine
+        ```
+    - Variadic Params
+        ```cpp
+        // for auto&& and iny&&, many others
+        auto some_func1 = [](auto&& ...args){
         return f(std::forward<decltype(args)>(args)...);
-      };
-    // for auto&& only
-    auto some_func2 = [](auto&& ... args){
+        };
+        // for auto&& only
+        auto some_func2 = [](auto&& ... args){
         return f(decltype(args)(args));     //?
-      }
-    ```
+        }
+        ```
 
 7. Lambda vs std::bind
     - Lambda is more concise (see [cautions in std::bind](./C++_design.md) )
-      - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in.
+        - For example, you need a lot of bind to make sure args were evaluated when they're called, not when they they're passed in.
     - You need type casting to disambiguate overloaded functions
     - Functions inside a Lambda is inlined in its closure class, while in ```std::bind```, they're function ptrs, which might be slower
     - **std::bind by default creates copies to params passed by it**
