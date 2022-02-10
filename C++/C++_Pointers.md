@@ -55,6 +55,9 @@
     - missing one of the poitner's occurances?
 
 5. int* const is a const ptr, const* int is ptr to const 
+    - ```const shared_ptr``` is equivalent to ```T* const```, where p itself is const, not the pointee. 
+    - (also if you want pointer to const, do shared_ptr<const T>).
+        - **must be initialized in initializer_list**!
 
 ### Array
 1. ```arr[1] = 10``` will not throw error even if arr doesn't own the array.
@@ -111,13 +114,19 @@
     ```
 
 2. placement new
-    1. uses:
-        - **Placement new allows us to allocate memory on stack, but you can use heap too!**
-        - when memory is limited, there might be memory failure on heap.
-        - Easier memory management (don't need to free that memory yourself)
-        - Faster pointer memory construction
-    2.  example
+    1. pros:
+        - when memory is limited, there might be memory failure on heap. **Placement new allows us to allocate memory on stack**
+        - Faster pointer memory construction, and we know the memory address
+        - Easier memory management (don't need to free that memory yourself), also delete cannot free stack memory
+    2. Peligros: placement new will yield segfault: the pointer passed in is
+        1. void pointer
+        2. nullptr
+        3. not pointing to anything
+    3.  example
         ```cpp
+        // Basic syntax: can specify address
+        // new (address) (type) initializer
+
         #include <iostream>
         #include <string>
         using namespace std;
@@ -137,10 +146,7 @@
             return 0;
         }
         ```
-    3. Peligros: placement new will yield segfault: the pointer passed in is
-        1. void pointer
-        2. nullptr
-        3. not pointing to anything
+
 
 3. ``` std::experiment::propagate_const``` (c++14): treats a weapped pointer as a pointer to const, when the upstream caller is const. 
     ```cpp
@@ -186,9 +192,7 @@
     - **The purpose of smart ptrs is to prevent memory leaks, and to gurantee the liveliness of an object pointed to by multiple pointers. Also, we do not need to explicit delete a smart ptr.**
 
 2. Short Summary:
-    - auto_ptr is C++ 98's unique_ptr
-    - const shared_ptr is equivalent to T*const, where p itself is const, not the pointee. (also if you want pointer to const, do shared_ptr<const T>).
-        - must be initialized in initializer_list!
+    - ```auto_ptr``` is C++ 98's unique_ptr
     - after move ```std::move```, an unique_ptr will be nullptr. 
 
 3. Common things to notice 
@@ -201,10 +205,9 @@
 ### Basics
 1. Motivation
     - Ownership can be only one. Can be moved to another object, but not by copying
-    - std::unique_pointer is smaller and more efficient than boost::scoped_ptr. The size is only one raw pointer
-    - supports rvalue.
+    - ```std::unique_pointer``` is smaller and more efficient than ```boost::scoped_ptr```. The size is only one **raw pointer** 
+
 2. Basics
-    - **Same size as a raw pointer**
     - Internally has a pointer pointing to heap memory, then delete it using delete.
     - destruct the object by ```reset()```
     - return ptr and gives up ownership: ```release()```
@@ -215,57 +218,57 @@
         #include<memory>
         // 1. make unique
         std::unique_ptr<LargeObject> pLarge = make_unique<LargeObject> ();
+        // or using copy ctor: 
+        pLarge2 = make_unique<LargeObject>(*pLarge); 
 
         // 2. create using reset.
         std::unique_ptr<LargeObject> ptr;
         ptr.reset(new LargeObject());
 
-        // 3. very convenient!
+        // 3. very convenient! - wrapping around a new pointer, but may not be exception safe
         using Ptr = std::unique_ptr<int>;
         auto i = new int(1);
         Ptr ptr(i);
 
-        // 4. Not recommended, since it's not exception safe.
-        std::unique_ptr<LargeObject> pNewLarge(new LargeObject());
-
-        //NOT WORK: IMPLICIT CONVERSION RAW POINTER -> SMART POINTER might cause problems.
-        unique_ptr = some_ptr;    // not working, have to use reset.
-        ```
-    - In a class, You can initialize a unique pointer like
-      ```cpp
+        // Note: in ctor you can 
         Foo(int &i):j(new int(i)){          }
         //But you can't do
         j = new int(i);
-      ```
-    - Make_unique (C++14)
-        - make_unique can is doing std::forward() on args, for non-array type.
-        - For array types, you should specify size (TODO)
-        - Make_unique uses template, whose type will be deduced. however, if you use initializer list, it won't be deduced
-        ```cpp
-        std::make_unique<std::vector<int>>({1,2,3});		//Bad: Initializer list will not be deduced
-        std::make_unique<std::vector<int>>(std::vector<int>{1,2,3});		//Good: Initializer list will not be deduced
-        ```
-    - Not recommended way to get a unique_ptr:
-        ```cpp
-        int main(){
-            auto ptr1 = std::unique_ptr<Foo>(new Foo());
-            if (ptr1) cout<<"not null"<<endl;
-            else cout<<"null"<<endl;
-            {
-            auto ptr2 = std::make_unique<Foo>((*ptr1));
-            }
-            if (ptr1) cout<<"not null"<<endl;
-            else cout<<"null"<<endl;
-        }
+        //Because IMPLICIT CONVERSION RAW POINTER -> SMART POINTER might cause problems.
+        unique_ptr = some_ptr;    // not working, have to use reset.
+
+        // array 
+        std::unique_ptr<unsigned char[]> testData(new unsigned char[16000]());
         ```
 
+    - Make_unique (C++14)
+        - make_unique can is doing ```std::forward()``` on args, for non-array type.
+        - For array types, you should specify size (TODO)
+        - **Make_unique uses template**, whose type will be deduced. So, if you use initializer list, it won't be deduced
+            ```cpp
+            std::make_unique<std::vector<int>>({1,2,3});		//Bad: Initializer list will not be deduced
+            std::make_unique<std::vector<int>>(std::vector<int>{1,2,3});		//Good: Initializer list will not be deduced
+            ```
+    - Suicidal
+        ```cpp
+        int main(){
+            auto ptr1 = std::unique_ptr<int>(new int(1));
+            if (ptr1) cout<<"ptr1"<<endl;
+            {
+                // freed ptr1's resource, though after this ptr1 still not null
+                auto ptr2 = std::unique_ptr<int>(ptr1.get());
+            }
+            if (ptr1) cout<<*ptr1<<endl;
+
+        }
+        ```
 
 4. Other Basic Operations
     1. Get the raw pointer ```pLarge.get();```
     2. Ease to convert to shared_ptr:   //thru move semantics, or copy elision
         ```cpp
-          std::unique_ptr<int> arr_ptr (new int{1});
-          std::shared_ptr<int> ptr2 = std::move(arr_ptr);
+        std::unique_ptr<int> arr_ptr (new int{1});
+        std::shared_ptr<int> ptr2 = std::move(arr_ptr);
         ```
         - **This can be useful in Factory method, as the factory function can allow the pointer being used either as unique_ptr, or shared_ptr in the future**
         - Can be converted to ```std::shared_ptr<void>```
@@ -273,44 +276,13 @@
           std::unique_ptr<int> u_ptr (new int{1});
           std::shared_ptr<void> ptr = u_ptr;
           ```
+
 5. Destruction
     1. if ```unique_ptr.get() == nullptr```, the destructor has no effect.
     2. but if you have custom deleter, **you have to call delete on the pointer!**
 
-
-### Uses
-1. Typical use is factory method.
+6. ref to object created by unique_ptr, what if unique_ptr is nullptr? How to check the reference? using ```&```.
     ```cpp
-     class Investment;
-     class Stocks: public Investment;
-     class Bonds: public Investment;
-     template <typename T>
-     std::unique_ptr<Investment> makeInvestment(T&& args);    //Factory function that returns a ptr to investment, on demand
-    ```
-2. Pass unique pointer into function
-    - Transfer ownership, by std::move (for lvalues) or rvalues
-    ```C++
-    void Foo(std::unique_ptr<Bar> bar_ptr);
-    Foo(std::unique_ptr<Bar>(new Bar()));
-    //OR
-    std::unique_ptr<Bar> bar_ptr_(new Bar());
-    Foo(std::move(bar_ptr_));	//move semantics for lvalues.
-    ```
-  - Passing it out of a function
-    - Transfer ownership only when the pointer is of a different type. (this is called "copy elision')
-    ```
-      class Base{...};
-      class derived{...};
-      std::unique_ptr<Base> Func(std::unique_ptr<Base> base){
-        return base;	//transferring ownership, because otherwise base will be destroyed
-        return std::unique_ptr<Base>(new Base());	//rvalue, fair enough
-        std::unique_ptr<Derived> derived_ptr(new Derived());
-        return std::move(derived);		//move for different type
-        return raw_ptr;//no ownership transferring
-        }
-    ```
-  - ref to object created by unique_ptr, what if unique_ptr is nullptr? How to check the reference? using ```&```.
-    ```c++
     #include <memory>
     #include <iostream>
     using std::cout;
@@ -325,76 +297,36 @@
         foo(*i);
     }
     ```
-3. ```unique_ptr``` can be used for array 
-    ```cpp
-    std::unique_ptr<unsigned char[]> testData(new unsigned char[16000]());
-    ```
 
-### ```std::unique_ptr``` with custom deleter
-1. C++ unique_ptr signature allows a custom deleter (second template argument):
+### Uses
+1. Typical use is factory method.
     ```cpp
-      template<class T, class Deleter=std::default_delete<T>>
-      class unique_ptr;
-
-      //So a unique_ptr is actually:
-      | raw_ptr | deleter |
+    class Investment;
+    class Stocks: public Investment;
+    class Bonds: public Investment;
+    template <typename T>
+    std::unique_ptr<Investment> makeInvestment(T&& args);    //Factory function that returns a ptr to investment, on demand
     ```
-2. Custom Deleter: a custom deleter could be a **functor**, a **lambda**, or a **function pointer**
-    ```cpp
-      struct CustomDeleter{
-          void operator()(Obj* obj)const{     //Define a functor here.
-              cout<<"HAHAHA"<<endl;
-              delete obj;
-            }
+2. Pass unique pointer into/out of function
+    - Transfer ownership, by std::move (for lvalues) or rvalues (copy ellision)
+        ```Cpp
+        void Foo(std::unique_ptr<Bar> bar_ptr);
+        Foo(std::unique_ptr<Bar>(new Bar()));
+        //OR
+        std::unique_ptr<Bar> bar_ptr_(new Bar());
+        Foo(std::move(bar_ptr_));	//move semantics for lvalues.
+        ```
+    - polymorphism using unique_ptr
+        ```cpp
+        class Base{...};
+        class derived{...};
+        std::unique_ptr<Base> Func(std::unique_ptr<Base> base){
+            std::unique_ptr<Derived> derived_ptr(new Derived());
         }
-
-      int main(){
-        Obj* obj_ptr = nullptr; // or some function that returns a raw pointer
-
-        // Method 1: empty (no-data members) functor:
-        auto rp = std::unique_ptr<Obj, CustomDeleter>(obj_ptr, CustomDeleter());     // This is how we embed a custom deleter
-
-        // Method 2: capture-less lambda, also smallest implementation      //THIS IS THE PREFERRED WAY TO CREATE A custom deleter
-        auto lam = [](Obj* p){ delete p; };
-        auto rp2 = std::unique_ptr<Obj, decltype(lam)>(obj_ptr, lam);     // you need decltype, as we need the TYPE of the lambda
-
-        // Method 3: function pointer, 16 bytes for that. slightly larger
-        void func(obj*);
-        std::unique_ptr<Obj, void(*)(int*)>;    //or decltype(&func)
-
-        // Method 4: std::function, which is MUCH LARGER
-        std::unique_ptr<obj, std::function<void(int*)>>;
-        }
-    ```
-
-3. ```std::unique_ptr``` with custom deleter: There's a restriction - you can't make unique_ptr directly a nullptr, you have to pass it in.
-    ```
-    std::unique_ptr<AVFrame, void (*)(AVFrame*)> output_frame = unique_frame(nullptr, nullptr)
-    ```
-4. ```std::unique_ptr``` with custom deleter: reset only works with the ptr part, not the deleter part. 
-    ```
-    std::unique_ptr<Foo, D> up(new Foo(), D());  // up owns the Foo pointer (deleter D)
-    up.reset(new Foo());  // calls deleter for the old one
-    ```
-    1. you can do move: 
-        ```cpp
-          IntUniquePtr p1(new int(42), deleteEvenNumber);
-          IntUniquePtr p2(new int(43), deleteOddNumber);
-          p1 = move(p2);
         ```
-    2. You can manually change the deleter, as .get_deleter() will return the deleter as non const reference, so you can change that
-        ```cpp
-          p1.get_deleter() = deleteOddNumber;
-        ```
-    3. **Neatest: use = **
-        ```cpp
-          IntUniquePtr p1(new int(42), deleteEvenNumber);
-          p1 = IntUniquePtr(new int(43), deleteOddNumber);
-        ```
-5. unique_ptr with custom deleter: cannot be left unitialized, must be initialized using (nullptr, nullptr) in ctor.
 
 ### Cautions
-1. Except for copy elision, we cannot copy a unique_ptr, because of ```unique_ptr(const unique_ptr&) = delete;```
+1. Except for copy elision, we cannot copy a unique_ptr, because of ```unique_ptr(const unique_ptr&) = delete;```. **So we have to meet all requirements for copy ellision** 
     -  why wouldn't this work?
         ```cpp
         #include <memory>
@@ -425,15 +357,77 @@
 3. unique_ptr is meant to replace new, delete.
     - so **it doesn't work with ptrs to stack allocated objects.** Otherwise if unique_ptr takes in a pointer not created by ```new```, there'd be double-freeing issues.
 
-
 4. **Clearly distinguish pointer to a single obj, or to an array**
     ```cpp
-      std::unique_ptr<int[]> arr_ptr (new int[10] {1,2,3});
-      cout<<arr_ptr[2];
+    std::unique_ptr<int[]> arr_ptr (new int[10] {1,2,3});
+    cout<<arr_ptr[2];
     ```
 
 5. unique_ptr: wouldn't make sense to use unique_ptr<const T>, as it is not gonna be freed.
 
+### ```std::unique_ptr``` with custom deleter
+1. C++ unique_ptr signature allows a custom deleter (second template argument):
+    ```cpp
+    template<class T, class Deleter=std::default_delete<T>>
+    class unique_ptr;
+
+    //So a unique_ptr is actually:
+    | raw_ptr | deleter |
+    ```
+2. Custom Deleter: a custom deleter could be a **functor**, a **lambda**, or a **function pointer**
+    ```cpp
+    struct CustomDeleter{
+      void operator()(Obj* obj)const{     //Define a functor here.
+          cout<<"HAHAHA"<<endl;
+          delete obj;
+        }
+    }
+
+    int main(){
+    Obj* obj_ptr = nullptr; // or some function that returns a raw pointer
+
+    // Method 1: empty (no-data members) functor:
+    auto rp = std::unique_ptr<Obj, CustomDeleter>(obj_ptr, CustomDeleter());     
+
+    // Method 2: capture-less lambda, also smallest implementation, need decltype, like in priority_queue
+    auto lam = [](Obj* p){ delete p; };
+    auto rp2 = std::unique_ptr<Obj, decltype(lam)>(obj_ptr, lam);     
+
+    // Method 3: function pointer, 16 bytes for that. slightly larger
+    void func(obj*);
+    std::unique_ptr<Obj, void(*)(int*)>;    //or decltype(&func)
+
+    // Method 4: std::function, which is MUCH LARGER
+    std::unique_ptr<obj, std::function<void(int*)>>;
+    }
+    ```
+
+3. Restrictions 
+    1. you can't make unique_ptr directly a nullptr, you have to pass it in.
+        ```cpp
+        std::unique_ptr<AVFrame, void (*)(AVFrame*)> output_frame = unique_frame(nullptr, nullptr)
+        ```
+    2. reset only needs ptr part, not the deleter part. 
+        ```cpp
+        std::unique_ptr<Foo, D> up(new Foo(), D());  // up owns the Foo pointer (deleter D)
+        up.reset(new Foo());  // calls deleter for the old one
+        ```
+4. Change deleter: need deleter to be of the same time. Then can use ```=, move, get_deleter()```
+    1. you can do move: 
+        ```cpp
+        IntUniquePtr p1(new int(42), deleteEvenNumber);
+        IntUniquePtr p2(new int(43), deleteOddNumber);
+        p1 = move(p2);
+        ```
+    2. You can manually change the deleter, as .get_deleter() will return the deleter as non const reference, so you can change that
+        ```cpp
+        p1.get_deleter() = deleteOddNumber;
+        ```
+    3. **Neatest: use = **
+        ```cpp
+        IntUniquePtr p1(new int(42), deleteEvenNumber);
+        p1 = IntUniquePtr(new int(43), deleteOddNumber);
+        ```
 
 ========================================================================
 ## Shared_pointer
@@ -447,7 +441,8 @@
         #include <memory>
         std::shared_ptr<LargeObject> pLarge = make_shared<LargeObject>();  
         //not recommend std::shared_ptr<LargeObject> pLarge(new LargeObject)，since it's slower and not exception safe.
-        // Because you first allocate memory for the control block, then allocate memory for the object. If you do make_shared, you will allocate the two in one call, which reduces construction overhead. 
+        // Because you first allocate memory for the control block, then allocate memory for the object. 
+        // If you do make_shared, you will allocate the two in one call, which reduces construction overhead. 
         std::shared_ptr<LargeObject>pLarge(nullptr);      
         ```
     2. see Count references ```pLarge.use_count();```
@@ -472,7 +467,6 @@
         #include<memory>
         using std::cout; using std::endl;
         int main(){
-
             std::shared_ptr<int> pt = std::make_shared<int>(3);
             cout<<pt.use_count()<<endl; // see 1. 
             std::shared_ptr<int> pt2 = pt;
@@ -488,17 +482,16 @@
         }
         ```
 
-
 3. Uses
     1. ```std::shared_ptr<void>``` can be used as a replacement for void*, which can store any type of raw pointer, or unique_ptr!!!
-      ```cpp
+        ```cpp
         std::shared_ptr<void> ptr (new Foo());          //creating a new Foo ptr
         ptr.get();        // return a std::shared_ptr<void>
         *(std::static_pointer_cast<int>(ptr));        //This is how you use it, Note that we're using std::static_pointer_cast
-      ```
-      - **ptr can call Foo type deleter, which means we don't need to worry about deletion! YAYYY** even tho ptr itself is ```void```
-      - Cuz ptr stores a custom deleter during initialization. Whether the actual type is a child class, or in this case Foo, their default deleter is passed in here. 
-      - Therefore, even tho .get() will return a ```shared_ptr<void>```, the actual deleter is the default
+        ```
+        - **ptr can call Foo type deleter, which means we don't need to worry about deletion! YAYYY** even tho ptr itself is ```void```
+        - Cuz ptr stores a custom deleter during initialization. Whether the actual type is a child class, or in this case Foo, their default deleter is passed in here. 
+        - Therefore, even tho .get() will return a ```shared_ptr<void>```, the actual deleter is the default
     2. **shared_ptr = nullptr**, you can do this 
 
 4. Cautions: 

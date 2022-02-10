@@ -44,7 +44,7 @@
         f.print_bar()  #fine
         print(f.__bar)  #Error, cuz it's now _Foo_bar_ from dir(f)
         ```
-    - ```self._func``` will be ignored by ```import *```
+    - ```self._func``` will be ignored by ```import *```, ```self.__func``` will protect from name mangling
 
 7. ```help()``` is a really good function 
 
@@ -684,7 +684,6 @@
             ```python
             filter(function, sequence)
             ```
-    - sorted
 
 ### Dictionary 
 1. Creation: dict is slower than literal syntax
@@ -1213,3 +1212,68 @@
         logging.debug("can't discard bag, there's relevance in history")
         return False
       ```
+
+========================================================================
+## Common Code 
+========================================================================
+2. Basic Loop and for
+    ```python
+    if 10000 <= number <= 30000:
+        for j, c in ((0, dx >= 0), (1, dx < 0)):
+            print(j, " ", c)
+        =>
+        j = 0, c = False
+        j = 1, c = True
+        ...
+    ```
+
+3. heapq
+    ```python
+    import heapq
+    li = [5, 7, 9, 1, 3]
+    heapq.heapify(li)
+    heapq.heappush(li,4)
+    print (heapq.heappop(li))
+    ```
+    - Error: truth value of array with more than one element error. [link](https://stackoverflow.com/questions/39504333/python-heapq-heappush-the-truth-value-of-an-array-with-more-than-one-element-is)
+pushing to the same heap, will see.
+        ```python
+        heapq.heappush(heap, (-60, np.array([1,2])))
+        heapq.heappush(heap, (-60, np.array([1,2])))
+
+        # sln: 
+        # also Python has a counter
+        from itertools import count
+        tiebreaker = count()
+        heapq.heappush(heap, (-60, next(count), np.array([1,2]))
+        ```
+
+1. Math 
+    ```python
+    sys.maxsize: 2**31 - 1 or 2** 63 -1
+    ```
+
+5. Dictionary
+    ```python
+    # using np array as a key in dictionary, have to use to_bytes
+    my_dict[my_array.tobytes()] = None
+    arr = np.frombuffer(k, dtype=)
+    ```
+
+7. List 
+    ```python
+    # None in list
+    ls = [1, None]
+    if None in ls:
+        print("lol")
+
+    #sort
+    ls = [(1,2), (2,-90), (3, 90)]
+    sorted(ls)  # see [(1, 2), (2, -90), (3, 90)], always compares the first element!
+    ```
+
+8. Functions 
+    ```python
+    lambda input: output
+    self.find_new_parent_dist(self, new_pt, k)  # stupid mistake for having self in it
+    ```

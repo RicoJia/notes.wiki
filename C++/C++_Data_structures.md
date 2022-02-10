@@ -864,7 +864,7 @@
 
 ### Binary Heap
 1. Basics
-    - Use array to store all its elements. 
+    - Use array to store all its elements. Each node must be < or > than children
     - insert: 
         1. put an element at the end of the array
         2. compare with its parents

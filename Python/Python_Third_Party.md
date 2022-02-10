@@ -200,26 +200,6 @@
     np.linalg.norm(p2-p1)
     ```
 
-2. Basic Loop and for 
-    ```python
-    if 10000 <= number <= 30000:
-        for j, c in ((0, dx >= 0), (1, dx < 0)):
-            print(j, " ", c)
-        => 
-        j = 0, c = False
-        j = 1, c = True
-        ...
-    ```
-
-3. heapq
-    ```python
-    import heapq
-    li = [5, 7, 9, 1, 3]
-    heapq.heapify(li)
-    heapq.heappush(li,4)
-    print (heapq.heappop(li))
-    ```
-
 4. random number 
     ```python
     s = np.array([0,0])
@@ -233,13 +213,6 @@
     # array([[-3.99149989, -0.52338984], # random
            [-2.99091858, -0.79479508],
            [-1.23204345, -1.75224494]])
-    ```
-
-5. Dictionary
-    ```python
-    # using np array as a key in dictionary, have to use to_bytes
-    my_dict[my_array.tobytes()] = None
-    arr = np.frombuffer(k, dtype=)
     ```
 
 6. np array
@@ -274,6 +247,13 @@
     arr = np.eye(3)
     arr[tuple(a.astype(int))]       #see 1
 
+    # masking, np masking (Boolean indexing: shows only indices with True. Not applicable to list)
+    arr = np.arange(5) #[0, ... 4]
+    arr > 3 # see [F, F, T, T, T]
+    arr[arr>3]  # actually applying a mask: showing only True ones
+    arr1 == arr2 # gives [True, False, ...]
+    np.array_equal(arr1, arr2)  #this gives the right T/F
+
     # reverse array
     np.flip(mat, axis=0)
 
@@ -306,14 +286,6 @@
 
     # max of whole array
     max_dim = np.max([3, img.ndim])
-    ```
-
-7. List 
-    ```python
-    # None in list
-    ls = [1, None]
-    if None in ls:
-        print("lol")
     ```
 
 8. KD tree 
