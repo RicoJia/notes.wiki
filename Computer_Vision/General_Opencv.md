@@ -130,6 +130,11 @@
     - Question: what does this lookup look like
 
 2. System design: visualization functions should always be top level - never inside any planning object!
+
+3. [dist metrics comparison](https://docs.opencv.org/3.4/d6/dc7/group__imgproc__hist.html)
+    - hellinger is bhatacharyya
+    - intersect is the sum of mins, useless.
+
 ========================================================================
 ## Common Functions 
 ========================================================================
@@ -165,5 +170,20 @@
             return False
         else:  #Collision
             return True
+    ```
+
+3. visualize histogram 
+    ```python
+    # # visualize descriptors
+    if not track_id in self.debug_axes.keys(): 
+        fig, self.debug_axes[track_id] = plt.subplots(1,2,figsize=(18, 10))
+        fig.canvas.set_window_title(f"ReID_axes_{track_id[-3:]}")
+    self.debug_axes[track_id][0].clear()
+    self.debug_axes[track_id][0].plot(self.reids[track_id].descriptors[0])
+    self.debug_axes[track_id][0].set_title("RGB")
+    self.debug_axes[track_id][1].clear()
+    self.debug_axes[track_id][1].plot(self.reids[track_id].descriptors[1])
+    self.debug_axes[track_id][1].set_title("HSV")
+    plt.pause(0.1)
     ```
 

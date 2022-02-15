@@ -518,6 +518,7 @@
         grep -A 1 127.0.0.$i:554 wh_batches.log | grep decode_time | cut -b 50-70 #keep only 50-70 bytes | head -500 #the top 500 | sed 's/.$//'| perl -e '$last = 0; $s = 0; while (<>) { if ($last>0) {$s += $_ - $last;} $last = $_ } print $s/500';  
     done
     ```
+    - ```echo "lolsdf" | sed 's/.$/9/'. sed 's/REGEX/string/', . is any char but new line, $ means at the end of line```
 
 ========================================================================
 ## General tips
