@@ -104,11 +104,6 @@
 3. ```with``` keyword
   - a context manager has ```__enter``` and ```__exit``` 
   - with will first call ```__enter```, then the code inside, then ```__exit```
-  - e.g, 
-    ```python
-    with open("file.txt", 'w') as file:   #open is a context manager
-       file.write("Hello World") 
-    ```
 
 4. ```is```: used to identify if two objects are the same object. 
   - ```==``` is to compare their values
@@ -719,12 +714,6 @@
         if key in dict.keys()
         # if dict.get(key): will raise: The truth value of an array with more than one element is ambiguous.
         ```
-    - ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
-        ```python
-        person = {}
-        person.get("key")   #get None
-        person["key"]   # get KeyError
-        ```
     - first element in dictionary: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
 
 3. Sort dictionary by value (ascending order) 
@@ -1256,6 +1245,12 @@ pushing to the same heap, will see.
     # using np array as a key in dictionary, have to use to_bytes
     my_dict[my_array.tobytes()] = None
     arr = np.frombuffer(k, dtype=)
+
+    # if no value is found, get() will return default value (like None), dict[key]will raise an error
+    person = {}
+    person.get("key")   #get None
+    person.get("key", "hehe")   #get hehe, default value
+    person["key"]   # get KeyError
     ```
 
 7. List 
@@ -1287,4 +1282,10 @@ pushing to the same heap, will see.
         os.makedirs('my_folder')
         os.rmdir(dir_path)  # empty dir
         shutil.rmtree(folder)   #folder and content
+
+    #write to file
+    with open("file.txt", 'w') as file:   #open is a context manager
+       file.write("Hello World")
+
     ```
+

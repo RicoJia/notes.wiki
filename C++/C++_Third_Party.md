@@ -175,6 +175,7 @@ Nanopb
     assert 'codec' in packet
     assert 'buf' in packet
     ```
+
 3. Mixed interface, keyword based but also partial list? Pattern:
     - can specify default values at will, and partial args can be passed into the list. 
     - Without keywords, the args will be matched to the first param that can be converted 
@@ -192,6 +193,16 @@ Nanopb
         - without ```GCC visibility push(hidden)```make sure your class doesn't have ```pybind11``` objects. as class members
         - or add ```GCC visibility push(hidden)``` and ```GCC visibility pop()```
 
+5. add args: 
+    ```cpp
+    py::class_<Connector>(m, "connector")
+        .def(py::init<uint32_t, std::string, std::string, Type, uint32_t, uint32_t>(), py::arg("port"), py::arg("ip"),
+             py::arg("topic"), py::arg("type"), py::arg("heartbeat") = 10, py::arg("queuesize") = 10)
+
+    // implementation
+    // def(func, Extra ... extra)
+    // operator = (const py::arg&) ...
+    ``` 
 
 ### Containers 
 0. General Notes
@@ -359,6 +370,7 @@ Nanopb
             }
         }
         ```
+
 2. put py::arr into py::dict
     ```cpp
     py::dict pybind_test(){
@@ -372,13 +384,14 @@ Nanopb
         return return_dict; 
     };
     ```
+
 3. Get stuff out of py::dict:  you need to cast everything, once getting an object from a dictionary
     ```cpp
       py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
     ```
 
 ### Exceptions
-6. wrapping C++ exceptions into python exceptions. 
+1. wrapping C++ exceptions into python exceptions. 
     ```cpp
     class CppExp : public std::exception{
       
@@ -401,7 +414,8 @@ Nanopb
     except test.PyExp as ex:
       print("exception error.", ex)
     ```
-7. How to compare / set numpy flags: 
+
+2. How to compare / set numpy flags: 
     ```cpp
     py::detail::array_proxy(array.ptr())->flags &=~py::detail::npy_api::NPY_ARRAY_OWNDATA_;
     ```

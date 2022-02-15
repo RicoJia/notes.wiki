@@ -423,3 +423,15 @@
 2. April Tags
     1. QR code 
     2. smaller payload, better accuracy
+
+## Onboarding Box, 3D modelling
+1. talk with Jack: onboarding box 3D modelling, with 5 cameras around 
+    1. Take picture, put the item in, take another picture. masking using different lights (red, green for different retroreflective lights, like green backdrop for filming, then do a subtraction bw the before and after image) to find the area 
+    2. Shape detection: get the top camera view of the item, detect the shape of the item (box, or sylinder) 
+    3. For the shape of the item, we want to know its size and location (x,y of the center, and size (height, radius))
+        - for 2 faces of the item (5 cams for 5 faces), we sample a grid from the masked image. (so each camera view will have different angles right? occlusions?). ```pytorch.grid_sampling()```
+        - Take the difference between the two views. 
+        - Optimize on the size and location params using gradient descent, using the difference as the cost function (where is the code for this?)
+        - fuse the images together, and the brightest part is the top
+        - find the brightest part, then do cv2.fitrectangle. see if you can get a small error
+    4. project the item to each surface, then visualize in meshlab/open3d as mesh object
