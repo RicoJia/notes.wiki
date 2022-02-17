@@ -198,6 +198,65 @@
 3. Common things to notice 
     1. to initialize smart pointer reference:
         - for const ptr&, you can use nullptr, for ptr&, you can't
+    2. Initialization (shared ptr, unique_ptr)
+        - swap: 
+            ```cpp 
+            std::unique_ptr<int> ptr; 
+            ptr.swap(ptr2); 
+
+            std::shared_ptr<LargeObject> pLarge(nullptr);
+            pNewLarge.swap(pLarge);
+            ```
+    3. reset
+        ```cpp
+        // can be used to destruct
+        unique_ptr.reset(); 
+
+        // but in shared ptr reset is just resetting the ptr itself, and --count
+        shared_ptr.reset()
+
+        // or shared_ptr can do 
+        shared_ptr = nullptr
+        ```
+    4. Conversion: no shared_ptr -> unique_ptr, but you can do unique_ptr -> shared_ptr
+    5. get()
+        ```cpp 
+        unique_ptr.get(); 
+        shared_ptr.get();
+        ```
+
+4. Differences
+    1. Working with arrays: **shared_ptr doesn't work with C arrays, use std::vector instead**. unique_ptr can
+        ```cpp
+        std::unique_ptr<int []> unique_ptr; 
+        ```
+
+    2. You can pass raw ptr into unique_ptr,  **Never pass a raw pointer into shared_ptr**:
+        - The raw ptr might be owned by multiple shared_ptr.
+        - So only the first one destructing it can delete it successfully. Otherones will give undefined errors.
+        - only time when you have to use a raw ptr is when you have custom deleter. Then, use new
+
+    3. Initialization
+        - ofc shared ptr can do but unique_ptr can't do
+            ```cpp
+            auto pNewLarge(pLarge);
+            pNewLarge = pLarge;
+            ```
+    4. Destruction
+        - shared_ptr is more flexible as **it doesn't require custom deleter as part of its type**.
+            ```cpp
+            #include <memory>
+            auto customDeleter1 = [](Foo* f){delete f}; 
+            auto customDeleter2 = [](Foo* f){delete f}; 
+            std::shared_ptr<Foo> ptr1 (new Foo, customDeleter1); 
+            std::shared_ptr<Foo> ptr2 (new Foo, customDeleter2); 
+
+            //This allows you to put these in a more generic vector: 
+            std::vector< std::shared_ptr<Foo> >{ptr1, ptr2}; 
+            ```
+    5. shared_ptr see Count references ```pLarge.use_count();```
+
+        
 
 ========================================================================
 ## Unique Pointer 
@@ -445,21 +504,11 @@
         // If you do make_shared, you will allocate the two in one call, which reduces construction overhead. 
         std::shared_ptr<LargeObject>pLarge(nullptr);      
         ```
-    2. see Count references ```pLarge.use_count();```
-    3. get the raw pointer ```pLarge.get();```
     4. frees the object pointed to by the pointer, delete a pointer. 
         ```cpp
         pLarge.reset(); //sets the pointer to null, minus the reference count by 1.  
         pLarge = nullptr;   //sets the pointer to null. 
         pLarge = make_shared<LargeObject>();    //frees the object, and point to a new object. 
-        ```
-    5. create shared_ptr from other shared_ptr, **using swap**
-        ```cpp
-        auto pNewLarge(pLarge); 
-        pNewLarge = pLarge; 
-        //or 
-        std::shared_ptr<LargeObject> pLarge(nullptr); 
-        pNewLarge.swap(pLarge);          
         ```
     6. Shared_ptr ```reset()``` and ```use_count()```
         ```cpp
@@ -483,41 +532,65 @@
         ```
 
 3. Uses
-    1. ```std::shared_ptr<void>``` can be used as a replacement for void*, which can store any type of raw pointer, or unique_ptr!!!
+    1. ```static_pointer_cast``` vs ```dynamic_pointer_cast```: 
+        - ```RTTI``` is run time type information, if a base class **has at least a virtual function**, then base class ptr can be dynamic_cast to derived class (downcast, upcast is derived -> base)
+        - ```static_cast``` happens during compile time, no RTTI is needed. ```dynamic_cast``` is only for downcasting. dynamic_cast can happen in runtime. If downcasting fails (not derived class), nullptr is returned. **If you're sure you can downcast**, use static_cast since it's cheaper, and the language allows you to do so
+        - ```static_pointer_cast``` vs ```static_cast```: ```static_pointer_cast``` works on shared_ptrs, because you can't cast its type directly. 
+            ```cpp
+            #include <iostream>
+            using namespace std;
+            class B {
+                //virtual void fun() {} // NEED TO ADD THIS!!
+            };
+            class D : public B {
+            };
+
+            int main()
+            {
+                B* b = new D;
+                D* d = dynamic_cast<D*>(b);
+
+                // 1. use dynamic_cast if we're not sure if we can succeed
+                if (d != NULL)
+                    cout << "works";
+                else
+                    cout << "cannot cast B* to D*";
+
+               // 2. cpp still allows you to use static_ptr_cast
+               std::static_pointer_cast<DerivedClass>(ptr_to_base)->f();
+               // 3. even static_pointer_cast
+               static_cast<DerivedClass*>(ptr_to_base.get())->f();      // equivalent to above
+
+                return 0;
+            }
+            ```
+
+    2. ```std::shared_ptr<void>``` can be used as a replacement for void*, which can store any type of raw pointer, or unique_ptr!!!
         ```cpp
         std::shared_ptr<void> ptr (new Foo());          //creating a new Foo ptr
         ptr.get();        // return a std::shared_ptr<void>
         *(std::static_pointer_cast<int>(ptr));        //This is how you use it, Note that we're using std::static_pointer_cast
         ```
-        - **ptr can call Foo type deleter, which means we don't need to worry about deletion! YAYYY** even tho ptr itself is ```void```
+        - Cool thing: **ptr can call Foo type deleter, which means we don't need to worry about deletion! YAYYY** even tho ptr itself is ```void```
         - Cuz ptr stores a custom deleter during initialization. Whether the actual type is a child class, or in this case Foo, their default deleter is passed in here. 
         - Therefore, even tho .get() will return a ```shared_ptr<void>```, the actual deleter is the default
-    2. **shared_ptr = nullptr**, you can do this 
+
 
 4. Cautions: 
-    - **shared_ptr cannot be converted back to unique_ptr**
-    - **shared_ptr doesn't work with C arrays, use std::vector instead**
-        - there's no ```std::shared_ptr<T[]>``` like unique_ptr does
-        - no []. so use ptr arithmatic on shared_ptr
-    - **Never pass a raw pointer into shared_ptr**: 
-        - The raw ptr might be owned by multiple shared_ptr.
-        - So only the first one destructing it can delete it successfully. Otherones will give undefined errors. 
-        - only time when you have to use a raw ptr is when you have custom deleter. Then, use new
-    - **if you pass "this" pointer to an external shared_ptr, be careful** 
-        ```cpp
-        class Foo{
-          void processFoo(std::vector<std::unique_ptr<Foo>> processed&){
-              ...
-              processed.push_back(this);  // Here this is implicitly converted into a new std::shared_ptr, whose control block 
-              //has nothing to do with this object
-              //So the external processed vector might delete this object AFTER it gets destructed
+    1. So you can use ```std::enable_shared_from_this``` to address **this specific issue**
+        - if you pass "this" pointer to an external shared_ptr, be careful** 
+            ```cpp
+            class Foo{
+              void processFoo(std::vector<std::unique_ptr<Foo>> processed&){
+                  ...
+                  // Here this is implicitly converted into a new std::shared_ptr, whose control block
+                  //has nothing to do with this object
+                  processed.push_back(this);  
+                  //So the external processed vector might delete this object AFTER it gets destructed
+                }
             }
-          }
-        ```
-    - So you can use ```std::enable_shared_from_this``` to address **this specific issue**
-        - ```std::enable_shared_from_this``` is called a "base class template"
-        - Internally, enable_shared_from_this will share the same control block with **an existing shared_pointer** 
-        - So, you need to make sure **at least one shared_ptr has been created**, which could be done by Factory method
+            ```
+        - ```std::enable_shared_from_this``` is called a "base class template". Internally, enable_shared_from_this will share the same control block with **an existing shared_pointer**. So, you need to make sure **at least one shared_ptr has been created**, which could be done by Factory method
         ```cpp
           class Foo : public std::enable_shared_from_this<Foo>{
             public: 
@@ -531,18 +604,7 @@
         ```
 
 ### Theory
-1. shared_ptr is more flexible as **it doesn't require custom deleter as part of its type**.
-    ```cpp
-      #include <memory>
-      auto customDeleter1 = [](Foo* f){delete f}; 
-      auto customDeleter2 = [](Foo* f){delete f}; 
-      std::shared_ptr<Foo> ptr1 (new Foo, customDeleter1); 
-      std::shared_ptr<Foo> ptr2 (new Foo, customDeleter2); 
-
-      //This allows you to put these in a more generic vector: 
-      std::vector< std::shared_ptr<Foo> >{ptr1, ptr2}; 
-    ```
-2. **size is two pointers, one is for the raw pointer, one is for the ptr control block.** 
+1. **size is two pointers, one is for the raw pointer, one is for the ptr control block.** 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/123526486-153d3e00-d68d-11eb-996f-7efd34c750be.png" height="400" width="width"/>
     </p>
@@ -550,39 +612,29 @@
     - shared_ptr also has a virtual function that makes sure the right derived class is deleted  
     - control block: a reference counter: a copy of custom deleter, and a copy of an allocator. 
         - constructed when a **new object** is created
-  - One key thing about shared_ptr is reference count: **stored in heap memory (i.e control block of the object, see below)**, incrememented only by copy operations. 
-      - Ref won't increment the ref count: 
-          - move assignment / construction
-    - Things will change ref count: 
-      - using a raw ptr  
-      - from another shared_ptr
+2. One key thing about shared_ptr is reference count: **stored in heap memory (i.e control block of the object, see below)**, incrememented only by copy operations. 
     - Things will create a ref count (as well as a control block)
       - make_shared(creating a new object)
       - unique_ptr  
+    - Things will change ref count: 
+      - using a raw ptr  
+      - from another shared_ptr
+    - Things won't increment the ref count: 
+        - move assignment / construction
     - **Ref must be changed atomically, so shared_ptr is a bit slower.** 
   
 3. **Prefer std::make_shared to new**
     1. std::make_shared perfect forward arguments to the object's dynamic constructor
-    2. **Advantage 1:** in make_shared, new and ptr storage happens atomically, while in new, they're two separate steps, which in some cases can lead to memory leaks. 
+    2. **Advantage 1:** in make_shared, new and ptr storage happens atomically, while in new, they're two separate steps, which in some cases can lead to memory leaks. So, don't use ```new```, unless you must do custom deletion.
         - Example: say we have this function 
-          ```cpp
-          void processFoo(std::shared_ptr<Foo> ptr, some_small_func());  // here the shared_ptr creates memory and stores the raw ptr atomically
-          ```
-        - In runtime, ```some_small_func()``` can happen anytime. This is because the compiler doesn't generate code to make sure about that order. 
-        - If we use ```new```, ```some_small_func()``` may get executed between ```new``` and constructing ```std::shared_ptr<Foo>```.  If ```some_small_func()``` fails, the memory created by ```new``` won't be claimed back
-          ```cpp
-          processFoo(std::shared_ptr<Foo> (new spw), some_small_func());  // here some_small_func is computed between creating the new pointer, and storing it with the shared_ptr!
-          // This creates potential memory leak, if some_small_func may fail.
-          ```
-        - If we use ```std::make_shared``` we can make sure ```some_small_func()``` won't happen in the middle of ```std::make_shared```, which means the memory will always be managed.
-          ```cpp
-          void processFoo(std::make_shared<Foo>(), some_small_func());  // here the shared_ptr creates memory and stores the raw ptr atomically
-          ```
-        - So, don't use ```new```, unless you must do custom deletion.
-          ```cpp
-            std::shared_ptr<Foo> ptr (new, customDelete); 
-            processFoo(ptr, some_small_func); 
-          ```
+            ```cpp
+            // In runtime, ```some_small_func()``` can happen anytime. This is because the compiler doesn't generate code to make sure about that order. 
+            // here the shared_ptr creates memory and stores the raw ptr atomically
+            void processFoo(std::shared_ptr<Foo> ptr, some_small_func());  
+
+            // If we use ```new```, ```some_small_func()``` may get executed between ```new``` and constructing ```std::shared_ptr<Foo>```.  If ```some_small_func()``` fails, the memory created by ```new``` won't be claimed back
+            processFoo(std::shared_ptr<Foo> (new spw), some_small_func());  // here some_small_func is computed between creating the new pointer, and storing it with the shared_ptr!
+            ```
     3. **Advantage 2:** make_shared has the memory and the control block in the same place,  so one memory call is fine, which decreases the static size of the program
         - Speed might be faster as we allocate memory only once
     4. **Disadvange 1:** cannot have custom deleter
@@ -593,7 +645,7 @@
             - Weak count will count how many weak_ptrs there are, but weak count will use the primary count. 
     6. **Disadvange 3 ** Do not take in braces (we've seen that, because make_shared takes in template argument, and {} is not type deducible)
       ```cpp
-        std::make_shared<std::vector<int>>({1,2,3});    //illegal
+      std::make_shared<std::vector<int>>({1,2,3});    //illegal
       ```
 
 ========================================================================
@@ -612,6 +664,7 @@
               std::shared_ptr<Foo> ptr;     //this is circular, neither object will be deleted;
               // Option 2
               Foo* ptr_2;       // This doens't tell you the liveliness of Foo
+              // Option 3
               std::weak_ptr<Foo> ptr_3;     // This will not try to delete A, so won't cause circular issue.
             }
         ```

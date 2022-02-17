@@ -327,6 +327,18 @@
 
 3. Mankind is mortal: El hombre es mortal
     - (Wisdom comes with age.) The devil's wisdom comes more from age than from being the devil: Mas sabe el diablo por viejo que por diablo.
+    - What things existing now that people before couldn't believe that could exist?  Que cosas que existen ahora que la gente de antes no se imaginaba (imaginarse) que podrian existir? 
+    - It's a revolutionary invention. Es un invento revolucionario
+    - Surely they couldn't imagine that we could take intercontinental flights: seguramente no se imaginaban que podriamos **hacer vuelos** intercontinentales
+    - They never imagined that some day humans would step on the moon. Nunca imaginaron que **alguna vez** el hombre pisaria la luna
+    - What things existed before are no longer used anymore? Que cosas que existian antes que ya no se usan mas?
+    - Floppy disks: los disquetes para computadora. 
+    - Nobody uses them anymore nowadays. Nadie los usa **hoy en dia**.
+    - They were never stopped using. Nunca **dejaron de usarse** 
+    - Do you remember phone booths? I don't think they're used anymore. Recuerdas las **cabinas** telefonicas? Creo q tampoco **se usan ya** 
+    - Creo q ni las guias telefonicas ni las paginas amarillas **se usan ya tampoco** 
+    - I think nobody is recoding vids - Creo que nadie grabe videos 
+    - I think it's still not stopped being used yet. Creo q todavia no se dejo de usar.
 
 ========================================================================
 ## Amor  
@@ -393,23 +405,37 @@
 
 3. I'm going to talk about how expensive Barcelona is. 
     - voy a hablar de que tan caro es vivir en barcelona
-    - come with me to see what ppl say. Acomanenme a ver que dicen las personas
+    - come with me to see what ppl say. **Acompanenme** a ver que dicen las personas
     - living expenses: costo de vida
-    - speaking from your experience and point of view: hablando desde tu experiencia y punto de vista
+    - speaking from your experience and point of view: hablando desde tu experiencia y **punto** de**vista** 
     - How expensive, would you say, is to live here: que tan caro, tu dirias es vivir aqui
-    - It goes well for me. Me va muy bien
+    - It goes well for me. **Me va muy bien** 
     - The rent is cheaper. El aquiler es barato
-    - Considering the medium salary: en consideracion del salario medio
+    - Considering the medium salary: **en consideracion del** salario medio
     - It's very expensive: es tan costoso
     - More than anything (above all), mas que todo
-    - I have two months here already. Ya tengo dos meses aca
-    - In comparison with Cordoba. A comparacion de cordoba
+    - I have two months here already. Ya **tengo** dos meses aca
+    - In comparison with Cordoba. **A comparacion de** cordoba
     - What's the difference that you notice most. **Cual es la diferencia** que nota mas
     - A lot of hurry: mucha prisa
-    - Tell us: do you live here? Cuentanos tu vivies aqui? 
+    - Tell us: do you live here? **Cuentanos** tu vivies aqui? 
     - I've spent some time here. ya llevo un tiempo
 
 2. I've interviewed a lot of people from Venezuela: he entrevisto varios de venezuela
+    - Is it coincidence? Es coincidencia
+    - Immigration from venezuela has risen a lot in the last years. La inmigracion venezolana ha aumentado muchisimo en los ultimos anos
+    - Spain is one of the places where - espana es uno de los lugares donde
+    - has more facilities than in other countries: hay mas facilidades que en otros paises
+    - The change is felt more: el cambio se siente mas
+    - If you already are used to euros: si tu ya estas acostumbrado al euro
+    - If bolivar is compared: si se compara el boli'var
+    - in comparison with: en comparacion con
+    - They raised me - me criaron (criar)
+    - Taking into account the mid point of salary: tomando en cuenta el **promedio** de sueldos
+    - Quality of life: calidad de vida.
+    - cost of services: costo de los servicios
+    - it's hard to afford everything here:  es dificil costear todo aqui
+    - I consider this very hard:  lo considero dificil
 
 
 ========================================================================
