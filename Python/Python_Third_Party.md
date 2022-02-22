@@ -219,6 +219,15 @@
 
 6. np array
     ```python
+    # access 
+    arr = np.zeros((2,3,3))
+    arr[1,2,3] =1
+    # see a whole dimension 
+    arr[1,2]    # see array([0., 0., 1.])
+    # a tuple can access np array
+    ls = [1,2]
+    arr[tuple(ls)]  #see array([0., 0., 1.])
+
     #shape 
     print(arr.shape)    #see (4,)
     # ndim a smart way, because arr doesn't necessarily have a row number
@@ -226,6 +235,8 @@
 
     # stacking
     arr1 = np.array([1,2,3])
+    # or creating an empty array: 
+    arr1 = np.array([]).reshape(0,3)
     np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
 
     # has two random values
@@ -288,9 +299,20 @@
 
     # max of whole array
     max_dim = np.max([3, img.ndim])
+
+    # array comparison
+    if (np.all(np.array(p[0]) < np.array(frame.shape[0:2]))): 
     ```
 
 8. KD tree 
     ```python
     from sklearn.neighbors import KDTree
     ```
+
+9. Open3D 
+    ```python
+    # add color
+    # need every point to have a color
+    pcd.colors = o3d.utility.Vector3dVector(np_rgb) # need to be in [0, 1], float
+    ```
+

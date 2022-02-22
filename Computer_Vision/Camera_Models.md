@@ -365,37 +365,6 @@
           - Disparity Image is the difference between the two images. 
           - non-smoothness is measured in a big-neighborhood than a window of interest. We assume that the disparity change within this neighborhood shouldn't be big
 
-        3. In openCV, we have semi-global block-matching: 
-            1. Principle: get speckles (patches), then try to match speckles from one to another. ([SGBM principle](https://blog.csdn.net/u011574296/article/details/87546622))
-            2. params ([SGBM, params](https://www.cxybb.com/article/zfjBIT/91436530))
-                    - minDisparity：最小视差，默认为0。此参数决定左图中的像素点在右图匹配搜索的起点。int 类型
-                - numberOfDisparities+ minDisparity
-            3. ```reprojectTo3D(depth image, Q)```:
-                - ```z = f * baseline / disp```
-                    <p align="center">
-                    <img src="https://i.stack.imgur.com/JgW7P.gif" height="100" width="width"/>
-                    </p>
-
-            4. In Q (perspective transformation matrix) Everything is in homogenous coordinates. [Derivation](https://answers.opencv.org/question/187734/derivation-for-perspective-transformation-matrix-q/)
-                <p align="center">
-                <img src="https://user-images.githubusercontent.com/39393023/148303585-2f5de0ca-d0c5-4349-8e30-79bf1d6af0fc.png" height="200" width="width"/>
-                </p>
-
-            5. normalize the image before outputting: ```cv2.normalize(disparity, self.normalized_disparity, alpha=255, beta=0, norm_type=cv2.NORM_MINMAX)```, dst can be anything. can pass None
-     
-
-    10. Challenges of Stereo System
-        - Camera Calibrations are wrong, so epipolar lines are wrong
-        - Specular Reflection
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/123383953-6ba96000-d559-11eb-900e-5a972388a1db.png" height="height" width="width"/>
-        <figcaption align="center">Specular Reflection is the perfect reflection that doesn't diffuse here and there</figcaption>
-        </p>
-
-        - Cameras are placed too far, so image planes don't have much overlapping
-        - Textureless Surfaces
-        - Occulusions
-
 3. Essential Matrix and Fundamental Matrix
     - Pixel Frame, relating one frame to another. 3*3 matrix, Rank 2 (because we have an epipolar constraint, which means epipolar lines on each scene will be co-planar), and we use 5 pt algorithm for calibration
         <p align="center">
@@ -405,6 +374,54 @@
             <p align="center">
             <img src="https://user-images.githubusercontent.com/39393023/147799177-855bb335-5136-4d5b-b95a-72e79f0a8855.JPEG" height="400" width="width"/>
             </p>
+
+### Stereo Calibration, SGBM
+1. In openCV, we have semi-global block-matching: 
+    1. Principle: get speckles (patches), then try to match speckles from one to another. ([SGBM principle](https://blog.csdn.net/u011574296/article/details/87546622))
+    2. params ([SGBM, params](https://www.cxybb.com/article/zfjBIT/91436530))
+            - minDisparity：最小视差，默认为0。此参数决定左图中的像素点在右图匹配搜索的起点。int 类型
+        - numberOfDisparities+ minDisparity
+    3. ```reprojectTo3D(depth image, Q)```:
+        - ```z = f * baseline / disp```
+            <p align="center">
+            <img src="https://i.stack.imgur.com/JgW7P.gif" height="100" width="width"/>
+            </p>
+
+    4. In Q (perspective transformation matrix) Everything is in homogenous coordinates. [Derivation](https://answers.opencv.org/question/187734/derivation-for-perspective-transformation-matrix-q/)
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/148303585-2f5de0ca-d0c5-4349-8e30-79bf1d6af0fc.png" height="200" width="width"/>
+        </p>
+
+    5. normalize the image before outputting: ```cv2.normalize(disparity, self.normalized_disparity, alpha=255, beta=0, norm_type=cv2.NORM_MINMAX)```, dst can be anything. can pass None
+    6. Speckles: connected area? 
+
+2. Articles: 
+    - [Sum of Absolute Differences, SAD](https://cxybb.com/article/liulina603/53302168), trying to match blocks, in a range, find the block in the right image that has the lowest diff in the left
+    - [BM Principle](https://www.cxyzjd.com/article/TiffanyXYf/104729483), [Block Matching implementation, BM](https://blog.51cto.com/u_14411234/3099318)
+        ```python
+        滑窗以图片的像素为中心，从上到下、从左到右依次滑动
+        对每一个滑窗：
+            对每一个像素都计算出不同视差 d d d对应的SAD
+            上述计算完成后，计算出在一个滑窗范围内所有像素对应相同的 d d d时SAD的和
+        从中选择使SAD的和最小的视差 d d d
+            对最优 d d d进行检验：检验该区域内纹理值是否大于阈值，否则无效；检验最优 d d d是否唯一，否则无效；通过检验则视为当前像素的视差。滑动窗口，重复3-5完成对所有像素的计算。
+        ```
+    - [Article](https://cxybb.com/article/weixin_39962758/111007416)
+    - Characters of Opencv: ```Build look up, space for time```
+3. Try to calculate: ```imgl(x,y) <=> imgr(x-d,y)```
+
+4. Challenges of Stereo System
+    - Camera Calibrations are wrong, so epipolar lines are wrong
+    - Specular Reflection
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/123383953-6ba96000-d559-11eb-900e-5a972388a1db.png" height="height" width="width"/>
+    <figcaption align="center">Specular Reflection is the perfect reflection that doesn't diffuse here and there</figcaption>
+    </p>
+
+    - Cameras are placed too far, so image planes don't have much overlapping
+    - Textureless Surfaces
+    - Occulusions
+
 
 ## Aruco Markers
 1. Aruco Markers [Reading Materials](https://www.cnblogs.com/yilangUAV/p/14436171.html)
