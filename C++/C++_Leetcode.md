@@ -12,7 +12,6 @@ amazon interview prep:
     - **But for either implementation, the first step of designing a DFS is to figure out the output sequence of each iteration then how to call the same process.** 
     - Don't worry too much about copy, etc. Implement it! 
 
-
 2.  number of islands. Just like your Fun Project. Use DFS. Note that in each DFS iteration, you're going to find a complete patch. 
   
 ### Dynamic Programming
@@ -242,3 +241,6 @@ That's how you make an impact.
 10. Binary Search - can be used to find k closest O(N), (N + N/2 + ... N/N) [leetcode question](https://leetcode.com/problems/k-closest-points-to-origin/)
     - use a random pivot, partition the list into two lists: closer, further
     - if closer has less than K elements, try to partition until you get exactly K elements
+
+
+## 

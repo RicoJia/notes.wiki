@@ -437,6 +437,53 @@
     - it's hard to afford everything here:  es dificil costear todo aqui
     - I consider this very hard:  lo considero dificil
 
+3. It's not just you get paid, then you pay the flat.  no es solo que te paguen y pagues el piso
+    - but then you have to pay for electricity. Sino luego tienes que pagar la electricidad
+    - you spend it all. lo gastas todo 
+    - Not all women are the same.  No todas las mujeres son iguales
+    - you can't save. - No puedes ahorrar
+    - unless you make really good money - a menos que ganes muy bien
+    - for the most part: en la mayoria
+    - I don't have heating.  No tengo calefaccion en mi depa
+    - depends: dependiendo
+    - If you have the discount:  si tienes un descuento para los jovenes
+    - you have access to the whole network:  tienes acceso a toda la red
+    - it doesn't seem like something rediculous:  no me parece algo descabellado
+    - night life: vida nocturna
+    - you have low cost things and higher cost things: tienes cosas a bajo costo, y cosas a mas alto costo
+    - a glass in a bar can turn out to be very expensive: una copa en un bar te puede salir muy muy costosa
+    - What I mostly do is meeting with friends in bars that always give you a draft beer with you tapa: lo q yo hago mayormente es reunirme con mis amigos en bares que te dan una cagna (cane, rum) con tu tapa
+
+4. I have friends that were interns and got paid 300 a month. Tengo amigos que son becarias que cobran (get paid) trescientos euros al mes
+    - you have to climb up the rungs: tengo que ir subiendo **escalones** 
+    - I have to shorten my stay: tengo que acortar mi **estadia**
+    - there's been months i haven't done it: tengo meses que no lo hago
+    - more than what's necessary: mas de lo necesario
+    - I'm very tight - estoy muy apretada
+    - I can't speak for other ppl: no puedo hablar por **demas** personas
+    - in terms of jobs: en funcion de trabajar
+    - it's very limited: es muy limitada
+    - I'm sitting here with phone in my hand: estoy sentada ahi con mi telefono en la mano
+    - The transportation functions to perfection: el transporte funciona a la perfecion
+    - spectacular: espectacular
+    - Do you think it's worth it living here: crees que vale la pena vivir aqui?
+    - If you can get $1000: si logro conseguir $1000
+    - I see it in a very positive way: lo veo en una manera muy positiva
+    - a friend network: una red de amistades
+    - I'm tired: me canso
+    - I've sacrificied in certain occasions: he sacrificado en ciertas ocasiones
+    - I like to work hard for things: me gusta lucharme las cosas
+    - I hope you guys have liked this video: espero que les haya gustado este episodio.
+    - If so, don't foget to give a like: si es asi, no se olviden darle like (al boton)
+    - little bell: campanita
+    - I remind you: te recuerdo
+    - your suggestions: sugerencias
+    - also, asi mismo
+    - it doesn't matter which city: no importa en que ciudad
+    - downloadable: descargable
+    - as part of the content we're creating: como parte de todo el contenido estamos creando
+    - don't take off (stay tuned) from this channel: no se despeguen de este canal
+
 
 ========================================================================
 ## Mascota 

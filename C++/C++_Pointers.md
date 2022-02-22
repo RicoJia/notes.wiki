@@ -602,6 +602,7 @@
               //ctors
           }
         ```
+    2. no [] or ptr arithmatic on shared pointers. so use a raw pointer from the shared ptr
 
 ### Theory
 1. **size is two pointers, one is for the raw pointer, one is for the ptr control block.** 

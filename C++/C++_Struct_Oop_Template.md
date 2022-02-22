@@ -1,5 +1,4 @@
 # OOP 
-
 ========================================================================
 ## Members 
 ========================================================================
@@ -17,7 +16,7 @@
     - const member variable: must be initialized in ctor.
 
 2. Inner class: define a class inside a class
-  ```cpp
+    ```cpp
     class Enclosing {
        private:
            int x;
@@ -31,9 +30,11 @@
           }
        }; // declaration Nested class ends here
     }; // declaration Enclosing class ends here
-  ```
+    ```
 
 3. deleted functions generally are declared as public, to generate better error messages.
+
+4. ```something&``` cannot be a class member? yes,but you have to declare and initialize them at the same time. 
 
 ### Static Member functions, variables
 1. Accessibility: 
@@ -244,6 +245,12 @@
         - Your base class doesn't have an **accessible copy ctor**
 
 3. move constructor and assignment 
+    - What is move constructors? Take the pointer to the resource, then nullify the moved-from object (x-value, in a "valid but unspecified state").
+        - unique_ptr -> nullptr
+        - std::thread -> empty thread, not joinable
+        - std::future
+        - std::string: random value...
+
     - move assignment reminder
       ```cpp
       Obj& operator=(Obj&&){
