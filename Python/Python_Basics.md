@@ -104,11 +104,6 @@
 3. ```with``` keyword
   - a context manager has ```__enter``` and ```__exit``` 
   - with will first call ```__enter```, then the code inside, then ```__exit```
-  - e.g, 
-    ```python
-    with open("file.txt", 'w') as file:   #open is a context manager
-       file.write("Hello World") 
-    ```
 
 4. ```is```: used to identify if two objects are the same object. 
   - ```==``` is to compare their values
@@ -719,12 +714,6 @@
         if key in dict.keys()
         # if dict.get(key): will raise: The truth value of an array with more than one element is ambiguous.
         ```
-    - ```dict[key]``` vs ```pydict::get()``` - if no value is found, get() will return default value (like None), ```dict[key]``` will raise an error
-        ```python
-        person = {}
-        person.get("key")   #get None
-        person["key"]   # get KeyError
-        ```
     - first element in dictionary: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
 
 3. Sort dictionary by value (ascending order) 
@@ -820,6 +809,26 @@
     tuple = (1, )
     ```
 
+3. partial for binding: 
+    - How it works: (apart from kwargs support)
+        ```python
+        def partial(func, *part_args):
+            def wrapper(*extra_args):
+                args = list(part_args)
+                args.extend(extra_args)
+                return func(*args)
+            return wrapper
+        func_wrapper = partial(func, 1)
+        func_wrapper(12)        # pass 12 in as extra_args
+        ```
+    - kwargs
+        ```python3
+        from functools import partial
+        def func(a, b): 
+            print(a, b)
+        func_w = partial(func, b = 12)
+        func_w(a = 13)
+        ```
 ========================================================================
 ## Multithreading
 ========================================================================
@@ -941,8 +950,6 @@
         t.join()
         ```
 
-3. ```os.path.join("/path_a", "dir_without_/")```: **dir_without_/**
-4. ```os.chdir(persistence_folder)```: change directory to that file.
 ### Import
 1. relative import
     ```
@@ -1213,9 +1220,18 @@
         return False
       ```
 
+## Good THINGS_YOU_WANT_TO_WRITE
+1. If you feel like there're a lot of params, then put them in a kwargs
+
+
 ========================================================================
 ## Common Code 
 ========================================================================
+1. Math 
+    ```python
+    sys.maxsize: 2**31 - 1 or 2** 63 -1
+    ```
+
 2. Basic Loop and for
     ```python
     if 10000 <= number <= 30000:
@@ -1248,16 +1264,18 @@ pushing to the same heap, will see.
         heapq.heappush(heap, (-60, next(count), np.array([1,2]))
         ```
 
-1. Math 
-    ```python
-    sys.maxsize: 2**31 - 1 or 2** 63 -1
-    ```
 
 5. Dictionary
     ```python
     # using np array as a key in dictionary, have to use to_bytes
     my_dict[my_array.tobytes()] = None
     arr = np.frombuffer(k, dtype=)
+
+    # if no value is found, get() will return default value (like None), dict[key]will raise an error
+    person = {}
+    person.get("key")   #get None
+    person.get("key", "hehe")   #get hehe, default value
+    person["key"]   # get KeyError
     ```
 
 7. List 
@@ -1276,4 +1294,35 @@ pushing to the same heap, will see.
     ```python
     lambda input: output
     self.find_new_parent_dist(self, new_pt, k)  # stupid mistake for having self in it
+
+    #kwargs
+    def test_kwargs(**kwargs):
+        print(kwargs)   # should see a dictionary
+        print(kwargs["foo"])
+    test_kwargs(foo="bar")
     ```
+
+4. class 
+    ```python
+    print(obj.__class__.__name__)
+    ```
+
+9. OS 
+    ```python
+    os.path.join("/path_a", "dir_without_/")
+    os.chdir(persistence_folder)    #change directory to that file.
+    # check if dir exists, remove (remove dir has to use shutil.rmtree())
+    os.path.isdir("")
+    import os
+    if not os.path.exists('my_folder'):
+        os.remove(file_path)
+        os.makedirs('my_folder')
+        os.rmdir(dir_path)  # empty dir
+        shutil.rmtree(folder)   #folder and content
+
+    #write to file
+    with open("file.txt", 'w') as file:   #open is a context manager
+       file.write("Hello World")
+
+    ```
+

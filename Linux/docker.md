@@ -197,7 +197,7 @@
     1. pipes output to ```less```, a pager system. you need arrows to go horizontally. 
     2. ```journalctl --no_pager``` will squish everything on one page.
     3. ```journalctl``` to see all logs from systemd, ```journalctl -n 25``` shows the last 25 lines. 
-        - ```journalctl -u docker.service``` shows logs only containing "docker.service"
+        - ```journalctl -u docker.service``` shows logs only containing "docker.service". It comes with a delay though!
 
 ========================================================================
 ## Docker Volume

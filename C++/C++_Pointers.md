@@ -194,6 +194,7 @@
 2. Short Summary:
     - ```auto_ptr``` is C++ 98's unique_ptr
     - after move ```std::move```, an unique_ptr will be nullptr. 
+    - can do ```unique_ptr -> shared_ptr```, but not ```shared_ptr -> unique_ptr```
 
 3. Common things to notice 
     1. to initialize smart pointer reference:

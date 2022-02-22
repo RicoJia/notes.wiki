@@ -284,6 +284,13 @@
             ```
             - T&& can be lvalue reference, as long as T is lvalue reference. 
     - after ```std::move```, lvalue cannot be retrieved, but can be assigned to and be used.  
+    - Another form: ```std::move( InputIt first, InputIt last, OutputIt d_first )```
+        - For ```std::vector```, you can do ```vec2 = std::move(vec1)```
+        - But this works for general ```input, output itr```
+            ```cpp
+            std::move(queue_.begin(), queue_.end(), std::back_inserter(vec))        
+            ```
+
 
 1. Motivation: When you want to construct an object from an r-value object, we need to allocate memory to the temp object, then copy it over. 
 	- we now want to directly "move" the r-value object into your object. **This will be a performance boost.**

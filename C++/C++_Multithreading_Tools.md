@@ -575,37 +575,38 @@
   if_write_data_ = false; 
   ```
 2. ```std::atomic``` restrictions
-  1. It's for concurrent, not designed for special registers. Special registers should use volatile
-    ```cpp
-    volatile x;
-    auto i = x
-    i = 1; 
-    i = 2; 
-    ```
-    - auto here deduces to int, because it drops cv-qualifiers
-      - volatile means no optimization
-      - volatile is reserved for sensors, printers, network ports, normal memories. Memory-mapped I/O
-    - imagine replacing the above with ```std::atomic```
-      - those two would be "redundant load (read), and store (write)"
-      - so they can be optimized. 
-    - If you should use ```std::atomic``` but instead you use ```volatile```, 
-      - values might be changed externally
-      - You get some random value while reading and writing to the same value
-      - this is called "Data race"
-    - **But you can have volatile std::atomic<int>**, which is: atomic can be changed externally any time, but each thread has to change it atomically. 
-  2. ```std::atomic``` restrictions: 
-    1. cannot be copied (ctor, =), or moved (ctor, =)
-      - Because on hardware it's very difficult to read the value and write to another register atomically. 
-    2. needs special load and store because of the above restriction. Also, since ```=``` means copy construction by default, initialization needs direct-initialization () or list initialization {}.
-      ```cpp
-      std::atomic<int> x(1); 
-      std::atomic<int> y(x.load()); 
-      y.store(x.load()); 
-      ```
-  3. Other implementation details
-    - std::atomic does not use mutex internally
-    - std::atomic uses RMW hardware operations. 
-    - std::atomic ensures sequential consistancy
+    1. It's for concurrent, not designed for special registers. Special registers should use volatile
+        ```cpp
+        volatile x;
+        auto i = x
+        i = 1; 
+        i = 2; 
+        ```
+        - auto here deduces to int, because it drops cv-qualifiers
+          - volatile means no optimization
+          - volatile is reserved for sensors, printers, network ports, normal memories. Memory-mapped I/O
+        - imagine replacing the above with ```std::atomic```
+          - those two would be "redundant load (read), and store (write)"
+          - so they can be optimized. 
+        - If you should use ```std::atomic``` but instead you use ```volatile```, 
+          - values might be changed externally
+          - You get some random value while reading and writing to the same value
+          - this is called "Data race"
+        - **But you can have volatile std::atomic<int>**, which is: atomic can be changed externally any time, but each thread has to change it atomically. 
+    2. ```std::atomic``` restrictions: 
+        1. cannot be copied (ctor, =), or moved (ctor, =)
+          - Because on hardware it's very difficult to read the value and write to another register atomically. 
+        2. needs special load and store because of the above restriction. Also, since ```=``` means copy construction by default, initialization needs direct-initialization () or list initialization {}.
+          ```cpp
+          std::atomic<int> x(1); 
+          std::atomic<int> y(x.load()); 
+          y.store(x.load()); 
+          ```
+        3. ```std::atomic``` cannot be moved, so classes with ```std::atomic``` **CANNOT be moved either**
+    3. Other implementation details
+        - std::atomic does not use mutex internally
+        - std::atomic uses RMW hardware operations. 
+        - std::atomic ensures sequential consistancy
 3. Atomic Container 
   - std::atomic<std::string> doesn't exist
     - not trivially_copyable

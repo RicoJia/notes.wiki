@@ -263,7 +263,8 @@
     - ```grep -v 'SOMETHING YOU DON"T WANT TO SEE' ```  #-v is to print everything but
     - The line is the basic unit here: line matches the pattern will be displayed here.  
     - ```grep KEYWORD file```: searches KEYWORD in file
-    - ```grep -A 10``` is to show the following 10 lines 
+    - ```grep -A #_of_lines_to_show something_to_search file_name``` 
+
 2. regex commands
     - ^a means line begin with a.  
     - a\{3} means 3 consecutive a.
@@ -281,41 +282,38 @@
 1. Stream: text from one process to another thru pipe; one file to another thru redirect; one device to another. 
     - Standard input is standard input stream
     - It is used to edit streams such as removing lines, making substitutions, like Macros in Vim. However, it does not require someone to start vim!
-2. basic uses
-    1. replace:```sed 's/SEARCH/REPLACE/FLAGS'``` 
-        - ```/``` is delimiter. Between the delimiters is regex. 
-        - Flags: with no flags, the first occurence of a word will be replaced.
-            - If you want to replace all strings, you need:
-            ``` sed 's/SEARCH/REPLACE/g' #g means global```  
-            - or if you want to replace the 2nd occurance: 
-            ```sed 's/REPLACE/SEARCH/2'```
-            - **i means case-insensitive** so ```sed 's/SEARCH/REPLACE/ig'``` means case insensitive and global. 
-            - w means to write to a new file, with only the modified lines: 
-            ```sed 's/SEARCH/REPLACE/igw NEW_FILE_NAME' #```
-        - -in place editing, since sed itself does not modify the original file. Also supply a suffix to make a backup copy
-        ```sed -i.bak 's/REPLACE/SEARCH/ig' #.bak is the suffix, no spacing here.```  
-        - escape chars: if you want to replace ``` /home/etc``` with ```/lol/looll```, since / is already a delimiter, 
-        you need to escape /. There are 2 options:
-            1. use \ to escape
-                ``` echo "/home/etc" | sed 's/\/home\/etc/\/lol\/loool/```
-            2. use a different delimiter, right after s. / is just the default delimiter here.  
-                ``` echo "/home/etc | sed `s#/home/etc#/lol/lool#`"```
-    2. Delete lines
-        - ```sed '/SEARCH/d FILE'``` Basic usage. You can also use this to remove comments, and empty lines: 
-        ``` sed '/^#/d' FILE #remove comments```, ```sed '/^$/d' FILE   #remove empty lines```
-    3. execute multiple sed at a time
-        - ```sed '/^#/d ; /^$/d' FILE```
-        - use -e for each command
-        - use a script with all the commands
-            ```shell script
-              echo "/^#/d" >> commands.sed
-              echo "/^$/d" >> commands.sed
-              sed -f commands.sed
-            ```
-    4. Address range
-        ```shell script
-           sed 'START,END s/dwight/rico' FILE  #START, END can be a line number, or regex that the start line contains
-        ```
+2. basic uses: ```/``` is delimiter. Between the delimiters is **regex**. 
+    ```bash
+    # replace, s is the substitute command
+    sed 's/SEARCH/REPLACE/g' #flag g means global, all occurances
+    sed 's/REPLACE/SEARCH/2', #replace the 2nd occurance
+    sed 's/SEARCH/REPLACE/ig'   #means case insensitive and global. 
+    sed 's/SEARCH/REPLACE/igw NEW_FILE_NAME'    #w means to write to a new file, with only the modified lines
+    sed -i.bak 's/REPLACE/SEARCH/ig' # in place editing, since sed itself does not modify the original file. Also supply a suffix to make a backup copy. .bak is the suffix, no spacing here.
+
+    # delete
+    sed '/SEARCH/d FILE #You can also use this to remove comments, and empty lines:
+    sed '/^#/d' FILE #remove comments
+    sed '/^$/d' FILE   #remove empty lines
+
+    #  execute multiple sed at a time
+    sed '/^#/d ; /^$/d' FILE
+    #use -e for each command
+    
+    #use a script with all the commands
+    echo "/^#/d" >> commands.sed
+    echo "/^$/d" >> commands.sed
+    sed -f commands.sed
+
+    # Address range
+    sed 'START,END s/dwight/rico' FILE  #START, END can be a line number, or regex that the start line contains
+    ```
+    - escape chars: if you want to replace ``` /home/etc``` with ```/lol/looll```, since / is already a delimiter, 
+    you need to escape /. There are 2 options:
+        1. use \ to escape
+            ``` echo "/home/etc" | sed 's/\/home\/etc/\/lol\/loool/```
+        2. use a different delimiter, right after s. / is just the default delimiter here.  
+            ``` echo "/home/etc | sed `s#/home/etc#/lol/lool#`"```
 
 2. replace using ```tr```: 
   - ```tr -s 'CHAR' \\012```
@@ -469,6 +467,7 @@
         - if you can just use ```mkdir, echo, rm```, you can use ```xargs```, no for loop needed
             ```bash
             ls | grep pkg | xargs -i echo "{}/production"
+            ls | xargs rm -rf   #if rm -rf complains that the input arg list is too long (like 10000)
             ```
 
 5. while loop
@@ -489,18 +488,18 @@
        - echo "$S" | fold -w1 | shuf | head -C1 : fold is to squeeze an input string into 1 byte, shuf is to "shuffle them", head-C1 is to output the string.
     - system log: log hardware events. you can add to it by ```logger -t tag_name "msg"```.
 
-- read everyline of a file
+2. read everyline of a file
 	```shell_script
 		for F in $(cat FILE_PATH) ; do
 			something 
 		done
 	```
-- go thru all file names in a directory 
+3. go thru all file names in a directory 
 	```shell_script
 		for i in $(ls $(pwd)/boost) ; do 
 		done
 	```
-- Add things to an array and read the array
+4. Add things to an array and read the array
 	```shell_script
 		arr=("a" "b")
 		arr+=("x")
@@ -510,7 +509,16 @@
 		for i in ${!arr[@]}; do now i is the elements
 			done 
 	```
-- export lines matching certain pattern to a file: ```grep -o "PATTERN" FILE_NAME > another_file```
+5. export lines matching certain pattern to a file: ```grep -o "PATTERN" FILE_NAME > another_file```
+
+6. bash 
+    ```python
+    for i in {10..45}
+    do 
+        grep -A 1 127.0.0.$i:554 wh_batches.log | grep decode_time | cut -b 50-70 #keep only 50-70 bytes | head -500 #the top 500 | sed 's/.$//'| perl -e '$last = 0; $s = 0; while (<>) { if ($last>0) {$s += $_ - $last;} $last = $_ } print $s/500';  
+    done
+    ```
+    - ```echo "lolsdf" | sed 's/.$/9/'. sed 's/REGEX/string/', . is any char but new line, $ means at the end of line```
 
 ========================================================================
 ## General tips
