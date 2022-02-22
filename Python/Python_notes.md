@@ -6,17 +6,21 @@
     3. f-string formatted string
         ```python
         print(f"str: {'on' if true else 'false'}")
+
+        #103 is the number of blanks
+        print(f"{1.4567 : 103.2f}") 
+        >>>            1.46
         ```
         - nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
 
 2. Scope
-  1. Function and local scopes are the same as cpp
-  2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
-    ```python
-    if True: 
-        x=123
-    print(x)
-    ```
+    1. Function and local scopes are the same as cpp
+    2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
+        ```python
+        if True: 
+            x=123
+        print(x)
+        ```
 3. For loop 
     - enumeration: to access element and index at the same time
       ```python

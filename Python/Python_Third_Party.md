@@ -29,7 +29,9 @@
     <img src="https://user-images.githubusercontent.com/39393023/130526518-afb3589d-8636-4687-b23c-cbfd25f6ccc3.jpeg" height="200" width="width"/>
     </p>
 
-8. ```np.clip()``` is slow because it returns a copy of an array. Alternative: ```np.core.umath.clip``` faster
+8. performance issues: 
+    - ```np.clip()``` is slow because it returns a copy of an array. Alternative: ```np.core.umath.clip``` faster
+    - ```np.zeros(shape=a.shape, dtype = np.int32)``` is 100 times faster than ```a=np.zeros_like(a).astype(np.uint32)```
 
 9. indexing
     - ```np.any(axis)```: returns True any element along the axis has element true.

@@ -7,7 +7,13 @@
     - Qin Jiu Shao (horner's):```((x+1)*x+2)*3 + ...```  minimizes number of multiplication. Addition is a lot faster than multiplication.
     - Estrin's Scheme.  
     ```(1+x) + (2+bx)*x^2 + (5+cv)*x^4 ...```, can be parallelized, like divide and conquer
-    
+
+4. Distance bw two parallel lines: ```W^Tx + b1 = 0```, ```W^Tx + b2 = 0```, distance = ```(b2-b1)/||w||```
+    ```
+    wT x1 = b1
+    wT x2 = b2
+    projection on normal vector, w: w(x1 - x2)/||w|| = (b1-b2)/||w||
+    ```
 ========================================================================
 ## Basic Calculus
 ========================================================================
