@@ -46,6 +46,13 @@
 - Learning what jobs you don’t want is also cool
 - Perception of your work gives true value to your work! 
 	- Company exec: so much money, your job is to be in meetings. 
+2.  Torc Robotics 
+    - The Team/Torc Fit interview will focus on your engineering experience, fit to the organization and which team is best for you. The purpose of this interview is to get a more in-depth overview of your experience, work projects and the technologies/languages you are most comfortable with (example - C++, Linux, etc). 
+    - This will be a 60 minute panel interview with 2-3 senior members of our team (Engineering Managers, Directors).  scope, fit to the organization, ideal team, and role
+    - They will be looking for someone who can speak to the projects they have worked on and the technologies, tools used. Your ability to speak to the technology/tools, project/product (successes, failures, and learning experiences) will be important.
+    - Ask clarifying questions, make sure you understand the questions and scope of the problem you are trying to solve.
+    - Be collaborative. Use the other resources in the room (interviewers).
+    - Humble, Hungry & People Smart. We are not looking for perfection. Focus on what you can solve, be transparent on what you can’t.
 
 ### Coding-Specific
 - Your code is not personal, don’t be afraid of the criticism

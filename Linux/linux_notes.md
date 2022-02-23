@@ -416,6 +416,7 @@ $ su
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 
     - I use rip for safe deletion. 
+2. input keyboard may collide with the terminator shortcuts, if you have installed another keyboard ```c-s-e```. [just delete the emoji](https://github.com/gnome-terminator/terminator/issues/25)
         
 3. username must be less than 8 char, because a lot of commands like ps displays"<"8 char and '+'. This is historical
 4. head -c32: the first 32 bytes of data,basically the first 32 char of a Hex
@@ -453,8 +454,8 @@ $ su
   ```
 2. Change Desktop
   ```
-   gsettings get org.gnome.desktop.background picture-options #see what we have for the picture options
-   gsettings set org.gnome.desktop.background picture-options 'scaled'
+  gsettings get org.gnome.desktop.background picture-options #see what we have for the picture options
+  gsettings set org.gnome.desktop.background picture-options 'scaled'
   ```
 
 ### GPU
