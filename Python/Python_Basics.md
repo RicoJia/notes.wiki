@@ -1059,18 +1059,6 @@
 ========================================================================
 ## Applications
 ========================================================================
-1. argparse
-    ```python
-    import argparse
-    parser = argparse.ArgumentParser()
-    group = parser.add_mutually_exclusive_group(required=True)  #THIS IS GREAT!
-    group.add_argument("--path", type=str, help="path to directory with labeled tracker bag files in it")
-    parser.add_argument("--subdirectories", required=False, action="store_true", help="include subdirectories when searching a path")
-    args = parser.parse_args()
-    if args.path is not None: 
-      with open("path", 'r') as input_file: 
-        config = yaml.safe_load(input_file)
-    ```
 2. How to test the vaVlidity of YAML?
     ```python
     import yaml
