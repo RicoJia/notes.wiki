@@ -1323,6 +1323,6 @@ pushing to the same heap, will see.
     #write to file
     with open("file.txt", 'w') as file:   #open is a context manager
        file.write("Hello World")
-
     ```
 
+10. zipfile, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)

@@ -15,139 +15,137 @@
       - 或者用const_cast
     - const member variable: must be initialized in ctor.
 
-2. Inner class: define a class inside a class
-    ```cpp
-    class Enclosing {
-       private:
-           int x;
+2. deleted functions generally are declared as public, to generate better error messages.
 
-       /* start of Nested class declaration */
-       class Nested {
-          int y;
-          void NestedFun(Enclosing *e) {
-            cout<<e->x;  // works fine: nested class can access
-                         // private members of Enclosing class
-          }
-       }; // declaration Nested class ends here
-    }; // declaration Enclosing class ends here
-    ```
-
-3. deleted functions generally are declared as public, to generate better error messages.
-
-4. ```something&``` cannot be a class member? yes,but you have to declare and initialize them at the same time. 
+3. ```something&``` cannot be a class member? yes,but you have to declare and initialize them at the same time. 
 
 ### Static Member functions, variables
 1. Accessibility: 
-    1. non-static functions can access static members. 
-        - static member variable access by non-static function: no need for class name!
-            ```cpp
-            class Foo{
-                public: 
-                    static int i; 
-                    void foo(){i = 100;}
-            };
-            int Foo::i(1); 
-            int main()
-            {
-                Foo f;
-                f.foo(); 
-                printf("%d", Foo::i);
-                return 0;
-            }
-            ```
-    2. **static members can be accessed without any objects** 
-    3. private static member variable: initialized in cpp file, still
-        ```cpp
-        // foo.cpp, not in .hpp, cuz there will be multiple instances.
-        int foo::i = 0;
+    1. **static members can be accessed without any objects** 
+    2. non-static functions can access static members. **no need for class name!** 
+    3. static member function:
+        - 用作整个class 的通用function， 这个function 只和class 相关，和object 无关。 他的目的仅仅是access static member variable， 无法access 其他variables
+        - **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
+    4. static member variable: static members must be defined outside of the class, in the same namescope using ::
+        ```cpp 
+        class Foo{
+            public: 
+                // This is declaration, see below for definition
+                static int i; 
+                // can declare static func inside class
+                static void foo_static(){
+                    cout<<__FUNCTION__<<endl;
+                }
+                // calls static, if in the same class, no need to add class name
+                void foo(){
+                    foo_static();
+                    Foo::foo_static();
+                }
+        };
+
+        class Child:public Foo{
+            public:
+                void foo(){
+                    // even child class can call the base class static func
+                    foo_static();
+                }
+        }; 
+
+        // This is how to initialize static member func, this is definition
+        // If in hpp, then every instance will get the same value. Else, should be in the source file.
+        int Foo::i(1); 
+
+        int main()
+        {
+            Foo f;
+            f.foo(); 
+            cout<<Foo::i<<endl; 
+            Foo::foo_static();
+
+            Child c; 
+            c.foo();
+            return 0;
+        }
         ```
 
-2. static member function:
-    - 用作整个class 的通用function， 这个function 只和class 相关，和object 无关。 他的目的仅仅是access static member variable， 无法access 其他variables
-    - **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
-    - static function 可以这样define 【注意】： **没有static in definition!**
+========================================================================
+## Accessibility
+========================================================================
+### Basic 
+<p align="center">
+<img src="https://flylib.com/books/2/937/1/html/2/images/f1303.jpg""" height="300" width="width"/>
+</p>
+
+### Who can access what? 
+1. friend functions: can access private members 
+	- 【习惯】friend function 不需要Public 或private。 所以你可以把所有friend function 放到class definition 最上面，接近public位置。 
+		```cpp
+		class foo{
+			friend std::istream& operator>>(std::istream&, Str&)
+			public:
+			...
+		}
+		```
+		- **这个friend function 和member function 是同等privilege**		
+		- 有时，你不用friend function: 
+			- Can I add  ```std::istream & operator>>(std::istream & is, Transform2D & tf); as a friend function to the Transform2D? This way I can modify private member Matrix's values?``` A: you don't need this
+
+2. Friend Class - can access friend funcs too
+    - e.g, student_handle 列为core 的friend class， 这样all member functions in student_handle will have access to core's private, protected, and public members (program verified). 
         ```cpp
-        //hpp
-        class A{
-          static bool F2front (student_info& stu);
-        };
-        cpp
-        bool student_info::F2front (student_info& stu) { return (stu.get_letter_grade()=='F'); }
+        class Core{
+                friend class Student_Handle; 
+            }
         ```
-3. static member variable:  
+    - friend class 无法传递： 即parent 的friend 不是child friend (所以data member 你都获得不了， 不过你可以根据parent 的virtual function 来接触child class); friend 的friend 不可以传递哦。 
+    - Friend class is not mutual. 
+
+3. Inner class: enclosed class is actually a friend class, so it can access private members as well
     ```cpp
-    //foo.hpp
-    class Foo{
-      public:
-      Foo(){
-          static_num++;
-        }
-      static int static_num;    // This is declaration
-    };
-    int Foo::static_num = 12; // If in hpp, then every instance will get the same value. Else, should be in the source file. This is definition
-    int main()
-    {
-        Foo foo;
-        Foo foo2;
-        printf("%d", Foo::static_num);      //see 14
-    }
+    class Enclosing {
+        private:
+           int x = 30;
+        public:
+           class Nested {
+               public:
+                  void nested_func(Enclosing *e) {
+                    cout<<e->x;  // works fine: nested class can access
+                                 // private members of Enclosing class, if placed in
+                                 // either private or public
+                  }
+           }; 
+           Nested n_;   // Nested must have been declared
+           void func(){
+               n_.nested_func(this); 
+           }
+    }; // declaration Enclosing class ends here
     ```
-    - The Standard requires that **Any static member, const, or non-const, must be defined outside of the class**, in the same namescope using ::
-        - Exception: **integral const static member func** can be declared with ```initializer``` without definition. 
-          - Reason: compiler applies "constant propagation" on integral types, which is to directly sub in const ints without creating the variable itself. 
-          - **Not applied to other types**
-          - **Be aware that you NEED definition for perfect forwarding**, see [failure of perfect forwarding](./Move_Reference.md)
-          ```cpp
-          class Foo{
-            static int const i;   //Canonical, legit
-            static int const j = 3;     //This is NOT definition, declaration only, can be omitted
-            static double const k = 4.0;
-          };
-          int const Foo::i = 1; 
-          const int Foo::j; 
-          const double Foo::k;    //This is NOT LEGIT
-          int main() {
-          }
-          ```
-    - static const int member variable with declaration only?
-        - see [typedef_oop_temp.md](./typedef_oop_temp.md) for how to initialize static const int
-        - Usually you don't need definition. 
+
 ========================================================================
 ## Constructors
 ========================================================================
 ### High level summary
-1. Compiler will generate: 
-    1. default ctor (if there's no other ctor), and the big five: 
+1. Compiler will generate **funcs that are public, inline, non virtual (except virtual destructor for a child class)** : 
+    1. default ctor (if there's no other ctor), and the big five
     2. default destructor
     3. default copy operations: 
         - ctor
-        - = copy assignment
+        - copy assignment, ```=```
     4. default move operations (C++11), **Each performs memberwise copy and assignment, as well as base-class parts. If no support for move, then copy**  
         - ctor
-        - = move assignment
-    5. compiler-generated **funcs are public, inline, non virtual (except virtual destructor for a child class)** 
-    6. ctor's initializer doesn't have a complete ```this pointer``` yet. 
+        - move assignment, ```=```
 
-2. **Rules of three, five, zero**
-    - **"Rule of three" means: if one of copy ctor, =, destructor is declared, the others should be declared as well. same reasoning as move operations.**
+2. ctor's initializer doesn't have a complete ```this pointer``` yet. 
+
+3. **Rules of three, five, zero**
+    - **"Rule of three" means: if one of copy ctor, =, destructor is declared, then others should be declared as well. same reasoning as move operations.**
         - STL containers with dynamic memory management all have the three implemented. 
     - **Rule of Five just includes the move ctor and =**
     - **Rule of zero means if you don't touch Any of the above, don't declare anything. If you've touched any of them, follow the previous rules.**
 
-3. Explicit 
-    - Explicit should be in front of non-copy ctor
-    - Explicit doesn't work with copy constructor(using =)
-      - direct initialziation uses () or {} ```obj(args); or obj{args}```
-      - copy initialization uses = for contruction. 
-      - direct initialization works with explicit, but copy initialization doesn't 
-          ```cpp
-          class regex{
-              explicit regex(char*);  // direct initialization permits this
-          }
-          std::regex rx = nullptr;    //won't compile, as = is copy initialization
-          regexes.push_back(nullptr);     // won't compile, because vector::push_back uses copy initialization
-          regexes.emplace_back(nullptr)   //compiles, since vector::emplace_back() uses direct initialization, though we might get undefined behavior
-          ```
+4. Initializations 
+    - direct initialziation uses () or {} ```obj(args); or obj{args}```
+    - copy initialization uses = for contruction.
 
 4. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
     ```cpp
@@ -187,6 +185,55 @@
       Foo(const T& rhs);    
         }
     ```
+
+### Conversion and Explicit 
+4. Conversion Ctor(ctor can take 1 arg) and Explicit (doesn't allow implicit conversion, but can still be casted explicitly)
+    ```cpp
+    class oop
+    {
+    public:
+        // this is actually a conversion ctor. Can convert 
+        oop (int i = 3, int j = 4.0): i_(i), j_(j){}
+        bool operator == (const oop& rhs){ return (rhs.i_ == i_) & (rhs.j_ == j_); }
+    private:
+        int i_; 
+        int j_;
+    };
+
+    class oop_explicit
+    {
+    public:
+        explicit oop_explicit (int i = 3, int j = 4.0): i_(i), j_(j){}
+        bool operator == (const oop_explicit& rhs){ return (rhs.i_ == i_) & (rhs.j_ == j_); }
+    private:
+        int i_; 
+        int j_;
+    };
+
+    int main()
+    {
+        oop o;
+        // conversion. Will not happen if ctor is explicit
+        cout<<(o == 1)<<endl;
+
+        oop_explicit oe; 
+        // Explicit prohibits this
+        // oe = 4;
+
+        // you can still cast for explicit 
+        oe = (oop_explicit)4;
+    }
+
+    ```
+    - Explicit should be in front of non-copy ctor (such as direct initialization), but **doesn't work with copy constructor** (using =)
+        ```cpp
+        class regex{
+          explicit regex(char*);  // direct initialization permits this
+        }
+        std::regex rx = nullptr;    //won't compile, as = is copy initialization
+        regexes.push_back(nullptr);     // won't compile, because vector::push_back uses copy initialization
+        regexes.emplace_back(nullptr)   //compiles, since vector::emplace_back() uses direct initialization, though we might get undefined behavior
+        ```
 
 ### Details about Ctors
 1. Copy constructor
@@ -323,6 +370,7 @@
     ctor(int i) : ctor(i, 1,2,3)    //always have the longer ctor here
     {}
     ```
+
 
 ### Initialization
 1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). For more info about initialization basics, check out c++_basics
@@ -671,32 +719,6 @@
     - So place thread pool as the last item in member declaration, so the task in thread pool can be terminated properly
       - Caveat: if you have another thread loop the major task loop, this will still get stuck
       - solution: an atomic<bool> that signals that. 
-	
-========================================================================
-## Friend Class and Function
-========================================================================
-- friend functions: 有时，你有一个outside function， 要对一个Private member 有read write access. 但是你又不想把这个member 变public。 这样你需要把这个function declare 成为friend function. 这个
-	- 【习惯】friend function 不需要Public 或private。 所以你可以把所有friend function 放到class definition 最上面，接近public位置。 
-		```
-		class foo{
-			friend std::istream& operator>>(std::istream&, Str&)
-			public:
-			...
-		}
-		```
-		- **这个friend function 和member function 是同等privilege**		
-		- 有时，你不用friend function: 
-			- Can I add  ```std::istream & operator>>(std::istream & is, Transform2D & tf); as a friend function to the Transform2D? This way I can modify private member Matrix's values?``` A: you don't need this
-	- Friend Class
-		- e.g, student_handle 列为core 的friend class， 这样all member functions in student_handle will have access to core's private, protected, and public members (program verified). 
-			```cpp
-			class Core{
-					friend class Student_Handle; 
-				}
-			```
-		- friend class 无法传递： 即parent 的friend 不是child friend (所以data member 你都获得不了， 不过你可以根据parent 的virtual function 来接触child class); friend 的friend 不可以传递哦。 
-		- Friend class is not mutual. 
-
 
 ========================================================================
 ## Small Details about OOP
