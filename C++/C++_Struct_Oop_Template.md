@@ -186,6 +186,32 @@
         }
     ```
 
+### What Ctors are synthesized
+1. Will automatically synthesize all three even if you&#39;ve had some of them. [article](https://www.fluentcpp.com/2019/04/19/compiler-generated-functions-rule-of-three-and-rule-of-five/)
+
+    | You provide \ synthesize | Dtor | Copy assignment | Copy ctor | Move ctor | Move assignment |
+    | --- | --- | --- | --- | --- | --- |
+    | dtor | |  v | v | x | x |
+    | Copy=    |v |   | v | x | x |
+    | Copy ctor|v | v |  | x | x |
+
+    1. **Dtor, copy, copy =, technically rule of 3 but not enforced, c++98**
+        2. Exception: can&#39;t synthesize operator = (copy =) , reference member in the class (have to be initialized).
+        1. Const member (have to be initialized first)
+2. Also, if you have some of the above, &quot;there&#39;re complex resource management, no move ctor, move assignment&quot;,
+    1. rule of 5, but to keep backward compatibility with c++98, only move and move = are enforced
+3. If you have move ctor, move = , then it can&#39;t be c++98, so rule of 5 holds
+    | You provide \ synthesize | Dtor | Copy assignment | Copy ctor | Move ctor | Move assignment |
+    | --- | --- | --- | --- | --- | --- |
+    | Move ctor | x | x | x | x | x |
+    | Move assignment | x | x | x | x | x |
+
+4. No default ctor in the following cases: &quot;maybe the developer doesn&#39;t want a default ctor&quot;
+    | Copy = (weird) |
+    | --- |
+    | Move |
+    | Direct ctor, Class(int x, double y) |
+
 ### Conversion and Explicit 
 4. Conversion Ctor(ctor can take 1 arg) and Explicit (doesn't allow implicit conversion, but can still be casted explicitly)
     ```cpp
@@ -237,33 +263,31 @@
 
 ### Details about Ctors
 1. Copy constructor
-    - class (const class& A)   // this must be a reference, else you are going to call copy constructor itself when copying for the first time. 
     - No need for copy constructor, if the default is fine. The default copy constructor will recursively iterate thru the class. 
     - Copy elision happens during =, so after we create a temp object, we don't have to copy it. This is called "copy elision" 
-      ```cpp
-      class B { 
-      public:     
+        ```cpp
+        class B { 
+        public:     
           B(const char* str = "\0") //default constructor { 
               cout << "Constructor called" << endl; 
           }     
             
+          // this must be a reference, else you are going to call copy constructor itself when copying for the first time.
           B(const B &b)  //copy constructor { 
               cout << "Copy constructor called" << endl; 
           }  
-      }; 
+        }; 
          
-      int main() {  
+        int main() {  
           B ob = "copy me";  // only default contructor is called for creating a temp object, but we don't copy it
           return 0; 
-      } 
-      ```
-      - If we use "-fno-elide-constructors" for g++ compiler, then copy ctor will be called
+        } 
+        ```
+        - If we use "-fno-elide-constructors" for g++ compiler, then copy ctor will be called
     - when would copy assignment throw? not enough memory/the copy ctor throws one explicitly
 
-2. Assignment Operator: This is called when the object has been **initialized**
-    - No need for assignment operator, if default is good (if you don't have members). 
-    - Assignment operator is actually copying, too. 
-    - Assignment operator returns a reference, so you can do chaining ```a = b =c```
+2. Copy Assignment Operator: This is called when the object has been **initialized**
+    - Assignment operator is actually copying, too. Assignment operator returns a reference, so you can do chaining ```a = b =c```
     - E.g
       ```cpp
         class Foo{
@@ -275,21 +299,21 @@
           }
       ```
     - Copy vs assignment operator: if object hasn't been declared, copy is called; else, assignment is called 
-      ```cpp
-      class Foo{
+        ```cpp
+        class Foo{
         Foo(); 
         Foo(const Foo& f){cout<<"assignment"; }
         Test& operator= (const Foo& t){cout<<"copy";}
         }
-      Foo T1, T2; 
-      T1 = T2;		//calls = since T1 already exits
-      Foo T3 = T2;	// calls copy constructor
-      ```
+        Foo T1, T2; 
+        T1 = T2;		//calls = since T1 already exits
+        Foo T3 = T2;	// calls copy constructor
+        ```
     - Cautions
-      - Assignment Operator is **Not defined if:**
-        - You have const non-static member (of course, they should be defined right on the spot, or in intializer list)
-        - Your data member doesn't have an **accessible copy constructor** (ofc, you're copying stuff over)
-        - Your base class doesn't have an **accessible copy ctor**
+        1.  Assignment Operator is **Not defined if:**
+            - You have const non-static member (of course, they should be defined right on the spot, or in intializer list)
+            - Your data member doesn't have an **accessible copy constructor** (ofc, you're copying stuff over)
+            - Your base class doesn't have an **accessible copy ctor**
 
 3. move constructor and assignment 
     - What is move constructors? Take the pointer to the resource, then nullify the moved-from object (x-value, in a "valid but unspecified state").
