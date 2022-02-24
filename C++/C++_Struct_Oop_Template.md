@@ -186,6 +186,32 @@
         }
     ```
 
+### What Ctors are synthesized
+1. Will automatically synthesize all three even if you&#39;ve had some of them
+
+    | You provide \ synthesize | Dtor | Copy assignment | Copy ctor | Move ctor | Move assignment |
+    | --- | --- | --- | --- | --- | --- |
+    | dtor | |  v | v | x | x |
+    | Copy=    |v |   | v | x | x |
+    | Copy ctor|v | v |  | x | x |
+
+    1. **Dtor, copy, copy =, technically rule of 3 but not enforced, c++98**
+        2. Exception: can&#39;t synthesize operator = (copy =) , reference member in the class (have to be initialized).
+        1. Const member (have to be initialized first)
+2. Also, if you have some of the above, &quot;there&#39;re complex resource management, no move ctor, move assignment&quot;,
+    1. rule of 5, but to keep backward compatibility with c++98, only move and move = are enforced
+3. If you have move ctor, move = , then it can&#39;t be c++98, so rule of 5 holds
+    | You provide \ synthesize | Dtor | Copy assignment | Copy ctor | Move ctor | Move assignment |
+    | --- | --- | --- | --- | --- | --- |
+    | Move ctor | x | x | x | x | x |
+    | Move assignment | x | x | x | x | x |
+
+4. No default ctor in the following cases: &quot;maybe the developer doesn&#39;t want a default ctor&quot;
+    | Copy = (weird) |
+    | --- |
+    | Move |
+    | Direct ctor, Class(int x, double y) |
+
 ### Conversion and Explicit 
 4. Conversion Ctor(ctor can take 1 arg) and Explicit (doesn't allow implicit conversion, but can still be casted explicitly)
     ```cpp
