@@ -18,9 +18,10 @@
 2. deleted functions generally are declared as public, to generate better error messages.
 
 3. ```something&``` cannot be a class member? yes,but you have to declare and initialize them at the same time. 
+    - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
 
 ### Static Member functions, variables
-1. Accessibility: 
+1. Access Specifiers: 
     1. **static members can be accessed without any objects** 
     2. non-static functions can access static members. **no need for class name!** 
     3. static member function:
@@ -313,64 +314,14 @@
       }
       ```
 
-    - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
-    - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**
-      - So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
+    - when move ctor is not called:
+        - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
+        - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**. So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
     - Cautions: 
-      - If you have a move constructor, then these are not going to be generated: 
-        - assignment operator
-        - copy constructor
-      - You may need a move constructor for ```std::vector``` resizing.
-      - default move ctor can be ill-formed, if one of your members is not movable
-        - Store smart pointers to that instead
+        - You may need a move constructor for ```std::vector``` resizing.
+        - default move ctor can be ill-formed, if one of your members is not movable
+            - **Store smart pointers to that instead** 
 
-4. Inheritance: **object slicing ** from up-casting (references, or pointers, derive -> base)
-    - Base part is built first, then the derived part
-      - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
-        ```cpp
-          class Foo{}; 
-          class Bar : public Foo{
-              Bar(const Bar& b) : Foo(b){}
-              Bar(Bar&& b) : Foo(std::move(b)){}
-            };
-        ```
-    - when passed by value, the object gets sliced off
-        ```cpp
-          class Foo{
-              virtual void eat(); 
-            }; 
-          class Bar:public Foo{
-              void eat override{}; 
-            }; 
-
-          Eat_value(Foo f){f.eat()};  //calls Foo::eat()
-          Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
-        ```
-
-5. template inheritance: 
-    - Base ctor must come before everything else
-        ```cpp
-        template <typename T>
-        class Foo
-        {
-            public:
-              Foo (T t){}
-            protected: 
-              int num_;
-        };
-        class Bar : public Foo<int>{
-            Bar::Bar() : Foo(1), basic_info_(){}
-        }
-        ```
-    - But accessing member variables is tricky, as the base class is dependent on template param now! Two ways around this: 
-        ```cpp
-        // use this, or the class name, since it's "qualified name lookup"
-        template <typename T>
-        void Bar::baz(){
-          this->num_ = 13; 
-          Foo::num_ = 13; 
-        }
-        ```
 
 6. Use another ctor (delegation)
     ```cpp
@@ -382,12 +333,10 @@
 ### Initialization
 1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). For more info about initialization basics, check out c++_basics
 
-2. Initializer List (**Not to be confused with std::initializer_list**)
-    - for const members, you need to use initializer list. Reasons are: 
-      - Initializer list is just copies all the elements over. so not like assignment which creates the object first
-      - No extra memory is used. (stored direcrtly in "symbol table")
-      - Eg. 
-        ```
+2. When Initializer List must be used (**Not to be confused with std::initializer_list**)
+    - for const members, you need to use initializer list. Reasons is we don't need to default construct it. 
+    - reference members must be initialized using initializer list. 
+        ```cpp
         class Foo{
             public:
             Foo(int a, int b); 
@@ -400,21 +349,7 @@
             const Foo foo; 
           }
         ```
-    - reference members must be initialized using initializer list. 
-
-3. copy initialization:
-    - Two ways to initialize const members: ctor or in place initialization. The "in place" intiailization is also called "default member initialization". Will be omitted if ctor initializes it!
-        ```cpp
-        class Foo{
-          private:
-            Obj obj_;     // requires default initialization
-            Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
-            Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
-
-            Obj obj4{1,2,3}     // list initialization, not copy initialization
-        }
-        ```
-    - Note: Myth about ```const &``` as a member variable: it's just a reference, If passing in an r-value reference, it does create a temp copy as it would in function. but it will quickly get out of scope. **Assigning that to an rvalue will result in dangling reference** 
+    - Note: carefule when ```const &``` is a member variable: it does create a temp copy as it would in function. but it will quickly get out of scope. **Assigning that to an rvalue will result in dangling reference** 
         ```cpp
         using Fn = std::function<bool (void)>; 
         class{
@@ -422,15 +357,23 @@
             const Fn& fn2_ = nullptr;   // BAD: dangling pointer. 
         }
         ```
-        - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
+
+3. copy initialization:
+    - Two ways to initialize const members: ctor or in place initialization. The "in place" intiailization is also called "default member initialization". 
+        ```cpp
+        // in place member initialization
+        class Foo{
+          private:
+            Obj obj_;     // requires default initialization
+            Obj obj2 = Obj(1,2,3) //copy ctor
+            Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit, and copy ctor
+            Obj obj4{1,2,3}     // list initialization, not copy initialization
+        }
+        ```
 
 4. list initalization: 
-    ```cpp
-    MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
-    // no copy ctor, or assignment operator = 
-    ```
     - struct with no ctor, and all public members: 
-        1. One form is of list initialization is "aggregate initialization"
+        1. One form is of list initialization is "aggregate initialization". the declaration order **must match that in struct**. Not to be confused with designated initialization in C.
         2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
             ```cpp
             struct Foo{
@@ -439,14 +382,17 @@
             };
             new Foo{2, 3.0}
             ```
-        3. the declaration order **must match that in struct**
+    - In C++, aggregate also needs:
+        1. No custom ctor,
+        2. No virtual functions, no base classes
+        3. No protected, private static members
+
     - Stuff doesn't work with list initialization: 
-        1. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
+        1. ```std::vector::emplace_back``` since it doesn't take lists
             ```cpp
             std::vector<MyStruct>vec;
             vec.emplace_back(arg1, arg2);       // don't compile.
             ```
-            - have to make a ctor, or use ```std::tuple```
         2. ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char. But **works with std::unique_ptr<T>(new T())**
             ```cpp
             struct Foo{
@@ -454,35 +400,6 @@
             };
             std::make_shared<Foo>(i);
             ```
-
-4. Designated Initialization: (C)
-    - Applied on **aggregates** (arrays, unions, structs)
-    - In C++, aggregate also needs:
-        1. No custom ctor, 
-        2. No virtual functions, no base classes 
-        3. No protected, private static members 
-    - e.g. 
-        ```c
-        typedef struct Foo_{
-          int a; 
-          int b;
-        }Foo;
-        Foo f = {.a = 1, .b = 100}; 
-        ```
-    - C++ member initialization
-        ```cpp
-        // Member initialization (in order of declaration):
-        TempData td{ 45978, time(&time_to_set), 28.9, 37.0, 16.7 };
-        // No constructor
-        struct TempData
-        {
-            int StationId;
-            time_t timeSet;
-            double current;
-            double maxTemp;
-            double minTemp;
-        };
-        ```
 
 6. Evolution of ctor
     - C++98: constructor + initializer list
@@ -549,10 +466,10 @@
 ========================================================================
 ## Inheritance
 ========================================================================
-0. Short summary
+1. Short summary
     - You **CANNOT** call a function defined only in derived class through parent class ptr
 
-1. name overloading bw function and variable
+2. name overloading bw function and variable
     ```cpp
     // in c
     int a;
@@ -577,17 +494,50 @@
     }
     ```
 
-2. inheritance access specifier
-    <p align="center">
-    <img src="https://www.bogotobogo.com/cplusplus/images/Inheritance/class_inheritance_diagram.png" height="300" width="width"/>
-    <figcaption align="center">caption</figcaption>
-    </p>
+3. Inheritance: **object slicing** from up-casting (references, or pointers, derive -> base)
+    - Base part is built first, then the derived part
+      - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
+        ```cpp
+          class Foo{}; 
+          class Bar : public Foo{
+              Bar(const Bar& b) : Foo(b){}
+              Bar(Bar&& b) : Foo(std::move(b)){}
+            };
+        ```
+    - when passed by value, the object gets sliced off
+        ```cpp
+          class Foo{
+              virtual void eat(); 
+            }; 
+          class Bar:public Foo{
+              void eat override{}; 
+            }; 
+
+          Eat_value(Foo f){f.eat()};  //calls Foo::eat()
+          Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
+        ```
+
+4. template inheritance: 
+    - Base ctor must come before everything else
+        ```cpp
+        template <typename T>
+        class Foo
+        {
+            public:
+              Foo (T t){}
+            protected: 
+              int num_;
+        };
+        class Bar : public Foo<int>{
+            Bar::Bar() : Foo(1), basic_info_(){}
+        }
+        ```
 
 3. Multiple Inheritance: 
-  ```cpp
-  class TA : public Faculty, public Student  {
-  }
-  ```
+    ```cpp
+    class TA : public Faculty, public Student  {
+    }
+    ```
 
 ### Polymorphism 
 1. Vtable 

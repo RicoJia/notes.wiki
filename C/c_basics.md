@@ -561,26 +561,44 @@
 ### Struct 
 - Creation
     1. basic structure
-      ```c
-      struct TYPE_NAME{
+        ```c
+        #include <stdio.h>
 
-        } VAR_NAME
-      ```
-    2. Initialization done after definition
-      ```c
-      struct Foo{
-          
-      }; 
-      struct Foo f;
-      ```
-    3. using typedef: - you're just adding a name here, not to replace the original one!
+        // 1. use typedef, - you're just adding a name here, not to replace the original one!
+        typedef struct Foo{
+          int i; 
+          double j;
+        } Foo;
+
+        // 2. use struct
+        struct Bar{
+            int i; 
+        };
+
+        int main()
+        {
+            // 1. use typedef, and designated initialization
+            Foo f = {.i=1,.j=2};
+            // 2. use struct, and list intiailization
+            struct Bar b = {3, 9};
+
+            // designated initialization
+             int arr2[6] = {[4] = 29, [2] = 15 };
+            // standard initialization
+            int a[6] = { 0, 0, 15, 0, 29, 0 };
+
+            printf("%f", f.j);
+            return 0;
+        }
+        ```
+    3. caution about typedef: 
       ```c
       typedef struct node{
           struct node* prev_;     // You need struct, struct is not fully declared until it gets defined.     
       }Foo_node;
 
       Foo_node fn; 
-      struct node fn2;    //the original one is still valid
+      struct node fn2;    // also valid
       ```
     4. Anonymous structure: no structure name, so there's only one struct object
       ```c
@@ -588,17 +606,16 @@
 
         } VAR_NAME
       ```
-    5. Initialization: use {}
-      ```c
-      struct Foo{
-          char name[30];
-      };
-      int main()
-      {
-          printf("Hello World");
-          struct Foo f = {"heheee"};
-      }
-      ```
+    5. designated initialization
+        - Applied on **aggregates** (arrays, unions, structs)
+        - e.g.
+            ```c
+            typedef struct Foo_{
+              int a;
+              int b;
+            }Foo;
+            Foo f = {.a = 1, .b = 100};
+            ```
 - bit fields: code to extract bit fields is huge, so don't use this unless storage is a problem
   ```c
   typedef struct{
