@@ -995,15 +995,6 @@
         - **Why do we need if__name__ == __main__**: cuz otherwise if it's imported, the program will start. 
 
 ### OS
-1. list all files
-    - iterative 
-        ```python
-        for root, subdir, files in os.walk(input_dir): #subdir is a list of sub dirs under the current dir
-            for item in files: 
-                input_file = str(os.path.join(root, item))
-                print(input_file)
-        ```
-    - ```os.listdir(path)```: list all immediate files in the path
 
 2. Command line argument
     ```python
@@ -1315,6 +1306,11 @@ pushing to the same heap, will see.
     #write to file
     with open("file.txt", 'w') as file:   #open is a context manager
        file.write("Hello World")
+
+    # list all files
+    os.listdir(path)
     ```
 
-10. zipfile, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
+10. file related, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
+    - zipfile
+    - argparse

@@ -147,7 +147,7 @@
     - direct initialziation uses () or {} ```obj(args); or obj{args}```
     - copy initialization uses = for contruction.
 
-4. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
+5. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
     ```cpp
       class Foo{
           Foo() = default; 
@@ -158,24 +158,6 @@
           Foo& operator= (Foo&&) = default;    //move =
         }
     ```
-
-5. Rules for special function generation
-    - **Default ctors: will be synthesized, if:** 
-      - no user-declared ctor is provided
-      - some sub objects are default-constructible. 
-    - **Default dtors:**
-      - destructor in C++98 was considered "separate", so it has no effect on copy operations. 
-      - **Then, C++11 doesn't do that either for backward compaitbility, but is deprecated.**, so if you have defined anyone of the rest, you should define it
-    - **Copy ctor/= would be generated:** 
-      - if no custom copy ctor is provided
-      - if no custom move ctor/= is defined
-    - **move ctor/= would be generated as long as:**
-      - if no copy ctor/= is provided 
-      - if no move ctor/= is declared. 
-      - if no destructor is declared
-      - Rationale is: 
-        - if a custom destructor is defined, it means we have resources to release (memory), thus indicating the need for customizing move ctor and = as well. 
-        - if anyone of the rest is declared, the move operation might be different than the default move operation. 
 
 6. templated copy ctor, = has no effect on the five, yayy 
     ```cpp
@@ -207,6 +189,7 @@
     | Move assignment | x | x | x | x | x |
 
 4. No default ctor in the following cases: &quot;maybe the developer doesn&#39;t want a default ctor&quot;
+
     | Copy = (weird) |
     | --- |
     | Move |
