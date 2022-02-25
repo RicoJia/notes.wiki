@@ -153,6 +153,16 @@
         }
         ```
 
+8. subscription operator []
+  - if we use [],**we assume the object has a valid name, and a valid memory address**, and that means we are working with lvalues
+  - So for lvalues, returning a reference allows you to: 1. modify the value 2. more efficient
+  ```cpp
+    class Array{
+        ...
+        int& operator [] (unsigned int i){return arr[i];}  
+      }
+  ```
+
 ### Assert
 1. assert
     ```cpp
