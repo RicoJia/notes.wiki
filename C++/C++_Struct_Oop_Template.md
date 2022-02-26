@@ -18,9 +18,10 @@
 2. deleted functions generally are declared as public, to generate better error messages.
 
 3. ```something&``` cannot be a class member? yes,but you have to declare and initialize them at the same time. 
+    - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
 
 ### Static Member functions, variables
-1. Accessibility: 
+1. Access Specifiers: 
     1. **static members can be accessed without any objects** 
     2. non-static functions can access static members. **no need for class name!** 
     3. static member function:
@@ -147,7 +148,7 @@
     - direct initialziation uses () or {} ```obj(args); or obj{args}```
     - copy initialization uses = for contruction.
 
-4. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
+5. **Declare something as default, if the default memberwise behaviour satisfies your need:** 
     ```cpp
       class Foo{
           Foo() = default; 
@@ -158,24 +159,6 @@
           Foo& operator= (Foo&&) = default;    //move =
         }
     ```
-
-5. Rules for special function generation
-    - **Default ctors: will be synthesized, if:** 
-      - no user-declared ctor is provided
-      - some sub objects are default-constructible. 
-    - **Default dtors:**
-      - destructor in C++98 was considered "separate", so it has no effect on copy operations. 
-      - **Then, C++11 doesn't do that either for backward compaitbility, but is deprecated.**, so if you have defined anyone of the rest, you should define it
-    - **Copy ctor/= would be generated:** 
-      - if no custom copy ctor is provided
-      - if no custom move ctor/= is defined
-    - **move ctor/= would be generated as long as:**
-      - if no copy ctor/= is provided 
-      - if no move ctor/= is declared. 
-      - if no destructor is declared
-      - Rationale is: 
-        - if a custom destructor is defined, it means we have resources to release (memory), thus indicating the need for customizing move ctor and = as well. 
-        - if anyone of the rest is declared, the move operation might be different than the default move operation. 
 
 6. templated copy ctor, = has no effect on the five, yayy 
     ```cpp
@@ -207,6 +190,7 @@
     | Move assignment | x | x | x | x | x |
 
 4. No default ctor in the following cases: &quot;maybe the developer doesn&#39;t want a default ctor&quot;
+
     | Copy = (weird) |
     | --- |
     | Move |
@@ -330,64 +314,14 @@
       }
       ```
 
-    - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
-    - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**
-      - So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
+    - when move ctor is not called:
+        - **Move operations rely on std::move, and if there's no support for move (no move ctor or assignment), then copy is performed**
+        - Some containers, such as std::vector::push_back(), std::stack::push(), have **strong exception safety**. So you move contructor must have ```noexcept```, otherwise, copy ctor will be used. 
     - Cautions: 
-      - If you have a move constructor, then these are not going to be generated: 
-        - assignment operator
-        - copy constructor
-      - You may need a move constructor for ```std::vector``` resizing.
-      - default move ctor can be ill-formed, if one of your members is not movable
-        - Store smart pointers to that instead
+        - You may need a move constructor for ```std::vector``` resizing.
+        - default move ctor can be ill-formed, if one of your members is not movable
+            - **Store smart pointers to that instead** 
 
-4. Inheritance: **object slicing ** from up-casting (references, or pointers, derive -> base)
-    - Base part is built first, then the derived part
-      - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
-        ```cpp
-          class Foo{}; 
-          class Bar : public Foo{
-              Bar(const Bar& b) : Foo(b){}
-              Bar(Bar&& b) : Foo(std::move(b)){}
-            };
-        ```
-    - when passed by value, the object gets sliced off
-        ```cpp
-          class Foo{
-              virtual void eat(); 
-            }; 
-          class Bar:public Foo{
-              void eat override{}; 
-            }; 
-
-          Eat_value(Foo f){f.eat()};  //calls Foo::eat()
-          Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
-        ```
-
-5. template inheritance: 
-    - Base ctor must come before everything else
-        ```cpp
-        template <typename T>
-        class Foo
-        {
-            public:
-              Foo (T t){}
-            protected: 
-              int num_;
-        };
-        class Bar : public Foo<int>{
-            Bar::Bar() : Foo(1), basic_info_(){}
-        }
-        ```
-    - But accessing member variables is tricky, as the base class is dependent on template param now! Two ways around this: 
-        ```cpp
-        // use this, or the class name, since it's "qualified name lookup"
-        template <typename T>
-        void Bar::baz(){
-          this->num_ = 13; 
-          Foo::num_ = 13; 
-        }
-        ```
 
 6. Use another ctor (delegation)
     ```cpp
@@ -399,12 +333,10 @@
 ### Initialization
 1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). For more info about initialization basics, check out c++_basics
 
-2. Initializer List (**Not to be confused with std::initializer_list**)
-    - for const members, you need to use initializer list. Reasons are: 
-      - Initializer list is just copies all the elements over. so not like assignment which creates the object first
-      - No extra memory is used. (stored direcrtly in "symbol table")
-      - Eg. 
-        ```
+2. When Initializer List must be used (**Not to be confused with std::initializer_list**)
+    - for const members, you need to use initializer list. Reasons is we don't need to default construct it. 
+    - reference members must be initialized using initializer list. 
+        ```cpp
         class Foo{
             public:
             Foo(int a, int b); 
@@ -417,21 +349,7 @@
             const Foo foo; 
           }
         ```
-    - reference members must be initialized using initializer list. 
-
-3. copy initialization:
-    - Two ways to initialize const members: ctor or in place initialization. The "in place" intiailization is also called "default member initialization". Will be omitted if ctor initializes it!
-        ```cpp
-        class Foo{
-          private:
-            Obj obj_;     // requires default initialization
-            Obj obj2 = Obj(1,2,3) // as long as in the form: T x = a, we perform copy initialization,
-            Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit
-
-            Obj obj4{1,2,3}     // list initialization, not copy initialization
-        }
-        ```
-    - Note: Myth about ```const &``` as a member variable: it's just a reference, If passing in an r-value reference, it does create a temp copy as it would in function. but it will quickly get out of scope. **Assigning that to an rvalue will result in dangling reference** 
+    - Note: carefule when ```const &``` is a member variable: it does create a temp copy as it would in function. but it will quickly get out of scope. **Assigning that to an rvalue will result in dangling reference** 
         ```cpp
         using Fn = std::function<bool (void)>; 
         class{
@@ -439,15 +357,23 @@
             const Fn& fn2_ = nullptr;   // BAD: dangling pointer. 
         }
         ```
-        - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
+
+3. copy initialization:
+    - Two ways to initialize const members: ctor or in place initialization. The "in place" intiailization is also called "default member initialization". 
+        ```cpp
+        // in place member initialization
+        class Foo{
+          private:
+            Obj obj_;     // requires default initialization
+            Obj obj2 = Obj(1,2,3) //copy ctor
+            Obj obj3 = {1,2,3}    //implicit conversion from 1,2,3 to Obj, which requires ctor Obj(int, int int) NOT to have explicit, and copy ctor
+            Obj obj4{1,2,3}     // list initialization, not copy initialization
+        }
+        ```
 
 4. list initalization: 
-    ```cpp
-    MyClass a = {1,2,3}; // This is effectively the same as MyClass a{}, which both uses the regular ctor.
-    // no copy ctor, or assignment operator = 
-    ```
     - struct with no ctor, and all public members: 
-        1. One form is of list initialization is "aggregate initialization"
+        1. One form is of list initialization is "aggregate initialization". the declaration order **must match that in struct**. Not to be confused with designated initialization in C.
         2. when working with pointers, ```make_unique()``` doesn't support direct initialization, but new does. 
             ```cpp
             struct Foo{
@@ -456,14 +382,17 @@
             };
             new Foo{2, 3.0}
             ```
-        3. the declaration order **must match that in struct**
+    - In C++, aggregate also needs:
+        1. No custom ctor,
+        2. No virtual functions, no base classes
+        3. No protected, private static members
+
     - Stuff doesn't work with list initialization: 
-        1. struct aggregate initialization doesn't work with ```std::vector::emplace_back```:
+        1. ```std::vector::emplace_back``` since it doesn't take lists
             ```cpp
             std::vector<MyStruct>vec;
             vec.emplace_back(arg1, arg2);       // don't compile.
             ```
-            - have to make a ctor, or use ```std::tuple```
         2. ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char. But **works with std::unique_ptr<T>(new T())**
             ```cpp
             struct Foo{
@@ -471,35 +400,6 @@
             };
             std::make_shared<Foo>(i);
             ```
-
-4. Designated Initialization: (C)
-    - Applied on **aggregates** (arrays, unions, structs)
-    - In C++, aggregate also needs:
-        1. No custom ctor, 
-        2. No virtual functions, no base classes 
-        3. No protected, private static members 
-    - e.g. 
-        ```c
-        typedef struct Foo_{
-          int a; 
-          int b;
-        }Foo;
-        Foo f = {.a = 1, .b = 100}; 
-        ```
-    - C++ member initialization
-        ```cpp
-        // Member initialization (in order of declaration):
-        TempData td{ 45978, time(&time_to_set), 28.9, 37.0, 16.7 };
-        // No constructor
-        struct TempData
-        {
-            int StationId;
-            time_t timeSet;
-            double current;
-            double maxTemp;
-            double minTemp;
-        };
-        ```
 
 6. Evolution of ctor
     - C++98: constructor + initializer list
@@ -512,7 +412,7 @@
         }
         ```
     - C++ 17: in class static member declaration with inline 
-        ```
+        ```cpp
         struct OtherType {
           static const int value = 10;
           static inline std::string className = "Hello Class";
@@ -523,29 +423,24 @@
 ## Overloading
 ========================================================================
 ### Operator Overloading
-1. assignment operator: see the constructor section
+1. ctor compatible with 1 arg (aka conversion ctor): see the constructor section
 
 2. conversion operators
 	```cpp
 	class Int{
 		operator double (){return 3.0;} // This is conversion operator
+        // explicit conversion
+        explicit operator int*() const { return nullptr; }
 		}; 
 	int main(){
-			Int i; 
-			double a = i;	//using conversion operator. 
-			double b = static_cast<Int>(i)	//using conversion operator
-		}
-	```
+        Int i; 
+        double a = i;	//using conversion operator. 
+        double b = static_cast<Int>(i)	//using conversion operator
 
-3. subscription operator []
-  - if we use [],**we assume the object has a valid name, and a valid memory address**, and that means we are working with lvalues
-  - So for lvalues, returning a reference allows you to: 1. modify the value 2. more efficient
-  ```cpp
-    class Array{
-        ...
-        int& operator [] (uunsigned int i){return arr[i];}  
-      }
-  ```
+        int* p = static_cast<int*>(x); // OK: sets p to null
+        //  int* q = x; // Error: no implicit conversion, explicit conversion only
+    }
+	```
 
 ### Function Overloading 
 1. rvalue reference, lvalue reference funcs: 
@@ -566,10 +461,10 @@
 ========================================================================
 ## Inheritance
 ========================================================================
-0. Short summary
+1. Short summary
     - You **CANNOT** call a function defined only in derived class through parent class ptr
 
-1. name overloading bw function and variable
+2. name overloading bw function and variable
     ```cpp
     // in c
     int a;
@@ -594,22 +489,55 @@
     }
     ```
 
-2. inheritance access specifier
-    <p align="center">
-    <img src="https://www.bogotobogo.com/cplusplus/images/Inheritance/class_inheritance_diagram.png" height="300" width="width"/>
-    <figcaption align="center">caption</figcaption>
-    </p>
+3. Inheritance: **object slicing** from up-casting (references, or pointers, derive -> base)
+    - Base part is built first, then the derived part
+      - default base ctor is called. **That's why you want to call the copy/move ctor explicitly from derived class**. This makes sense because the derived class object naturally has a base part to copy
+        ```cpp
+          class Foo{}; 
+          class Bar : public Foo{
+              Bar(const Bar& b) : Foo(b){}
+              Bar(Bar&& b) : Foo(std::move(b)){}
+            };
+        ```
+    - when passed by value, the object gets sliced off
+        ```cpp
+          class Foo{
+              virtual void eat(); 
+            }; 
+          class Bar:public Foo{
+              void eat override{}; 
+            }; 
+
+          Eat_value(Foo f){f.eat()};  //calls Foo::eat()
+          Eat_ref(const Foo& f){f.eat();}     //can call Bar::eat() or Foo::eat()
+        ```
+
+4. template inheritance: 
+    - Base ctor must come before everything else
+        ```cpp
+        template <typename T>
+        class Foo
+        {
+            public:
+              Foo (T t){}
+            protected: 
+              int num_;
+        };
+        class Bar : public Foo<int>{
+            Bar::Bar() : Foo(1), basic_info_(){}
+        }
+        ```
 
 3. Multiple Inheritance: 
-  ```cpp
-  class TA : public Faculty, public Student  {
-  }
-  ```
+    ```cpp
+    class TA : public Faculty, public Student {
+    }
+    ```
 
 ### Polymorphism 
-1. Vtable 
-    - when you use a virtual function, the derived class function is called using **vtable**, created during compile time. The virtual function is resolved late during runtime.
-
+1. Vtable and virtual function
+    - virtual allows polymorphism, which is to call child class function thru base class reference or ptr. The derived class function is called using **vtable**, created during compile time. The virtual function is resolved late during runtime.
+        - **"dynamic dispatch"  is the word for achiecving function overriding (polymorphism), NOT overloading. You need the virtual keyword, otherwise, NO POLYMORPHISM IS ACHIEVED** 
     - **Every class constructor will create a vtable**, then create a vptr to point to the vtable. (For derived class, same). 
     - When you call a virtual function, compiler uses base_class ptr -> find the right vptr -> access the right vtable -> find the right function for the current class. 
         <p align="center">
@@ -645,111 +573,135 @@
     - Notes: 
       - If there are "this" pointer, it will be resolved as well. 
       - note that Base::g() won't be called, because you can choose not to implement Derived::g() at all. Think the derived class object is completed, so if you want to call it, use **Base::g()**
-        - **"dynamic dispatch"  is the word for achiecving function overriding (polymorphism), NOT overloading. You need the virtual keyword, otherwise, NO POLYMORPHISM IS ACHIEVED** 
         - There is one exception, where Base::g() will be called, that'd be during the constructor phase of Base, because then you don't have a completed Derived object yet (remember stack unwinding.)
 
 
-3. Abstract function (or pure function)
+3. Abstract function (or pure function), abstract class
     - if an implementation of a fucntion is not known in base class declaration, then we have an abstract function, which is virtual ... = 0 in .h file. 
         - An abstract class has AT LEAST one abstract function. The purpose is to serve as a base, enforce every child class to define it. 
         - if an abstract class has no implementation for ANY function, and (it can have member variables), then it's called **interface class**
-					```cpp
-					class MyInterface
-					{
-					public:
-						virtual ~MyInterface() {}
-						virtual void Method1() = 0;
-						virtual void Method2() = 0;
-					};
-					```
-        - we cannot create an object for an abstract class
+            ```cpp
+            class MyInterface
+            {
+            public:
+                virtual ~MyInterface() {}
+                virtual void Method1() = 0;
+                virtual void Method2() = 0;
+            };
+            ```
+        - we **cannot create an object for an abstract class**
 
 4. override 
-    - Motivation: It's so easy to make mistakes for overriding exactly the same functions!, here you have a few cases: 
-      ```cpp
-      class Base{
+    - Motivation: It's so easy to make mistakes for overriding exactly the same functions!, That's why we need **override** keyword. Here you have a few cases. 
+        ```cpp
+        class Base{
           virtual void func1 const(); 
           virtual void func2 () &&; 
           virtual void func3 (int x) ; 
           void func4 (int x) ; 
         }
-      class Derived : public Base{
+        class Derived : public Base{
           void func1 ();		// Not Overloading, because you need const. 
           void func2 () &;	// ref qualifiers should match as well 
           void func3 (unsigned int x) ;		//type not matching
           void func4 (int x) ;		//no virtual keyword in base
         }
-      ```
-    - It's an **reserved keyword**, only effective in the form ```void func() override{}```
+        ```
 
 ========================================================================
 ## Destructor
 ========================================================================
-1. Virtual destructor: only needed when you have 
-    1. inheritance 
-    2. use a base class reference or pointer to delete child class object. 
-    3. virtual destructor [good example](https://www.studytonight.com/cpp/virtual-destructors.php)
-        - without **virtual destructor**, only the base class destructor will be called. 
-        - the only difference bw a virtual dtor and a pure virtual dtor is pure virtual dtor makes the class uninstantiable. 
-
-2. Pure Virtual Destructor is 
-    - Pure virtual destructor is **the only pure fucntion that needs a function definition**, because unlike other functions, a base destructor is not overriden, but called after all child class destructors
-    - only useful when: we want to "forcibly" make a class **abstract**, when no other functions are virtual. see abstract class
+1. To destruct object properly: 
+    1. **Be EXTREAMLY CAREFUL about the destruction sequence**: main dtor (body), members in reverse order in initializer list.
+    2. but we almost never explicitly call the dtor. else, there'd be double-freeing at the end of the dtor
+    3. If you have a while loop running: have something like this: So certain items may already be destructed when your main loop might be destructed, which causes crashes
         ```cpp
-        class Foo{
-            virtual func1();	//it has a concrete base class definition
-            virtual ~Foo() = 0;		//we have =0 so we forcibly make this class an abstract class (so user cannot make an object off of it.). Child class must define it too. 
-          }
-        Foo::~Foo(){}		//Pure virtual destructor is the only pure func that needs to have a base class definition.
-        ```
+          //params for destruction
+          std::atomic<bool> stop_requested_;
+          std::atomic<bool> run_stopped_;
 
-3. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
-  ```
+           ~Foo() {
+            // stop the main loop
+            stop_requested_ = true;
+            while(!run_stopped_.load());
+           }
+
+          void run(){
+            while(!stop_request_.load()){
+                ...
+            }
+            run_stopped_ = true;
+          }
+        ```
+        - if you have a thread pool, destruct it after your object
+        - So place thread pool as the last item in member declaration, so the task in thread pool can be terminated properly
+        - Caveat: if you have another thread loop the major task loop, this will still get stuck. solution: an atomic<bool> that signals that. 
+
+2. On some compilers, there might be no errors to call dtor several times, but this will technically lead to undefined behavior: 
+    ```cpp
     Obj obj; 
-    obj.~Obj();   //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
+    //lifetime is over here. see https://en.cppreference.com/w/cpp/language/lifetime
+    obj.~Obj();   
     obj.~Obj(); 
     obj.~Obj(); 
-  ```
+    ```
 			
-4. Private Destructor
+3. Private Destructor
 		- will not affect constructor`
 		- will not let main() or other non-child functions delete the object. 
 
-5. To destruct object properly: 
-  - If you have a while loop running: have something like this: 
-    ```cpp
-      //params for destruction
-      std::atomic<bool> stop_requested_;
-      std::atomic<bool> run_stopped_;
+4. Virtual and Pure virtual destructor 
+    - need a virtual dtor for **ALL polymorphism**
+        ```cpp
+        class Base
+        {
+            public:
+            // should be this 
+            // virtual ~Base() {}
+            ~Base() { cout << "Base Destructor\n"; }
+        };
 
-       ~Foo() {
-        // stop the main loop
-        stop_requested_ = true;
-        while(!run_stopped_.load());
-       }
-
-      void run(){
-        while(!stop_request_.load()){
-            ...
+        class Derived:public Base
+        {
+            public:
+            ~Derived() { cout<< "Derived Destructor\n"; }
+        }; 
+        int main()
+        {
+            Base* b = new Derived;     // Upcasting
+            delete b;       // not deleting the derived part, because there is virtual keyword before base dtor
         }
-        run_stopped_ = true;
-      }
-    ```
-  - **Be EXTREAMLY CAREFUL about the destruction sequence**: main dtor (body), members in reverse order in initializer list.
-    So certain items may already be destructed when your main loop might be destructed, which causes crashes
-    - if you have a thread pool, destruct it after your object
-    - but we almost never explicitly call the dtor
-      - else, there'd be double-freeing at the end of the dtor
-    - So place thread pool as the last item in member declaration, so the task in thread pool can be terminated properly
-      - Caveat: if you have another thread loop the major task loop, this will still get stuck
-      - solution: an atomic<bool> that signals that. 
+        ```
 
+    -  Need pure virtual dtor for abstract class (same reason as virtual function). But also because we are not overriding the base class dtor, but calling it after the derived class dtor (which is different than other polymorphism). ```derived_class_1 dtor ... base_class dtor```, we must define its body
+        ```cpp
+        class Base
+        {
+            public:
+            virtual ~Base() = 0;     // Pure Virtual Destructor
+        };
+
+        // Definition of Pure Virtual Destructor
+        Base::~Base() 
+        { 
+            cout << "Base Destructor\n"; 
+        } 
+
+        class Derived:public Base
+        {
+            public:
+            ~Derived() 
+            { 
+                cout<< "Derived Destructor"; 
+            }
+        }; 
+        ```
 ========================================================================
 ## Small Details about OOP
 ========================================================================
 1. Forward declatation - if your class needs another class that depends on yours (circular reference), you need to do this:
     ```cpp
-        class IAttack
+        class IAttack;
         class Mob{
             IAttack...
         }
@@ -773,9 +725,7 @@
         class Bar{}; 
         ```
         - seems like you can completely define the nested class outside of the hpp (forward-declaration). But **this works only with pointers, Not concrete objects (tested)**
-            - **Note that std::vector doesn't work with incomplete type either. ** 
             - deleting a pointer of incomplete type will lead to undefined behaviour. 
-
 
 2. Reminders
     - Reminder: class functions are like: 
@@ -801,12 +751,12 @@
 # Template 
 ========================================================================
 1. Basics
-  - T inside <> is called **template argument**
-  - **Always define a template outside of a function (including main, ofc)**
-  - template argument is always determined at compile time. 
-    - which means it's a constexpr. So use a constexpr function for that. 
+    - T inside <> is called **template argument**
+    - **Always define a template outside of a function (including main, ofc)**
+    - template argument is always determined at compile time. 
+        - which means it's a constexpr. So use a constexpr function for that. 
 2. member functions of a template class need to be defined in ```.hpp```
-  - Rationale: when compiled, template declaration needs to be known. Also, the template needs to see functions definition during compile time. Compiler don't remember the details of another ```.cpp```, so if defined in a ```.cpp```, the main ```.cpp``` see either the tempate code, or ```Foo<int>```, but not both at the same time. 
+    - Rationale: when compiled, template declaration needs to be known. Also, the template needs to see functions definition during compile time. Compiler don't remember the details of another ```.cpp```, so if defined in a ```.cpp```, the main ```.cpp``` see either the tempate code, or ```Foo<int>```, but not both at the same time. 
   - Correct way to declare template functions: 
       ```cpp
       template <typename T>
@@ -832,8 +782,8 @@
 	```
 	- templates can be used to deduce size_
 		```c++
-			template<uunsigned N>
-				const_str(const char(&arr)[N]);
+        template<unsigned N>
+            const_str(const char(&arr)[N]);
 		```
 		- here, it's not template<type A>, we are using a **non-type parameter**: they can be: 
 			- Pointers
@@ -842,139 +792,136 @@
 
 2. Template Specialization
 When you have a primary template, but you want to have something different for a specific type, use template specialization. 
-	```cpp
-	 - template<typename T>   // primary template
-			struct is_void(T input)
-			{};
-	 - template<>  // explicit specialization for T = char
-			struct is_void<char> (char input)
-			{};
+    ```cpp
+    template<typename T>
+    void is_voi(T input){};
 
-	 - template<>
-	 struct is_void(char input) //equivalent to above, since template arguments can be deducted from the function arguments. 
-	```
-  - Cautions: 
-    - **Specialized function template must come after the generic template.**
-    - Template specialization cannot be private
+    // explicit specialization for T = char
+    template<>
+    void is_voi <char> (char input){};
+
+    //equivalent to above, since template arguments can be deducted from the function arguments.
+    template<>
+    void is_voi(char input){}
+    ```
+    - Cautions: 
+        - **Specialized function template must come after the generic template.**
+        - Template specialization cannot be private
 
 3. Overloading. (TODO)
-- Function overloading is functions with the same name but with different args (args only, return type doesn't matter)
-- The loading sequence is: template function > specialized function template > generic function template 
-- Use: 
-	- Use overloading if you only have different args to pass in. 
-	- If you just need one function, you don't need this. ```using Base::Function``` is needed. 
-	- **Function overloading itself has nothing todo with inheritance)**
-	- Polymorphism is to have the same function in different derived class.
-	- Use polymorphism when you have the same arguments. 
-	```cpp
-		struct Base{
-			void shadow(std::string){}
-		};
-		struct Derived: Base{
-			use Base::shadow; 
-			void shadow(int){}
-		};
-		int main(){
-			Derived derived;
-			derived.shadow(std::string{});                  //Won't work unless you have 
-		}
-	```
-4. Variadic template
-  - template that takes in any number of inputs, uysing ellipsis (...)
-  ```cpp
+    - The loading sequence is: **exact function > specialized function template > generic function template** 
+    - Function overloading is functions with the same name but with different args (args only, return type doesn't matter). Use overloading if you only have different args to pass in. 
+        - **Function overloading is not overriding, they're different things**. Polymorphism is to have the same function in different derived class.
+        - Use polymorphism when you have the same arguments.
+            ```cpp
+            struct Base{
+                void shadow(std::string){}
+            };
+            struct Derived: Base{
+                use Base::shadow;
+                void shadow(int){}
+            };
+            int main(){
+                Derived derived;
+                derived.shadow(std::string{});                  //Won't work unless you have
+            }
+            ```
+
+4. Variadic template: template that takes in any number of inputs, uysing ellipsis (...)
+    ```cpp
     template <typename T, typename ... T2>
     void foo(T var1, T2 ... vars){      //... is always between type and arg name
       cout<<var1<<endl; 
       foo(vars); 
     }
     print(1,2,3.15, "var");       //must have this as var 1 has been popped out     //must have this as var 1 has been popped out
-  ```
+    ```
 
 ========================================================================
 ## Advanced Uses of Templates
 ========================================================================
 1. Template Metaprogramming  (TMP)
-  - Motivation: Compile time program, that can express any program. (turing complete). 
-  - May not be super practical, interesting tho
-  - Example 
-    ```cpp
-      template <unsigned int n>
-      struct Factorial{enum{val = val * Factorial<val - 1>::val};
-      }
+    - Motivation: Compile time program, that can express any program. (turing complete). 
+    - May not be super practical, interesting tho
+    - Example 
+        ```cpp
+          template <unsigned int n>
+          struct Factorial{enum{val = val * Factorial<val - 1>::val};
+          }
 
-      template <>
-      struct Factorial<0> { enum{val = 1}; }
+          template <>
+          struct Factorial<0> { enum{val = 1}; }
 
-      Factorial<8>::val;  // this returns 8!
-    ```
-    - when there's a new argument, compiler creates a new instance of the template 
-      - Factorial<8>::val is a different instance than Factorial<7>::val
-    - why use enumeration ?//TODO
-      - Because enum **const expression** types return in compile time
-      - Why can you do Factorial::stuff?    //not sure
+          Factorial<8>::val;  // this returns 8!
+        ```
+        - when there's a new argument, compiler creates a new instance of the template 
+          - Factorial<8>::val is a different instance than Factorial<7>::val
+        - why use enumeration ?//TODO
+          - Because enum **const expression** types return in compile time
+          - Why can you do Factorial::stuff?    //not sure
 
 2. type_traits
-- std::is_integral
-  - This is a template 
-    ```cpp
-    template <typename> struct is_integral
-    ```
-  - Usage
-    ```cpp
-    #include <type_traits>
-    cout<<std::is_integral<int>::value<<endl;
-    cout<<std::is_integral<int&>::value<<endl;    //returns false
-    ```
-- std::is_same<class A, class B>
-  - returns true if A and B are the same 
-  - **cv qualifier (const and volatile) and reference** is taken into account
-- std::decay<T>::type
-  - removes cv qualifier and references
-  - converts array and function types to pointers ??
-  - Use: 
-    ```cpp
-      typename = std::enable_if<std::is_same<Person typename std::decay<T>::type>::value, T>::type;     //C++11
-      typename = std::enable_if_t<std::is_same<Person, std::decay_t<T>>::value, T>//C++14, with std::enable_if_t (omit typename), std::decay_t (omit ::type)
-    ```
-- std::is_base_of<class A, class B>
-  - returns true if B is derived from A, or A itself
-- std::is_constructible<std::string, B>::value: constexpr true or false, if B can be used to construct ```std::string```
-- std::enable_if
-  - template
-    ```cpp
-    #include <type_traits>
-    template <bool cond, class T>
-    struct enable_if{}
+    - std::is_integral
+    - This is a template 
+        ```cpp
+        template <typename> struct is_integral
+        ```
+    - Usage
+        ```cpp
+        #include <type_traits>
+        cout<<std::is_integral<int>::value<<endl;
+        cout<<std::is_integral<int&>::value<<endl;    //returns false
+        ```
+3. std::is_same<class A, class B>
+    - returns true if A and B are the same 
+    - **cv qualifier (const and volatile) and reference** is taken into account
+4. std::decay<T>::type
+    - removes cv qualifier and references
+    - converts array and function types to pointers ??
+    - Use: 
+        ```cpp
+        typename = std::enable_if<std::is_same<Person typename std::decay<T>::type>::value, T>::type;     //C++11
+        typename = std::enable_if_t<std::is_same<Person, std::decay_t<T>>::value, T>//C++14, with std::enable_if_t (omit typename), std::decay_t (omit ::type)
+        ```
+5. ```std::is_base_of<class A, class B>``` 
+    - returns true if B is derived from A, or A itself
+6. ```std::is_constructible<std::string, B>::value```: constexpr true or false, if B can be used to construct ```std::string```
+    - ```std::enable_if``` 
+    - template
+        ```cpp
+        #include <type_traits>
+        template <bool cond, class T>
+        struct enable_if{}
 
-    template <class T>
-    struct enable_if<true, T>{
-        using type = T; 
-      }
-    ```
+        template <class T>
+        struct enable_if<true, T>{
+            using type = T; 
+          }
+        ```
     - **so when false is passed into cond, there's no type in struct. But because of SFINAE, i.e, errors will be ignored during template match searching, the compiler will keep going and try to find a best match** 
-  - Usage: When you have the exact number of template params for two different template functions 
+7. Usage: When you have the exact number of template params for two different template functions 
     ```cpp
-      template <class T, 
-          class = typename std::enable_if<std::is_integral<T>::value, T>::type>    
-          //you cannot do class std::enable_if ... here, have to be typename. This is a template argument
-          // the templated function has two template args, one is T, one is the dependent type. So you can technically by pass this by do_stuff<double, float>
-          // class = ... means the name of the param is optional. 
-      void do_stuff(){
-          cout<<"YEEHAA"<<endl;     
-      }
-      int main() {
-          do_stuff<int>(); 
-      }
+    template <class T, 
+      class = typename std::enable_if<std::is_integral<T>::value, T>::type>    
+      //you cannot do class std::enable_if ... here, have to be typename. This is a template argument
+      // the templated function has two template args, one is T, one is the dependent type. So you can technically by pass this by do_stuff<double, float>
+      // class = ... means the name of the param is optional. 
+    void do_stuff(){
+      cout<<"YEEHAA"<<endl;     
+    }
+    int main() {
+      do_stuff<int>(); 
+    }
     ```  
-  - Another example: two iterators
-    ```cpp
-    template <class _InputIterator >
-    vector (_InputIterator _first,
-             typename std::enable_if<std::is_input_iterator<_InputIterator>::value, _InputIterator>::type _last)
+    - Another example: two iterators
+        ```cpp
+        template <class _InputIterator >
+        vector (_InputIterator _first,
+                 typename std::enable_if<std::is_input_iterator<_InputIterator>::value, _InputIterator>::type _last)
 
-    template <class T>
-    vector (size_t size, T val)
-    ```
+        template <class T>
+        vector (size_t size, T val)
+        ```
     - Pros: 
       - No obscure error msg from having the same template and passing in the wrong type
     - So if enable_if is false, there's no ::type passed in. But why no error msgs
@@ -1001,28 +948,22 @@ When you have a primary template, but you want to have something different for a
 1. The only difference between struct and class is by default, members in struct are public. 
 2. You can optionally include a constructor: 
     ```cpp
-        struct Foo{int x; int y}
-        Foo foo = {x_val, y_val}; // pre c++11
-        Foo foo{x_val, y_val};    // since c++11
+    struct Foo{int x; int y}
+    Foo foo = {x_val, y_val}; // pre c++11
+    Foo foo{x_val, y_val};    // since c++11
     ``` 
-		- in a struct, memories might be continguous if the members are of the same type, but don't bank on that. **This is done using structural padding** (TODO)
+    - in a struct, memories might be continguous if the members are of the same type, but don't bank on that. **This is done using structural padding** (TODO)
 3. in C, struct is very different    
     - Definition
         ```cpp
-            typedef struct S{
-                ...
-            } T; 
-            //equivalent to struct S{}; typedef S T; 
-
-            void (T something) //valid, because this is in the T is in the global namespace
-            void (struct S)  // valid. 
-            void (S something) //not valid, because S is not valid "type", but struct S is. 
-           
+        typedef struct S{
+            ...
+        } T; 
+        //equivalent to struct S{}; typedef S T; 
+        void (T something) //valid, because this is in the T is in the global namespace
+        void (struct S)  // valid. 
+        void (S something) //not valid, because S is not valid "type", but struct S is. 
         ``` 
-    - Initialization
-        ```cpp
-        struct S s_obj = {.memberA = 1, .memberC = 2}; 
-        ```
     - struct 里面是没有member function 的。
         
 

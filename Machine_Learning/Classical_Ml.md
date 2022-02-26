@@ -1,9 +1,49 @@
-
 ## SVM
 1. Linear SVM [material](https://zhuanlan.zhihu.com/p/49331510)
-2. Non linear SVM [material](https://zhuanlan.zhihu.com/p/49331510): the decision boundary the kernal shape
-    - kernel function
+    1. hard margin
+        - goal
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/155204512-f54009cb-78b1-4fe7-a40b-b626f73b7f5c.jpg" height="400" width="width"/>
+            <figcaption align="center">caption</figcaption>
+            </p>
+
+        - goal
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/155204517-bc9f0e85-079a-4fea-bbc9-b85f342f8e55.jpg" height="400" width="width"/>
+            <figcaption align="center">caption</figcaption>
+            </p>
+
+    2. Soft margin: adding penalization on the number of "inliers" to cost function 
+        <p align="center">
+        <img src="https://pic2.zhimg.com/80/v2-0158c66b03d9c551fcd0df0e27babcf9_1440w.jpg" height="300" width="width"/>
+        </p>
+        - the new cost function
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/155202628-6e1c1c13-224a-42ab-9fa0-19ba0207ac9b.svg" height="70" width="width"/>
+            </p>
+        
+2. Non linear SVM [material](https://zhuanlan.zhihu.com/p/49331510): 
+    - Motivation
+        1. the decision boundary the kernal shape. 
+        2. Convert the input space to higher order feature space, easier to classify
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/155209415-164284c1-cd6b-4b42-ae96-ba3886daccc5.jpg" height="300" width="width"/>
+            </p>
+
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/155207306-130d94c4-98f9-4d91-8a8a-3d85beeacb8f.jpg" height="200" width="width"/>
+            </p>
+        3. So equivalently, plugging into the duality goal, we may have lesser computation to do by combining the conversion with the multiplication
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/155211708-1207ca25-17e3-4b66-812c-39297bc82995.jpg" height="500" width="width"/>
+            </p>
+
+    - example kernel funcs
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/155207299-bd01e97a-7924-4513-ac91-8fa84cdae6eb.jpg" height="400" width="width"/>
+        </p>
     - [kernal trick](https://zhuanlan.zhihu.com/p/32561949)
+
 3. Multiclass classification, for K classes, [explaination](http://kubicode.me/2015/08/30/Machine%20Learning/Multiclass-Classification/)
     1. OVO (one versus one): K(k-1)/2 classes are generated, then you gather votes from each comparison. 
         - say A,B, A,C, A,D, B,C, B,D; C,D; if it's D, then we rely on: clear decision boundary with the Ds, 3 votes

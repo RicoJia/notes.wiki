@@ -995,15 +995,6 @@
         - **Why do we need if__name__ == __main__**: cuz otherwise if it's imported, the program will start. 
 
 ### OS
-1. list all files
-    - iterative 
-        ```python
-        for root, subdir, files in os.walk(input_dir): #subdir is a list of sub dirs under the current dir
-            for item in files: 
-                input_file = str(os.path.join(root, item))
-                print(input_file)
-        ```
-    - ```os.listdir(path)```: list all immediate files in the path
 
 2. Command line argument
     ```python
@@ -1059,18 +1050,6 @@
 ========================================================================
 ## Applications
 ========================================================================
-1. argparse
-    ```python
-    import argparse
-    parser = argparse.ArgumentParser()
-    group = parser.add_mutually_exclusive_group(required=True)  #THIS IS GREAT!
-    group.add_argument("--path", type=str, help="path to directory with labeled tracker bag files in it")
-    parser.add_argument("--subdirectories", required=False, action="store_true", help="include subdirectories when searching a path")
-    args = parser.parse_args()
-    if args.path is not None: 
-      with open("path", 'r') as input_file: 
-        config = yaml.safe_load(input_file)
-    ```
 2. How to test the vaVlidity of YAML?
     ```python
     import yaml
@@ -1327,6 +1306,11 @@ pushing to the same heap, will see.
     #write to file
     with open("file.txt", 'w') as file:   #open is a context manager
        file.write("Hello World")
+
+    # list all files
+    os.listdir(path)
     ```
 
-10. zipfile, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
+10. file related, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
+    - zipfile
+    - argparse
