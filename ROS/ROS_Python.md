@@ -112,6 +112,12 @@
 
 4. if you have roll pitch yaw like roscpp's tf2::Quaternion::setEulerZYX(yaw, pitch, roll), use Bullet: getEulerFromQuaternion(quat)
 
+5. quat 
+    ```python
+    tf2::Quaternion quat; 
+    quat.setEulerZYX(yaw,pitch,roll)
+    ```
+
 ========================================================================
 ## Multi-threading
 ========================================================================

@@ -8,4 +8,5 @@ el dia de hoy aprendi algunas parablas de mis screenshots viejos y un video de e
 
 2. Diario 02-25.   Hoy fui al gym. Me canso y tengo suenos. Pero la intrevista me fue bien, La sobrevivi. Tuve una muy buena conversacion con Vivian Chu. Ella fue amable y cuidadosa. Asi mismo yo complete mi tarea de escribir un script para copiar screenshots desde spoofs viejos a spoofs nuevas. Por la manana hice un plan para hoy. Fue una estrategia efectiva. Practique esp con Omar y su cliente, Alex. Alex me dijo su experiencia de la intrevista con Amazon. OOD fue un enfoque
 
+3. 2022-03-02 Ya he estado adicto a la guerra entre ucrainia y rusia. Me diverta mucho como una serie. Hoy trabaje mucho y hice algo para reid-checker. Manana habra una presentacion y yo puedo!
 

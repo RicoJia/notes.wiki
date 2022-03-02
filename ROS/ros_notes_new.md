@@ -1,10 +1,4 @@
 ##ROS Foundamentals---------------------------
-    
- 
-
-### Services
-#### Command line Commands for Ros Services
-1. double tab to auto complete rosservice call /service_name
 
 #### Making Services
 1. simple service client 
@@ -149,7 +143,6 @@ rosrun rospy_tutorials talker _param:=1.0
 4. when the node reads params, the param should have the private name space. Read below for ways to set that. 
 5. In code, you can **Check the name of the node by:**
 ```    ROS_INFO("Name is %s", ros::this_node::getName());```
-7. <param> tag in launch file does not have the ns attribute. So to specify ns, you need ```name="namespace/name"```, but in <rosparam> there is. See wiki. 
 
 
 ## CMakeList.txt--------------------------- 
@@ -338,32 +331,6 @@ if ENV_VARIABLE is not set, then default_value will be used.
 
 5. all tags have \<if\>. Inside \<node\>, you cannot have a group tag, but can have \<if\>. 
 
-6. rosparams
-    - Once you set rosparam to something, it will be in the param server but you might need to start the program again so that it will take effect!
-    - set parameter: on commandline rosparam set x 1 
-        1. rosparam set does not take effect until rosservice call? Yes, needs to be loaded again.
-        2. load Yaml the way above
-        3. in launch file			
-         ```
-            <node name="waypoint_generator" pkg="turtle_control" type="waypoint" >
-			    <param name="dist_thresh" value="0.1" />
-			</node>
-		```
-	    4. load yaml from commandline, for a node     ```rosparam load src/nav_libraries/nuslam/config/params.yaml EKF_Odometer```EKF_Odometer 是你code 当中的ros::init的名字！！
-	    5. in code ```nh.setParam("/global_param", 5);``` or ```ros::param::set("/global_param", 5);```
-	    
-    - get parameter: 
-       1.  ```cpp
-        ros::nodehandle("~" + name);    //or ros::nodehandle ("~nodename");  
-        nh.getParam("x", x);  //Don't do frequency = nh2.getParam()!!! you will get a whole bunch of ones!! or nh.param("name", var_name, default_val); 
-        ``` 
-    **BE EXTREMELY CAREFUL WITH nh.param, if you don't put int default_val, var_name will be set to empty!!! got tripped here**
-    - or barebone: which **Can be resolved in relative namespace.**
-    ros::param::get("relative_name", relative_name)
-       2. or *Python* 
-     ```python 
-     self.waypoints = use rospy.get_param("~name_of_variable")  #note, to check name, use rosparam list
-     ```    
     
 7. set groups if/unless args
  - 

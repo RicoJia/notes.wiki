@@ -80,12 +80,6 @@
 ## Publisher,  Publisher, Topic
 ========================================================================
 ### Subscriber
-1. simple subscriber:
-    ```cpp
-    ros::Subscriber pose_sub;
-    pose_sub = nh.subscribe("/odom", 1, &RealWaypoint::sub_callback, this);
-    void RealWaypoint::sub_callback(const nav_msgs::Odometry& msg){}
-    ```
 2. get info from array: use iterator. 
     ```cpp
     for (auto i = msg.landmarks.begin(); i!= msg.landmarks.end(); ++i){
@@ -95,8 +89,6 @@
     ```
 
 ### Publisher
-1. queue_size: if in a burst, choose large number; if just one message at a time, queue size should be small
-
 2. Message examples 
     - ```geometry_msgs.msg.PoseStamped```. [example](https://www.programcreek.com/python/example/70252/geometry_msgs.msg.PoseStamped)
     - There's still no ```geometry_msgs::Quaternion(1,2,3,4);``` yet.
@@ -580,12 +572,6 @@
     - start right away
     - ```ros::MultiThreadedSpinner(num_thread)```, num_thread = 0 will use 1 thread from all cores
     - Of course, if callbacks have shared data, there might be a race condition.
-3. ```ros::AsyncSpinner``` is like ```ros::MultiThreadedSpinner``` with start(), so it can be started later. It's basically a thread pool servicing callbacks
-    ```cpp
-    ros::AsyncSpinner spinner(4); // Use 4 threads
-    spinner.start();
-    ros::waitForShutdown();
-    ```
 
 ### Advanced Concurrency
 4. To truly do "concurrent subscriptions", do 
