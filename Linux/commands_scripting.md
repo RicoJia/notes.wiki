@@ -244,13 +244,13 @@
 1. integer math $(())
   ```$((VAR + 1))```
 2. floating point: python -c "print 4.0/5.0"
-  ```
-      function float_eval(){
-          local FLOAT="$(echo "scale=2; $*" | bc -q 2>/dev/null)"
-          echo ${FLOAT}
-      }
-      res=$(float_eval $NUM1)
-      echo "the result is ${res}"
+  ```cpp
+  function float_eval(){
+      local FLOAT="$(echo "scale=2; $*" | bc -q 2>/dev/null)"
+      echo ${FLOAT}
+  }
+  res=$(float_eval $NUM1)
+  echo "the result is ${res}"
   ```
  - ++ only works with integer, not with floating point. 
  - In some other languages, you may use let or expr 
@@ -501,13 +501,13 @@
 	```
 4. Add things to an array and read the array
 	```shell_script
-		arr=("a" "b")
-		arr+=("x")
-		for t in ${arr[@]} ; do	#[@] means all array elements. 
-			t	#is an element of the array
-		done 
-		for i in ${!arr[@]}; do now i is the elements
-			done 
+    arr=("a" "b")
+    arr+=("x")
+    for t in ${arr[@]} ; do	#[@] means all array elements. 
+        t	#is an element of the array
+    done 
+    for i in ${!arr[@]}; do now i is the elements
+        done 
 	```
 5. export lines matching certain pattern to a file: ```grep -o "PATTERN" FILE_NAME > another_file```
 
@@ -519,6 +519,12 @@
     done
     ```
     - ```echo "lolsdf" | sed 's/.$/9/'. sed 's/REGEX/string/', . is any char but new line, $ means at the end of line```
+
+========================================================================
+## Scripts with Examples
+========================================================================
+1. Bash Basics
+    - show_addition_and_func_name
 
 ========================================================================
 ## General tips

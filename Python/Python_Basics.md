@@ -1247,72 +1247,29 @@ pushing to the same heap, will see.
         heapq.heappush(heap, (-60, next(count), np.array([1,2]))
         ```
 
+4. [OOP](https://github.com/RicoJia/notes/blob/master/examples/python_examples/oop.py)
+    - print class name 
+    - inheritance
 
-5. Dictionary
-    ```python
-    # using np array as a key in dictionary, have to use to_bytes
-    my_dict[my_array.tobytes()] = None
-    arr = np.frombuffer(k, dtype=)
-
-    # if no value is found, get() will return default value (like None), dict[key]will raise an error
-    person = {}
-    person.get("key")   #get None
-    person.get("key", "hehe")   #get hehe, default value
-    person["key"]   # get KeyError
-    ```
-
-7. List 
-    ```python
-    # None in list
-    ls = [1, None]
-    if None in ls:
-        print("lol")
-
-    #sort
-    ls = [(1,2), (2,-90), (3, 90)]
-    sorted(ls)  # see [(1, 2), (2, -90), (3, 90)], always compares the first element!
-    ```
-
-8. Functions 
-    ```python
-    lambda input: output
-    self.find_new_parent_dist(self, new_pt, k)  # stupid mistake for having self in it
-
-    #kwargs
-    def test_kwargs(**kwargs):
-        print(kwargs)   # should see a dictionary
-        print(kwargs["foo"])
-    test_kwargs(foo="bar")
-    ```
-
-4. class 
-    ```python
-    print(obj.__class__.__name__)
-    ```
-
-9. OS 
-    ```python
-    os.path.join("/path_a", "dir_without_/")
-    os.chdir(persistence_folder)    #change directory to that file.
-    # check if dir exists, remove (remove dir has to use shutil.rmtree())
-    os.path.isdir("")
-    import os
-    if not os.path.exists('my_folder'):
-        os.remove(file_path)
-        os.makedirs('my_folder')
-        os.rmdir(dir_path)  # empty dir
-        shutil.rmtree(folder)   #folder and content
-
-    #write to file
-    with open("file.txt", 'w') as file:   #open is a context manager
-       file.write("Hello World")
-
-    # list all files
-    os.listdir(path)
-
-    os.rename(name)
-    ```
-
-10. file related, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
+5. file related, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
     - zipfile
     - argparse
+    - os path join, etc. 
+
+6. [Functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
+    - closure in python: **must use non local**
+    - func
+
+7. Multithreaded 
+    - [lock](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_related.py)
+
+8. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    - Dictionary
+        - dictionary to list, 
+        - use np array as key
+        - kwargs
+    - List 
+        1. None in list 
+        2. Sort
+    - deep copy
+
