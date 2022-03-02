@@ -137,6 +137,8 @@ if __name__ == "__main__":
     print("shape: ", result_img.shape)
     result_img = cv2.resize(result_img, np.array(result_img.shape[0:2][::-1]))
     print("new shape: ", result_img.shape)
+    # test if (u,v) is (width, height)
+    cv2.circle(result_img, tuple([200,100]), 1, color=(0,0,255), thickness=2)
     cv2.imshow("1", result_img)
     # cv2.imshow("1", normalized_img)
     cv2.waitKey(1000)

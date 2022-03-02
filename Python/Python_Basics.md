@@ -1309,6 +1309,8 @@ pushing to the same heap, will see.
 
     # list all files
     os.listdir(path)
+
+    os.rename(name)
     ```
 
 10. file related, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
