@@ -1,41 +1,6 @@
-
 ##ROS Foundamentals---------------------------
-
-
     
-3. Extensions
-    - named ```ROS_DEBUG_NAMED("test_only", "Hello %s", "World");``` will print  os.<your_package_name>.test_only - good for printing the names out.     
-    - conditional ```ROS_DEBUG_COND(x==0, "uh oh");```
-    - once ```ROS_DEBUG_ONCE("this will print once")```
-    - throttle ```ROS_DEBUG_THROTTLE(60, "this will print every 60 s.")```. At most once per second. 
-    
-4. polling vs interrupts
-THROTTLE msgs uses polling to wait for a certain amount of time. Polling is like sleep() with higher resolution: the host constantly checks if the controller is ready for I/O. (when the controller is ready, the comunication will start, otherwise, it always checks)
-
-Interrupts are: generate a short service routine, execute it, and return the control back. 
-**In general, bad idea.**
-
-5. DEBUG, INFO are sent to std_out, WARN, ERROR, FATAL are sent to std_err(both are streams, and you cand direct them to a file thru pipes.)
  
-6. How to set logging? 
- - check the node name, and its node/set_logger_level service. **Every single node should have this, but sometimes your node does not have package/name as namespace. So, be careful here.**
- - in launchfile, do 
- ```    
- <node pkg="rosservice" type="rosservice" name="set_planner_interface_aw_log_level" args="call --wait /planner_interface_aw/set_logger_level 'ros.aw_navigation' 'fatal'" />
-```
-
-### Publisher & Subscriber
-1. simple publisher:
-```cpp
-    ros::Publsher vel_pub
-    vel_pub = nh.advertise<geometry_msgs::Twist>("cmd_vel", 50);
-    geometry_msgs::Twist twist_msg; 
-    twist_msg.... = ;
-    vel_pub.publish(twist_msg)
-```
-2. Dead sinks = topic with no publisher. Leaf topics: topic with no subscriber. debug: All topics used for debugging. 
-
-3. Initialize your subscriber callback at the end, **or publishers might publish prematurely!!**
 
 ### Services
 #### Command line Commands for Ros Services
@@ -639,27 +604,6 @@ If you wanna send different info, you need to create a new ptr.
 
 4. boost::dynamic_ptr_cast
 
-### boost::bind vs std::bind: boost::bind is more flexible than std::bind
-1. Why do we need bind? 
-    ```cpp
-    boost::bind(f, _1, 5)   //f(x, 5)
-    boost::bind(f, 5, _1)   //f(5,x)
-    std::bind1st(std::ptr_fun(f), 5)(x)    // f(5,x)
-    std::bind2nd(std:;ptr_fun(f),5)(x)      // f(x,5)
-    ```
-
-5. use this to pass in more arguments into a callback. 
-```cpp
-void callback(const geometry_msgs::Twist& msg, int lol){}; 
-ros::Subscriber sub = nh.subcribe<geometry_msgs::Twist>("/cmd_vel", 1, boost::bind(callback, _1, 1000)); 
-```    
-or
-```cpp
-ros::Subscriber eef_sub = nh.subscribe<visualization_msgs::InteractiveMarkerUpdate>("/rviz_moveit_motion_planning_display/robot_interaction_interactive_marker_topic/update", 1, subCB);
-void subCB(const visualization_msgs::InteractiveMarkerUpdate::ConstPtr& msg);
-```
-
-7. **WTF! in your current boost, you don't have boost::future (it is until boost3)**
 
 ## Multi-threading ---------------------------
 
@@ -695,21 +639,6 @@ obj_type::function{
         slow_planner_succ = slow_planner_f.get();
     }
 ```
-### Useful functions
-    - Multi-threaded spinner
-        ```
-        ros::MultiThreadedSpinner s(4);   // Use 4 threads
-        ros::spin(s);
-        ```
-    - asynchronous spinner
-        ```cpp
-          ros::AsyncSpinner s(4);  // Use 4 threads
-          s.start();
-          s.waitForShutDown(); 
-        ```
-    2. get thread ID
-    boost::this_thread::get_id());
-
     
 ### Applications
 #### In a complicated processing function
@@ -765,27 +694,6 @@ BaseType(){some_base_variables; onInitialize}
 Level 4 - http://docs.ros.org/jade/api/costmap_2d/html/classcostmap__2d_1_1ObstacleLayer.html
 ChildClass(){onInitialize(){...}}
 ``` 
-
-
-## ROS Developer Guide ---------------------------
-1. private_nh("~"+name); 
-2. private_nh("var_name", local_var_name, default_value)    //Use default value
-3. Be careful with the default compiler - it might be C++98! So you need to specify this. 
-
-
-## Miscellaneous ---------------------------
-1. in clion, if you do #include<>, it will not give you autocomplete (btw, the compiler will first search in pre-designated places for this)
-
-2. for planner robot, 
-    Quaternion q;
-    q.w = cr * cp * cy + sr * sp * sy;
-    q.x = sr * cp * cy - cr * sp * sy;
-    q.y = cr * sp * cy + sr * cp * sy;
-    q.z = cr * cp * sy - sr * sp * cy;       
-theta = 2*atan(q.z, q.w); //z = sy, w = cy, where sy = sin(0.5yaw)
-or
-    tf2::Quaternion quat; 
-    quat.setEulerZYX(yaw,pitch,roll)
 
 ## Common errors ---------------------------
 1. Docker issues

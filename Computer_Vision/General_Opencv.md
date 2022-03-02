@@ -150,6 +150,7 @@
     cv2.imshow(window_name, image)
 
     img = cv2.resize(img, dim, interpolation = cv2.INTER_AREA)
+    cv2.imwrite("file_name.png", img)
     
     # Safeway to draw circle
     cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)
