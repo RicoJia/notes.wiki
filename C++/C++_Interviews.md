@@ -243,4 +243,21 @@ That's how you make an impact.
     - if closer has less than K elements, try to partition until you get exactly K elements
 
 
-## 
+========================================================================
+## OOD 
+========================================================================
+1. Procedure: think of this as a simulator
+    1. clarify, features
+    2. High level abstraction
+        1. Have an example workflow
+    3. Interesting principles (solid)
+        - Single Responsibility principle (class should just have the specified responsibilities)
+        - Open Closed Principle (open for extension, closed for modification)
+        - Liskov substitution (child class should do everything base class is already doing)
+        - Interface Segregation Principle (no useless interfaces)
+        - Dependency Inversion Principle
+
+2. airport question: 
+    - ```std::unique_lock::try_lock()```
+3. Parking lot - [Question](https://posts.careerengine.us/p/5c79f4fcea239a4055c6852f)
+    - [sln](https://wdxtub.com/interview/14520604446608.html) # 
