@@ -18,3 +18,9 @@
 2. TF
     - [test_tf.cpp](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/src/test_tf.cpp)
 
+### Misc Commands 
+1. see all ros commands ```export | grep ROS```
+2. rosbash commands (defined in setup.bash)
+    - ```roscd package```, ```rospack list```, ```rospack find```
+    - see contents of a package```rosls sensor_msgs/```
+
