@@ -8,9 +8,7 @@
     - make fun of: no te burles de mi 
 
 4. Clase
-    3. board: la pizarra
     4. chalk: la tiza
-    7. eraser: la goma
 
 5. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
     1. become: quiero hacerme una abogada. 
@@ -22,13 +20,9 @@
 6. compras
     - track suit: chandal
     - flip flops: chancletas
-    - cap: gorra. hat: gorro
 
 7. deportes
-    - reading: la literatura
     - baking: la reposteria
-    - armar: put together. armar rompecabeza
-    - knitting: el punto
         - Knitted skirt: falda del punto 
 
 ========================================================================
@@ -40,8 +34,6 @@
     - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
     - Prepare your things for the trip. Prepara las cosas para la **excursion**
     - The night before. La noche anterior
-    - spoon cuchara 
-    - we brought fork and knife: Trajimos **tenedor** y cuchillos
 
 2. Holiday season: la temporada de vacacciones
     - I enjoy myself in the sea: me distraigo en el mar. 
@@ -54,13 +46,6 @@
 ========================================================================
 ## Frases
 ========================================================================
-1. miss 
-    - perder el bus (miss)
-    - perder el control
-2. Por lo que he visto
-3. Hablamos muy duro (harshly)
-    - hablamos muy fuerte 
-6. touch ppl - tocar a la gente
 7. very friendly: 
     - calido (energico)
 
@@ -73,11 +58,12 @@
     1. indicative, imperative (ven, ponte la camisa!)
     2. verbos: olvidarse de ... (se doesn't need object). olvidar needs one
 
-### Sustantivos
-1. ornament: Adorno. El adorno blanco es muy bonito
-2. notebook: Cuardernos 
-4. olives: la aceituna
-
+2. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos
+    - you could have shown me before: me lo Podrias haber ensenado antes
+    - lazy cat: gato perezoso
+    - caressed her face sweetly: le acaricio la cara dulcemente
+    - won the contest: gano el concurso
+    - the most daring thing is bungee jumping: lo mas **atrevido** es puenting
 ========================================================================
 ## Eventos 
 ========================================================================
