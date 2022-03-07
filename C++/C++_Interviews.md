@@ -103,7 +103,7 @@ Used in Software IDE build system, apt-get (packaging tool)
 9. Loop detection
     - BFS is easy. Layer by layer, and there should be an end point, with "in degree"= 0. In degree means number it points to.
         <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/148417266-5cfa62a4-098d-49bd-b99a-063f3e2c4b46.jpeg" height="400" width="width"/>
+        <img src="https://user-images.githubusercontent.com/39393023/148417266-5cfa62a4-098d-49bd-b99a-063f3e2c4b46.jpeg" height="200" width="width"/>
         </p>
     - DFS's Summary: for every starting node in graph: 
         ```
@@ -112,7 +112,7 @@ Used in Software IDE build system, apt-get (packaging tool)
         3. unexplored -> exploring -> ... hit another exploring, loop, false. 
         ```
         <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/148421484-1aac03e6-3eee-44fd-9359-2fb42dea5c09.jpeg" height="400" width="width"/>
+        <img src="https://user-images.githubusercontent.com/39393023/148421484-1aac03e6-3eee-44fd-9359-2fb42dea5c09.jpeg" height="200" width="width"/>
         </p>
 
 ### Hash Map
@@ -204,6 +204,14 @@ pop, sort heap, pop, sort heap ...
     - debug with the simplest case: it shouldn't be any simpler,e.g, array with two elements.
     - coming back to the basic concepts: "does the iterator point to a different element after std::partition, or list::splice?"
 
+3. Summary 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/157084559-bd540135-940c-40af-ac28-fffbd786d18a.jpeg""" height="600" width="width"/>
+    </p>
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/157084560-cbcf65ae-59d0-4867-82f2-cf2fc40b6699.jpeg""" height="400" width="width"/>
+    </p>
+
 ========================================================================
 ## Misc 
 ========================================================================
@@ -212,7 +220,7 @@ pop, sort heap, pop, sort heap ...
     - A Palindrome could be either odd, or even
     - Manacher algorithm is really just expanding towards the two ends of a string. 
     <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/147957269-8d063c4f-8e7b-4c59-8b1f-f104a065159a.jpeg" height="400" width="width"/>
+    <img src="https://user-images.githubusercontent.com/39393023/147957269-8d063c4f-8e7b-4c59-8b1f-f104a065159a.jpeg" height="200" width="width"/>
     </p>
 
 ### Tips for your career

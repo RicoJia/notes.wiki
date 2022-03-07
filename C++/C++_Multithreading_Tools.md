@@ -82,157 +82,7 @@
 
 3. ```conditional_variable_any``` can work with any mutex (while ```conditional_variable``` just with ```std::mutex```), it's larger, and may be slower as well
 
-========================================================================
-## Conditional Variable Alternative: Promise & Future
-========================================================================
-### Definitions
-1. A data channel, promise sets a value, future catches it. Data Channel: two end points, pass in ```std::promise``` and read from ```std::future```
-    - **Each promise has one associated future**
-
-### std::promise
-1. Uses: 
-    1. A promise is meant to be used only once. So we cannot pass the same promise into multiple functions
-    2. ```std::promise```: good for handling a lot of small tasks that launch std::thread. E.g, TCP connections
-    3. ```std::future``` was designed for "one-off" events.
-        - ```std::thread``` doesn't provide a mechanism to directly transfer result back.
-        - ```std::future<void>``` specialization when there's no associated data.
-        - ```std::shared_future``` should be accessed by multiple threads by mutexes?
-
-2. each promise has a reference to a shared state, and result. The shared state can be:
-    - make_ready: the result has been stored in result, or exception has been stored in shared state. Then, unblocks thread that's waiting on the future.
-    - release: the promise gives up reference to the shared state. The reference might be destroyed, if this was the last reference.
-    - Abandon: promise stores and error code as exception. The state will be first make_ready, then release
-
-4. Where is the shared state stored? In a place shared by ```std::promise```, last instance of ```std::shared_future```
-    - Sometimes it's implemented on heap
-
-5. std::promise sets a value / **exception**.
-    - std::future gets value from std::promise, if the value is not ready, it will wait.
-    - aim to replace condition variables
-    - So this is a **setter-getter model** 
-
-#### Examples
-1. basic example E.g
-    ```cpp
-    #include <future>
-    using ull = unsigned long long;
-
-    void Foo(std::promise<ull>&& sumPromise){
-      ull sum = 100000000;
-      sumPromise.set_value(sum);
-    }
-
-    int main(){
-    std::promise<ull> sumPromise;
-    std::future<ull> sumFuture = sumPromise.get_future(); //(set up the setter-getter data channel)
-
-    std::thread t1 (Foo, std::move(sumPromise));
-    // You can do other stuff while waiting for Foo to finish.
-    sumFuture.get(); // get the value from future in
-    t1.join();
-    }
-    ```
-2. Suspend a thread only once:
-    - Use ```std::promise and std::future```
-    ```cpp
-    #include <future>
-    std::promise<void> p;
-    void react();
-    void detect(){
-       std::thread t1(
-      []{
-        p.get_future().wait();    //by default, this is std::future, not std::shared_future
-        react();
-      });
-      ...     // Here you may get an exceptions
-      p.set_value();
-    }
-    ```
-    - Cons: in ..., p might not be able to set value if there's an exception. Then, t1 will hang
-
-#### Cautions of std::promise
-1. ```std::promise``` if not set, **and its future has called get()**, upon destruction, it will issue ```std::future_errc::broken_promise```
-    ```cpp
-    int main(){
-      std::future<int> fut;
-      {
-        std::promise<int> p;
-        fut = p.get_future();
-      }
-      fut.get();
-    }
-    ```
-2. ```std::promise::set_exception(std::exception_ptr p)``` can set an exception as well. 
-    ```cpp
-    p.set_exception(std::make_exception_ptr(std::runtime_error("mine"))); 
-
-    // but a canonical use is: 
-    try{
-      throw std::runtime_error("hehe"); 
-    } 
-    catch(...)    //... in C++ will tell compiler NOT to check arg number and types
-    {
-      p.set_exception(std::current_exception());    // returns the current exception_ptr
-    }
-    ```
-
-### std::future
-1. Multiple ways to get std::future
-    - 3 ways to get ```std::future```: ```std::async```, ```std::packaged_task```, ```std::promise```. 
-    - you can get only one std::future/std::shared_future from std::promise
-      ```cpp
-      std::promise<ull> sumPromise;
-      std::future<ull> sumFuture = sumPromise.get_future(); //(set up the setter-getter data channel)
-      std::shared_future<ull> sf3 = sumPromise.get_future();    //Illegal
-      std::shared_future<ull> sf1 = sumFuture.share();
-      std::shared_future<ull> sf2 = sumFuture.share();    //Illegal
-      ```
-    - std::future can be created using async
-      ```cpp
-      auto fut=std::async([]{return 3+4;});     // async is a promise
-      std::cout << fut.get() << std::endl;
-      ```
-2. Cautions of ```std::future```
-    - std::shared_future: not working with void Foo(const auto sf)??
-    - **If promise is destroyed before setting a value, future will throw exception**
-
-3. Destructor of futures: 
-    - if it's the last future for a shared state, non-deferred task, launched via ```std::async```,
-    **dtor will block until the task finishes**
-    - In all other futures (e.g, don't have shared state, or deferred task, or launched by std::packaged_tasks)
-      - dtor is basically calling "detach".
-      - decrementing the reference count
-    - so future that's 1. moved, 2. shared_future 3. copied shared_future might point to the same shared state.
-    - **therefore, we basically don't know if the dtor will block, because it depends on other threads.**
-
-#### std::future::wait
-1. Wait (std::future)
-    1. future::wait(): blocks until result becomes available
-        - ```valid() == true``` (shared_state)
-    2. wait_for
-      ```cpp
-      do{
-        status = future.wait_for(std::chrono::seconds(1));    // release after 1s, or the result becomes available
-        if (status == std::future_status::deferred) {
-              std::cout << "deferred\n";
-          } else if (status == std::future_status::timeout) {
-              std::cout << "timeout\n";
-          } else if (status == std::future_status::ready) {
-              std::cout << "ready!\n";
-        }while (status != std::future_status::ready); 
-      future.get(); 
-      ```
-    3. wait_until (TODO)
-
-2. ```std::future::wait_for```
-    ```cpp
-    std::future<int> fut = std::async(some_task);
-    if (fut.wait_for(std::chrono::milliseconds(35)) == std::future_status::ready){}
-    ```
-    - there are 3 states: ```std::future_status::ready```, ```std::future_status::timeout```, ```std::future_status::deferred```(if the task was deferred)
-    - uses ```std::chrono::steady_clock```, which cannot be adjusted, so it might drift, due to scheduling, and maybe OS precision.
-
-3. **Recommended way to wait on a conditional variable with time limit, if you're not passing in a predicate**:
+4. **Recommended way to wait on a conditional variable with time limit, if you're not passing in a predicate**:
     ```cpp
     auto const timeout = std::chrono::steady_clock::now() + std::chrono::milliseconds(60);
     std::unique_lock<std::mutex> ul(m);
@@ -248,74 +98,60 @@
     ```
     - another one is ```std::cv_status::no_timeout```
 
+========================================================================
+## Conditional Variable Alternative: Promise & Future
+========================================================================
+### std::promise
+1. Basic example. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+    - A data channel, promise sets a value, future catches it. Data Channel: two end points, pass in ```std::promise``` and read from ```std::future```
+    - Cons: in ..., p might not be able to set value if there's an exception. Then, t1 will hang
+    - Uses: 
+        1. A promise is meant to be used only once. A **setter-getter model**. So we cannot pass the same promise into multiple functions
+        2. ```std::promise```: aim to replace condition variables, good for handling a lot of small tasks that launch std::thread. E.g, TCP connections
+        3. ```std::future``` was designed for "one-off" events.
+            - ```std::thread``` doesn't provide a mechanism to directly transfer result back.
+            - ```std::future<void>``` specialization when there's no associated data.
+            - ```std::shared_future``` should be accessed by multiple threads by mutexes?
+
+2. each promise has a reference to a shared state, and result. The shared state can be:
+    - make_ready: the result has been stored in result, or exception has been stored in shared state. Then, unblocks thread that's waiting on the future.
+    - release: the promise gives up reference to the shared state. The reference might be destroyed, if this was the last reference.
+    - Abandon: promise stores and error code as exception. The state will be first make_ready, then release
+
+3. The shared state stored on heap. In a place shared by ```std::promise```, last instance of ```std::shared_future```
+
+### std::future
+1. 3 ways to get ```std::future```: ```std::async```, ```std::packaged_task```, ```std::promise```. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+
+2. Cautions of ```std::future```, [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+
+3. Destructor of futures: 
+    - if it's the last future for a shared state, non-deferred task, launched via ```std::async```, **dtor will block until the task finishes**
+    - In all other futures (e.g, don't have shared state, or deferred task, or launched by std::packaged_tasks)
+      - dtor is basically calling "detach".
+      - decrementing the reference count
+    - so future that's 1. moved, 2. shared_future 3. copied shared_future might point to the same shared state.
+    - **therefore, we basically don't know if the dtor will block, because it depends on other threads.**
+
+4. Wait (std::future), [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+    ```cpp
+    status = future.wait_for(std::chrono::seconds(1));    // release after 1s, or the result becomes available
+    if (fut.wait_for(std::chrono::milliseconds(35)) == std::future_status::ready){}
+    ```
+    - there are 3 states: ```std::future_status::ready```, ```std::future_status::timeout```, ```std::future_status::deferred```(if the task was deferred)
+
 
 ### std::shared_future
-1. If you have multiple threads, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all**
-    ```cpp
-    std::promise<void> p;
-    void react();
-    void detect(){
-       std::shared_future<void> fu = p.get_future();    // can be passed into different functions
-       std::thread t1(
-        [fu]{
-        fu.wait();  // wait not needed, use get()
-        react();
-      });
-      std::thread t2(   // another thread
-        [fu]{
-        fu.wait();
-        react();
-      });
-    }
-    ...     // Here you may get an exceptions, but fu will be destroyed, and other threads can read it!
-    p.set_value();
-    ```
-  - Pros:
-    - No spurious wakeups, only condition_variables have it.
-    - Bar always knows when Foo finishes, even if Foo finishes before Bar starts! (not like condition_variable)
-    - No mutex needed.
-    - No polling!
-    - Just one variable for the "notification", very clean!
-  - Cons:
-    - promise can be used only once, so this is for one-shot applications.
-
-2. ```std::shared_future``` is created by moving a future: then ```std::future``` will have ```std::future::valid() == false```. 
-**Calling .get() on invalid future will yield undefined behaviour.**
-    ```cpp
-    // 2 - shared_future creation
-    std::promise<int> p;
-    std::future<int> fut = p.get_future();
-
-    // method 1 - std::move
-    std::shared_future<int> sf1 = std::move(fut);
-    cout<<fut.valid() <<endl;   // see 0
-
-    // method 2 - make a copy, the only way to make multiple copies
-    auto sf2 = sf1;
-
-    // method 3 - constructed by rvalue equivalent to std::move
-    std::promise<int> p2;
-    std::shared_future<int> sf3(p2.get_future());
-    // std::shared_future<int> sf4(p2.get_future());    // illegal, says future already retrieved. get_future() should be called only once!
-
-    // Method 4, future::share()
-    std::promise<int> p3;
-    std::future<int> fut3 = p3.get_future();
-    std::shared_future<int> sf4 = (fut3.share());
-    ```
-    - one application of shared_future is excel sheet, where multiple cells using formulas depend on a cell input. Once that becomes available, it should be notified. 
-
-3. we must use multiple instances of ```std::shared_future``` to **safely access shared_future**
-    ```cpp
-    // one single std::shared_future accessed by different threads will have data race
-    std::shared_future<int> sf (p.get_future()); 
-    foo(){
-      // ERROR: RACE CONDITION, need to get its local copy!
-      sf.get(); 
-    }
-    std::thread th1(&foo);
-    std::thread th2(&foo);
-    ```
+1. If you have multiple threads, use shared future, whose **shared_state is known by all shared_future, like a better version of notify_all**. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+    - Pros:
+        - No spurious wakeups, only condition_variables have it.
+        - Bar always knows when Foo finishes, even if Foo finishes before Bar starts! (not like condition_variable)
+        - No mutex needed.
+        - No polling!
+        - Just one variable for the "notification", very clean!
+        - one application of shared_future is excel sheet, where multiple cells using formulas depend on a cell input. Once that becomes available, it should be notified. 
+    - Cons:
+        - promise can be used only once, so this is for one-shot applications.
 
 ========================================================================
 ## Std::packaged_tasks(C++11)

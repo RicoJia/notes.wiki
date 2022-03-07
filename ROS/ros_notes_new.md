@@ -17,71 +17,10 @@
 }
 ```
 
+### Dynamic reconfigure
 - Note:  this also works with dynamic_reconfigure service calls, such as /set_parameters. You just need ```client_.call(req,res);```
 
-2. create service server in C++   http://wiki.ros.org/ROS/Tutorials/CreatingMsgAndSrv
-  1. create srv file in srv folder (这个会自动generate service.h)。 
-  2. in package.xml, add   
-    ```
-        <exec_depend>message_runtime</exec_depend>
-        <build_depend>message_generation</build_depend>
-    ```
-     in Other packages that use your pkg, you need: 
-     ```
-          <exec_depend>prm</exec_depend>
-          <build_depend>prm</build_depend>
-          
-    ```
-    - when I create the start srv, even though I'm not depending on any package's msg, it seems like I still need generate_messages{dependencies} in CMakelists.txt? 
-        yes, this is needed for everything!
 
-  4. in CMakeList, add
-  ```
-        find_package{
-        catkin REQUIRED COMPONENTS
-        message_generation
-        std_msgs}       //if you use int32, etc in your srv.        
-     add_dependencies(${PROJECT_NAME} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-    d. add_service_files(
-        FILES
-        teb_inquiry.srv
-)
-
-    e. catkin_package(message_runtime)
-    f. uncomment 
-       generate_messages(
-          DEPENDENCIES
-          std_msgs
-        )
-  ```
-    
-    f. in your c++ file: you need: 
-        ```cpp
-         #include <pkg/srv_name.h>
-           
-        1. class lol{
-           ros::ServiceServer service;}     // Public or private doesn't matter
-        2. lol(){service = nh.advertiseService("set_pose", &Odometer::set_pose, this);}
-                    //(nh2 makes this a private service, i.e, name space is /Node_name, so you need private node handle nh2)!
-                    
-        3. bool Odometer::set_pose(turtlesim::TeleportAbsolute::Request &req, turtlesim::TeleportAbsolute::Response &res){
-                auto init_pose = Twist2D(req.theta, req.x, req.y);  //default pose
-            diff_drive = DiffDrive(init_pose, wheel_base, wheel_radius);
-            return true;        //has to return bool 
-        }
-        
-        ** Actually if you don't need the response, you can omit the name of the response but keep the whole turtlesim::TeleportAbsolute::Response. 
-        
-        your service need to return a bool separately, so everytime you call the service, you know if the response is invalid. (FYI, when you write a service client
-        you also need to return a bool)
-        ```
-3. ros::service::call
- - ROS's messaging system (Topics, Services) are developed on RPC-XML, where RPC (Remote Procedure Call ) enables different procedures in different processes to call each other. (so they have different address spaces, where processes on different machines have different physical processes, and on the same machine has different virtual addresses.). XML encodes this RPC. 
-
-So you can use this to call any service, whether or not they're customly built. 
-[See More details about Service, Topics, RPC](http://wiki.ros.org/ROS/Technical%20Overview) 
- - 
-  
 4. If you need an "universal service", that is, not depending on another package for building its srv file, then you might need to consider dynamic_reconfigure. 
     Method 1: global calls local 1, local 1 will call planner 1 - potential asynchronization issue
     Method 2: global calls planner 1, but this wouldn't work
