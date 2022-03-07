@@ -4,39 +4,25 @@
 1. Water plans: regar plantas 
     - Mop: la mopa (mop). 
     - I mop the floor every day: Yo trapeo el suelo
-    - I'm packing: **hacer la maleta** (suitcase)
     - do a lot of damage: hacer un dagno. lo que me dijiste ayer me hizo mucho dano 
     - make fun of: no te burles de mi 
 
 4. Clase
-    3. board: la pizarra
     4. chalk: la tiza
-    7. eraser: la goma
 
 5. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
     1. become: quiero hacerme una abogada. 
         - Me quiero convertir una abogada
-    2. past tense
-        - yo me mude a san diego hace un ano 
-        - Hace ocho anos que juego al tenis : I've been playing tennis for 8 eyars. 
-        - hace ocho anos que jugue al tenis
     3. Past perfect: 
         - hacia diez anos que trabajaba aqui cuando fue a la quiebra (bankrupt)
         - veia la tele desde hacia cuarenta-y-cinco minutos cuando se fue la electricidad 
-    4. weather: 
-        - sunny: hace sol, windy: hace viento, chilly: hace fresco (chilly), Good weather: hace buen tiempo, Bad weather: hace mal tiempo
 
 6. compras
     - track suit: chandal
     - flip flops: chancletas
-    - cap: gorra. hat: gorro
 
 7. deportes
-    - reading: la literatura
     - baking: la reposteria
-    - puzzles: rompecabeza
-        - armar: put together. armar rompecabeza
-    - knitting: el punto
         - Knitted skirt: falda del punto 
 
 ========================================================================
@@ -45,35 +31,21 @@
 1. we had a lot of fun - **nos divertimos mucho** 
     - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
     - She attends an all-girl school. Ella asiste a un colegio de ninas
-    - The gym has a lot of courts for playing sport. El gimnasio tiene muchas canchas para practicar deportes
     - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
     - Prepare your things for the trip. Prepara las cosas para la **excursion**
     - The night before. La noche anterior
-    - spoon cuchara 
-    - we brought fork and knife: Trajimos **tenedor** y cuchillos
 
 2. Holiday season: la temporada de vacacciones
-    - I'm not an experto. Yo no soy **experta**
-    - My instructors truly are. Mis instructores **si lo son** 
-    - I fall: me caigo
-    - Do I like sailing? Me gusta navegar? 
-    - If it is (peaceful) - Si lo esta
     - I enjoy myself in the sea: me distraigo en el mar. 
-    - It's healing: es curativo
-    - However, in an emergency situation - Sin embargo, en una situacion de emergencia
-    - Are you interested in participating: estas interesado en participar? 
-    - Would you bring me a coffee? Me trae un cafe por favor? 
+    - feedback: retroalimentacion
+    - platform: plataforma
+    - Long time no talk: hace un monton que no hablams
+    - How have you been? como has estado? 
+    - **I miss talking to you**: echo de menos hablar contigo
 
 ========================================================================
 ## Frases
 ========================================================================
-1. miss 
-    - perder el bus (miss)
-    - perder el control
-2. Por lo que he visto
-3. Hablamos muy duro (harshly)
-    - hablamos muy fuerte 
-6. touch ppl - tocar a la gente
 7. very friendly: 
     - calido (energico)
 
@@ -86,11 +58,12 @@
     1. indicative, imperative (ven, ponte la camisa!)
     2. verbos: olvidarse de ... (se doesn't need object). olvidar needs one
 
-### Sustantivos
-1. ornament: Adorno. El adorno blanco es muy bonito
-2. notebook: Cuardernos 
-4. olives: la aceituna
-
+2. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos
+    - you could have shown me before: me lo Podrias haber ensenado antes
+    - lazy cat: gato perezoso
+    - caressed her face sweetly: le acaricio la cara dulcemente
+    - won the contest: gano el concurso
+    - the most daring thing is bungee jumping: lo mas **atrevido** es puenting
 ========================================================================
 ## Eventos 
 ========================================================================
@@ -160,13 +133,25 @@
         - por nuestra cuenta: on our own
 
 2. Ven aqui
-    - esta tarde
     - cover my shift: necesito que cubras (indicative is cubres) mi turno
-    - so early: tan pronto
-    - You're always so optimistic: tu simpre tan optmista
-    - I'm going to rewrite my topic, because it needs some more touches. Voy a reescribir mi tema, por que necesita algunos retoques
-    - What idea? Que idea? 
-    - Make a mistake: **comerter un error**
+    - Golden marriage: bodas de oro
+    - life habits: habitos de vida
+    - I want to chat about our routines: quiero charlar sobre nuestras rutinas
+    - I have to walk my dog: tengo q pasear mi perro
+    - Honestly: honestamente
+    - Do you come to my house or I come to yours: vengas tu a mi casa o voy yo a la tuya
+    - I mix too much: siempre mezclo demasiado
+    - I never **get the ingredients right**: nunca he acertado con los ingredientes
+    - that also helps. Eso tambien ayuda
+    - a healthy diet: alimentacion sana
+    - Do you lose weight if you run everyday: pierdes peso si corres todos los dias?
+    - It's a great feeling: es una sensacion increible
+    - I confess to you: te confieso 
+    - Yoga: el yoga
+    - it's freezing  cold: hace un frio helador
+    - I suggest you trying to exercise outdoors: te sugiero que pruebes hacer ejercicio afuera. 
+    - Physiotherapist: masajista
+    - you don't want to freeze: No te quieres cogelarte
 
 3. Voy a perseguir mis suenos
     - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
@@ -226,6 +211,18 @@
     - Among the many activities, the students and the counselors choose the ones they prefer. **Entre las muchas actividades**, los estudiantes y **monitores** escogen las que ellos **prefieren**. 
 
 3. I don't want to get in line before the store even opens. No quiero hacer cola antes de que siquiera abra la tienda
+    - I usually listen to jazz on my way to work: yo suelo (soler) escuchar jazz de camino al trabajo
+    - auto mechanic: mecanica automotriz
+    - She's still training: sigue entrenando
+    - If you want a ticket: si queires una entrada
+    - Can you help me move this sofa: puedes ayudarme a mover este sofa
+    - Used cars are sold here: aqui se venden carros usados
+    - Did you decorate it yourself? Tu misma la decoraste? 
+    - I stopped taking taxi to my job: deje de tomar taxi al trabajo
+    - cinnamon: canela
+    - it's up/ down there. Esta arriba/abajo aqui
+    - I'm very affectionate: soy muy carinoso
+    - We reacht he summit: alcanzamos al la cumbre
 
 ========================================================================
 ## Medico 
@@ -421,7 +418,7 @@
     - Tell us: do you live here? **Cuentanos** tu vivies aqui? 
     - I've spent some time here. ya llevo un tiempo
 
-2. I've interviewed a lot of people from Venezuela: he entrevisto varios de venezuela
+4. I've interviewed a lot of people from Venezuela: he entrevisto varios de venezuela
     - Is it coincidence? Es coincidencia
     - Immigration from venezuela has risen a lot in the last years. La inmigracion venezolana ha aumentado muchisimo en los ultimos anos
     - Spain is one of the places where - espana es uno de los lugares donde
@@ -483,7 +480,6 @@
     - downloadable: descargable
     - as part of the content we're creating: como parte de todo el contenido estamos creando
     - don't take off (stay tuned) from this channel: no se despeguen de este canal
-
 
 ========================================================================
 ## Mascota 

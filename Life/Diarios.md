@@ -8,4 +8,12 @@ el dia de hoy aprendi algunas parablas de mis screenshots viejos y un video de e
 
 2. Diario 02-25.   Hoy fui al gym. Me canso y tengo suenos. Pero la intrevista me fue bien, La sobrevivi. Tuve una muy buena conversacion con Vivian Chu. Ella fue amable y cuidadosa. Asi mismo yo complete mi tarea de escribir un script para copiar screenshots desde spoofs viejos a spoofs nuevas. Por la manana hice un plan para hoy. Fue una estrategia efectiva. Practique esp con Omar y su cliente, Alex. Alex me dijo su experiencia de la intrevista con Amazon. OOD fue un enfoque
 
+3. 2022-03-02 Ya he **estado adicto** a la guerra entre ucrainia y rusia. Me diverta mucho como una serie. Hoy trabaje mucho y hice algo para reid-checker. Manana habra una presentacion y yo puedo!
 
+4. 2022-03-04
+Ayer tuve una intrevista con Diligent robotics, **la penultima**. Habia Una chica y un tipo negro que charlaron conmigo. Me preguntaron 4 preguntas: 1. escribir una ros servicio para anadir 2 numeros, con ros param server, facilon, pero me di cuenta q debo tener una nota para servicios, y otros ros infraestructuras. 2. La revision del codigo de 1000 mas lineas. Sin duda no fue posible terminar leerlo! Les dije algunos puntos que vi. 3. disenar la robot. Me preguntan sobre SLAM, pero no pude contestar. Me olvide de mencionar motion planning para el robot, pero me concentre un poco mas en el brazo. Me preguntan que el brazo hace, dije que para pick-and-place only. 4. Disenar un elevador. 
+    - penultimo (second last)
+    - facilon (dead easy)
+    - el elevador
+    - mencionar
+    - concentrarse en (concentrate on)

@@ -80,12 +80,6 @@
 ## Publisher,  Publisher, Topic
 ========================================================================
 ### Subscriber
-1. simple subscriber:
-    ```cpp
-    ros::Subscriber pose_sub;
-    pose_sub = nh.subscribe("/odom", 1, &RealWaypoint::sub_callback, this);
-    void RealWaypoint::sub_callback(const nav_msgs::Odometry& msg){}
-    ```
 2. get info from array: use iterator. 
     ```cpp
     for (auto i = msg.landmarks.begin(); i!= msg.landmarks.end(); ++i){
@@ -95,8 +89,6 @@
     ```
 
 ### Publisher
-1. queue_size: if in a burst, choose large number; if just one message at a time, queue size should be small
-
 2. Message examples 
     - ```geometry_msgs.msg.PoseStamped```. [example](https://www.programcreek.com/python/example/70252/geometry_msgs.msg.PoseStamped)
     - There's still no ```geometry_msgs::Quaternion(1,2,3,4);``` yet.
@@ -216,24 +208,6 @@
 ========================================================================
 ## ROS Services
 ========================================================================
-1. Motivation: 1-1 communication, once you give it arequest, you get a response with persistent connection. 
-2. Command Line Basic Operations
-    ```bash
-    SOURCE THE DEVEL SPACE!
-    rosservice list
-
-    rosservice type /service_name 
-    # if it's std_srv/empty, means it doesn't need argument, and nothing returns. Other wise, check the detailed type by
-
-    rosservice type /service_name | rossrc show. 
-
-    # call a service. Note that for each argument, you need space, instead of 
-    rosservice call /service_name
-
-    # Make sure ROS can see it
-    rosservice type spawn | rossrv show
-    ```
-
 ### Calling a Service from Code
 1. check what goes into a message 
     ```bash
@@ -580,12 +554,6 @@
     - start right away
     - ```ros::MultiThreadedSpinner(num_thread)```, num_thread = 0 will use 1 thread from all cores
     - Of course, if callbacks have shared data, there might be a race condition.
-3. ```ros::AsyncSpinner``` is like ```ros::MultiThreadedSpinner``` with start(), so it can be started later. It's basically a thread pool servicing callbacks
-    ```cpp
-    ros::AsyncSpinner spinner(4); // Use 4 threads
-    spinner.start();
-    ros::waitForShutdown();
-    ```
 
 ### Advanced Concurrency
 4. To truly do "concurrent subscriptions", do 
