@@ -326,40 +326,8 @@
         - **movable, not copyable, just like promise**
     2. ```std::packaged_task``` is a high level abstraction of ```std::promise```
     3. ```std::packaged_task``` will store the result in an internal shared state, so ```std::future``` can read it.
-    4. Canonical use of packaged_task with a regular function - so it can be pushed to a **thread pool**
-      ```cpp
-      #include <iostream>
-      #include <thread>
-      #include <future>
-      int addNumbers(int a, int b) {
-        return a + b;
-      }
-      int main() {
-        std::packaged_task<int(int, int)> pt(addNumbers);
-        std::future<int> fut = pt.get_future();
-        std::thread t(std::move(pt), 1, 2);     //You have to launch it.
-        t.join();       // first wait for the thread to join, then get the result
-        fut.get();       // wait for the task to finish
-        std::cout << "The result is: " << fut.get() << "\n";
-      }
-      ```
-    5. packaged_task with lambda
-      ```cpp
-        #include <iostream>
-        #include <future>
-        #include <thread>
-
-        int main() {
-          std::packaged_task<int(int, int)> pt(
-            [](int a, int b){return a+b;}
-          );
-          std::future<int> fut = pt.get_future();
-          std::thread t(std::move(pt), 1, 2);     //You have to move the packaged_task into the thread
-          t.join();       // first wait for the thread to join, then get the result
-          fut.get();       // wait for the task to finish
-          std::cout << "The result is: " << fut.get() << "\n";
-        }
-      ```
+    4. Canonical use of packaged_task with a regular function - so it can be pushed to a **thread pool**. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+    
 2. Usage: have a queue, and let another thread process these tasks
   - can be created with std::bind, lambda, or use ```std::thread(pt, 1, 2)```
   ```cpp

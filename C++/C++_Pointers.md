@@ -200,13 +200,19 @@
     1. to initialize smart pointer reference:
         - for const ptr&, you can use nullptr, for ptr&, you can't
     2. Initialization (shared ptr, unique_ptr)
-        - swap: 
+        - swap: [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/crash.cpp)
             ```cpp 
             std::unique_ptr<int> ptr; 
             ptr.swap(ptr2); 
 
             std::shared_ptr<LargeObject> pLarge(nullptr);
             pNewLarge.swap(pLarge);
+
+            // reminder 
+            // But this can cause crash, because this is not default ctor, it's just nullptr
+            auto default_ptr = std::unique_ptr<crash_t>();
+            // This is the real default ctor using unique_ptr
+            default_ptr = std::unique_ptr<crash_t>(new crash_t());
             ```
     3. reset
         ```cpp
@@ -257,7 +263,6 @@
             ```
     5. shared_ptr see Count references ```pLarge.use_count();```
 
-        
 
 ========================================================================
 ## Unique Pointer 
