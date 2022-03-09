@@ -72,6 +72,7 @@
             stats = pstats.Stats(pr)
             stats.dump_stats('blob_tracker_test.prof')
         ```
+10. [pysimple gui](https://pysimplegui.readthedocs.io/en/latest/screenshots_demos/)
 ### Philosophy
 1. flaws of the python repo: 
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
@@ -1272,4 +1273,8 @@ pushing to the same heap, will see.
         1. None in list 
         2. Sort
     - deep copy
+
+9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - format function 
+    - joint function
 

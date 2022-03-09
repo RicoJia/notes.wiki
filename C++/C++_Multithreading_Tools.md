@@ -196,100 +196,70 @@
     }
   ```
 
+3. ```std::packaged_task()``` converted to ```std::function<void()>```?. There's no explicit conversion, but there's a trick
+      ```cpp
+      #include <vector>
+      #include <functional>
+      #include <future>
+      // #include <>
+      int main () 
+      {
+          std::vector<std::function<void()>> vec;
+          using task_t = std::packaged_task<int()>; 
+          task_t task( [] { return 100; } );
+          auto future = task.get_future();        // will work even after moving. 
+          vec.emplace_back( std::move(task) );       // ERROR: you're still passing packaged_task into std::function, which is non-copy-construstible.
+          vec.emplace_back([t = std::make_shared<task_t>(std::move(task))]{
+            // with a shared ptr, this lambda is copy-constructible. 
+            (*task)();    // calling function inside, this is the trick to make a std::function.
+          })
+      }
+      ```
+      - of course you may want to get the ```std::future``` of ```packaged_task```. 
+          - even though we have moved ```packaged_task```, we can still see the valid result. [See here](http://scottmeyers.blogspot.com/2013/03/stdfutures-from-stdasync-arent-special.html)
+          - ```std::future``` can be moved into a shared_future too, so the data channel cannot store its result in either ```std::future```, or ```std::promise```. **Instead, it's stored in shared state.**. That's the reason why we can still get a valid result back. 
+      - do ```std::bind(std::forward<F>(f), std::forward<Args>(args)...)``` before making the packaged_task, this way we can have empty argument list.
+
 ========================================================================
 ## Std::async
 ========================================================================
-1. See above for basic usage of ```std::async```
-    1. std::async takes in lambda, functor, and std::function/function
-    2. std::async by default will randomly start running the function immediately / defer its start. 
-        - You're truly starting a thread
-        - You have control over it. 
-          ```cpp
-          int main(){
-            auto asyncLazy=std::async(std::launch::deferred,[]{ return  std::chrono::system_clock::now();});
-            auto asyncEager=std::async( std::launch::async,[]{ return  std::chrono::system_clock::now();});
-            std::this_thread::sleep_for(std::chrono::seconds(1));
+1. See above for basic usage of ```std::async```. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+    - ```std::async``` can take in an move-constructed, copy-constructed, pointer, or reference. 
+    - launch policy
 
-            auto lazyStart= asyncLazy.get();      // start when you call .get(), or wait() 
-            auto eagerStart= asyncEager.get();    // already done
-          }
-          ```
-        - ```std::launch::deferred``` and ```std::launch::async``` are in the enum ```launch```
-        - ```std::launch::deferred``` may never get executed. 
-    3. ```std::async(&Foo::bar, std::ref(obj))``` also works
-        - if args are passed in as rvalues, the copies are created by **moving**, just like std::thread. 
+2. Advantages of async, [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/multi-threading/multithreaded_tools.cpp)
+    2. No Over-subscription
+        - when there're more software threads than hardware threads, the scheduler creates "time-slice" for each thread. When one time-slice is finished, a "context switch" is performed. 
+        -switch hardware thread -> another hardware thread for a software thread, CPU caches for that software thread contains little data & instructions. which pollutes CPU caches for other threads. 
+        - ```std::async``` used cutting-edge scheduler. 
+    3. Less load-balancing issue? 
+        - Default is no guarantee for ```std::launch::async```, because that's running on a different thread immediately
+        - So we're letting the scheduler to defer some executions. 
+    4. ```std::async``` internally uses an optimized threadpool. Tested, around the same performance as a ```threadpool```
 
-2. ```std::async``` can take in an move-constructed, copy-constructed, pointer, or reference
-    ```cpp
-    auto f1 = std::async(&X::bar, x);   // going to create a copy of x inside async, copy twice because of internal implementation
-    auto f1 = std::async(&X::bar, &x);    // pointer
-    auto f1 = std::async(&X::bar, std::ref(x));     //reference
-    auto f1 = std::async(&X::bar, X());     // tries to find move ctor, but it's not there - needs to be explicitly defined. Copy ctor is used instead
-
-    X::X (X&&){cout<<"move ctor"<<endl;}   //move ctor
-    auto f1 = std::async(&X::bar, X());     // uses copy ctor.
-    ```
-### Advantages of async
-1. you can return an exception from ```std::async```
-    - So you can do try catch
-    - ```std::thread``` cannot handle exceptions from the function. you will get ```std::terminate```
-    - If you create too many ```std::threads```, you'll get ```std::system_error```, even tho the function is **noexcept**
-2. No Over-subscription
-    - when there're more software threads than hardware threads, the scheduler creates "time-slice" for each thread
-      - When one time-slice is finished, a "context switch" is performed. 
-      - If you switch from one hardware thread to another hardware thread for a software thread, CPU caches for that software thread contains little data & instructions. which pollutes CPU caches for other threads. 
-    - ```std::async``` used cutting-edge scheduler. 
-3. Less load-balancing issue? 
-    - Default is no guarantee for ```std::launch::async```, because that's running on a different thread immediately
-    - So we're letting the scheduler to defer some executions. 
-4. ```std::async``` internally uses an optimized threadpool. Tested, around the same performance as a ```threadpool```
-
-### Cons of Async
-1. Does not work well with TLS (thread local storage)
-    ```cpp
-    #include <future>
-    thread_local int i = 0; 
-    int f(){return ++i;}
-    int main(){
-      i = 1; 
-      auto fut = std::async(f); 
-      int new_i = fut.get();  // you may get 1 as you create an independent thread, or 2 from main()'s i
-    }
-    ```
-2. The default async mode cannot: 
-    - Predict whether f is concurrently
-    - f runs at all. 
-3. If we the launch policy is ```std::launch::deferred```, or we have the default launch that chooses to defer, future::wait_for == ```std::future_status::ready```
-    - **very tricky, cuz sometimes it does work!** 
+3. Cons of Async
+    1. Does not work well with TLS (thread local storage)
         ```cpp
-        #include <chrono>
-        #include <future>   //std::async
-        #include <thread>   //std::this_thread
-        using namespace std::chrono_literals; 
-        void f(){std::this_thread::sleep_for(1s);}
+        #include <future>
+        thread_local int i = 0; 
+        int f(){return ++i;}
         int main(){
-            auto fut = std::async(f); 
-            //auto fut = std::async(std::launch::deferred,f); 
-            while (fut.wait_for(1s) != std::future_status::ready){}
-          }
+          i = 1; 
+          auto fut = std::async(f); 
+          int new_i = fut.get();  // you may get 1 as you create an independent thread, or 2 from main()'s i
+        }
         ```
-    - So you should check if the ```std::future_status::deferred```
-      ```cpp
-      if (fut.wait_for(0s) == std::future_status::deferred) ...
-      ```
+    2. The default async mode cannot: 
+        - Predict whether f is concurrently
+        - f runs at all. 
 
 ### Task vs threads
-- Motivation: Imagine we want to compress a file in a separate thread, then return file name and size once we're done. 
-  - If we use std::thread, the traidtional way, 
-    1. lock mutex
-    2. we need shared_variables for storing the new values
-    3. use a condition_variable to wake up the main thread. 
-  - If we want to return 100 different values in different points in time, this method is not practical
-- std::future will handle the mutex, condition_variable for u. 
-
-### Cautions of std::async
-1. ```std::async(func)``` when func throws an exception, the exception will be stored in the stored value, the future becomes ready. A ```.get()``` will rethrow that exception.
-    - Same thing with ```std::packaged_task```
+1. Motivation: Imagine we want to compress a file in a separate thread, then return file name and size once we're done. 
+    - If we use std::thread, the traidtional way, 
+        1. lock mutex
+        2. we need shared_variables for storing the new values
+        3. use a condition_variable to wake up the main thread. 
+    - If we want to return 100 different values in different points in time, this method is not practical. **std::future will handle the mutex, condition_variable for u.** If you create too many ```std::threads```, you'll get ```std::system_error```
 
 ========================================================================
 ## Comparisons
@@ -338,29 +308,6 @@
 
     5. As a summary, ```std::packaged_task``` is a wrapper that calls a function, and "sets" the result to future (thru its internal ```std::promise```). ```std::async``` calls ```std::packaged_task``` automatically on a different thread.
 
-2. ```std::packaged_task()``` converted to ```std::function<void()>```?. There's no explicit conversion, but there's a trick
-      ```cpp
-      #include <vector>
-      #include <functional>
-      #include <future>
-      // #include <>
-      int main () 
-      {
-          std::vector<std::function<void()>> vec;
-          using task_t = std::packaged_task<int()>; 
-          task_t task( [] { return 100; } );
-          auto future = task.get_future();        // will work even after moving. 
-          vec.emplace_back( std::move(task) );       // ERROR: you're still passing packaged_task into std::function, which is non-copy-construstible.
-          vec.emplace_back([t = std::make_shared<task_t>(std::move(task))]{
-            // with a shared ptr, this lambda is copy-constructible. 
-            (*task)();    // calling function inside, this is the trick to make a std::function.
-          })
-      }
-      ```
-      - of course you may want to get the ```std::future``` of ```packaged_task```. 
-          - even though we have moved ```packaged_task```, we can still see the valid result. [See here](http://scottmeyers.blogspot.com/2013/03/stdfutures-from-stdasync-arent-special.html)
-          - ```std::future``` can be moved into a shared_future too, so the data channel cannot store its result in either ```std::future```, or ```std::promise```. **Instead, it's stored in shared state.**. That's the reason why we can still get a valid result back. 
-      - do ```std::bind(std::forward<F>(f), std::forward<Args>(args)...)``` before making the packaged_task, this way we can have empty argument list.
 
 ========================================================================
 ## atomic
