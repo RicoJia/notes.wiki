@@ -22,6 +22,19 @@
 ### Misc Commands 
 1. see all ros commands ```export | grep ROS```
 2. rosbash commands (defined in setup.bash)
-    - ```roscd package```, ```rospack list```, ```rospack find```
-    - see contents of a package```rosls sensor_msgs/```
+    ```bash
+    roscd package
+    rospack list
+    rospack find
+    # see contents of a package 
+    rosls sensor_msgs
+
+    # Ros bags, <space> for pause
+    rosbag play bag
+    ```
+
+========================================================================
+## Navigation 
+========================================================================
+1. [gmapping](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/development_notes.md)
 
