@@ -10,6 +10,7 @@
         2. pub_sub()
         3. sub_bind_spin
         4. test_server
+        5. remap
     - [test_launch.launch](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/launch/test_launch.launch)
         - rosparam, param
     - Additional Notes: 
@@ -22,6 +23,24 @@
 ### Misc Commands 
 1. see all ros commands ```export | grep ROS```
 2. rosbash commands (defined in setup.bash)
-    - ```roscd package```, ```rospack list```, ```rospack find```
-    - see contents of a package```rosls sensor_msgs/```
+    ```bash
+    roscd package
+    rospack list
+    rospack find
+    # see contents of a package 
+    rosls sensor_msgs
+
+    # Ros bags, <space> for pause
+    rosbag play bag
+    ```
+
+========================================================================
+## Navigation 
+========================================================================
+1. [gmapping](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/development_notes.md)
+    - base_scan 
+    - 2d lidar 
+    - map msg
+        - Error subscribing: Character [ ] at element
+
 
