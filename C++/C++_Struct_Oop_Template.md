@@ -380,6 +380,7 @@
               int i; 
               double j;
             };
+            // note it has to be Foo{}, not Foo()
             new Foo{2, 3.0}
             ```
     - In C++, aggregate also needs:
@@ -388,18 +389,12 @@
         3. No protected, private static members
 
     - Stuff doesn't work with list initialization: 
-        1. ```std::vector::emplace_back``` since it doesn't take lists
+        1. **[!]** ```std::vector::emplace_back``` since it doesn't take lists
             ```cpp
             std::vector<MyStruct>vec;
             vec.emplace_back(arg1, arg2);       // don't compile.
             ```
-        2. ```std::make_unique```, cuz arg can be deduced as things that can cause narrowing, e.g., int, but actually char. But **works with std::unique_ptr<T>(new T())**
-            ```cpp
-            struct Foo{
-                char i; 
-            };
-            std::make_shared<Foo>(i);
-            ```
+        2. **[!]** ```std::make_unique```, **cuz arg can be deduced as things that can cause narrowing**, e.g., int, but actually char. But **works with std::unique_ptr<T>(new T{1,2})**. Verified. [See code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/crash.cpp)
 
 6. Evolution of ctor
     - C++98: constructor + initializer list

@@ -371,8 +371,9 @@
     - -n for numbers, by default, it's by the first number before space 
     - -r for reverse
     - -h for sorting human readable inputs, i.e, reads K, M,G ...
-        ```shell script
-          du -h DIRECTORY | sort -h   #if you use -n it's not gonna work
+        ```shell
+        du -h DIRECTORY | sort -h   #if you use -n it's not gonna work
+        ```
     - -u unique entries, no repetition
     - -k and -t 
         ```shell script
@@ -382,7 +383,7 @@
     - **uniq alone needs input to be sorted**     
     - -c count how many are unique. 
 5. wc: word count
-
+6. ```du -ch *08-Mar*``` is to find the total size of certain files
 ========================================================================
 ## Control Flow 
 ========================================================================
@@ -525,6 +526,7 @@
 ========================================================================
 1. Bash Basics
     - show_addition_and_func_name
+    - delete
 
 ========================================================================
 ## General tips

@@ -371,20 +371,43 @@ Nanopb
         }
         ```
 
-2. put py::arr into py::dict
-    ```cpp
-    py::dict pybind_test(){
-        std::vector<double> vec {1.0, 2.0, 3.0};
-        auto vec_arr =  vector1D_to_numpy_array(vec); 
+2. write to dictionary
+    - **!** quirk
+        ```cpp
+        class Foo{
+            private: 
+                py::dict di_; 
+            public: 
+                void test_foo(){
+                    // has to be "foo" (const char*), cannot be std::string
+                    di["foo"] = bar;
+                }
+                std::thread th_;
+        }; 
+        // **!** It does look like we are modifying different dictionary on different threads
+        // but there might be data corruption
+        // so you need a cpp lock
+        std::vector<Foo> foo_vec (3); 
+        for (auto& foo: foo_vec){
+           foo.th_ = std::thread(&Foo::test_foo, &foo) ; 
+        }
+        for (auto& foo: foo_vec){
+           foo.th_.join() ; 
+        }
+        ```
+    - put py::arr into py::dict
+        ```cpp
+        py::dict pybind_test(){
+            std::vector<double> vec {1.0, 2.0, 3.0};
+            auto vec_arr =  vector1D_to_numpy_array(vec); 
 
-        py::gil_scoped_acquire acquire;
-        py::dict return_dict;
-        return_dict["hee"] = vec_arr; 
-        py::gil_scoped_release release;
-        return return_dict; 
-    };
-    ```
-
+            py::gil_scoped_acquire acquire;
+            py::dict return_dict;
+            return_dict["hee"] = vec_arr; 
+            py::gil_scoped_release release;
+            return return_dict; 
+        };
+        ```
 3. Get stuff out of py::dict:  you need to cast everything, once getting an object from a dictionary
     ```cpp
       py::array_t<uint8_t> input = arcomm_msg["raw_data"].cast<py::array_t<uint8_t>>();
@@ -435,7 +458,7 @@ Nanopb
           return f("x"_a=1, "y"_a=2, **kwargs); // duplicate ** after keyword
       });
       ```
-    - longer version
+    - longer version. **!** to make it cpp safe, we need to have a lock to protect the gil!
       ```cpp
       //Python
       def cb (dict):
@@ -452,11 +475,12 @@ Nanopb
         py::class_<Foo>(m, "Foo")
           .def("registerCallback", &Foo::registerCallback, "doc");
       };
-      // call the python callback
-      // release gil_scoped_lock held by python so we can call the callback, then let python reacquire it
-      py::gil_scoped_release release;
-      cb_(dict);
+
+      // lock to protect gil object, since it's not cpp thread safe
+      std::unique_lock<std::mutex> ul(mtx); 
       py::gil_scoped_acquire acquire;
+      cb_(dict);
+      py::gil_scoped_release release;
       ```
 
 2. Do we need custom deleter for del in python?  - No.
@@ -482,10 +506,8 @@ Nanopb
 ### Multi-threading
 1. Python just is just like a single-core processor doing context switching.
 2. GIL is held by ```Python thread```when you go to C++ python and comes back to Python,
-    0. Before cpp calls python callbacks, the gil has to be released. (either you release it or just call it.) Then, each callback will automatically try to acquire the gil. 
-    1. do ```py::gil_scoped_release release;``` to release the lock into cpp space
+    1. do ```py::gil_scoped_release release;``` to release the lock into cpp space. Then acquire gil when you need to interact with python
        - check source code, this is **RAII**, so it's valid only for that space
-    2. execute the C++ function
     3. check GIL held status
       ```python
       auto report_gil_status = []() {

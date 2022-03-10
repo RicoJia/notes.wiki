@@ -10,6 +10,7 @@
         2. pub_sub()
         3. sub_bind_spin
         4. test_server
+        5. remap
     - [test_launch.launch](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/launch/test_launch.launch)
         - rosparam, param
     - Additional Notes: 

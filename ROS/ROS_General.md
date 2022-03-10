@@ -64,17 +64,12 @@
 ### Basics
 1. shut down ros with signal ```rospy.signal_shutdown("Action Ser    ver not Available!")```
 
-2. ```rosrun pkg_name node_name```	
-    -  Remapping: ```rosrun turtlesim turtlesim_node __name:=my_turtle```
-    - rosnode kill node_name can kill a node. 
-
-3. ```rosnode info```
-4. To make your python file to be ros file, 
+2. To make your python file to be ros file, 
     1. **no .py**, cuz in linux suffix doesnt matter
     2. ```shbang #!/usr/bin/env python``` 
     3. ```chmod 775 node``` 
 
-5. robot_state_publisher: transforms joint states to TF2, given "robot_description"
+3. robot_state_publisher: transforms joint states to TF2, given "robot_description"
 
 ========================================================================
 ## Publisher,  Publisher, Topic
