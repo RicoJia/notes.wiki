@@ -38,4 +38,9 @@
 ## Navigation 
 ========================================================================
 1. [gmapping](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/development_notes.md)
+    - base_scan 
+    - 2d lidar 
+    - map msg
+        - Error subscribing: Character [ ] at element
+
 
