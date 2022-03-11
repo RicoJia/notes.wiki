@@ -772,8 +772,8 @@
 1. Basic Example 
     ```cpp
     std::stack <int> stack
-    stack.push_back()
-    stack.pop_back()
+    stack.push()
+    stack.pop()
     ```
 
 ### Queue

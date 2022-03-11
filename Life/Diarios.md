@@ -17,3 +17,8 @@ Ayer tuve una intrevista con Diligent robotics, **la penultima**. Habia Una chic
     - el elevador
     - mencionar
     - concentrarse en (concentrate on)
+
+- 2022-03-10
+Anteayer (Martes) Tuve una intrevista con Amazon Robotics. Una gran pregunta: disena un systema para representar varias robots y pods, y obstaculos. Use raw pointers y las primeras dos preguntas fueron facilon. Y la ultima, BFS para la planificacion de ruta, estuve atrapado alla pero le explique al tipo lo que pensaba, y veremos como sale
+    - atrapado (stuck)
+
