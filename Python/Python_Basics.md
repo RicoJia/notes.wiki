@@ -752,26 +752,10 @@
 
 ### List 
 1. create a list
-    1. By reference ```ls1 = ls2```
-    2. Copy (**must require .copy()**) 
-       ```python3
-       ls1 = ls2.copy()
-       ls1 = list(ls2)
-       ``` 
     3. With n elements: ```ls = ["ls1"]*10```
         - ```[None] * 3``` gives ```[None, None, None]``` 
         - But in other cases (mutables), you're creating lists of **references to lists**: ```ls = [[]] * 2``` has 2 refs to the same list. So if you do ```ls[0].append(1)```, you will see ```ls - [[1], [2]]```. 
             - To avoid, ```ls = [[] for _ in range(2)]```
-    4. List Comprehension (lists made up of many loops)
-        ```python
-        ls = [num for num in ls if len(num) > 5]
-       
-        ls = [1,2,3]
-        ls2 = [4,5,6,7]
-        [(i,j) for i in ls for j in ls2]  #(1,4), (1,5), (1,6), (1,7)...
-        ```
-        - if else in place: ```ls = [i+1 if i < 5 else i-1 for i in range(10)]```
-        - But **No way to make if elif, else in one line**
 
 2. Loop through multiple lists at the same time
     ```python
@@ -1273,6 +1257,7 @@ pushing to the same heap, will see.
     - List 
         1. None in list 
         2. Sort
+        3. list reverse. 
     - deep copy
 
 9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
