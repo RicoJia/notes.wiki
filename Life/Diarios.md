@@ -20,5 +20,27 @@ Ayer tuve una intrevista con Diligent robotics, **la penultima**. Habia Una chic
 
 - 2022-03-10
 Anteayer (Martes) Tuve una intrevista con Amazon Robotics. Una gran pregunta: disena un systema para representar varias robots y pods, y obstaculos. Use raw pointers y las primeras dos preguntas fueron facilon. Y la ultima, BFS para la planificacion de ruta, estuve atrapado alla pero le explique al tipo lo que pensaba, y veremos como sale
+Hoy Justine viene a SD para visitar, a las 10 de la noche
     - atrapado (stuck)
+
+- 2022-03-17, jueves
+Hace un tiempo q no escribo diarios, aqui es lo q paso en la semana pasada. 
+    1. 3-11, el viernes, trate de ultimar ReID pero no pude por casos extremos. Y luego JE y yo fuimos a Luxe boba para el tofu y la boba, y 7 grand y tomamos algunos canas. Regresamos a la casa y ella vomitio por el mareo. 
+        - casos extremos (edge cases)
+    2. 3-12 el sabado, Fuimos a Vons y Walmart, Compramos comestibles, incluyendo los para breakfast burritos
+        - Comestibles, groceries
+        - botana: snacks
+    3. 3-13 el domingo, Fuimos a 99-ranch para comestibles asiaticos, vi varias botanas interesantes. Antes fuimos a una tienda de boba, y vi 名侦探柯南！Que emocion
+        - motion sickness: mareo
+        - que emocion: what a thrill
+    4. 3-14 el lunes: tuve una intrevista con torc robotics. Fue una intrevista muy amigable. Hubo una pregunta para Kalman Filter, pero la hicieron simple. Hubo momentos q me esforce entender las supociciones, pero los preguntas de programar son facilones. Luego, JE y yo fuimos crunch fitness
+        - make an effort to: esforsarse
+        - assumptions: supociciones
+    5. 3-15: el martes. las compra compulsivas. JE compro ropas para trabajar, y yo hice algo revoluncionario: ropas mas "juvenil" para JE. Tomamos cafe tambien, y el fin de dia vimos una pelicula. 
+        - shopping spree: las compra compulsivas
+        - juvenil: juvenile
+    6. 2022-03-16 el miercoles: hicemos un plan, y en la tarde fuimos a little italy. tomamos cafe, y aprendi q TORC me rechazo, pq no pude finalizar la pregunta en el tiempo que esperaban. Luego fuimos a Sushi2, vimos el atardecer, compramos comestibles, y regresamos a la casa. Descansaron y vimos una peli de animales
+        - aprender: I learned (heard) that
+        - rechazar: reject
+
 
