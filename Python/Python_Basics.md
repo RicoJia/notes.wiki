@@ -13,14 +13,11 @@
         ```
         - nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
 
-2. Scope
-    1. Function and local scopes are the same as cpp
-    2. If doesn't count as a "new scope", since it's checked only at run time, you can have: 
-        ```python
-        if True: 
-            x=123
-        print(x)
-        ```
+2. Scope, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
+    - test if scope
+    - create_global, read_global
+
+
 3. For loop 
     - enumeration: to access element and index at the same time
       ```python
@@ -86,67 +83,18 @@
 ========================================================================
 ## Keywords and Operators
 ========================================================================
-1. del
-    ```python
-    # case 1: delete an element from dictionary/list
-    result = {}
-    del result[topic]  
-
-    #case 2: delete a tuple
-    my_tuple = (1,2,3)
-    del my_tuple
-
-    #case 3 delete variable
-    my_var = 5
-    del my_var
-
-    #case 4: delete a user-defined variable
-    del my_obj
-    ``` 
-    - You can't delete items from tuples/strings, cuz they're immutables. 
+1. del, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    - test_tuples
 
 2. ```return``` keyword: automatically return none
 
 3. ```with``` keyword
-  - a context manager has ```__enter``` and ```__exit``` 
-  - with will first call ```__enter```, then the code inside, then ```__exit```
+    - a context manager has ```__enter``` and ```__exit``` 
+    - with will first call ```__enter```, then the code inside, then ```__exit```
 
-4. ```is```: used to identify if two objects are the same object. 
-  - ```==``` is to compare their values
-  - Cases
-    ```python
-
-    True is True  #see True, because True is an object
-    None is None  # see True
-    
-    [] == []      #because list is mutable, == should be used
-    {} == {}      #because dict is mutable, == should be used.
-
-    [] is []      # see false
-    {} is {}      # see false
-    
-    '' == ''      
-    '' is ''      # string is immutable (once created, value never changes), refers to the same memory location
-
-    () == ()
-    () is ()      # tuple is immutable as well
-    ```
-
-5. global makes a local variable global
-  - Create a global variable inside a function
-    ```python
-    def func():
-      global i = 1
-    print i;
-    ```
-  - Change the value of a global variable
-    ```python
-    x = 123
-    def func():
-      global x = 1
-    ```
-
-6. ```is``` is to check if the two objects have the **same memory address**, ```==``` is to check deep copies
+4. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - ```test is```
+              
 
 7. Keyword ```in```: 
     1. test if a contaienr has a value: 
