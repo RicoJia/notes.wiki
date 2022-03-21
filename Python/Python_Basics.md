@@ -1222,7 +1222,10 @@ pushing to the same heap, will see.
         2. Sort
     - deep copy
 
-9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
     - format function 
     - joint function
+
+10. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - ignore warning
 
