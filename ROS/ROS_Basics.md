@@ -17,6 +17,7 @@
         - [another node](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/scripts/test_2d_scan.py) 
             1. private namespace
             2. latched topic
+            3. Publish laser scan msg
     - Additional Notes: 
         1. ```source devel/setup.bash```: contains project-specific env variables. There's a global ```source devel/setup.bash```
         2. double tab to auto complete rosservice call /service_name
