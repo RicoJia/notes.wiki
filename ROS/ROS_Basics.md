@@ -13,12 +13,19 @@
         5. remap
     - [test_launch.launch](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/launch/test_launch.launch)
         - rosparam, param
+    - [rospy example](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/motion_controller.py)
+        - [another node](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/scripts/test_2d_scan.py) 
+            1. private namespace
+            2. latched topic
     - Additional Notes: 
         1. ```source devel/setup.bash```: contains project-specific env variables. There's a global ```source devel/setup.bash```
         2. double tab to auto complete rosservice call /service_name
 
 2. TF
     - [test_tf.cpp](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/src/test_tf.cpp)
+    - message_filter? 
+        - The tf::MessageFilter will take a subscription to any ros Message with a Header and cache it until it is possible to transform it into the target frame. Once data is ready, you can transform it to ```target_frame_```. 
+        [see tutorial](http://wiki.ros.org/tf/Tutorials/Using%20Stamped%20datatypes%20with%20tf%3A%3AMessageFilter)     
 
 ### Misc Commands 
 1. see all ros commands ```export | grep ROS```

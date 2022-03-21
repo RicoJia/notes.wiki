@@ -226,6 +226,80 @@ There're errors in modern computers. We don't want A such that a small disturb o
         </p>
 
 ========================================================================
+## Lee Algebra 
+========================================================================
+1. [Lee Algebra](https://jiangren.work/2019/08/09/SLAM%E5%9F%BA%E7%A1%803-%E6%9D%8E%E7%BE%A4%E5%92%8C%E6%9D%8E%E4%BB%A3%E6%95%B0/)
+    - Theory 
+        - [Nice Intro](https://tianchi.aliyun.com/forum/postDetail?postId=77415)
+        - [Rotation Matrix Derivative](https://xiaotaoguo.com/p/lee-algebra-derivative-examples/)
+
+2. Basic Properties: 凤姐咬你（封闭，结合律 a+(b+c), 幺元（Identity), 逆
+    - 4 ways to represent rotation: 
+        1. Rotation matrix (not closed for addition)
+        2. Lie Algebra (李代数), unit vector space of rotation axes 
+        3. Quaternion
+        4. Euler angles
+            - Gimbal lock: rotation in 3D space can be represented in the frames of 3 gimbals. But when the three gimbals are on the same planes, rotations in only 2 dimensions can be represented. 
+                <p align="center">
+                <img src="https://around-the-corner.typepad.com/.a/6a0163057a21c8970d017743e0b713970d-pi""" height="300" width="width"/>
+                </p>
+
+    - Inverse: ```R*R^T = I```
+
+3. Derivative of R 
+
+    1. hat operator and skew symmetric matrices
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/159138299-4e966c76-c0b1-4d1f-b2e4-394e74ca0d03.jpg""" height="200" width="width"/>
+        </p>
+
+    2. R can be represented as ```exp(W^ t)```, which is a Lie group (李群, smooth because of t)
+        - ```R'R^T``` is skew symmetric, if ```R``` has ```theta```
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/159138300-d4dfcd49-cbb7-4ade-948c-ccd3621560cf.jpg""" height="300" width="width"/>
+            </p>
+
+        - so ```R(theta) = exp(W^ theta)```, 注：t below should be ```theta```
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/159138301-42238c2c-9552-4c6d-aea7-df6d3c949136.jpg""" height="400" width="width"/>
+            </p>
+
+    3. ```d[exp(W^ theta)]/dt = W^*exp(W^ theta)```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/159138302-4a40c9a0-8fbd-4111-9f6c-974073e1d165.jpg""" height="300" width="width"/>
+        </p>
+
+    4. Rodrigues formula, represent ```exp(W^ theta)``` using theta and ```W^```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/159138303-116631b1-167c-4a22-8355-a8ab364edfaf.jpg""" height="400" width="width"/>
+        </p>
+
+        - Using these properties
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/159138305-c035eaed-955b-44e5-b3c2-8e982256a993.jpg""" height="200" width="width"/>
+            </p>
+
+        - Derivative of R: ```phi = ln(R)```
+
+4. ```T```'s representation: SE(3), where ```ksi``` is ```[p1, p2, p3, theta1, theta2, theta3]```
+    - T can be represented as matrix exp, too. **matrix exponential**: ```exp(A) = sum(1/factorial(n) * A^n)```
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/159140785-8994396e-9d3a-4b63-93f2-47ad71255589.jpg""" height="300" width="width"/>
+        </p>
+
+    - Proof: write it out
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/159140786-251a586f-080e-4f87-9f0e-babc207a8b53.jpg""" height="500" width="width"/>
+        </p>
+
+    - using the same properties (note ```phi``` is ```w``` above), you can prove it
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/159140787-a9b71a6c-5b0d-4955-bbba-627c6270adf1.jpg""" height="200" width="width"/>
+        </p>
+
+
+
+========================================================================
 ## Misc
 ========================================================================
 1. Bhattacharya distance: better than Mahalanobis Distance (whose standard deviation is the same.)

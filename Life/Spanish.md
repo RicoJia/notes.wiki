@@ -481,6 +481,22 @@
     - as part of the content we're creating: como parte de todo el contenido estamos creando
     - don't take off (stay tuned) from this channel: no se despeguen de este canal
 
+5. We came for a fritter: fuimos por un bonuelo
+    - anyone: cualquier persona
+    - came here to sit, taking some fresh air: vine a sentarme y tomar el aire
+    - talk for a while: platicar un rato
+    - came to buy clothes: vine a comprar ropa
+    - ate wings: comi alitas
+    - My day off: mi dia libre
+    - I'm glad: me da gusto
+    - do the dishes: lavar trastes
+    - I spent the whole day drinking coffee: me la paso todo el dia tomando cafe
+    - right now: ahora mismo
+    - you can call me rico: me puedes decir rico 
+    - For the most part: la mayor parte
+    - hung the clothes: colgue la ropa
+    - get somebody watch some a series: me puse a ver una serie
+    - what do you recommend me eating? que me recommiendan comer
 ========================================================================
 ## Mascota 
 ========================================================================
