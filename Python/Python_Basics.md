@@ -1206,6 +1206,7 @@ pushing to the same heap, will see.
         1. None in list 
         2. Sort
         3. list reverse. 
+        4. Initialize 2D list, do not use *, use list comprehension
     - deep copy
 
 9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
