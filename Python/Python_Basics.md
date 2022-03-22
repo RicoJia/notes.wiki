@@ -70,14 +70,15 @@
             stats.dump_stats('blob_tracker_test.prof')
         ```
 10. [pysimple gui](https://pysimplegui.readthedocs.io/en/latest/screenshots_demos/)
+
+11. math 
+    - [Math functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - [np](https://github.com/RicoJia/notes/blob/master/examples/python_examples/np.py)
+
 ### Philosophy
 1. flaws of the python repo: 
     1. so many files with the same name - if you're not familiar, you will be easily confused. do Repo_Module.py
 
-========================================================================
-## Math
-========================================================================
-1. ```divmod(x,y)```
 
 ========================================================================
 ## Keywords and Operators
