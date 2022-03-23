@@ -102,13 +102,6 @@
     1. ```source setup.bash; rosrun rqt_plot rqt_plot``` 
     2. then, you add exact msg (name/subfields)to it. you can check the name by rostopic echo
     3. if the topic you specified does not exist **when you launch**, then it will not show that topic and you will have to manually select it.
-    4. Launch it in launchfile
-        ```xml
-        <node name="pos_vel_plot"
-              pkg="rqt_plot"
-              type="rqt_plot"
-              args="/turtle1/pose/theta /turtle1/pose/x /turtle1/pose/y" />
-        ```
 
 4. use latched topic (last message will be sent to any new subscriber), as in: 
     ```python
