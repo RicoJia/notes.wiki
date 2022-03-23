@@ -334,6 +334,7 @@
 1. [good read](https://www.bfilipek.com/2015/02/non-static-data-members-initialization.html). For more info about initialization basics, check out c++_basics
 
 2. When Initializer List must be used (**Not to be confused with std::initializer_list**)
+    - list initializer is to "unify" initialization. So, it wors with ctors with different args. e.g, ```vector{beg, end}``` also works. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/stdvector.cpp)
     - for const members, you need to use initializer list. Reasons is we don't need to default construct it. 
     - reference members must be initialized using initializer list. 
         ```cpp
