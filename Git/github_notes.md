@@ -17,7 +17,7 @@ Resources:
        - git add, git commit
        - git push origin NEW_BRANCH   #you can see you've pushed to a new branch
        - comapre and make pull request, so in the pull request tab, you can see it. # the owner can merge 
-  #the pull request 
+    #the pull request 
     ```
 - Fix Bugs
     ```shell script
@@ -198,6 +198,7 @@ Resources:
     ```bash
       git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
       git stash list                                  #check out a list of stashes, what is stashed from which branch. 
+      # you can see the stashes, then apply it. 
       git stash apply stash@{0}                       #you can save the changes back to your branch. Note: this step does not remove the stash
       git stash drop stash${1}                                   #to  dump stash here.
       git merge branchB                               #on branch B, merging branch A

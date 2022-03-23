@@ -14,6 +14,16 @@
     wT x2 = b2
     projection on normal vector, w: w(x1 - x2)/||w|| = (b1-b2)/||w||
     ```
+
+5. In numerically stable sigmoid: 
+    ```
+    1/(1+exp(-x)) # works with x -> +inf, so it goes to 1, but when x-> -inf, it should go to zero, it may overflow and x -> 1. 
+    ```
+    - sol: 
+    ```
+    exp(x)/(1+exp(x)) for x<0
+    ```
+
 ========================================================================
 ## Basic Calculus
 ========================================================================

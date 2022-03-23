@@ -71,10 +71,10 @@
         ```
 10. [pysimple gui](https://pysimplegui.readthedocs.io/en/latest/screenshots_demos/)
 
-11.  Math
-    1. division, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
-    2. 
-
+11. math 
+    - [Math functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - [np](https://github.com/RicoJia/notes/blob/master/examples/python_examples/np.py)
+    - division, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
 
 ### Philosophy
 1. flaws of the python repo: 
@@ -1206,9 +1206,13 @@ pushing to the same heap, will see.
         1. None in list 
         2. Sort
         3. list reverse. 
+        4. Initialize 2D list, do not use *, use list comprehension
     - deep copy
 
-9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
     - format function 
     - joint function
+
+10. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - ignore warning
 
