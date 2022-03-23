@@ -79,6 +79,6 @@
 
 4. Yes, with ```H = Y' X' ^ T```, we can find ```R = V U^T``` (```H = U E V^T```) such that ```Tr(H) = Tr(AA^T)```. Note ```X' = [ (x1- ux) | (x2 - ux) | ... ]```. ```t = ux - R*uy```
     <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/159785129-f7782c88-4b84-4f7a-9dca-5662f2191c47.jpg""" height="700" width="width"/>
+    <img src="https://user-images.githubusercontent.com/39393023/159807710-63addff3-753d-4976-9a41-885584ffc368.jpg""" height="700" width="width"/>
+    <figcaption align="center">caption</figcaption>
     </p>
-
