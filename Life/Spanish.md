@@ -1,3 +1,16 @@
+1. caramel, guava, taste like cornflour: caramelo y guayaba saben como a maicena
+    - But it rinses the sweetness from the fritter. Te quita lo dulce del bonuelo
+    - A stew: guiso
+    - pedestrian: andador
+    - Do you recommend me going there? Me recommiendas ir alla? 
+    - with this weather what do you feel like doing? Con este clima que se te antoja hacer
+    - go to bed watching a movie. Acostarme viendo una pelicula
+    - Nice and warm: calientito
+    - I want to go for my jacket: quiero ir por mi chamarra
+    - cover myself: taparme
+    - galleta: cookies
+    - christmas lights that haven't been removed yet: las luces navidades que todavia no quitan
+
 ========================================================================
 ## Vida Cotidiana 
 ========================================================================

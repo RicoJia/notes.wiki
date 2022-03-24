@@ -57,3 +57,28 @@
             <figcaption align="center">caption</figcaption>
             </p>
 
+========================================================================
+## ICP 
+========================================================================
+### SVD Method
+1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/159785120-11526a16-8f78-4415-b335-98cd20d3ada7.jpg""" height="700" width="width"/>
+    </p>
+
+2. For getting R, we can simplify the problem to 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/159785125-9704ef5e-2dba-4718-9a8c-9f6462bfa712.jpg" height="400" width="width"/>
+    <figcaption align="center">Now we have only 1 term!</figcaption>
+    </p>
+
+3. Two get the argmax of the above term, we can consider that term to ```Tr(AA^T)``` form. Then we're golden. However, we also need: ```Tr(AB) = Tr(BA)```
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/159785127-189fc2cd-3604-4ebf-8ecf-a15574aeb54e.jpg""" height="800" width="width"/>
+    </p>
+
+4. Yes, with ```H = Y' X' ^ T```, we can find ```R = V U^T``` (```H = U E V^T```) such that ```Tr(H) = Tr(AA^T)```. Note ```X' = [ (x1- ux) | (x2 - ux) | ... ]```. ```t = ux - R*uy```
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/159807710-63addff3-753d-4976-9a41-885584ffc368.jpg""" height="700" width="width"/>
+    <figcaption align="center">caption</figcaption>
+    </p>
