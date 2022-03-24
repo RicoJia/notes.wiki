@@ -256,6 +256,7 @@ Resources:
     - **git diff ignoring white space** ```git diff -w develop feature ```
     - **checking diff between current commit and last commit** ```git diff HEAD^ HEAD```, ^ means one prior commit
     - git diff file: see what's changed
+    - ```git --no-pager diff --name-status origin/develop``` will show on the screen what pkgs have been changed
 
 - ```git log``` : show commit history
 - ```git show FILE_NAME```: show the file content; ```git show``` just shows **files changed from the previous commits!!**
