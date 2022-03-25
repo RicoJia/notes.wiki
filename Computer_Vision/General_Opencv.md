@@ -99,7 +99,7 @@
     - use this: 
         ```python
         cv2.imshow(np_image)
-        cv2.waitKey(0)  #in milliseconds
+        cv2.waitKey(0)  #in milliseconds. To avoid gray windows, put 100 instead of 1
         ```
 
 4. ```cv2.imencode('.jpg', px_data, )[1].tofile(path)```
