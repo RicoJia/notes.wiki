@@ -431,7 +431,11 @@
         print_param_value "$1" "$2" # Parameter $1 and $2 during execution
         ```
       
-3. Conditional, if
+3. Conditional, if. [see code](https://github.com/RicoJia/notes/blob/master/examples/bash_examples/bash_basics.sh)
+    1. basics
+        - spacing matters, [[]] is an alias for test, new line is equivalent to ;
+        - "" keeps one string with spaces intact
+        - eq, lt; = for comparing strings, == is bash only
     2. ```$?``` is a special operator, returns the execute status of the most recent command. it may return > 1. 
     3. **This is in help test**: ```if [[ -f FILENAME ]]```
         - ```-f```  check if file exits (regular type), 
