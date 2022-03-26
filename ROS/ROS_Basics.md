@@ -31,6 +31,7 @@
 
 3. [test_tf.cpp](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/src/test_tf.cpp)
     - Affine Transforms 
+    - Convert ```Eigen::Affine3d``` to ```tf::Transform```: [see code](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
 
 4. Laser Scans 
     - [Basic Parsing](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/tests/test_2d_scan_processor.cpp)
