@@ -61,7 +61,7 @@
 ## ICP 
 ========================================================================
 ### SVD Method
-1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. 
+1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. **Errata: should be miu_x-Rmiu_y - t**!!
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/159785120-11526a16-8f78-4415-b335-98cd20d3ada7.jpg""" height="700" width="width"/>
     </p>
@@ -77,8 +77,9 @@
     <img src="https://user-images.githubusercontent.com/39393023/159785127-189fc2cd-3604-4ebf-8ecf-a15574aeb54e.jpg""" height="800" width="width"/>
     </p>
 
-4. Yes, with ```H = Y' X' ^ T```, we can find ```R = V U^T``` (```H = U E V^T```) such that ```Tr(H) = Tr(AA^T)```. Note ```X' = [ (x1- ux) | (x2 - ux) | ... ]```. ```t = ux - R*uy```
+4. Yes, with ```H = Y' X' ^ T```, we can find ```R = V U^T``` (```H = U E V^T```) such that ```Tr(H) = Tr(AA^T)```. Note ```X' = [ (x1- ux) | (x2 - ux) | ... ]```. ```t = ux - R*uy```. **Errata: should be t = miu_x - R*miu_y**
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/159807710-63addff3-753d-4976-9a41-885584ffc368.jpg""" height="700" width="width"/>
     <figcaption align="center">caption</figcaption>
     </p>
+

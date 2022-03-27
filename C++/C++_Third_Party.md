@@ -687,6 +687,7 @@ Nanopb
             ```cpp
             Vector3f w(1.0f, 2.0f, 3.0f); 
             ```
+        - col normalized. [see code](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
     2. Initialization
         ```cpp
         A << 1.0, 2.0, 3.0, 

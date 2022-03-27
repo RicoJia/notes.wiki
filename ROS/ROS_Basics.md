@@ -16,8 +16,9 @@
     - [rospy example](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/motion_controller.py)
         - [another node](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/scripts/test_2d_scan.py) 
             1. private namespace
-            2. latched topic
+            2. latched topic (may not be a good idea for anything related to tf, because if your tf changes, the latched topic will be too old and will not be used)
             3. Publish laser scan msg
+            4. launch a node
     - Additional Notes: 
         1. ```source devel/setup.bash```: contains project-specific env variables. There's a global ```source devel/setup.bash```
         2. double tab to auto complete rosservice call /service_name
@@ -31,7 +32,11 @@
 
 3. [test_tf.cpp](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/src/test_tf.cpp)
     - Affine Transforms 
-    - Convert ```Eigen::Affine3d``` to ```tf::Transform```: [see code](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
+    - [tf used in icp project](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
+        - Convert ```Eigen::Affine3d``` to ```tf::Transform```: 
+        - publish "static" transform
+    - publish anything related to tf periodically, do not use latched topic
+    - 
 
 4. Laser Scans 
     - [Basic Parsing](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/tests/test_2d_scan_processor.cpp)
