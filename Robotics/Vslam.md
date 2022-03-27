@@ -83,3 +83,20 @@
     <figcaption align="center">caption</figcaption>
     </p>
 
+5. Advantages, Disadvantages
+    - ```svd``` does something, but it is not good enough for scan matching.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/160262331-5832a94a-384c-4ce2-9b80-6593874f7d97.png""" height="400" width="width"/>
+        <figcaption align="center">Before ICP-SVD Matching</figcaption>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/160262330-09feb880-8d6d-4b1e-b657-08aa408a828c.png""" height="400" width="width"/>
+        <figcaption align="center">After ICP-SVD Matching</figcaption>
+        </p>
+    - advantages:
+        1. simple calculation.
+    - Disadvantages:
+        1. initial positions matter, because we are just trying to minimize over all points. So if two point clouds are too far off, we may not be able to align them.
+
+

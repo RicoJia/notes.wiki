@@ -125,17 +125,11 @@
         - ```(1 or 3) is 1```, weird logic, **Don't write it this way!**
     
 12. Assignment ```=```
-    - **Different from C++**: referenced object don't change if you assign the reference to something else
-        ```python
-        a = ls
-        a = ls2
-        ```
-
+    - **Different from C++**: referenced object don't change if you assign the reference to something else. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
         <p align="center">
         <img src="https://i.stack.imgur.com/FdaCu.png" height="200" width="width"/>
         </p>
 
-    - **No easy way to referene part of a list** 
     - Function pass by reference: [link](https://stackoverflow.com/questions/986006/how-do-i-pass-a-variable-by-reference)
         - variables are passed in by reference. 
         - However the outside can see changes only in **mutable variables** 
