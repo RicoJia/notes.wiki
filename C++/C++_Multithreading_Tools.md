@@ -3,6 +3,7 @@
 ========================================================================
 ## Condition Variable
 ========================================================================
+0. **NOT RECOMMENDED because you might get notified before the listener thread starts!**. use ```std::promise<void>```
 1. Say you have two functions, that one function depends on another
     - You need an mtx, one lock guard, **at least one unique_lock**, and one condition variable
       - unique_lock so condition_variable can do ul.unlock(); 
