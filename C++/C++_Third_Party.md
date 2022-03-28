@@ -687,6 +687,7 @@ Nanopb
             ```cpp
             Vector3f w(1.0f, 2.0f, 3.0f); 
             ```
+        - col normalized. [see code](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
     2. Initialization
         ```cpp
         A << 1.0, 2.0, 3.0, 
@@ -725,6 +726,33 @@ Nanopb
             array.matrix(); //convert back to matrix
             ```
     5. Transforms (can be used on rotation, etc),[see here](https://dritchie.github.io/csci2240/assignments/eigen_tutorial.pdf)
+
+6. Advanced Operations
+    - Block operations
+        ```cpp
+        Array22f m;
+        m << 1,2,
+           3,4;
+        Array44f a = Array44f::Constant(0.6);
+
+        cout << "Here is the array a:" << endl << a << endl << endl;
+        // see 
+        Here is the array a:
+        0.6 0.6 0.6 0.6
+        0.6 0.6 0.6 0.6
+        0.6 0.6 0.6 0.6
+        0.6 0.6 0.6 0.6
+
+        a.block<2,2>(1,1) = m;
+        cout << "Here is now a with m copied into its central 2x2 block:" << endl << a << endl << endl;
+
+        // see 
+        Here is now a with m copied into its central 2x2 block:
+        0.6 0.6 0.6 0.6
+        0.6   1   2 0.6
+        0.6   3   4 0.6
+        0.6 0.6 0.6 0.6
+        ```
 
 
   

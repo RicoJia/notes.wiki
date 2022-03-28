@@ -431,25 +431,11 @@
         print_param_value "$1" "$2" # Parameter $1 and $2 during execution
         ```
       
-3. Conditional, if  
-    1. Basic
-        ```bash
-         if [[ "${UID}" -eq 0 ]]
-                 1. **you need spacing after if, before [[. ]]**. 
-                 2. **"" is used whenever the variable might contain space or is empty. This way, the entire thing is treated as a single argument** Else, the string might be broken into many. 
-                 3. -eq for equal, = for comparing strings, == is for bash only. -ne is not equal. != for strings.
-                    - **spacing matters, else it won't evaluate properly!!**
-                    -le is less than or equal to
-                 4. **You also need space for -eq, so it is a separate word.**
-                 5. UID is 0 if you execute the script as root, UID is a **shell built-in variable, not an environment variable**.  
-                 6. [[ is a **bash-only keyword. old way is [**
-         then     **this will be executed as long as the exit code of if is 0. So be careful with what\'s inside [[** 
-             echo "You're root. start installing software."
-         else     #**/newline is a command separate, same as ;**
-          echo "You're not root"
-         fi        #remember to close   
-        ```
-    1. ```[[ ]]``` is an **alias for ```test```**, a shell built-in command. So it's equivalent to having 3 arguments ```test ${VAR} == 'B'```
+3. Conditional, if. [see code](https://github.com/RicoJia/notes/blob/master/examples/bash_examples/bash_basics.sh)
+    1. basics
+        - spacing matters, [[]] is an alias for test, new line is equivalent to ;
+        - "" keeps one string with spaces intact
+        - eq, lt; = for comparing strings, == is bash only
     2. ```$?``` is a special operator, returns the execute status of the most recent command. it may return > 1. 
     3. **This is in help test**: ```if [[ -f FILENAME ]]```
         - ```-f```  check if file exits (regular type), 

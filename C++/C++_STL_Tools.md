@@ -1,9 +1,9 @@
 ========================================================================
 ## Numeric & Math
 ========================================================================
-1. ```<cmath>```
-    - std::ceil() - the next larger int
-    - std::floor() - the next smaller int
+1. [cmath](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/misc/cmath.cpp)
+    - ceil, floor
+    - cos, sin
 
 2. std::equal()     比较两个vector
 

@@ -61,7 +61,7 @@
 ## ICP 
 ========================================================================
 ### SVD Method
-1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. 
+1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. **Errata: should be miu_x-Rmiu_y - t**!!
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/159785120-11526a16-8f78-4415-b335-98cd20d3ada7.jpg""" height="700" width="width"/>
     </p>
@@ -77,8 +77,35 @@
     <img src="https://user-images.githubusercontent.com/39393023/159785127-189fc2cd-3604-4ebf-8ecf-a15574aeb54e.jpg""" height="800" width="width"/>
     </p>
 
-4. Yes, with ```H = Y' X' ^ T```, we can find ```R = V U^T``` (```H = U E V^T```) such that ```Tr(H) = Tr(AA^T)```. Note ```X' = [ (x1- ux) | (x2 - ux) | ... ]```. ```t = ux - R*uy```
+4. Yes, with ```H = Y' X' ^ T```, we can find ```R = V U^T``` (```H = U E V^T```) such that ```Tr(H) = Tr(AA^T)```. Note ```X' = [ (x1- ux) | (x2 - ux) | ... ]```. ```t = ux - R*uy```. **Errata: should be t = miu_x - R*miu_y**
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/159807710-63addff3-753d-4976-9a41-885584ffc368.jpg""" height="700" width="width"/>
     <figcaption align="center">caption</figcaption>
     </p>
+
+5. Advantages, Disadvantages
+    - ```svd``` does something, but it is not good enough for scan matching.
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/160262331-5832a94a-384c-4ce2-9b80-6593874f7d97.png""" height="400" width="width"/>
+        <figcaption align="center">Before ICP-SVD Matching</figcaption>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/160262330-09feb880-8d6d-4b1e-b657-08aa408a828c.png""" height="400" width="width"/>
+        <figcaption align="center">After ICP-SVD Matching</figcaption>
+        </p>
+    - advantages:
+        1. simple calculation.
+    - Disadvantages:
+        1. initial positions matter, because we are just trying to minimize over all points. So if two point clouds are too far off, we may not be able to align them.
+
+### Gauss Newton Method
+1. We're trying to minimize the function: ```1/2 sum[(xi - T*yi)^2]```. (sum of squared error, e), in terms of params ```epsilon = [tx, ty, tz, theta_x, theta_y, theta_z]```
+2. For a single pair ```xi - (R*yi - t)```, Take derivative wrt epsilon, we can get J, in the following form, using the R's derivative from right disturbance 
+3. But we are trying to get sum of squared errors. So, we need to sum up ```(Ji^TJi)```, and ```J^T*e```. 
+4. Update ```t```, ```R``` using the right disturbance
+5. Full thing
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/160329745-76fdedaf-2667-4da7-9572-26ee0bfa1eb8.jpg""" height="700" width="width"/>
+    </p>
+
