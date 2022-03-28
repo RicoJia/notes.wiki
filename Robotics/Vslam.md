@@ -99,4 +99,13 @@
     - Disadvantages:
         1. initial positions matter, because we are just trying to minimize over all points. So if two point clouds are too far off, we may not be able to align them.
 
+### Gauss Newton Method
+1. We're trying to minimize the function: ```1/2 sum[(xi - T*yi)^2]```. (sum of squared error, e), in terms of params ```epsilon = [tx, ty, tz, theta_x, theta_y, theta_z]```
+2. For a single pair ```xi - (R*yi - t)```, Take derivative wrt epsilon, we can get J, in the following form, using the R's derivative from right disturbance 
+3. But we are trying to get sum of squared errors. So, we need to sum up ```(Ji^TJi)```, and ```J^T*e```. 
+4. Update ```t```, ```R``` using the right disturbance
+5. Full thing
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/160329745-76fdedaf-2667-4da7-9572-26ee0bfa1eb8.jpg""" height="700" width="width"/>
+    </p>
 
