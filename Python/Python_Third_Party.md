@@ -11,7 +11,6 @@
 ========================================================================
 ## Numpy
 ========================================================================
-
 ### numpy array
 2. c-contiguous array: array's rows are contiguous. f-contiguous (fortran) is columns are contiguous.
 
@@ -217,92 +216,94 @@
            [-1.23204345, -1.75224494]])
     ```
 
-6. np array
-    ```python
-    # access 
-    arr = np.zeros((2,3,3))
-    arr[1,2,3] =1
-    # see a whole dimension 
-    arr[1,2]    # see array([0., 0., 1.])
-    # a tuple can access np array
-    ls = [1,2]
-    arr[tuple(ls)]  #see array([0., 0., 1.])
+6. np array. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/np/np_basics.py)
+    - invert a np array 
+    - Other examples
+        ```python
+        # access 
+        arr = np.zeros((2,3,3))
+        arr[1,2,3] =1
+        # see a whole dimension 
+        arr[1,2]    # see array([0., 0., 1.])
+        # a tuple can access np array
+        ls = [1,2]
+        arr[tuple(ls)]  #see array([0., 0., 1.])
 
-    #shape 
-    print(arr.shape)    #see (4,)
-    # ndim a smart way, because arr doesn't necessarily have a row number
-    print(arr.ndim)     #see 1
+        #shape 
+        print(arr.shape)    #see (4,)
+        # ndim a smart way, because arr doesn't necessarily have a row number
+        print(arr.ndim)     #see 1
 
-    # stacking
-    arr1 = np.array([1,2,3])
-    # or creating an empty array: 
-    arr1 = np.array([]).reshape(0,3)
-    np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
+        # stacking
+        arr1 = np.array([1,2,3])
+        # or creating an empty array: 
+        arr1 = np.array([]).reshape(0,3)
+        np.stack((arr1, arr2), axis=-1) #[1, 1], [2,2], [3,3]
 
-    # has two random values
-    np.empty([2]) 
-    # same shape as arr
-    np.zeros_like(arr)
-    # copy an array 
-    arr2 = np.copy(arr)
+        # has two random values
+        np.empty([2]) 
+        # same shape as arr
+        np.zeros_like(arr)
+        # copy an array 
+        arr2 = np.copy(arr)
 
-    # default is float, which DISTORTED COLORS.
-    img = np.zeros((row_num, cln_num))
-    img = np.zeros((row_num, cln_num), dtype=int)
-    # or 
-    img = img.astype(np.int)
+        # default is float, which DISTORTED COLORS.
+        img = np.zeros((row_num, cln_num))
+        img = np.zeros((row_num, cln_num), dtype=int)
+        # or 
+        img = img.astype(np.int)
 
-    # Count non zeros: 
-    num = np.count_nonzero(arr)
+        # Count non zeros: 
+        num = np.count_nonzero(arr)
 
-    # array indexing using another array
-    a = np.array([1,1])
-    arr = np.eye(3)
-    arr[tuple(a.astype(int))]       #see 1
+        # array indexing using another array
+        a = np.array([1,1])
+        arr = np.eye(3)
+        arr[tuple(a.astype(int))]       #see 1
 
-    # masking, np masking (Boolean indexing: shows only indices with True. Not applicable to list)
-    arr = np.arange(5) #[0, ... 4]
-    arr > 3 # see [F, F, T, T, T]
-    arr[arr>3]  # actually applying a mask: showing only True ones
-    arr1 == arr2 # gives [True, False, ...]
-    np.array_equal(arr1, arr2)  #this gives the right T/F
+        # masking, np masking (Boolean indexing: shows only indices with True. Not applicable to list)
+        arr = np.arange(5) #[0, ... 4]
+        arr > 3 # see [F, F, T, T, T]
+        arr[arr>3]  # actually applying a mask: showing only True ones
+        arr1 == arr2 # gives [True, False, ...]
+        np.array_equal(arr1, arr2)  #this gives the right T/F
 
-    # reverse array
-    np.flip(mat, axis=0)
+        # reverse array
+        np.flip(mat, axis=0)
 
-    # Flatten 
-    array([[1., 2., 3.],
-       [0., 1., 0.],
-       [0., 0., 9.]])
-    arr.flatten()   # array([1., 2., 3., 0., 1., 0., 0., 0., 9.])
+        # Flatten 
+        array([[1., 2., 3.],
+           [0., 1., 0.],
+           [0., 0., 9.]])
+        arr.flatten()   # array([1., 2., 3., 0., 1., 0., 0., 0., 9.])
 
-    # inf
-    foo *= np.NINF
-    np.isinf(foo)
+        # inf
+        foo *= np.NINF
+        np.isinf(foo)
 
-    # transpose 
-    arr.transpose()
+        # transpose 
+        arr.transpose()
 
-    # dot product of two vectors
-    np.dot(arr1, arr2)
-    # applies element-wise multiplication
-    arr1*arr2 
+        # dot product of two vectors
+        np.dot(arr1, arr2)
+        # applies element-wise multiplication
+        arr1*arr2 
 
-    # Broadcasting: two different shaped arrays may be added together, if the last dimension matches
-   [1,2,3] +
-   [
-     [0,1,2],
-     [2,3,4]
-   ]    # each row is added by [1,2,3]
-    # or scalar
-    [1,2,3] + 5
+        # Broadcasting: two different shaped arrays may be added together, if the last dimension matches
+       [1,2,3] +
+       [
+         [0,1,2],
+         [2,3,4]
+       ]    # each row is added by [1,2,3]
+        # or scalar
+        [1,2,3] + 5
 
-    # max of whole array
-    max_dim = np.max([3, img.ndim])
+        # max of whole array
+        max_dim = np.max([3, img.ndim])
 
-    # array comparison
-    if (np.all(np.array(p[0]) < np.array(frame.shape[0:2]))): 
-    ```
+        # array comparison
+        if (np.all(np.array(p[0]) < np.array(frame.shape[0:2]))): 
+        ```
 
 8. KD tree 
     ```python
