@@ -1,11 +1,10 @@
+#!/usr/bin/env python3
 ## Read img
-
-#!/usr/bin/env python
 '''
 This code reads black/white image for path generation
 Supported image formats are .JPEG2000, .JPEG, .png, .tiff, .bmp
 '''
-    
+
 from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
@@ -37,6 +36,10 @@ def show_np_img(img):
     # cv2 stores images as BGR, not RGB, so imshow is BGR too
     cv2.imshow('rico_img',img)
     cv2.waitKey(0)
+
+def show_rgb_img(img): 
+    cv2.imshow('rico_rgb_img', cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+    cv2.waitKey(10000)
 
 def show_two_plots(img1, img2): 
     plt.subplot(121),plt.imshow(img1),plt.title('Original')
@@ -122,27 +125,29 @@ def show_features_on_img(img, coords):
         draw_blob(3,color, new_img, coord)
     show_np_img(new_img)
 
-if __name__ == "__main__":
-    ## make sure you have done pip install opencv-python
-    import numpy as np
-    import cv2 
-    from matplotlib import pyplot as plt
-    PIC_FILE_PATH = "imgs/whyhard.png"
-    img = cv2.imread(PIC_FILE_PATH)
-    # edges = edge_detection_canny(img)
-
-    #TODO
+def normalize_and_show_circle(img): 
     result_img = np.zeros(img.shape)
     result_img = cv2.normalize(img, img, 0, 50, cv2.NORM_MINMAX)
     print("shape: ", result_img.shape)
     result_img = cv2.resize(result_img, np.array(result_img.shape[0:2][::-1]))
     print("new shape: ", result_img.shape)
     # test if (u,v) is (width, height)
-    cv2.circle(result_img, tuple([200,100]), 1, color=(0,0,255), thickness=2)
+    cv2.circle(result_img, tuple(np.uint8([200,100])), 1, color=(0,0,255), thickness=2)
     cv2.imshow("1", result_img)
-    # cv2.imshow("1", normalized_img)
-    cv2.waitKey(1000)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
 
+if __name__ == "__main__":
+#     ## make sure you have done pip install opencv-python
+    import numpy as np
+    import cv2 
+    # WARNING: DO NOT PUT MATPLOTLIB WITH CV2!
+    # from matplotlib import pyplot as plt
+    pic_file_path = "imgs/whyhard.png"
+    img = cv2.imread(pic_file_path)
+    # edges = edge_detection_canny(img)
 
+    # show_rgb_img(img)
+    # normalize_and_show_circle(img)
 

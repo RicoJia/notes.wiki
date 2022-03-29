@@ -139,28 +139,9 @@
 ## Common Functions 
 ========================================================================
 1. line, show img
-    ```python
-    image = cv2.imread(path)
-    window_name = 'Image'
-    start_point = (0, 0)
-    end_point = (250, 250)
-    color = (0, 255, 0)
-    thickness = 9
-    image = cv2.line(image, start_point, end_point, color, thickness)
-    cv2.imshow(window_name, image)
-
-    img = cv2.resize(img, dim, interpolation = cv2.INTER_AREA)
-    cv2.imwrite("file_name.png", img)
-    
-    # Safeway to draw circle
-    cv2.circle(noisy_human_figures, tuple(np.uint8(coords)), 1, color = (0, 255, 255), thickness=2)
-
-    # Show Image. Trap: need [::-1] to revert a numpy array. 
-    # cv.anything (width, height), np.anything(height, width). So we need to flip np arr: arr[::-1] for anything that uses shape
-    # .T doesn't do anything to array
-    image(tuple(np_array_index[::-1].astype(int)))
-    ```
-
+    - show rgb
+    - WARNING: DO NOT PUT MATPLOTLIB WITH CV2!
+    - Normalize and show circle
 2. Check for collision on 8-connected bresenham line
     ```python
     def collide_line(self,start,end):
