@@ -664,6 +664,8 @@ Nanopb
 ========================================================================
 ## Eigen
 ========================================================================
+0. Installations. [see code](https://chowdera.com/2021/06/20210602213411499x.html)
+
 1. Matrix3t: t can be i (integer), d (double), f(float), [see here](https://eigen.tuxfamily.org/dox/group__TutorialMatrixClass.html)
     ```cpp
     #include <Eigen/Eigen>

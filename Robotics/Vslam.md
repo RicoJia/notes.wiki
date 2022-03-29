@@ -1,7 +1,6 @@
 ========================================================================
 ## Basics 
 ========================================================================
-
 1. Sparse vs Dense SLAM: simultaneously build a map, and in parallel try to localize
     - Mi's floor cleaning robot uses 2D Lida, Dyson's uses 3D camera 
     - DJI: Stereo 
@@ -57,8 +56,8 @@
             <figcaption align="center">caption</figcaption>
             </p>
 
-4. RGBD cameras: 
-    1. structure light (intel realsense, Microsoft-Kinect v1). So it's still stereo vision, but instead of passively receiving light, you project light using a projector. Then, you receive the light, get its image coord, do the subtraction, then you get the depth of the object. Of course, they usually generate light stripes so they can be easily identified
+4. Sensors
+    1. RGBD Cam: structure light (intel realsense, Microsoft-Kinect v1). So it's still stereo vision, but instead of passively receiving light, you project light using a projector. Then, you receive the light, get its image coord, do the subtraction, then you get the depth of the object. Of course, they usually generate light stripes so they can be easily identified
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/137447842-f9524c95-1efb-4d20-979f-7ef5011331db.png" height="400" width="width"/>
         </p>
@@ -66,9 +65,47 @@
         <p align="center">
         <img src="https://user-images.githubusercontent.com/39393023/137447835-f8a32f71-6bde-451a-8eb7-9099adcbe687.png" height="400" width="width"/>
         </p>
+
+    2. Lidars
+        - solid vs mechanical lidars: solid has small view angles, mechanical is 360. Most is mechanical. 
+        - multi-beam lidars, velodyne, 16 beams at the same time
+
+5. Resources 
+    1. [知乎总概论](https://zhuanlan.zhihu.com/p/113616755)
 ========================================================================
-## ICP 
+## Scan Matching  
 ========================================================================
+1. Summary
+    1. Mainstream: Lidar. Camera is influenced by lighting
+    2. Direct matching. Main stream SLAM do not use ICP, since it needs a lot of iteration and sensitive to initial value
+
+2. gmapping Resources
+    - Principles
+        1. [胡居讲解](https://www.guyuehome.com/14967)
+        2. "[UC Berkley Slides](http://people.eecs.berkeley.edu/~pabbeel/cs287-fa11/slides/gmapping.pdf)
+        3. [Another complement](https://blog.csdn.net/liuyanpeng12333/article/details/81946841)
+        4. [weight calculation](https://zhuanlan.zhihu.com/p/57566566) 
+        5. Scan Matching intro: http://andrewjkramer.net/lidar-odometry-with-icp/
+    - Implementation: 
+        1. https://blog.csdn.net/qq_36059536/article/details/90410782
+        2. https://blog.csdn.net/m0_63647490/article/details/123130882
+        3. https://cxx0822.github.io/2020/05/05/gmapping-suan-fa-yuan-li-ji-yuan-dai-ma-jie-xi/
+        4. [grid slam source code](https://github.com/ros-perception/openslam_gmapping/blob/melodic-devel/gridfastslam/gridslamprocessor.cpp)
+    - ICP 
+        1. Find Point cloud data. Kramer Dataset: 
+            https://github.com/1988kramer/intel_dataset/tree/master/data 
+
+========================================================================
+## ICP - The Scan Matching Step 
+========================================================================
+1. Summary 
+    1. SVD
+        - eigen to tf transform
+    2. Gauss-Newton
+        - [flow chart](https://blog.csdn.net/weixin_41281151/article/details/109439049)
+        - [SVD](https://github.com/ydsf16/lidar_slam/blob/master/src/icp.cpp)
+        - [Gauss-Newton](https://github.com/suyunzzz/Iterative-Closest-Point-ICP-/blob/main/src/icp_GN.cpp)
+
 ### SVD Method
 1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. **Errata: should be miu_x-Rmiu_y - t**!!
     <p align="center">
