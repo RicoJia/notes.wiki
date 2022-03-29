@@ -726,6 +726,7 @@ Nanopb
             array.matrix(); //convert back to matrix
             ```
     5. Transforms (can be used on rotation, etc),[see here](https://dritchie.github.io/csci2240/assignments/eigen_tutorial.pdf)
+        - Example: [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/eigen_example.cpp)
 
 6. Advanced Operations
     - Block operations
