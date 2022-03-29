@@ -1,4 +1,5 @@
-1. caramel, guava, taste like cornflour: caramelo y guayaba saben como a maicena
+### This is a queue. Review 3 times at least until no problems
+1. caramel, guava, taste like cornflour: caramelo y guayaba saben como a maicena (1)
     - But it rinses the sweetness from the fritter. Te quita lo dulce del bonuelo
     - A stew: guiso
     - pedestrian: andador
@@ -11,44 +12,22 @@
     - galleta: cookies
     - christmas lights that haven't been removed yet: las luces navidades que todavia no quitan
 
-========================================================================
-## Vida Cotidiana 
-========================================================================
-1. Water plans: regar plantas 
-    - Mop: la mopa (mop). 
-    - I mop the floor every day: Yo trapeo el suelo
-    - do a lot of damage: hacer un dagno. lo que me dijiste ayer me hizo mucho dano 
-    - make fun of: no te burles de mi 
-
-4. Clase
-    4. chalk: la tiza
-
-5. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
-    1. become: quiero hacerme una abogada. 
-        - Me quiero convertir una abogada
-    3. Past perfect: 
-        - hacia diez anos que trabajaba aqui cuando fue a la quiebra (bankrupt)
-        - veia la tele desde hacia cuarenta-y-cinco minutos cuando se fue la electricidad 
-
-6. compras
-    - track suit: chandal
-    - flip flops: chancletas
-
-7. deportes
-    - baking: la reposteria
-        - Knitted skirt: falda del punto 
-
-========================================================================
-## Diversion (Fun)
-========================================================================
-1. we had a lot of fun - **nos divertimos mucho** 
+1. we had a lot of fun - **nos divertimos mucho** (2)
     - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
     - She attends an all-girl school. Ella asiste a un colegio de ninas
     - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
     - Prepare your things for the trip. Prepara las cosas para la **excursion**
     - The night before. La noche anterior
 
-2. Holiday season: la temporada de vacacciones
+1. Water plans: regar plantas (2)
+    - Mop: la mopa (mop).
+    - I mop the floor every day: Yo trapeo el suelo
+    - make fun of: no te burles de mi
+5. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
+    1. become: quiero hacerme una abogada. 
+        - Me quiero convertir una abogada
+
+2. Holiday season: la temporada de vacacciones (2)
     - I enjoy myself in the sea: me distraigo en el mar. 
     - feedback: retroalimentacion
     - platform: plataforma
@@ -56,21 +35,20 @@
     - How have you been? como has estado? 
     - **I miss talking to you**: echo de menos hablar contigo
 
+7. very friendly: (1)
+    - calido (energico)
+    - indicative, imperative (ven, ponte la camisa!)
+    - verbos: olvidarse de ... (se doesn't need object). olvidar needs one
+
+2. What Am I going to wear? Que me voy a poner? (2)
+    - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
+    - I will take care: Yo me encargo
+    - Are you going to sub me? Me vas a sustituir
+
 ========================================================================
 ## Frases
 ========================================================================
-7. very friendly: 
-    - calido (energico)
-
 ### Verbos 
-2. llevas, spend
-    - Cuantos anos llevas viviendo aqui?
-3. gastar
-    - spend. Gastan mas dinero de que ingresan (earn)
-4. Verbos
-    1. indicative, imperative (ven, ponte la camisa!)
-    2. verbos: olvidarse de ... (se doesn't need object). olvidar needs one
-
 2. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos
     - you could have shown me before: me lo Podrias haber ensenado antes
     - lazy cat: gato perezoso
@@ -88,10 +66,6 @@
     - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
     - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
 
-2. What Am I going to wear? Que me voy a poner? 
-    - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
-    - I will take care: Yo me encargo
-    - Are you going to sub me? Me vas a sustituir
 
 3. How insistent you are: que insistente eres
     - I will do it. Lo hare
