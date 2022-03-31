@@ -675,28 +675,15 @@ Nanopb
     - ```MatrixXd```: internally it has dynamic memory allocation. Fixed sized array is just an array. 
     - ```MatrixXd``` can do automatic resizing with ```=```(https://eigen.tuxfamily.org/dox/group__TutorialMatrixClass.html)
 
-3. Basic Operations
-    1. Creation (Same with vectors)
-        ```cpp
-        Matrix3f A
-        Matrix4d B
-        B = Matrix4d :: Identity()
-        B = Matrix4d :: Zero()
-        B = Matrix4d :: Ones()
-        B = Matrix4d :: Constant (4.5) ;
-        ```
-        - Elements with length up to 4 can do this: 
-            ```cpp
-            Vector3f w(1.0f, 2.0f, 3.0f); 
-            ```
-        - col normalized. [see code](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
-    2. Initialization
-        ```cpp
-        A << 1.0, 2.0, 3.0, 
-             1.0, 2.0, 3.0; 
-        ```
+3. Basic Operations [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/eigen_example.cpp)
 
-    3. Basic Operations 
+    1. Creation (Same with vectors),  
+        - ```vectorXd``` can work with X up to 4. 
+        - ```mat.block<2,2>(0,0)``` can be used to change the value of a block
+        - col normalized. [see code](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/include/rico_gmapping/icp_svd.hpp)
+        - **Caution: ** do not use auto, initialize like ```Eigen::Matrix3d R_3d = Eigen::Matrix3d::Identity();```
+
+    2. Basic Operations 
         ```cpp
         M1 + M2; 
         M1 * M2;    //Matrix Multiplication
@@ -727,6 +714,8 @@ Nanopb
             vec.array().abs(); 
             array.matrix(); //convert back to matrix
             ```
+        - head, tail 
+        - access elements
     5. Transforms (can be used on rotation, etc),[see here](https://dritchie.github.io/csci2240/assignments/eigen_tutorial.pdf)
         - Example: [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/eigen_example.cpp)
 
@@ -756,6 +745,8 @@ Nanopb
         0.6   3   4 0.6
         0.6 0.6 0.6 0.6
         ```
+7. Errors: 
+    - when you have ```auto Mat = a * b; mat2 = a * Mat``` see errors, do ```mat2 = a * Mat.matrix()```
 
 
   
