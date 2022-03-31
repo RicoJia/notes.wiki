@@ -1,5 +1,5 @@
 ### This is a queue. Review 3 times at least until no problems
-1. caramel, guava, taste like cornflour: caramelo y guayaba saben como a maicena (1)
+1. caramel, guava, taste like cornflour: caramelo y guayaba saben como a maicena (2)
     - But it rinses the sweetness from the fritter. Te quita lo dulce del bonuelo
     - A stew: guiso
     - pedestrian: andador
@@ -9,68 +9,49 @@
     - Nice and warm: calientito
     - I want to go for my jacket: quiero ir por mi chamarra
     - cover myself: taparme
-    - galleta: cookies
+    - cookies, galleta
     - christmas lights that haven't been removed yet: las luces navidades que todavia no quitan
-
-1. we had a lot of fun - **nos divertimos mucho** (2)
-    - The nurse took my blood pressure while the doc read something off the chart. El enfermero me tomo la presion mientras el doctor leia (was reading) algo en mi expediente. 
-    - She attends an all-girl school. Ella asiste a un colegio de ninas
     - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
-    - Prepare your things for the trip. Prepara las cosas para la **excursion**
-    - The night before. La noche anterior
-
-1. Water plans: regar plantas (2)
-    - Mop: la mopa (mop).
-    - I mop the floor every day: Yo trapeo el suelo
     - make fun of: no te burles de mi
-5. Hacer: [link](https://www.spanishdict.com/guide/expressions-with-hacer)
-    1. become: quiero hacerme una abogada. 
-        - Me quiero convertir una abogada
 
-2. Holiday season: la temporada de vacacciones (2)
+2. very friendly: (2)
+    - a friendly welcome: una calida bienvenida 
+    - I will take care: Yo me encargo
     - I enjoy myself in the sea: me distraigo en el mar. 
     - feedback: retroalimentacion
     - platform: plataforma
-    - Long time no talk: hace un monton que no hablams
-    - How have you been? como has estado? 
     - **I miss talking to you**: echo de menos hablar contigo
 
-7. very friendly: (1)
-    - calido (energico)
-    - indicative, imperative (ven, ponte la camisa!)
-    - verbos: olvidarse de ... (se doesn't need object). olvidar needs one
-
-2. What Am I going to wear? Que me voy a poner? (2)
-    - I'm going to think about the invited for karaoke: Voy a pensar en los invitados para el karaoke
-    - I will take care: Yo me encargo
-    - Are you going to sub me? Me vas a sustituir
-
-========================================================================
-## Frases
-========================================================================
-### Verbos 
-2. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos
+3. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos (1)
     - you could have shown me before: me lo Podrias haber ensenado antes
     - lazy cat: gato perezoso
     - caressed her face sweetly: le acaricio la cara dulcemente
-    - won the contest: gano el concurso
+    - won the contest: gano el **concurso** 
     - the most daring thing is bungee jumping: lo mas **atrevido** es puenting
+    - watch your step: mira por donde andas
+    - Is that ok? - **te parece?**
+    - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
+
+3. How insistent you are: que insistente eres (1)
+    - I will do it. Lo hare
+    - You won't regret it - No te vas a arrepentir
+    - The karaoke will be a great success! El karaoke sera un gran exito 
+    - I will go to the operation On empty stomach. Ire **en ayunas** a la operacion
+    - I was just joking - solo bromeaba
+    - (don't get angry) - No te enfades, Raulito
+    - Everything will go well - todo saldra bien
+    - We will see. Ya veremos
+    - May god hear you -  Que dios te oiga 
+    - The walls are so thin that I can hear the neighbors. Las paredes son tan finas que oigo a los vecinos hablar
+    - pass me the butter please. Pasame la mantequilla
+
 ========================================================================
 ## Eventos 
 ========================================================================
 1. Stop screaming - para de gritar
-    - watch your step: mira por donde andas
-    - Is that ok? - **te parece?**
     - Let's take a taxi directly to there - Tomaremos un taxi directo hacia alli
     - The dress is neither too bright nor too dark: el vestido es ni demasiado claro ni demasiado oscuro
-    - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
     - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
-
-
-3. How insistent you are: que insistente eres
-    - I will do it. Lo hare
-    - You won't regret it - No te vas a arrepentir
-    - The karaoke will be a great success! El karaoke sera un gran exito 
 
 4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada
     - I don't want to think about him. No quiero pensar en el
@@ -80,16 +61,8 @@
     - But my insurance will almost cover all of it. Pero casi todo me lo cubre mi seguro
     - Will you be able to eat breakfast? Podras desayunar esa manana?
     - I can make you some food. Puedo hacer alguna comida
-    - I will go to the operation On empty stomach. Ire **en ayunas** a la operacion
-    - I was just joking - solo bromeaba
-    - (don't get angry) - No te enfades, Raulito
-    - Everything will go well - todo saldra bien
-    - We will see. Ya veremos
-    - May god hear you -  Que dios te oiga
 
-5. The walls are so thin that I can hear the neighbors. Las paredes son tan finas que oigo a los vecinos hablar
-    - pass me the butter please. Pasame la mantequilla
-    
+
 6. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo
     - What do you look like: que aspecto tienes? 
     - The printer isn't letting me print. La **impresora** no me deja imprimir
