@@ -1195,6 +1195,15 @@ pushing to the same heap, will see.
         - dictionary to list, 
         - use np array as key
         - kwargs
+        - list(dict) is dict.keys()
+        - Theory. Python Dictionary implementation
+            1. 散列表
+                <p align="center">
+                <img src="https://user-images.githubusercontent.com/77752418/160694518-cfe05083-ab55-4bfc-85b2-9b359a5f9f40.jpg" height="400" width="width"/>
+                </p>
+
+            2. Keys, values may be stored separately, So to return them is O(1), [github explanation](https://stackoverflow.com/questions/39219065/what-is-the-time-complexity-of-dict-keys-in-python), [Source code](https://github.com/python/cpython/blob/main/Include/cpython/dictobject.h)
+
     - List 
         1. None in list 
         2. Sort
