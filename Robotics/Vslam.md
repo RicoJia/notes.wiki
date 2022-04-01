@@ -105,6 +105,8 @@
         - [flow chart](https://blog.csdn.net/weixin_41281151/article/details/109439049)
         - [SVD](https://github.com/ydsf16/lidar_slam/blob/master/src/icp.cpp)
         - [Gauss-Newton](https://github.com/suyunzzz/Iterative-Closest-Point-ICP-/blob/main/src/icp_GN.cpp)
+    3. Installation. [article](https://chowdera.com/2021/06/20210602213411499x.html)
+        - fmt: You need to link the library as well
 
 ### SVD Method
 1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. **Errata: should be miu_x-Rmiu_y - t**!!
