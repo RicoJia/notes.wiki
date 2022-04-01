@@ -1189,10 +1189,12 @@ pushing to the same heap, will see.
 
 7. Multithreaded 
     - [lock](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_related.py)
+        - ```with``` context manager
 
 8. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
     - Dictionary
-        - dictionary to list, 
+        - dictionary to list,
+        - merge 2 dicts
         - use np array as key
         - kwargs
         - list(dict) is dict.keys()
