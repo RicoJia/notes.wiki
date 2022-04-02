@@ -748,5 +748,10 @@ Nanopb
 7. Errors: 
     - when you have ```auto Mat = a * b; mat2 = a * Mat``` see errors, do ```mat2 = a * Mat.matrix()```
 
-
+========================================================================
+## Sophus 
+========================================================================
+1. [Examples](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/sophus_example.cpp)
+    - so2d
+    - how to compile
   

@@ -1,38 +1,14 @@
 ### This is a queue. Review 3 times at least until no problems
-1. caramel, guava, taste like cornflour: caramelo y guayaba saben como a maicena (2)
-    - But it rinses the sweetness from the fritter. Te quita lo dulce del bonuelo
-    - A stew: guiso
-    - pedestrian: andador
-    - Do you recommend me going there? Me recommiendas ir alla? 
-    - with this weather what do you feel like doing? Con este clima que se te antoja hacer
-    - go to bed watching a movie. Acostarme viendo una pelicula
-    - Nice and warm: calientito
-    - I want to go for my jacket: quiero ir por mi chamarra
-    - cover myself: taparme
-    - cookies, galleta
-    - christmas lights that haven't been removed yet: las luces navidades que todavia no quitan
-    - The pot in the stove is boiling. La olla en la estufa esta hirviendo 
-    - make fun of: no te burles de mi
-
-2. very friendly: (2)
-    - a friendly welcome: una calida bienvenida 
-    - I will take care: Yo me encargo
-    - I enjoy myself in the sea: me distraigo en el mar. 
-    - feedback: retroalimentacion
-    - platform: plataforma
-    - **I miss talking to you**: echo de menos hablar contigo
-
-3. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos (1)
+3. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos (2)
     - you could have shown me before: me lo Podrias haber ensenado antes
     - lazy cat: gato perezoso
-    - caressed her face sweetly: le acaricio la cara dulcemente
     - won the contest: gano el **concurso** 
     - the most daring thing is bungee jumping: lo mas **atrevido** es puenting
     - watch your step: mira por donde andas
     - Is that ok? - **te parece?**
     - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
 
-3. How insistent you are: que insistente eres (1)
+3. How insistent you are: que insistente eres (2)
     - I will do it. Lo hare
     - You won't regret it - No te vas a arrepentir
     - The karaoke will be a great success! El karaoke sera un gran exito 
@@ -45,15 +21,27 @@
     - The walls are so thin that I can hear the neighbors. Las paredes son tan finas que oigo a los vecinos hablar
     - pass me the butter please. Pasame la mantequilla
 
-========================================================================
-## Eventos 
-========================================================================
-1. Stop screaming - para de gritar
+3. caressed her face sweetly: le acaricio la cara dulcemente (1)
+    - serving pork loin at the Wedding: servir loma de puerco en la boda
+    - Don't let him sit on sofa: No lo dejes sentarse sobre el sofa
+    - He doesn't drop hair (shed): no se le cae el pelo
+    - Basket for toys: cesta de juguetes
+    - don't turn the volume high: No pongas el volumen tan alto
+    - If anything happens, don't hesitate to callme: Si **pasa algo**, no dudes en llamarme
+    - Enjoy your trip and don't forget to take lots of photos: Disfruta tu viaje y no te olvides de tomar muchas fotos
+
+4. Stop screaming - para de gritar (1)
     - Let's take a taxi directly to there - Tomaremos un taxi directo hacia alli
     - The dress is neither too bright nor too dark: el vestido es ni demasiado claro ni demasiado oscuro
     - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
+    - Also make sure- **asegurate**
+    - He doesn't lack water: no le falta agua
+    - Take him out for a walk: Sacalo a pasear
+    - But don't take him to the park: pero no lo lleves al parque
+    - Do I have to wash him? Lo tengo q banar? 
+    - take him to hairdresser: lo llevo al peluquero
 
-4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada
+4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (1)
     - I don't want to think about him. No quiero pensar en el
     - it's already so stressful: ya es bastante estresante
     - How much will the surgery cost? Cuanto valdra la cirugia?
@@ -62,7 +50,9 @@
     - Will you be able to eat breakfast? Podras desayunar esa manana?
     - I can make you some food. Puedo hacer alguna comida
 
-
+========================================================================
+## Eventos 
+========================================================================
 6. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo
     - What do you look like: que aspecto tienes? 
     - The printer isn't letting me print. La **impresora** no me deja imprimir
@@ -466,16 +456,37 @@
     - Don't forget to feed the dog twice a day: no te olvides de darle de comer (al perro) dos veces al dia
     - He eats balanced food - Come **alimento** (food) balanceado
     - Don't give him leftovers - No le des **restos de comida** 
-    - Also make sure- **asegurate**
-    - He doesn't lack water: no le falta agua
-    - Take him out for a walk: Sacalo a pasear
-    - But don't take him to the park: pero no lo lleves al parque
-    - Do I have to wash him? Lo tengo q banar? 
-    - take him to hairdresser: lo llevo al peluquero
-    - serving pork loin at the Wedding: servir loma de puerco en la boda
-    - Don't let him sit on sofa: No lo dejes sentarse sobre el sofa
-    - He doesn't drop hair (shed): no se le cae el pelo
-    - Basket for toys: cesta de juguetes
-    - don't turn the volume high: No pongas el volumen tan alto
-    - If anything happens, don't hesitate to callme: Si **pasa algo**, no dudes en llamarme
-    - Enjoy your trip and don't forget to take lots of photos: Disfruta tu viaje y no te olvides de tomar muchas fotos
+
+1. Do you still remember your first love? Te acuerdas de tu primer amor?
+    - I went out with a girl: anduve con una nina
+    - I thought she should have been my wife: creo que debio haber sido mi esposa
+    - after that: despues de ahi
+    - I lived in a neighborhood very far from hers. Vivia en una colonia muy lejana a la de ella
+    - love at the first sight: el amor a la primera vista
+    - It was a bit painful: fue un poco doloroso
+    - I still have feelings for him: aun le tengo carino
+    - I met him there: ahi lo conoci
+    - It didn't end well: no termino bien
+    - first loves: primeros amores
+    - He ended up breaking my heart. Termino rompiendome el corazon
+    - This is something I've never told you about: eso es algo que nunca te he platicado
+    - I will tell you now: te lo platico ahora
+    - You will find out: Ya te vas a enterar (**enterarse: find out**)
+    - We lasted for a year: duramos como un ano
+    - That was what kept us together: Eso era lo q nos mantenia unidos
+    - It was to go from a boy to a teenager: era pasar de ser un nino a ser un adolescente
+
+2. What did you learn from this relationship? Que crees que aprendiste de este relacion de amor?
+    - Get to know ppl better before step up: conocer un poco mas a la gente antes de dar el paso
+    - Identify behaviours that are not necessarily healthy: identificar comportamientos q no necesariamente sanos
+    - You have to give the other person space: tienes q darle espacio a la otra persona
+    - And not together at all times: y no estar todo el tiempo juntos
+    - It didn't work out: no prospero
+    - Love myself more: quererme mas a mi mismo
+    - Life gives you warnings: la vida te da **alertas**
+    - The person was already showing signs: la persona ya presentaba indicios (signs)
+    - Shw was all cute: estaba toda chiquita
+    - Be attentive to the alerts: estar atento a las alertas
+    - We missed the chance: se nos fue el tren
+    - You grasp: te aferras:
+
