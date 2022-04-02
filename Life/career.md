@@ -59,3 +59,23 @@
 - Build a Bug list
 - Allow extra days not just development, but also for testing. Factor in everything. 
 
+
+========================================================================
+## Staff Engineer 
+========================================================================
+1. Books
+    1. [staff engineer](https://github.com/mgp/book-notes/blob/master/staff-engineer.markdown)
+
+1. Types 
+    - tech lead, like jimmy, 1 for 8 engineers, coordinating teams, unblocking them, close to product manager; delegate task, specific technical goals, and might step in to solve problems.
+    - architect: domain expert, large company
+    - right hand: engineering vp, something like that
+2. Resposibilities: 
+    1. setting technical directions, to solve real needs, help other engineers grow, instead of working on something you're excited about, and personal heroics
+    2. Mentorship 
+    3. write code because you're comfortable, not because it's important
+    4. Do invisible "glue" work
+3. Compensation for this role probably not so different than senior engineers
+4. Staff engineer: feedback loop cycle is longer. Expectations around your impact is growing, time available for work shrinks. **Pace your work to your life** 
+    - avoid snacking: just focus on low impact, easy work
+
