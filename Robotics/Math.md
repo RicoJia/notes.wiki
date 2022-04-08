@@ -100,6 +100,10 @@ There're errors in modern computers. We don't want A such that a small disturb o
 
 4. Hessian Matrix is the quadratic matrix Q in ```P^T Q P```
 
+5. Cholesky factorial to solve eqns 
+    - [algorithm](https://www.mathworks.com/help/dsp/ref/choleskysolver.html)
+    - [In Eigen](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/eigen_example.cpp)
+
 ### Convolution
 1. 1D convolution: just flip the kernel, then slide it one by one.
     <p align="center">
