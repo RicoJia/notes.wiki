@@ -678,18 +678,17 @@
     ```
     
 ### String
-1. str::split
-    - to split a string into a list of words, based on delim
-        ```python
-        str_ = "lol, lol"
-        print(str_.split(','))    # see['lol', ' lol']
-        ```
+1. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
+    - ljust
+    - str.split 
+    - if str.endswith("s")
+    - ```str_.center()```
+
 2. Read pickled string: 
     ```python
     input_dict = pickle.loads(payload)
     ```
-3. ```str.endswith("s")```
-    - ```str.center(5, "*")```, in total len(str) is 5, with * on the sides
+
 
 ### List 
 1. create a list
