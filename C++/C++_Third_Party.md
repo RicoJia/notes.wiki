@@ -753,5 +753,5 @@ Nanopb
 ========================================================================
 1. [Examples](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/sophus_example.cpp)
     - so2d
-    - how to compile
+    - how to compile [see code](https://chowdera.com/2021/06/20210602213411499x.html)
   
