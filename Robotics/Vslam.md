@@ -96,7 +96,7 @@
             https://github.com/1988kramer/intel_dataset/tree/master/data 
 
 ========================================================================
-## ICP - The Scan Matching Step 
+## ICP & NDT - The Scan Matching Step 
 ========================================================================
 1. Summary 
     1. SVD
@@ -146,6 +146,11 @@
         1. simple calculation.
     - Disadvantages:
         1. initial positions matter, because we are just trying to minimize over all points. So if two point clouds are too far off, we may not be able to align them.
+        2. Point matching is expensive, and we may have multiple points matched to the same points (which is wrong)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/161448172-5e0d8682-14e4-4977-af95-5d4cfbdb1497.jpg""" height="300" width="width"/>
+            </p>
+
 
 ### Gauss Newton Method
 1. We're trying to minimize the function: ```1/2 sum[(xi - T*yi)^2]```. (sum of squared error, e), in terms of params ```epsilon = [tx, ty, tz, theta_x, theta_y, theta_z]```
@@ -157,3 +162,10 @@
     <img src="https://user-images.githubusercontent.com/39393023/160329745-76fdedaf-2667-4da7-9572-26ee0bfa1eb8.jpg""" height="700" width="width"/>
     </p>
 
+### NDT - Normal Distribution Transform
+1. Assumption: if we divide map into cells, then point clouds (reference, current) both **has normal distribution** in each cell. So the objective is to find such a transform ```T```, that makes the ```yi' = Tyi``` have a similar distribution as the reference pt cloud 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/161465069-5fdb9804-883a-4581-b0f3-385196cf8852.jpg""" height="700" width="width"/>
+    </p>
+
+2. Reference [Principle](https://www.cnblogs.com/21207-iHome/p/8039741.html)

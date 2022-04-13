@@ -58,6 +58,24 @@
         <figcaption align="center">Differentiability != The existence of directional Derivative</figcaption>
         </p>
 
+3. Scaler - Vector, Vector - Vector, Matrix - Vector
+    - [Reference](https://blog.csdn.net/daaikuaichuan/article/details/80620518)
+    - Vector - Vector, row/ cln vectors matter! 
+        1. Definition
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/161460782-5f41a824-89c7-43ae-8e39-bb26607cdf7e.jpg""" height="400" width="width"/>
+            </p>
+
+        2. Key rules 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/161460784-836e8668-6caf-4593-b2ca-943ccfee38d1.jpg""" height="300" width="width"/>
+            </p>
+
+        3. Examples 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/161460785-ca6d9219-6165-4634-97e5-a9af7d5384bc.jpg""" height="400" width="width"/>
+            </p>
+
 ========================================================================
 ## Optimization
 ========================================================================
@@ -103,6 +121,8 @@ There're errors in modern computers. We don't want A such that a small disturb o
 5. Cholesky factorial to solve eqns 
     - [algorithm](https://www.mathworks.com/help/dsp/ref/choleskysolver.html)
     - [In Eigen](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/eigen/eigen_example.cpp)
+
+6. ```(AB)^-1 = B^-1 * A^-1```
 
 ### Convolution
 1. 1D convolution: just flip the kernel, then slide it one by one.
@@ -311,6 +331,28 @@ There're errors in modern computers. We don't want A such that a small disturb o
         <img src="https://user-images.githubusercontent.com/39393023/159140787-a9b71a6c-5b0d-4955-bbba-627c6270adf1.jpg""" height="200" width="width"/>
         </p>
 
+========================================================================
+## Probablity Theory  
+========================================================================
+1. Any single variate Gaussian Distribution can be written as a form of ```Z ~ N(0,1)``` (aka standard Gaussian Distribution). And this means **we can use the relative distance: sigma to represent a value in its distribution**
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/161452937-9fb50191-65e4-45e0-9b4d-e3c11b475086.jpg""" height="400" width="width"/>
+    </p>
+
+2. Standard Multivariate Distribution: IID (Independent & identically distributed) distribution ```Z = [z1, z2 ... zn]``` is ```N(0, I)``` 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/161452939-0f37413c-8790-44de-bc9b-6164b6d79c08.jpg""" height="400" width="width"/>
+    </p>
+
+3. Arbitrary Multivariate Distribution. ```X = [x1, x2 ... xn]```, they are not necessarily independent to each other. But we have theorem: **any X has a full-rank matrix B that can make Z = B^-1 * X**. So we can write out the PDF of ```Z```. Also, we know the covariance of ```X``` is the same as that of ```Z```
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/161452940-b5c54cbc-4cb3-49d8-a585-a92910de6664.jpg""" height="600" width="width"/>
+    </p>
+
+4. Then thru cdf, we can replace ```z``` with ```x```, and write out pdf of ```x```.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/161452943-f7db858e-db90-412b-a252-3e80ccf90fd5.jpg""" height="600" width="width"/>
+    </p>
 
 
 ========================================================================

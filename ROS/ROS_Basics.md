@@ -36,7 +36,6 @@
         - Convert ```Eigen::Affine3d``` to ```tf::Transform```: 
         - publish "static" transform
     - publish anything related to tf periodically, do not use latched topic
-    - 
 
 4. Laser Scans 
     - [Basic Parsing](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/tests/test_2d_scan_processor.cpp)
@@ -63,5 +62,15 @@
     - 2d lidar 
     - map msg
         - Error subscribing: Character [ ] at element
+    - scan_matching: 
+        1. for every beam in observation, get the end point (x,y), then in the existing map, find nearest obstacle? and calculate the likelihood of that point being an obstacle, which is gaussian()
+
+2. [minimal_example](https://github.com/RicoJia/3D_Motion_Planning-/tree/master/2d_planning_playground/src/costmap_plugins)
+    - [Gmapping page](http://wiki.ros.org/gmapping)
+
+========================================================================
+## Moveit  
+========================================================================
+1. move group [讲解](https://blog.csdn.net/qq_26565435/article/details/90246367)　
 
 

@@ -41,7 +41,7 @@
     - Do I have to wash him? Lo tengo q banar? 
     - take him to hairdresser: lo llevo al peluquero
 
-4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (1)
+4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (2)
     - I don't want to think about him. No quiero pensar en el
     - it's already so stressful: ya es bastante estresante
     - How much will the surgery cost? Cuanto valdra la cirugia?

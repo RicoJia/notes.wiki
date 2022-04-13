@@ -210,7 +210,7 @@
        echo "SOMETHING" | sudo tee -a /etc/hosts   #use tee instead
     ```
 5. **getopts**
-    ``` shell script
+    ```bash 
     while getopts 'vl:s' OPTION 
             #1. getopts are used more often, '' is optional, h: means argument is following. OPTION will store the current option, a built-in OPTARG will store the argument. 
             #2. Also, use a while loop to parse all arguments.  
@@ -234,26 +234,25 @@
 
         esac
     done
-    ```    
-     - ${OPTIND}: index of the **next argument to be read, starting at 1**.
+    ```
+    - ${OPTIND}: index of the **next argument to be read, starting at 1**.
       
 ========================================================================
 ## Math and Find
 ========================================================================
 ### Math
-1. integer math $(())
-  ```$((VAR + 1))```
 2. floating point: python -c "print 4.0/5.0"
-  ```cpp
-  function float_eval(){
+    ```cpp
+    function float_eval(){
       local FLOAT="$(echo "scale=2; $*" | bc -q 2>/dev/null)"
       echo ${FLOAT}
-  }
-  res=$(float_eval $NUM1)
-  echo "the result is ${res}"
-  ```
- - ++ only works with integer, not with floating point. 
- - In some other languages, you may use let or expr 
+    }
+    res=$(float_eval $NUM1)
+    echo "the result is ${res}"
+    ```
+    - ++ only works with integer, not with floating point. 
+    - In some other languages, you may use let or expr 
+    - [see code](https://github.com/RicoJia/notes/blob/master/examples/bash_examples/bash_basics.sh)
    
 ### Find
 1. grep, vim can use regex. **when you search in vim, DO NOT enter space, if there's no spacing.**. When using grep, do grep -E, so we're making sure to use extended regex.  
