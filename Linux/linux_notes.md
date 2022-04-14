@@ -38,6 +38,8 @@
         - Can create other processes
         - Can communicate with other processes. 
 	- kill process: ```kill -9 {PID}``` will always kill process
+        - pid = 1 for init/ shutdown process
+        - OOM (out of memory killer) killer
 		- process can ignore some signals, send SIGKILL you might not be able to kill it. 
 		- This is how you kill a known node: kill -9 $(pidof discovery_server)
   - to restart deja-dup without backup-now greyed-out - pkill, seems to kill a process using regex
@@ -115,15 +117,17 @@
 7. max number of threads on linux: ```cat /proc/sys/kernel/threads-max```
 
 8. Process
-  - ctrl + z: put process in sleep, and it's still in memory. **ctrl + c kills foreground processes** 	ctrl+c, to kill a processes, quit. it sends a signal to kernel. 
-  - foreground, background:  1. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 2. fg %PID - foreground a job 3. bg % 
-  - kill a process
-     1. check a list of processes that contain a specific name:
-          ps aux | grep something
-     2. do either 
+    - ctrl + z: put process in sleep, and it's still in memory. **ctrl + c kills foreground processes** 	ctrl+c, to kill a processes, quit. it sends a signal to kernel. 
+    - foreground, background:  1. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 2. fg %PID - foreground a job 3. bg % 
+        - ```top,  then hit 1``` can see how many cores. then technically you can get ```n*100%``` usage
+    - kill a process
+        1. check a list of processes that contain a specific name: ```ps aux | grep something```
+        2. do either 
+          ```bash
           kill pid
           killall process_name
-    3. ```ps a | grep something``` may show ```grep as well```
+          ```
+        3. ```ps a | grep something``` may show ```grep as well```
         - one way to get around this is to ```grep [s]omething```, so grep won't show the exact match
 
 ### Linux Distro
@@ -188,6 +192,8 @@
    - Ordinary Disk files
    - Directory files (files that contain other files)
    - Special Files, for extra devices.  
+   - files are for reading & writing to. ```/dev/null``` is "dumpster" to which redirection will cause the datastream (stderr, stdin...) will clear
+   - how to check if a disk is full: ```df```
 
 3. File names
    - Special characters, such as \*, &, /, should be avoided. 
@@ -197,28 +203,28 @@
 
 
 4. Permission
-   - ls -l is to see file permissions
-   - drwxr-xrwx   d means directory, else it will be _. r is read, w is write,x is to execute. user|group|other (other ppl on the computer can read the file. ). **For a group, r means to see what's in the folder, w means to move files around. x means entering that directory** 
-   - 2 ways to change file permission: 
-    - chomd u+x, or # - is to remove, u g o are user, group, others.  
-      Or **chmod u=x, o=wx**
-    - chmod 755 (each number is binary representation of rwx combination.), is common to set python script. chmod 664 is to set python script back to its original permissions. 
+    - ls -l is to see file permissions
+    - drwxr-xrwx   d means directory, else it will be _. r is read, w is write,x is to execute. user|group|other (other ppl on the computer can read the file. ). **For a group, r means to see what's in the folder, w means to move files around. x means entering that directory** 
+    - 2 ways to change file permission: 
+        - chomd u+x, or # - is to remove, u g o are user, group, others.  
+          Or **chmod u=x, o=wx**
+        - chmod 755 (each number is binary representation of rwx combination.), is common to set python script. chmod 664 is to set python script back to its original permissions. 
 
 5. Play around users and groups
     - Add/delete users
       sudo useradd USERNAME
        - if you see $ when you login, that's dash shell. Check the default shell interface.  
     - change password: 
-      ```
-          su
-          password USER
+      ```bash
+      su
+      password USER
       ```
     - Switch between users: 
-        ```
-          getent passwd #to see all users
-          getent groups   #see all groups
-          su #switch user
-          su USER
+        ```bash
+        getent passwd #to see all users
+        getent groups   #see all groups
+        su #switch user
+        su USER
         ```
     - Add a group 
       ```
@@ -462,7 +468,10 @@ $ su
 1. See Process: nvidia-smi
 If multiple GPUs are not available, use another one. 
         
-        
+## Networking
+1. ```DNS```: domain name system. ```www.google.com -> 192.168.1.2``` 
+2. ```DHCP``` Dynamic Host Configuration Protocol
+    - In small networks, IP addresses can be assigned manually. But in larger ones, you need DHCP.
         
 
  
