@@ -464,6 +464,16 @@ $ su
   gsettings set org.gnome.desktop.background picture-options 'scaled'
   ```
 
+========================================================================
+## Operating System 
+========================================================================
+1. KVM (kernel virtual machine)
+    - It's a type of hypervisor (virtual machine monitoring, VMM)
+        1. a real computer has hardware (cpu, disk drive). VM (virtual machine) also has them, but only in code.
+        2. So, we need hypervisor to host multiple VM. 
+            1. type 1, native baremetal: hardware -> VMM -> guest OS. Fast 
+            2. type 2 hosted: hardware -> host OS -> app... VM -> guest OS
+    - KVM is built into Linux. which is actually below linux. So it's type 1 baremetal
 ### GPU
 1. See Process: nvidia-smi
 If multiple GPUs are not available, use another one. 

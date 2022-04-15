@@ -182,6 +182,16 @@
         - where do you guess we are? take a look, calculate the possibilities of all those points.
         -  Next iteration, get the most likely points, take an action, guess where we are, then take a look around, calculate each candidate's possibility...
 
+8. Particle Filter problem: 
+    1. we have only so many particles. So we may not be able to catch all of them. So particle impoverishment is if we miss a narrow likelihood region: 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/163594704-6e31d173-e1a8-4004-bcfa-7fcaf2ef8fd9.png" height="400" width="width"/>
+        </p>
+    2. One reason is we keep adding particles far from the most likely area. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/39393023/163594711-07dca504-e2a0-40ef-8ef0-003b9c131570.png" height="400" width="width"/>
+        </p>
+
 
 ### Tracking For Real
 1. Resampling matters: how do you resample?

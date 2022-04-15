@@ -24,6 +24,7 @@
       for index, value in enumerate(list):
         print(index, value)
       ```
+    - c++ enum
     - Inner Mechanism: 
       TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
 
