@@ -192,7 +192,6 @@
         <img src="https://user-images.githubusercontent.com/39393023/163594711-07dca504-e2a0-40ef-8ef0-003b9c131570.png" height="400" width="width"/>
         </p>
 
-
 ### Tracking For Real
 1. Resampling matters: how do you resample?
     - A roullete wheel can be used: you search for the range the spoke ends up in using binary search.
