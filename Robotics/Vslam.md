@@ -72,6 +72,52 @@
 
 5. Resources 
     1. [知乎总概论](https://zhuanlan.zhihu.com/p/113616755)
+
+========================================================================
+## Gmapping 
+========================================================================
+1. check cpp params https://www.guyuehome.com/14967
+    - save map: ```rosrun map_server map_saver -f map``` 
+
+### Theory
+[summary](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/gMapping.pdf)
+1. The problem is to evaluate the joint probability ```p(xt, mt | zt, ut)```, which can be decomposed into two problems: 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/163648625-5a4975a9-4eea-43f0-acc2-2bda20c9aca7.JPEG" height="200" width="width"/>
+    </p>
+
+    - So this is **rao-blackwellized particle filter**, which marginalizes on ```x_t``` first, and the **rao-blackwellized theorem** says the performance will not degrade. 
+2. ```P(xt | zt, u1:t) -> eta * p(zt|xt) * transition p(xt | xt-1, ut-1) * prior p(xt-1 | ut-1, zt-1)```
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/163648628-d2f0f773-4821-4a5b-99a1-12d55c57dead.JPEG" height="500" width="width"/>
+    </p>
+
+3. However, in traditional particle filter: we may not have enough particles to estimate the real distribution (aka target distribution), so we might yield to 
+    1. particle impoverishment[notes](https://github.com/RicoJia/notes/wiki/Tracking)
+        - target distribution is the real distribution, proposal diestribution is our estimate.
+    2. Particles might lose diversity. 
+    3. Fast slam was the first method for LIDAR mapping. But it was using the above method. And remember, **each particle has a map and the pose**
+
+4. So, gmapping is using scan-matching as a way to estimate the most likely ```p(xt | xt-1, ut-1) * p(xt-1 | ut-1, zt-1) ~ P(xt | zt, u1:t)```, given the optimal map from the previous method
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/163648631-d7d82b3b-c582-4096-801c-3556a242b68c.JPEG" height="400" width="width"/>
+    </p>
+
+5. Then our **proposal distribution** is assumed to be gaussian
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/163648632-a40982ff-85c4-481b-a0f1-54baa474fd94.JPEG" height="400" width="width"/>
+    </p>
+
+6. At the end of each state, we update the weight, and update the map associated with it. 
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/163648633-8569bc5e-c1a9-41a5-a8a6-0247d49122b5.JPEG" height="400" width="width"/>
+    </p>
+
+7. At the end of the whole iteration,a fter all states, we resample
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/163648635-0ccb91cd-fa0a-45f9-93f2-3d0351b2c9d9.JPEG" height="400" width="width"/>
+    </p>
+
 ========================================================================
 ## Scan Matching  
 ========================================================================
@@ -95,9 +141,13 @@
         1. Find Point cloud data. Kramer Dataset: 
             https://github.com/1988kramer/intel_dataset/tree/master/data 
 
+<<<<<<< HEAD
 ========================================================================
 ## ICP & NDT - The Scan Matching Step 
 ========================================================================
+=======
+### ICP - The Scan Matching Step 
+>>>>>>> e3126477b54bd783f1daa60264d00a30c0c63ad9
 1. Summary 
     1. SVD
         - eigen to tf transform
@@ -108,7 +158,7 @@
     3. Installation. [article](https://chowdera.com/2021/06/20210602213411499x.html)
         - fmt: You need to link the library as well
 
-### SVD Method
+#### SVD Method
 1. Minimize sse, first realize we can decompose this promlem into 2: get R, then  get t. **Errata: should be miu_x-Rmiu_y - t**!!
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/159785120-11526a16-8f78-4415-b335-98cd20d3ada7.jpg""" height="700" width="width"/>
@@ -152,7 +202,7 @@
             </p>
 
 
-### Gauss Newton Method
+#### Gauss Newton Method
 1. We're trying to minimize the function: ```1/2 sum[(xi - T*yi)^2]```. (sum of squared error, e), in terms of params ```epsilon = [tx, ty, tz, theta_x, theta_y, theta_z]```
 2. For a single pair ```xi - (R*yi - t)```, Take derivative wrt epsilon, we can get J, in the following form, using the R's derivative from right disturbance 
 3. But we are trying to get sum of squared errors. So, we need to sum up ```(Ji^TJi)```, and ```J^T*e```. 

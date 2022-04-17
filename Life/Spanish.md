@@ -1,47 +1,27 @@
 ### This is a queue. Review 3 times at least until no problems
 1. caressed her face sweetly: le acaricio la cara dulcemente (2)
     - serving pork loin at the Wedding: servir loma de puerco en la boda
-    - He doesn't drop hair (shed): no se le cae el pelo
-    - Basket for toys: cesta de juguetes
     - But don't take him to the park: pero no lo lleves al parque
     - take him to hairdresser: lo llevo al peluquero
-<<<<<<< HEAD
-
-4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (2)
-    - I don't want to think about him. No quiero pensar en el
-    - it's already so stressful: ya es bastante estresante
-=======
     - Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (1)
->>>>>>> 61b4785bd098764bee608e8545931d63596285ef
     - How much will the surgery cost? Cuanto valdra la cirugia?
 
-2. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo (1)
-    - What do you look like: que aspecto tienes? 
-    - The printer isn't letting me print. La **impresora** no me deja imprimir
-    - ink. Tinta
-    - it's a very sensual dance: es un baile muy sensual
-    - It's a show nobody can miss: es un **espectaculo** que nadie se puede perder
+2. The printer isn't letting me print. La **impresora** no me deja imprimir(2)
     - We don't know anything about it. No sabemos nada **al repecto** 
     - dough filled with beef. Masas (pastry) rellenas (also, refill, but filled in cooking) con carne, verduras.
-    - We have nothing planned for that! No tenemos nada planeado para esto
 
-3. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie (1)
+3. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie (2)
     1. Los latinos migran por la falta de oportunidades laborales
     2. I came to realize - si me doy cuenta 
     3. If I laugh, ppl will look at me a bit weird - si me rio, la gente **me ve** un poco raro 
-    4. unpuctual - impuntual
-    6. I think it's something that there's a lot: es algo que lo hay mucho 
-    7. is it true? es asi? 
     8. Is there a time ... played a role, daily life? En alguno momento estos estereotipos han jugado el papel en tu vida **cotidiana**? 
-    9. ordenado: very organized
     10. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
     11. at the end: en el fondo
-    13. energized, turned on - **prendido**,**activo** 
     14. move from one place to another - nos movemos de un lado para el otro
     17. by default: por defecto
         - por nuestra cuenta: on our own
 
-4. Voy a perseguir mis suenos (1)
+4. Voy a perseguir mis suenos (2)
     - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
     - But the studio is already fed up. Pero la discografia ya esta harta. 
     - It's true that no risk, no gains: Es que no riesgo, no gana
@@ -50,7 +30,7 @@
     - How do I invite her? Como la invito
     - So stressful. Que nervios
 
-5. We came for a fritter: fuimos por un bonuelo (1)
+5. We came for a fritter: fuimos por un bonuelo (2)
     - anyone: cualquier persona
     - came here to sit, taking some fresh air: vine a sentarme y tomar el aire
     - talk for a while: platicar un rato
@@ -88,6 +68,47 @@
     - Physiotherapist: masajista
     - you don't want to freeze: No te quieres cogelarte
 
+1. You'll sure be interested to know this. seguramente te interesara saber 
+    - transcript: transcripcion
+    - Even, we have a group - incluso tenemos un grupo
+    - membership: membresias
+    - Care more about me: cuidarme mas a mi.
+    - Prioritize me: priorizarme a mi
+    - I already started looking for: ya fui buscando
+
+2. I have to be careful: ya tengo que tener cuidado
+    - What do I choose: que elijo?
+    - before starting a relationship: antes de iniciar una relacion
+    - Know the person well: conocer a la persona bien
+    - I'd try to tackle the differences before: intentaria atacar las differencias antes
+    - Instead of keeping the things that bother us: en vez de guardarnos las cosas q nos molestan
+    - A relationship has good and bad: una relacion tiene lo bueno y lo malo
+    - The principles you have: los principios tienes
+    - Nowadays: en la actualidad
+
+3. Hurry up and everyone's running: rapido y todos corren
+    - all others: los demas
+    - He grabbed my hand: me agorro la mano
+    - it's a **commitment**: compromiso
+    - estado de enamoramiento: state of being in love
+    - at the end of the day: al final de dia
+    - it's there: ahi esta
+    - I still don't know: no lo se aun
+    - To oneself: a uno mismo
+
+4. from there: a partir de ahi
+    - whatever comes next: lo que venga
+    - evolve y mature: evoluncionar y madurar
+    - Until this day: hasta la fecha de hoy
+    - What luck: que suerte
+    - my only one: el unico
+    - I met him when I was 13, lo conoci con 13 anos
+    - I don't remember well: no me acuerdo bien
+    - It ended after a few months: termino **al cabo de unos meses** 
+    - No difficult feelings: sin **rencores**
+
+5. He's still one of my closest friends: incluso **sigue siendo** uno de mis amigos mas **cercanos**
+    - We discovered things very beautiful: descubrimos cosas muy bonitas
 ========================================================================
 ## Trabajo 
 ========================================================================

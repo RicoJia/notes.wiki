@@ -24,6 +24,7 @@
       for index, value in enumerate(list):
         print(index, value)
       ```
+    - c++ enum
     - Inner Mechanism: 
       TODO Read https://web.archive.org/web/20201109034340/http://effbot.org/zone/python-for-statement.htm
 
@@ -1191,6 +1192,14 @@ pushing to the same heap, will see.
         - ```with``` context manager
 
 8. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    - Set 
+        - remove will raise an error if not existing
+        - discard will not raise an error
+        - use frozenset
+        - += does not work on set
+        - "set" comprehension
+        - removes a random value in set 
+
     - Dictionary
         - dictionary to list,
         - merge 2 dicts
@@ -1204,12 +1213,22 @@ pushing to the same heap, will see.
                 </p>
 
             2. Keys, values may be stored separately, So to return them is O(1), [github explanation](https://stackoverflow.com/questions/39219065/what-is-the-time-complexity-of-dict-keys-in-python), [Source code](https://github.com/python/cpython/blob/main/Include/cpython/dictobject.h)
+        - default_dict: 
+            1. default value being 0 
+            2. default value being list 
+            3. provide custom default value 
 
     - List 
         1. None in list 
         2. Sort
         3. list reverse. 
         4. Initialize 2D list, do not use *, use list comprehension
+        5. unpack a list. if not enough params, we will run into error. Also we can do this in u, v
+
+    - range 
+        - you can access range object like list 
+        - create a set using range
+
     - deep copy
 
 9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
