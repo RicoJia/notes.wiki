@@ -1,59 +1,21 @@
 ### This is a queue. Review 3 times at least until no problems
-3. Day of the dead helps us remember our deceased loved ones: el dia de los muertos sirve para recordar a nuestros seres queridos y difuntos (2)
-    - you could have shown me before: me lo Podrias haber ensenado antes
-    - lazy cat: gato perezoso
-    - won the contest: gano el **concurso** 
-    - the most daring thing is bungee jumping: lo mas **atrevido** es puenting
-    - watch your step: mira por donde andas
-    - Is that ok? - **te parece?**
-    - It's difficult to work with lazy people. Es dificil trabajar con gente **vaga**
-
-3. How insistent you are: que insistente eres (2)
-    - I will do it. Lo hare
-    - You won't regret it - No te vas a arrepentir
-    - The karaoke will be a great success! El karaoke sera un gran exito 
-    - I will go to the operation On empty stomach. Ire **en ayunas** a la operacion
-    - I was just joking - solo bromeaba
-    - (don't get angry) - No te enfades, Raulito
-    - Everything will go well - todo saldra bien
-    - We will see. Ya veremos
-    - May god hear you -  Que dios te oiga 
-    - The walls are so thin that I can hear the neighbors. Las paredes son tan finas que oigo a los vecinos hablar
-    - pass me the butter please. Pasame la mantequilla
-
-3. caressed her face sweetly: le acaricio la cara dulcemente (1)
+1. caressed her face sweetly: le acaricio la cara dulcemente (2)
     - serving pork loin at the Wedding: servir loma de puerco en la boda
-    - Don't let him sit on sofa: No lo dejes sentarse sobre el sofa
     - He doesn't drop hair (shed): no se le cae el pelo
     - Basket for toys: cesta de juguetes
-    - don't turn the volume high: No pongas el volumen tan alto
-    - If anything happens, don't hesitate to callme: Si **pasa algo**, no dudes en llamarme
-    - Enjoy your trip and don't forget to take lots of photos: Disfruta tu viaje y no te olvides de tomar muchas fotos
-
-4. Stop screaming - para de gritar (1)
-    - Let's take a taxi directly to there - Tomaremos un taxi directo hacia alli
-    - The dress is neither too bright nor too dark: el vestido es ni demasiado claro ni demasiado oscuro
-    - I didn't see where the pickpocket went. No vi hacia donde escapo el carterista
-    - Also make sure- **asegurate**
-    - He doesn't lack water: no le falta agua
-    - Take him out for a walk: Sacalo a pasear
     - But don't take him to the park: pero no lo lleves al parque
-    - Do I have to wash him? Lo tengo q banar? 
     - take him to hairdresser: lo llevo al peluquero
+<<<<<<< HEAD
 
 4. Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (2)
     - I don't want to think about him. No quiero pensar en el
     - it's already so stressful: ya es bastante estresante
+=======
+    - Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (1)
+>>>>>>> 61b4785bd098764bee608e8545931d63596285ef
     - How much will the surgery cost? Cuanto valdra la cirugia?
-    - A lot of money. Bastante dinero.
-    - But my insurance will almost cover all of it. Pero casi todo me lo cubre mi seguro
-    - Will you be able to eat breakfast? Podras desayunar esa manana?
-    - I can make you some food. Puedo hacer alguna comida
 
-========================================================================
-## Eventos 
-========================================================================
-6. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo
+2. She feels disgusted by the old man's comments. Ella **se sentio asqueado** por el commentario del vel viejo (1)
     - What do you look like: que aspecto tienes? 
     - The printer isn't letting me print. La **impresora** no me deja imprimir
     - ink. Tinta
@@ -63,13 +25,10 @@
     - dough filled with beef. Masas (pastry) rellenas (also, refill, but filled in cooking) con carne, verduras.
     - We have nothing planned for that! No tenemos nada planeado para esto
 
-========================================================================
-## Trabajo 
-========================================================================
-1. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie
+3. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie (1)
     1. Los latinos migran por la falta de oportunidades laborales
     2. I came to realize - si me doy cuenta 
-    3. If I laugh, ppl will look at me a bit weird - si me rio, la gente me ve un poco raro 
+    3. If I laugh, ppl will look at me a bit weird - si me rio, la gente **me ve** un poco raro 
     4. unpuctual - impuntual
     6. I think it's something that there's a lot: es algo que lo hay mucho 
     7. is it true? es asi? 
@@ -77,13 +36,39 @@
     9. ordenado: very organized
     10. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
     11. at the end: en el fondo
-    13. energized, turned on - prendido, activo
+    13. energized, turned on - **prendido**,**activo** 
     14. move from one place to another - nos movemos de un lado para el otro
     17. by default: por defecto
         - por nuestra cuenta: on our own
 
-2. Ven aqui
-    - cover my shift: necesito que cubras (indicative is cubres) mi turno
+4. Voy a perseguir mis suenos (1)
+    - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
+    - But the studio is already fed up. Pero la discografia ya esta harta. 
+    - It's true that no risk, no gains: Es que no riesgo, no gana
+    - She will be more receptive if she hears you singing first. Ella estara mas receptiva si te escucha cantar primero. 
+    - Maybe you are right. Quiza tengas razon (quizas must be followed by subjunctive for possibility)
+    - How do I invite her? Como la invito
+    - So stressful. Que nervios
+
+5. We came for a fritter: fuimos por un bonuelo (1)
+    - anyone: cualquier persona
+    - came here to sit, taking some fresh air: vine a sentarme y tomar el aire
+    - talk for a while: platicar un rato
+    - came to buy clothes: vine a comprar ropa
+    - ate wings: comi alitas
+    - My day off: mi dia libre
+    - I'm glad: me da gusto
+    - do the dishes: lavar trastes
+    - I spent the whole day drinking coffee: me la paso todo el dia tomando cafe
+    - right now: ahora mismo
+    - you can call me rico: me puedes decir rico 
+    - For the most part: la mayor parte
+    - hung the clothes: colgue la ropa
+    - get somebody watch some a series: me puse a ver una serie
+    - what do you recommend me eating? que me recommiendan comer
+
+6. Ven aqui
+    - cover my shift: necesito que cubras (indicative is cubres) mi turno (1)
     - Golden marriage: bodas de oro
     - life habits: habitos de vida
     - I want to chat about our routines: quiero charlar sobre nuestras rutinas
@@ -103,14 +88,9 @@
     - Physiotherapist: masajista
     - you don't want to freeze: No te quieres cogelarte
 
-3. Voy a perseguir mis suenos
-    - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
-    - But the studio is already fed up. Pero la discografia ya esta harta. 
-    - It's true that no risk, no gains: Es que no riesgo, no gana
-    - She will be more receptive if she hears you singing first. Ella estara mas receptiva si te escucha cantar primero. 
-    - Maybe you are right. Quiza tengas razon
-    - How do I invite her? Como la invito
-    - So stressful. Que nervios
+========================================================================
+## Trabajo 
+========================================================================
 
 4. I will make the decision - voy a tomar la decision
     - as soon as I know if: en cuanto sepa 
@@ -431,22 +411,6 @@
     - as part of the content we're creating: como parte de todo el contenido estamos creando
     - don't take off (stay tuned) from this channel: no se despeguen de este canal
 
-5. We came for a fritter: fuimos por un bonuelo
-    - anyone: cualquier persona
-    - came here to sit, taking some fresh air: vine a sentarme y tomar el aire
-    - talk for a while: platicar un rato
-    - came to buy clothes: vine a comprar ropa
-    - ate wings: comi alitas
-    - My day off: mi dia libre
-    - I'm glad: me da gusto
-    - do the dishes: lavar trastes
-    - I spent the whole day drinking coffee: me la paso todo el dia tomando cafe
-    - right now: ahora mismo
-    - you can call me rico: me puedes decir rico 
-    - For the most part: la mayor parte
-    - hung the clothes: colgue la ropa
-    - get somebody watch some a series: me puse a ver una serie
-    - what do you recommend me eating? que me recommiendan comer
 ========================================================================
 ## Mascota 
 ========================================================================

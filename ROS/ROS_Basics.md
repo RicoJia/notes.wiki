@@ -36,6 +36,7 @@
         - Convert ```Eigen::Affine3d``` to ```tf::Transform```: 
         - publish "static" transform
     - publish anything related to tf periodically, do not use latched topic
+    - Tf2, lookup transform, what's improved  
 
 4. Laser Scans 
     - [Basic Parsing](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/tests/test_2d_scan_processor.cpp)

@@ -116,7 +116,9 @@
     10. Another option: ```docker build - < Dockerfile```, ```-``` is used to take a docker file from ```stdin```
 
 3. force remove docker image: ```docker rmi -f ...```
-
+4. Download git repo and install it: [see code](https://github.com/RicoJia/SLAM)
+    - **Experiment to get all the installation steps right**
+    - start building from small images.
 ========================================================================
 ## Run A Container
 ========================================================================
