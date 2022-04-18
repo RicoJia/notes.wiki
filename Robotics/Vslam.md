@@ -141,13 +141,9 @@
         1. Find Point cloud data. Kramer Dataset: 
             https://github.com/1988kramer/intel_dataset/tree/master/data 
 
-<<<<<<< HEAD
 ========================================================================
 ## ICP & NDT - The Scan Matching Step 
 ========================================================================
-=======
-### ICP - The Scan Matching Step 
->>>>>>> e3126477b54bd783f1daa60264d00a30c0c63ad9
 1. Summary 
     1. SVD
         - eigen to tf transform
