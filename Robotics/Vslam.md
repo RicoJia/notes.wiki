@@ -98,24 +98,29 @@
     2. Particles might lose diversity. 
     3. Fast slam was the first method for LIDAR mapping. But it was using the above method. And remember, **each particle has a map and the pose**
 
-4. So, gmapping is using scan-matching as a way to estimate the most likely ```p(xt | xt-1, ut-1) * p(xt-1 | ut-1, zt-1) ~ P(xt | zt, u1:t)```, given the optimal map from the previous method
+4. So, gmapping is using scan-matching as a way to estimate the most likely ```p(xt | xt-1, ut-1) * p(xt-1 | ut-1, zt-1) ~ P(xt | zt, u1:t)```, given the optimal map from the previous method. For each state, the scan-matcher will find the most likely pose ```X_in``` and the likelihood of this pose. 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/77752418/163648631-d7d82b3b-c582-4096-801c-3556a242b68c.JPEG" height="400" width="width"/>
     </p>
 
-5. Then our **proposal distribution** is assumed to be gaussian
+5. Then our **proposal distribution** is assumed to be gaussian. Sample k samples around ```X_in```. Then, get eta, then calculate ```miu```
     <p align="center">
     <img src="https://user-images.githubusercontent.com/77752418/163648632-a40982ff-85c4-481b-a0f1-54baa474fd94.JPEG" height="400" width="width"/>
     </p>
 
-6. At the end of each state, we update the weight, and update the map associated with it. 
+6. At the end of this state, we update the weight, and update the map associated with it. 
     <p align="center">
     <img src="https://user-images.githubusercontent.com/77752418/163648633-8569bc5e-c1a9-41a5-a8a6-0247d49122b5.JPEG" height="400" width="width"/>
     </p>
 
-7. At the end of the whole iteration,a fter all states, we resample
+7. At the end of the whole iteration,after all states, we resample
     <p align="center">
     <img src="https://user-images.githubusercontent.com/77752418/163648635-0ccb91cd-fa0a-45f9-93f2-3d0351b2c9d9.JPEG" height="400" width="width"/>
+    </p>
+
+8. Whole algorithm
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/163738500-9ef99066-a2f4-4f1c-8200-78c30595535c.png" height="700" width="width"/>
     </p>
 
 ========================================================================
@@ -141,13 +146,9 @@
         1. Find Point cloud data. Kramer Dataset: 
             https://github.com/1988kramer/intel_dataset/tree/master/data 
 
-<<<<<<< HEAD
 ========================================================================
 ## ICP & NDT - The Scan Matching Step 
 ========================================================================
-=======
-### ICP - The Scan Matching Step 
->>>>>>> e3126477b54bd783f1daa60264d00a30c0c63ad9
 1. Summary 
     1. SVD
         - eigen to tf transform
