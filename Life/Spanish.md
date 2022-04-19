@@ -1,102 +1,19 @@
 ### This is a queue. Review 3 times at least until no problems
-1. caressed her face sweetly: le acaricio la cara dulcemente (2)
-    - serving pork loin at the Wedding: servir loma de puerco en la boda
-    - But don't take him to the park: pero no lo lleves al parque
-    - take him to hairdresser: lo llevo al peluquero
-    - Are you going to tell your dad? I know you have a complicated relationship. Le diras a tu papa sobre la cirugia? Se que ustedes tienen una relacion complicada (1)
-    - How much will the surgery cost? Cuanto valdra la cirugia?
-
-2. The printer isn't letting me print. La **impresora** no me deja imprimir(2)
-    - We don't know anything about it. No sabemos nada **al repecto** 
-    - dough filled with beef. Masas (pastry) rellenas (also, refill, but filled in cooking) con carne, verduras.
-
-3. me ha pasado q personas se han sorprendido con cuandos idiomas hablo o la carrera estudie (2)
-    1. Los latinos migran por la falta de oportunidades laborales
-    2. I came to realize - si me doy cuenta 
-    3. If I laugh, ppl will look at me a bit weird - si me rio, la gente **me ve** un poco raro 
-    8. Is there a time ... played a role, daily life? En alguno momento estos estereotipos han jugado el papel en tu vida **cotidiana**? 
-    10. prejuzgar: prejudging. prejuzgar por el lugar de donde uno viene
-    11. at the end: en el fondo
-    14. move from one place to another - nos movemos de un lado para el otro
-    17. by default: por defecto
-        - por nuestra cuenta: on our own
-
-4. Voy a perseguir mis suenos (2)
-    - You never help me with my dream to become a singer. nunca me apoyas en mi sueno de ser cantante
-    - But the studio is already fed up. Pero la discografia ya esta harta. 
-    - It's true that no risk, no gains: Es que no riesgo, no gana
-    - She will be more receptive if she hears you singing first. Ella estara mas receptiva si te escucha cantar primero. 
-    - Maybe you are right. Quiza tengas razon (quizas must be followed by subjunctive for possibility)
-    - How do I invite her? Como la invito
-    - So stressful. Que nervios
-
-5. We came for a fritter: fuimos por un bonuelo (2)
-    - anyone: cualquier persona
-    - came here to sit, taking some fresh air: vine a sentarme y tomar el aire
-    - talk for a while: platicar un rato
-    - came to buy clothes: vine a comprar ropa
-    - ate wings: comi alitas
-    - My day off: mi dia libre
-    - I'm glad: me da gusto
-    - do the dishes: lavar trastes
-    - I spent the whole day drinking coffee: me la paso todo el dia tomando cafe
-    - right now: ahora mismo
-    - you can call me rico: me puedes decir rico 
-    - For the most part: la mayor parte
-    - hung the clothes: colgue la ropa
-    - get somebody watch some a series: me puse a ver una serie
-    - what do you recommend me eating? que me recommiendan comer
-
-6. Ven aqui
-    - cover my shift: necesito que cubras (indicative is cubres) mi turno (1)
-    - Golden marriage: bodas de oro
-    - life habits: habitos de vida
-    - I want to chat about our routines: quiero charlar sobre nuestras rutinas
-    - I have to walk my dog: tengo q pasear mi perro
-    - Honestly: honestamente
-    - Do you come to my house or I come to yours: vengas tu a mi casa o voy yo a la tuya
-    - I mix too much: siempre mezclo demasiado
-    - I never **get the ingredients right**: nunca he acertado con los ingredientes
-    - that also helps. Eso tambien ayuda
-    - a healthy diet: alimentacion sana
-    - Do you lose weight if you run everyday: pierdes peso si corres todos los dias?
-    - It's a great feeling: es una sensacion increible
-    - I confess to you: te confieso 
-    - Yoga: el yoga
-    - it's freezing  cold: hace un frio helador
-    - I suggest you trying to exercise outdoors: te sugiero que pruebes hacer ejercicio afuera. 
-    - Physiotherapist: masajista
-    - you don't want to freeze: No te quieres cogelarte
-
-1. You'll sure be interested to know this. seguramente te interesara saber 
-    - transcript: transcripcion
-    - Even, we have a group - incluso tenemos un grupo
-    - membership: membresias
-    - Care more about me: cuidarme mas a mi.
-    - Prioritize me: priorizarme a mi
-    - I already started looking for: ya fui buscando
-
-2. I have to be careful: ya tengo que tener cuidado
-    - What do I choose: que elijo?
-    - before starting a relationship: antes de iniciar una relacion
-    - Know the person well: conocer a la persona bien
-    - I'd try to tackle the differences before: intentaria atacar las differencias antes
-    - Instead of keeping the things that bother us: en vez de guardarnos las cosas q nos molestan
+1. I'd try to tackle the differences before: intentaria atacar las differencias antes(1)
+    - Instead of keeping the things that bother us: en vez de **guardarnos las cosas** q nos molestan
     - A relationship has good and bad: una relacion tiene lo bueno y lo malo
-    - The principles you have: los principios tienes
-    - Nowadays: en la actualidad
-
-3. Hurry up and everyone's running: rapido y todos corren
+    - Nowadays:**en la actualidad** 
+    - Hurry up and everyone's running: rapido y todos corren
     - all others: los demas
-    - He grabbed my hand: me agorro la mano
+    - He grabbed my hand: **me agorro** la mano
     - it's a **commitment**: compromiso
-    - estado de enamoramiento: state of being in love
-    - at the end of the day: al final de dia
-    - it's there: ahi esta
+    - state of being in love: estado de enamoramiento
     - I still don't know: no lo se aun
     - To oneself: a uno mismo
+    - He's still one of my closest friends: incluso **sigue siendo** uno de mis amigos mas **cercanos**
+    - We discovered things very beautiful: descubrimos cosas muy bonitas
 
-4. from there: a partir de ahi
+2. from there: **a partir de ahi**  (1)
     - whatever comes next: lo que venga
     - evolve y mature: evoluncionar y madurar
     - Until this day: hasta la fecha de hoy
@@ -107,15 +24,35 @@
     - It ended after a few months: termino **al cabo de unos meses** 
     - No difficult feelings: sin **rencores**
 
-5. He's still one of my closest friends: incluso **sigue siendo** uno de mis amigos mas **cercanos**
-    - We discovered things very beautiful: descubrimos cosas muy bonitas
-========================================================================
-## Trabajo 
-========================================================================
+3. Los sintomas
+    - Take a seat: tome asiento
+    - What can I help you with: En que puedo servirle?
+    - Have a good one: que le vaya bien
+    - Take care: cuidese
+    - I have some pain: Tengo dolor
+    - flue: Tiene gripe
+    - test: la prueba
+    - are you having a (fever): Tiene**fiebre** 
+    - Are you bleeding:**estas sangrando?** 
+    - I fell from the bike: **Me cai** de la biciclta.
+    - My angle hurts: Me duele **el tobillo** 
+    - prescription: la receta
 
-4. I will make the decision - voy a tomar la decision
-    - as soon as I know if: en cuanto sepa 
-    - One of our singers is sick. Una de mis coristas esta enferma
+4. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. (1)
+    - how many years do you think he has? cuantos anos crees que tendra? 
+    - Am I going to meeting someone normal sometime? Encontrare alguna vez un hombre normal? 
+    - I will think about it. Lo pensare.
+    - If you don;t relax, you won't bring positive energy to your life. Si no **te relajas** no **atraeras** energia positiva a tu vida. 
+    - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi curandero. 
+
+5. We came for a fritter: fuimos por un bonuelo (2)
+    - anyone: cualquier persona
+    - ate wings: comi alitas
+    - My day off: mi dia libre
+    - I spent the whole day drinking coffee: me la paso todo el dia tomando cafe
+    - I will make the decision - voy a tomar la decision
+    - as soon as I know if: **en cuanto** sepa 
+    - One of our singers is sick. Una de mis **coristas** esta enferma
     - We will have an answer in 2 weeks: Tendremos una repuesta en dos semanas
     - We will do everything possible to make it this summer - haremos **todo lo posible** para **hacerla** este verano
     - Even tho without Macu - **aunque sea sin Macu**
@@ -124,6 +61,32 @@
     - I thought they would be 15. Pense que **serian** quince
     - When will we decide on that? Cuando decidiremos esto?
     - You have to tell Miguel: tendras que **decirselo** tu a miguel (se is used before lo, instead of le)
+
+6. Ven aqui
+    - cover my shift: necesito que cubras (indicative is cubres) mi turno (1)
+    - Do you come to my house or I come to yours: vengas tu a mi casa o voy yo a la tuya
+    - I never **get the ingredients right**: nunca he acertado con los ingredientes
+    - it's freezing  cold: hace un frio helador
+    - I suggest you trying to exercise outdoors: te sugiero que pruebes hacer ejercicio afuera. 
+
+7. You'll sure be interested to know this. seguramente te interesara saber (2)
+    - transcript: transcripcion
+    - Even, we have a group - incluso tenemos un grupo
+    - membership: membresias
+    - Care more about me: cuidarme mas a mi.
+    - Prioritize me: priorizarme a mi
+    - I already started looking for: ya fui buscando
+    - before starting a relationship: antes de iniciar una relacion
+    - I have to be careful: ya tengo que tener cuidado
+    - What do I choose: que elijo?
+    - Know the person well: conocer a la persona bien
+    - The principles you have: los principios tienes
+    - at the end of the day:**al final de dia** 
+    - it's there: ahi esta
+
+========================================================================
+## Trabajo 
+========================================================================
 
 5.  I suppose if we extend the tour, we will have enough time for 20 cities. Supongo q si alargamos la gira, tendremos tiempo para veinte ciudades
     - I will put down a meeting with him in my agenda. **Pondre una reunion con el en mi agenda** 
@@ -178,20 +141,6 @@
 ========================================================================
 ## Medico 
 ========================================================================
-1. Los sintomas
-    - Como se siente
-    - No muy bien
-    - Take a seat: tome asiento
-    - En que puedo servirle?
-    - Have a good one: que le vaya bien
-    - Take care: cuidese
-    - I have some pain: Tengo dolor
-    - Tiene gripe: flue, la prueba: test
-    - are you having a (fever): Tiene fiebre
-    - Are you bleeding: estas sangrando?
-    - I fell from the bike: Me cai de la biciclta.
-    - My angle hurts: Me duele el tobillo
-    - prescription: la receta
 
 2. Treatment: el tratamiento
     - Do you have medical insurance? Tiene seguro medico?
@@ -291,9 +240,6 @@
 ========================================================================
 ## Amor  
 ========================================================================
-1. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. 
-    - how many years do you think he has? cuantos anos crees que tendra? 
-    - Am I going to meeting someone normal sometime? Encontrare alguna vez un hombre normal? 
 
 2. When you expect less, you will find someone perfect: cuando menos te lo esperes, conoceras a alguien perfecto para ti. 
     - I will tell miguel so that he will come tonight. Avisare a miguel para que venga esta noche
@@ -303,9 +249,6 @@
     - Create a profile? Crearas un perfil? 
     - Yes if I have time later. Si tengo tiempo mas tarde .
     - I am signing up for fencing classes for meeting new people. Voy **a apuntarme** a clases de **esgrima** para conocer a gente nueva 
-    - I will think about it. Lo pensare.
-    - If you don;t relax, you won't bring positive energy to your life. Si no te relajas no atraeras energia positiva a tu vida. 
-    - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi curandero. 
 
 3. If I don't go out more, I will never get a larger social circle Si no salgo mas, nunca ampliare mi circulo social 
     - That's the attitude. Esa es la actitud
