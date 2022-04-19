@@ -1,5 +1,5 @@
 ### This is a queue. Review 3 times at least until no problems
-1. I'd try to tackle the differences before: intentaria atacar las differencias antes(1)
+1. I'd try to tackle the differences before: intentaria atacar las differencias antes(2)
     - Instead of keeping the things that bother us: en vez de **guardarnos las cosas** q nos molestan
     - A relationship has good and bad: una relacion tiene lo bueno y lo malo
     - Nowadays:**en la actualidad** 
@@ -13,10 +13,10 @@
     - He's still one of my closest friends: incluso **sigue siendo** uno de mis amigos mas **cercanos**
     - We discovered things very beautiful: descubrimos cosas muy bonitas
 
-2. from there: **a partir de ahi**  (1)
+2. from there: **a partir de ahi**  (2)
     - whatever comes next: lo que venga
     - evolve y mature: evoluncionar y madurar
-    - Until this day: hasta la fecha de hoy
+    - Until this day: hasta **la fecha de hoy** 
     - What luck: que suerte
     - my only one: el unico
     - I met him when I was 13, lo conoci con 13 anos
@@ -30,7 +30,7 @@
     - Have a good one: que le vaya bien
     - Take care: cuidese
     - I have some pain: Tengo dolor
-    - flue: Tiene gripe
+    - flu: Tiene **gripe** 
     - test: la prueba
     - are you having a (fever): Tiene**fiebre** 
     - Are you bleeding:**estas sangrando?** 
@@ -38,51 +38,16 @@
     - My angle hurts: Me duele **el tobillo** 
     - prescription: la receta
 
-4. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. (1)
+4. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. (2)
     - how many years do you think he has? cuantos anos crees que tendra? 
     - Am I going to meeting someone normal sometime? Encontrare alguna vez un hombre normal? 
     - I will think about it. Lo pensare.
     - If you don;t relax, you won't bring positive energy to your life. Si no **te relajas** no **atraeras** energia positiva a tu vida. 
-    - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi curandero. 
-
-5. We came for a fritter: fuimos por un bonuelo (2)
+    - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi **curandero**. 
     - anyone: cualquier persona
-    - ate wings: comi alitas
-    - My day off: mi dia libre
-    - I spent the whole day drinking coffee: me la paso todo el dia tomando cafe
-    - I will make the decision - voy a tomar la decision
-    - as soon as I know if: **en cuanto** sepa 
     - One of our singers is sick. Una de mis **coristas** esta enferma
-    - We will have an answer in 2 weeks: Tendremos una repuesta en dos semanas
-    - We will do everything possible to make it this summer - haremos **todo lo posible** para **hacerla** este verano
-    - Even tho without Macu - **aunque sea sin Macu**
-    - if he recovers this week, next week he will come to the studio. Si **se recupera** esta semana, la proxima vendra al estudio
-    - Will you want to stop by the planned 25 cities? Querras pasar por las 25 ciudades planeadas?
     - I thought they would be 15. Pense que **serian** quince
-    - When will we decide on that? Cuando decidiremos esto?
-    - You have to tell Miguel: tendras que **decirselo** tu a miguel (se is used before lo, instead of le)
-
-6. Ven aqui
-    - cover my shift: necesito que cubras (indicative is cubres) mi turno (1)
-    - Do you come to my house or I come to yours: vengas tu a mi casa o voy yo a la tuya
-    - I never **get the ingredients right**: nunca he acertado con los ingredientes
-    - it's freezing  cold: hace un frio helador
-    - I suggest you trying to exercise outdoors: te sugiero que pruebes hacer ejercicio afuera. 
-
-7. You'll sure be interested to know this. seguramente te interesara saber (2)
-    - transcript: transcripcion
-    - Even, we have a group - incluso tenemos un grupo
-    - membership: membresias
-    - Care more about me: cuidarme mas a mi.
-    - Prioritize me: priorizarme a mi
-    - I already started looking for: ya fui buscando
-    - before starting a relationship: antes de iniciar una relacion
-    - I have to be careful: ya tengo que tener cuidado
-    - What do I choose: que elijo?
-    - Know the person well: conocer a la persona bien
-    - The principles you have: los principios tienes
     - at the end of the day:**al final de dia** 
-    - it's there: ahi esta
 
 ========================================================================
 ## Trabajo 

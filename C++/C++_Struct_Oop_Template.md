@@ -459,6 +459,7 @@
 ========================================================================
 1. Short summary
     - You **CANNOT** call a function defined only in derived class through parent class ptr
+    - All code is here: [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/inheritance.cpp)
 
 2. name overloading bw function and variable
     ```cpp

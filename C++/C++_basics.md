@@ -3,10 +3,16 @@
 ========================================================================
 
 1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
-2. rename your namespace with an alias ```namespace on = one::nested;```
+2. namespace    
+    - rename your namespace with an alias ```namespace on = one::nested;``` to conviniently represent a long name as a shorter one.
+        ```cpp
+        namespace ublas = boost::numeric::ublas;
+        ublas::vector<double> v;
+
+        // You might be wondering what's the difference from using. Using is for datatypes, not for namespaces. 
+        ```
     - Define helper functions for another namespace
-        E.g, when you want to compare two objects (in a vector, etc.), you need == for that purpose. 
-        Therefore. you can define something like 
+        E.g, when you want to compare two objects (in a vector, etc.), you need == for that purpose.  Therefore. you can define something like 
         ``` cpp
         namespace geometry_msgs{
             bool operator== (const Point &p1, const Point& p2)
@@ -14,9 +20,6 @@
         ```
 
 3. C++ 11 aka ```c++0x```
-
-4. If we know there's +, and - on an unsigned int, allocate larger uint data type for + , or make it int and do a minimal value check for
-    - **double to uint causes problems**!
 
 5. goals: fast, do things right; statically type safe; no resource leaks
     - So we have range checks, RAII, nullptr check, dangling pointer check
@@ -59,11 +62,11 @@
           a++ a-- 
         tier 3: 
           ++a, --a; (so ++a++ will execute a++ first)
-          & addr
+          & addr    //so &ptr.another_ptr *ptr->another_ptr, are valid 
           *a dereference
         tier 4: 
         tier 5: 
-        tier 6: a + b (so *a + 1 is not *(a+1))
+        tier 6: a + b // so *a + 1 is not *(a+1)
         tier 7: >> << 
         tier 8: 
         tier 9: 
@@ -82,12 +85,11 @@
             public: 
             // Note that you're returning Foo here. 
             Foo operator ++(int);   // This is sucky but the only way to implement the postfix a++, by using a dummy
-          }
+        }
         ```
     - Example
         ```cpp
-          std::unique_ptr<std::vector<int>> data = std::make_unique<std::vector<int>>(std::vector<int>(4,2));
-          for (auto& i : ((std::vector<int>)*data)) printf("%d", i);
+        for (auto& i : ((std::vector<int>)*data)) printf("%d", i);
         ```
 
 5. sizeof: returns the number of bytes, 

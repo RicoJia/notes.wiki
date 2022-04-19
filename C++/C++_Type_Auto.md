@@ -376,6 +376,7 @@ casting means to force a data type convert to another.
 	```
 
 - static_cast: 
+    - double to int, unsigned int cast. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/type_misc.cpp)
 	- simplest type of casting, happens during **compilation**, it checks if types are compatible: 
 		```cpp
 		int* p = static_cast<int*>(&c); 
