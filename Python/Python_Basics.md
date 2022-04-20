@@ -73,7 +73,6 @@
 
 11. math 
     - [Math functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
-    - [np](https://github.com/RicoJia/notes/blob/master/examples/python_examples/np.py)
     - division, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
 
 ### Philosophy
@@ -825,11 +824,7 @@
     #reset the event flag to false
     ev.clear()
     ```
-
-6. Pool - create sub-processes: 
-    - what does ```pool.map()``` return? why do we need ```*```?
-    - ```Nestable Pool```: nondaemonic pool?
-
+6. multiprocess: [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_process.py)
 7. ```threadpool executor``` 
 
 ### Lessons Learned

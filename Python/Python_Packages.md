@@ -40,6 +40,7 @@
     - -e edible mode, to install locally, linking to the package. 
     - [nice read](https://medium.com/ochrona/understanding-python-package-distribution-types-25d53308a9a) 
     - ```uninstall -y``` -y is all yes
+    - ```pip install -U``` will be installed outside of virtual env
 
 2. local install will create a link in ```/usr/... dist``` package.
 
@@ -55,6 +56,8 @@
         password SOMEPASS_WORD
     pip3 install -i https://pypi.build.accelrobotics.com/simple/ ocean-projector3==2.0.0
     ```
+
+5. Name of file: do not name your file the same name as module, else python will do circular import!
 
 ========================================================================
 ## Pypi
