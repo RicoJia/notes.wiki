@@ -483,36 +483,9 @@
             #...
           with some_func() as manager:  will get SOME_OBJ
           ```
-
 ========================================================================
-## Data Types 
+## Iterables  
 ========================================================================
-### Basic Types
-1. msg_buf = b''  this is bytes.
-    - ```'A' != b'A'```, cuz in Python3, byte is not the same as char. ```b''``` is byte array, used to present low level stuff.
-    - number to bytes: ```(1024).to_bytes(number_of_bytes, BYTEORDER)```. Byte order can be little endian or big endian.
-    - Concatenate raw bytes: 
-        ```
-        raw_bytes = b''
-        raw_bytes += (1024).to_bytes(num_of_bytes, BYTEORDER)
-        ```
-    - ```0xff``` is the same as ```0xFF``` in Python
-2. the ptr of the same object may change
-    - id: each python object has an id. When a variable is assigned a new value, it becomes a different object.
-      ```python
-      >>> x = 888
-      >>> hex(id(x))
-      '0x107550050'
-      >>> x = 888
-      >>> hex(id(x))
-      '0x10736aef0'
-      ```
-    - exception: small ints, in [0, 50] are singletons, so their ids won't change. None is a singleton too.
-    - python tries to abstract away pointer as it's against the zen of python. Also Python focuses on usability of speed.
-    - modules in Python is singletons
-
-3. [time complexity](https://wiki.python.org/moin/TimeComplexity). list find, pop are o(n). set is o(1) 
-
 ### Iterator
 1. "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
   - Use next() on iterables
@@ -627,6 +600,36 @@
             ```python
             filter(function, sequence)
             ```
+3. unpack
+
+========================================================================
+## Data Types 
+========================================================================
+### Basic Types
+1. msg_buf = b''  this is bytes.
+    - ```'A' != b'A'```, cuz in Python3, byte is not the same as char. ```b''``` is byte array, used to present low level stuff.
+    - number to bytes: ```(1024).to_bytes(number_of_bytes, BYTEORDER)```. Byte order can be little endian or big endian.
+    - Concatenate raw bytes: 
+        ```
+        raw_bytes = b''
+        raw_bytes += (1024).to_bytes(num_of_bytes, BYTEORDER)
+        ```
+    - ```0xff``` is the same as ```0xFF``` in Python
+2. the ptr of the same object may change
+    - id: each python object has an id. When a variable is assigned a new value, it becomes a different object.
+      ```python
+      >>> x = 888
+      >>> hex(id(x))
+      '0x107550050'
+      >>> x = 888
+      >>> hex(id(x))
+      '0x10736aef0'
+      ```
+    - exception: small ints, in [0, 50] are singletons, so their ids won't change. None is a singleton too.
+    - python tries to abstract away pointer as it's against the zen of python. Also Python focuses on usability of speed.
+    - modules in Python is singletons
+
+3. [time complexity](https://wiki.python.org/moin/TimeComplexity). list find, pop are o(n). set is o(1) 
 
 ### Dictionary 
 1. Creation: dict is slower than literal syntax
