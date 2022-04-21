@@ -1233,3 +1233,5 @@ pushing to the same heap, will see.
 10. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
     - ignore warning
 
+11. prompt window. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/ui_basics.py)
+    
