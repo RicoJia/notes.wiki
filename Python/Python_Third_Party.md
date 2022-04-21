@@ -216,7 +216,7 @@
            [-1.23204345, -1.75224494]])
     ```
 
-6. np array. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/np/np_basics.py)
+6. np array. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/third_party/np_basics.py)
     - invert a np array 
     - Other examples
         ```python
@@ -316,4 +316,4 @@
     # need every point to have a color
     pcd.colors = o3d.utility.Vector3dVector(np_rgb) # need to be in [0, 1], float
     ```
-
+10. click for creating cli tool

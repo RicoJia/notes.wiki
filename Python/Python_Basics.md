@@ -31,6 +31,8 @@
     - Must do for step: ```for i in range(start, stop, step)```
         - ```range(start, stop, -1)``` is to go reverse
 
+4. Except 
+    1. Use Exception can ignore KeyboardInterrupt, which otherwise get caught by except. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
 
 6. Naming: ```__var``` introduces "name-mangling"
     - externally, ```__var``` will adopt a different name (with _classname at the front), to avoid child class's naming conflicts
@@ -73,7 +75,6 @@
 
 11. math 
     - [Math functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
-    - [np](https://github.com/RicoJia/notes/blob/master/examples/python_examples/np.py)
     - division, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
 
 ### Philosophy
@@ -600,7 +601,7 @@
             ```python
             filter(function, sequence)
             ```
-3. unpack
+3. unpack, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
 
 ========================================================================
 ## Data Types 
@@ -828,11 +829,7 @@
     #reset the event flag to false
     ev.clear()
     ```
-
-6. Pool - create sub-processes: 
-    - what does ```pool.map()``` return? why do we need ```*```?
-    - ```Nestable Pool```: nondaemonic pool?
-
+6. multiprocess: [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_process.py)
 7. ```threadpool executor``` 
 
 ### Lessons Learned
