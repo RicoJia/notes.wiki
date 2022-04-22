@@ -159,13 +159,8 @@
             print(i)      #see ("haha", "lal"
       func(1, "haha", "lal") 
       ```
-    - ```**kwargs``` can be thought of as a dictionary
-      ```python
-      def func(arg1, **kwargs): 
-        for key, value in kwargs.items(): 
-          print(key, value)  #see ashwin, lal; sree: lal; 
-      func(1,ashwin="lal", sree="lal")
-      ```
+    - kwargs, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
+        1. kwargs is just a dictionary
     - Normalmente ```args.flag``` es false por defecto
 2. Style 
     1. ```def func() -> int: ``` this is a function annotation, with return type
@@ -303,6 +298,8 @@
       
     func("holi")
     ```
+
+6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
 
 ========================================================================
 ## OOP 
@@ -488,63 +485,12 @@
 ## Iterables  
 ========================================================================
 ### Iterator
-1. "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
-  - Use next() on iterables
-  - Use ```iter()``` to get an iterator
-  - Use ```for i in ``` to loop over 
-  1. Minimal Iterable Example
-    ```python
-    class Bday:
-        def __iter__(self):
-            return self
-        def __next__(self):
-            return 100
-            # raise StopIteration   #or do this
-
-    bday = Bday()         # __iter__ returns an iterator
-    print(next(bday))     # __next__ returns the next value of the iterable
-    ```
-    - you must have ```__iter__``` and ```__next__``` for iterators
-  2. iterables are everywhere, like list, tuple, etc.
-    - but iterable itself cannot do next().
-    - You have to get an iterator
-    - Then you can do next()
-      ```python
-      ls = [1,2,3]
-      ls_iter = iter(ls)
-      next(ls_iter)
-      ```
-    - or ```for i in```
-      ```python
-      for i in ls_iter:
-        print(i)
-      ```
-    - dictionary
-      ```python
-      #create an iterable from dictionary
-      dict =  {"one": 1, "two":2}
-      dict_iterable = dict.keys()
-      dict_iterator = iter(dict_iterable)
-      print(next(dict_iterator))
-
-      for i in dict_iterable: 
-        print(i)    #print each key, but sequence is not guranteed
-      ```
-
-2. Design Pattern: read all elements in iterable, then quit
-    ```python
-    def Bday_Gen(): 
-        yield 1
-        yield 2
-        yield 3
-    bday_gen = Bday_Gen()
-    while (True): 
-        try: 
-            print(next(bday_gen))
-        except StopIteration: 
-            break
-    print("Done")
-    ```
+1. "Iterable": everywhere, like list, tuple, etc. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    1. You have to get an iterator, Then you can do next()
+    2. or ```for i in``` calls the iterator inside an iterable
+    3. dict is an iterable. But iter(di) gives you the keys
+    4. Once we have reached the bottom of an iterator, raises StopIteration 
+    5. you must have ```__iter__``` and ```__next__``` for iterators
 
 ### Generator
 1. Generator: iterable that can be iterated only once. 
@@ -572,6 +518,20 @@
     for i in generator: 
         print(i)
     for i in generator:     # Illegal since it can be iterated only once
+    ```
+4. Design Pattern: read all elements in iterable, then quit
+    ```python
+    def Bday_Gen(): 
+        yield 1
+        yield 2
+        yield 3
+    bday_gen = Bday_Gen()
+    while (True): 
+        try: 
+            print(next(bday_gen))
+        except StopIteration: 
+            break
+    print("Done")
     ```
 
 ### Functions that supports iterables
@@ -602,6 +562,7 @@
             filter(function, sequence)
             ```
 3. unpack, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    - star expression 
 
 ========================================================================
 ## Data Types 
@@ -1224,6 +1185,7 @@ pushing to the same heap, will see.
         3. list reverse. 
         4. Initialize 2D list, do not use *, use list comprehension
         5. unpack a list. if not enough params, we will run into error. Also we can do this in u, v
+        6. find average
 
     - range 
         - you can access range object like list 
