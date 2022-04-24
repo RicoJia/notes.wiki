@@ -134,7 +134,6 @@
     - Function pass by reference: [link](https://stackoverflow.com/questions/986006/how-do-i-pass-a-variable-by-reference)
         - variables are passed in by reference. 
         - However the outside can see changes only in **mutable variables** 
-        - int, str, tuple ... are immutables. list is mutable
 
   
 ========================================================================
@@ -170,27 +169,7 @@
 2. Style 
     1. ```def func() -> int: ``` this is a function annotation, with return type
 
-3. nested function and ```non-local```
-    ```python
-    def outer_func(z):
-      a = 5
-      b = 10
-      c = 20
-      def inner_func():
-        a =100
-        print(a)      #see 100, the local a
-        print(b)      #see 10, the outer b
-        print(z)      # see the value of z
-        nonlocal c    #need non-local to access the variabel
-        c = 50        # since c is declared nonlocal, you can modify it now
-      inner_func()
-      print(c)        # see 50
-    ```
-    - Principles:
-        1. inner_func is a nested function, which has access to variables in the outer function.
-        2. The outer function variables are by-default read only.
-        3. if you declare a variable locally, then that will be a local variable, nothing to do with the outer one
-        4. If you declare a variable nonlocal, then you can modify the original copy.
+3. nested function and ```nonlocal```
     - nested function can access members
         ```python
         class Foo:
@@ -631,6 +610,17 @@
     - modules in Python is singletons
 
 3. [time complexity](https://wiki.python.org/moin/TimeComplexity). list find, pop are o(n). set is o(1) 
+
+4. mutables & immutables 
+    - Mutables: data can change over time
+        1. int
+        2. str
+        3. tuple 
+        4. Frozen Sets
+    - Immutables: data inside cannot change
+        1. Lists
+        2. Sets
+        3. Dictionaries
 
 ### Dictionary 
 1. Creation: dict is slower than literal syntax
@@ -1177,6 +1167,7 @@ pushing to the same heap, will see.
 4. [OOP](https://github.com/RicoJia/notes/blob/master/examples/python_examples/oop.py)
     - print class name 
     - inheritance
+    - class variable
 
 5. file related, see [examples](https://github.com/RicoJia/notes/blob/master/examples/python_examples/file_related.py)
     - zipfile
