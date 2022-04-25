@@ -1177,6 +1177,7 @@ pushing to the same heap, will see.
 6. [Functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
     - closure in python: **must use non local**
     - func
+    - typing
 
 7. Multithreaded 
     - [lock](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_related.py)

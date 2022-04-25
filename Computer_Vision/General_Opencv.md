@@ -7,8 +7,13 @@
 
 2. findChessboardCorners. [More in-depth explanation](https://blog.csdn.net/guo1988kui/article/details/79273282)
     - binarization (OTSU), it's adaptive and can adapt to uneven lighting 
-        - try different params here
         - will draw a white rectangle
+        - Theory. [see link](https://www.yanxishe.com/blogDetail/18211)
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/77752418/165016865-9f4c6e3d-048a-4010-978b-0d052b623eaa.png" height="300" width="width"/>
+            </p>
+
+            1. Find such threshold that "between-class variance is maximized". Regular variance for discrete space is ```sigma^2 = (sum(i - u))^2/n```. So for a specific value, the covariance it brings is ```sigma(x_i)^2 = n_i/n * (x_i - u)^2```. So for the two classes, between-class var = ```n_1/n * (x_1 - u)^2 + n_2/n * (x_2 - u)^2```
     - dilate the image (white are larger), so we get black polygons
         - try different params here
     - check if each polygon has 4 vertices. Then use respect ratio, area to find squares
