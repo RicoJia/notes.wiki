@@ -14,6 +14,7 @@
             </p>
 
             1. Find such threshold that "between-class variance is maximized". Regular variance for discrete space is ```sigma^2 = (sum(i - u))^2/n```. So for a specific value, the covariance it brings is ```sigma(x_i)^2 = n_i/n * (x_i - u)^2```. So for the two classes, between-class var = ```n_1/n * (x_1 - u)^2 + n_2/n * (x_2 - u)^2```
+            2. Therefore it's sensitive to noise, also if markers are too small, then that threshold may not be easy to find. 
     - dilate the image (white are larger), so we get black polygons
         - try different params here
     - check if each polygon has 4 vertices. Then use respect ratio, area to find squares
@@ -35,6 +36,30 @@
 
 5. ```R Tree``` provides good query result, TODO (R\* Tree)
     - [link](https://cdmana.com/2020/12/20201204225435453p.html)
+
+6. Aruco Marker Detection 
+    ```
+    1. Thresholding 自适应阈值化 (output: black & white image)
+    2. Contour filtering 轮廓尺寸过滤 (output: black & white quadrilateral contours, which are points in ccw)
+    3. Bits extraction 透视变换去除扭曲
+        1. Find perfect square that's close to the quadrilateral in size. 
+        2. Prospective transform the quadrilateral to square 
+    4. Otsu提取黑白位 - find the threshold for black & white
+    5. 网格划分
+    6. Marker identification
+        1. Find number of white&black in each box
+        2. Rotate the box 4 times, find the correct code in dictionary. 
+        3. Error-correction 
+    7. Corner refinement(边框位置精确化)
+        1. find subpixels 
+        2. Keep ONLY ONE MARKER for each id, keep the one with the longest circumference
+        3. REMOVE markers too close to image corners 
+    8. Pose estimation - solvepnp
+    ```
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/77752418/165017904-1fb246f6-8ce6-41d0-811f-a5b051450a61.png" height="600" width="width"/>
+    </p>
+
 ### Shape
 1. ```cv.rectangle``` doesn't care about the bounds
 
