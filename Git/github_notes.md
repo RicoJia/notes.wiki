@@ -53,7 +53,8 @@ Resources:
 	git checkout FEATURE
 	git diff develop FEATURE
 	```
-		- sometimes, after git checkout, you may see M, D... Those are uncommited changes from the last branch. You can still see them, but won't after you commit. 
+    - sometimes, after git checkout, you may see M, D... Those are uncommited changes from the last branch. You can still see them, but won't after you commit. 
+    - If you see older branches, do ```git fetch -p```
 	
 - Request for review
 	- Make sure your commit is a draft

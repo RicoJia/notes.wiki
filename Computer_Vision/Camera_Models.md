@@ -119,7 +119,17 @@
     <figcaption align="center">Extrinsics: 6 params</figcaption>
     </p>
 
-    - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags))
+    - opencv [solvepnp](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#bool%20solvePnP(InputArray%20objectPoints,%20InputArray%20imagePoints,%20InputArray%20cameraMatrix,%20InputArray%20distCoeffs,%20OutputArray%20rvec,%20OutputArray%20tvec,%20bool%20useExtrinsicGuess,%20int%20flags)). P3P is just a pure geometry problem. You know: 1. A,B,C's 3D coords (on the same plane), 2. A', B', C' 2D coords. Now you can get 四面体棱长. 
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/165020984-9d9db48d-83c3-4dd6-939a-e4845172be37.png" height="300" width="width"/>
+        <figcaption align="center">You know AP, BP, CP thru intrinsics</figcaption>
+        </p>
+
+        <p align="center">
+        <img src="https://user-images.githubusercontent.com/77752418/165020988-fb9ace79-9e3b-4acb-84db-347e24efc4fb.png" height="400" width="width"/>
+        <figcaption align="center">Then use 余弦定理 to solve for thetas, then 棱长</figcaption>
+        </p>
+
     1. Transformations: extrinsics: world frame to camera frame; Intrinsics: camera frame to image plane
         - Extrinsics i just a regular SE(3) matrix
     3. alpha, beta are scale factors.
