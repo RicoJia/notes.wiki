@@ -59,6 +59,15 @@
 - Build a Bug list
 - Allow extra days not just development, but also for testing. Factor in everything. 
 
+### Diligent Robotics 
+1. robot autonomy team; learn from manipulation, perception
+2. base salary 125000, 3000 shares, option stocks. Full time: health care, dental, vision: blue-cross blue shield. add dependence, Unlimited PTO, 401k.
+    - formal letter offer.
+    - 05/23/2022
+3. Notes: 
+    1. They're not perfect, params may not be perfect, datasets may not be perfect. Learn to be critical 
+    2. **BEGINNERS**, don't be too deep and too fine for things that you DO NOT need. When you need it, learn it deep, that's way more efficient than **为了学而学**. Otherwise, DO NOT BLAME yourself for not being able to write the same code and wasting your time going too deep into it.
+        - Try run it yourself
 
 ========================================================================
 ## Staff Engineer 

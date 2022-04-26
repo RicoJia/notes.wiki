@@ -158,13 +158,8 @@
             print(i)      #see ("haha", "lal"
       func(1, "haha", "lal") 
       ```
-    - ```**kwargs``` can be thought of as a dictionary
-      ```python
-      def func(arg1, **kwargs): 
-        for key, value in kwargs.items(): 
-          print(key, value)  #see ashwin, lal; sree: lal; 
-      func(1,ashwin="lal", sree="lal")
-      ```
+    - kwargs, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
+        1. kwargs is just a dictionary
     - Normalmente ```args.flag``` es false por defecto
 2. Style 
     1. ```def func() -> int: ``` this is a function annotation, with return type
@@ -282,6 +277,8 @@
       
     func("holi")
     ```
+
+6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
 
 ========================================================================
 ## OOP 
@@ -466,92 +463,21 @@
 ========================================================================
 ## Iterables  
 ========================================================================
-### Iterator
-1. "Iterable": something you can iterate over, like a list, dictionary. **You can get an iterator from it**
-  - Use next() on iterables
-  - Use ```iter()``` to get an iterator
-  - Use ```for i in ``` to loop over 
-  1. Minimal Iterable Example
-    ```python
-    class Bday:
-        def __iter__(self):
-            return self
-        def __next__(self):
-            return 100
-            # raise StopIteration   #or do this
+1. "Iterable": everywhere, like list, tuple, etc. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    1. You have to get an iterator, Then you can do next()
+    2. or ```for i in``` calls the iterator inside an iterable
+    3. dict is an iterable. But iter(di) gives you the keys
+    4. Once we have reached the bottom of an iterator, raises StopIteration 
+    5. you must have ```__iter__``` and ```__next__``` for iterators
 
-    bday = Bday()         # __iter__ returns an iterator
-    print(next(bday))     # __next__ returns the next value of the iterable
-    ```
-    - you must have ```__iter__``` and ```__next__``` for iterators
-  2. iterables are everywhere, like list, tuple, etc.
-    - but iterable itself cannot do next().
-    - You have to get an iterator
-    - Then you can do next()
-      ```python
-      ls = [1,2,3]
-      ls_iter = iter(ls)
-      next(ls_iter)
-      ```
-    - or ```for i in```
-      ```python
-      for i in ls_iter:
-        print(i)
-      ```
-    - dictionary
-      ```python
-      #create an iterable from dictionary
-      dict =  {"one": 1, "two":2}
-      dict_iterable = dict.keys()
-      dict_iterator = iter(dict_iterable)
-      print(next(dict_iterator))
-
-      for i in dict_iterable: 
-        print(i)    #print each key, but sequence is not guranteed
-      ```
-
-2. Design Pattern: read all elements in iterable, then quit
-    ```python
-    def Bday_Gen(): 
-        yield 1
-        yield 2
-        yield 3
-    bday_gen = Bday_Gen()
-    while (True): 
-        try: 
-            print(next(bday_gen))
-        except StopIteration: 
-            break
-    print("Done")
-    ```
-
-### Generator
-1. Generator: iterable that can be iterated only once. 
-    - Do not store all values in memory at once, generated on the fly
-    - **Can be iterated only once**
-
-2. Generator using yield, Example - Make an iterable could be lengthy
-    - use yield, which is like return, but returns a generator object
-        - This generator object does not run the code, until ```for i in``` is called. 
-        - **Good for stuff that's generated indefinitely, real time**
-        - terminates the loop comes to an end. 
-    ```python
-    def Bday_Gen(): 
-        yield 1
-        yield 2
-    bday_gen = Bday_Gen()
-    print(next(bday_gen))
-    print(next(bday_gen))
-    print(next(bday_gen))   # you get a StopIteration exception
-    ```
-3.  ```for ... in``` is a generator object
-    ```python
-    g = (x for x in range(10))
-    # print(next(g))   # this is totes valid
-    for i in generator: 
-        print(i)
-    for i in generator:     # Illegal since it can be iterated only once
-    ```
+2. Generator: iterable that can be iterated only once. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    1. Use yield, which is like return, but returns a generator object, which can be iterated only once. 
+        - Do not store all values in memory at once, generated on the fly
+    2. By default, it raises StopIteration exception
+    3. So use for i in.... For loop returns a generator
+    4. Design Patterns: 
+        1. Good for stuff that's generated indefinitely, real time
+        2. Good for search, which decouples search process from the upper stream code
 
 ### Functions that supports iterables
 1. list.extend() adds an iterable's values to the list
@@ -581,6 +507,7 @@
             filter(function, sequence)
             ```
 3. unpack, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    - star expression 
 
 ========================================================================
 ## Data Types 
@@ -1216,6 +1143,7 @@ pushing to the same heap, will see.
         3. list reverse. 
         4. Initialize 2D list, do not use *, use list comprehension
         5. unpack a list. if not enough params, we will run into error. Also we can do this in u, v
+        6. find average
 
     - range 
         - you can access range object like list 
