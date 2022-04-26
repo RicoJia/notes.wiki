@@ -747,6 +747,7 @@
     ev.clear()
     ```
 6. multiprocess: [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_process.py)
+    - test_multiprocess_queue
 7. ```threadpool executor``` 
 
 ### Lessons Learned
@@ -1148,7 +1149,6 @@ pushing to the same heap, will see.
     - range 
         - you can access range object like list 
         - create a set using range
-
     - deep copy
 
 9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)

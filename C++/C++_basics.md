@@ -98,7 +98,7 @@
         int arr[]={1,2,3,4,5};
         int* arr_ptr = arr; 
         cout<<sizeof(arr)<<endl;		//works
-        cout<<sizeof(arr_ptr)<<endl;		//doesn't work
+        cout<<sizeof(arr_ptr)<<endl;	//doesn't work
         ```
 
 6. ```=```:**doesn't** have a defined order of evaluation! 
@@ -135,7 +135,6 @@
                 auto operator *(){
                     return std::tie(i, *iter);
                 }
-
             };
 
             struct iterable_wrapper{
