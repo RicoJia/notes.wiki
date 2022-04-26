@@ -463,7 +463,6 @@
 ========================================================================
 ## Iterables  
 ========================================================================
-### Iterator
 1. "Iterable": everywhere, like list, tuple, etc. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
     1. You have to get an iterator, Then you can do next()
     2. or ```for i in``` calls the iterator inside an iterable
@@ -471,47 +470,14 @@
     4. Once we have reached the bottom of an iterator, raises StopIteration 
     5. you must have ```__iter__``` and ```__next__``` for iterators
 
-### Generator
-1. Generator: iterable that can be iterated only once. 
-    - Do not store all values in memory at once, generated on the fly
-    - **Can be iterated only once**
-
-2. Generator using yield, Example - Make an iterable could be lengthy
-    - use yield, which is like return, but returns a generator object
-        - This generator object does not run the code, until ```for i in``` is called. 
-        - **Good for stuff that's generated indefinitely, real time**
-        - terminates the loop comes to an end. 
-    ```python
-    def Bday_Gen(): 
-        yield 1
-        yield 2
-    bday_gen = Bday_Gen()
-    print(next(bday_gen))
-    print(next(bday_gen))
-    print(next(bday_gen))   # you get a StopIteration exception
-    ```
-3.  ```for ... in``` is a generator object
-    ```python
-    g = (x for x in range(10))
-    # print(next(g))   # this is totes valid
-    for i in generator: 
-        print(i)
-    for i in generator:     # Illegal since it can be iterated only once
-    ```
-4. Design Pattern: read all elements in iterable, then quit
-    ```python
-    def Bday_Gen(): 
-        yield 1
-        yield 2
-        yield 3
-    bday_gen = Bday_Gen()
-    while (True): 
-        try: 
-            print(next(bday_gen))
-        except StopIteration: 
-            break
-    print("Done")
-    ```
+2. Generator: iterable that can be iterated only once. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+    1. Use yield, which is like return, but returns a generator object, which can be iterated only once. 
+        - Do not store all values in memory at once, generated on the fly
+    2. By default, it raises StopIteration exception
+    3. So use for i in.... For loop returns a generator
+    4. Design Patterns: 
+        1. Good for stuff that's generated indefinitely, real time
+        2. Good for search, which decouples search process from the upper stream code
 
 ### Functions that supports iterables
 1. list.extend() adds an iterable's values to the list
