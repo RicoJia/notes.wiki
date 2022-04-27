@@ -548,56 +548,6 @@
         2. Sets
         3. Dictionaries
 
-### Dictionary 
-1. Creation: dict is slower than literal syntax
-    - dict 
-      ```python
-      dict(name = "john", age = 13)
-      ```
-    - ```**dict``` will expand dictionaries keys and values. **But they keys must be strings**
-        ```python
-        dict = {1:2, 3:4}
-        dict_2 = {"1":2, "3":4}
-        def func(x,y):
-          pass
-        func(**dict)    #not working cuz keys are not string
-        func(**dict2)
-
-        dict(**dict_2)    #create a dict
-        ```
-    - literal syntax: 
-      ```python
-      {"name": "john", "age":13}
-      ```
-    - Build this dict: 
-      ```python
-      {track_id: track for track_id, track in self.track_status.items() if track["status"] == "active"}
-      ```
-    - Merge two dicts: ```{**dict1, **dict2}```
-
-
-2. Access
-    - safeway to check if key is in dictionary: (don't use dict.get() though) 
-        ```python
-        if key in dict.keys()
-        # if dict.get(key): will raise: The truth value of an array with more than one element is ambiguous.
-        ```
-    - first element in dictionary: ```next(iter(dict))```, need ```iter``` because dict is not an iterable
-
-3. Sort dictionary by value (ascending order) 
-    ```python
-    dic = {1:100, 2:3}
-    #return a list of, cuz dic.items() returns that list
-    sorted(dic.items(), key=lambda x:x[1])
-    sorted(dic.items(), reverse=True, key=lambda x:x[1]) #descending 
-    ```
-
-4. Deletion: during looping, we can't delete a pair directly, but we can do this: 
-    ```python
-    for i in tuple(dict.keys()): 
-      del dict[i]
-    ```
-    
 ### String
 1. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
     - ljust
@@ -1067,11 +1017,6 @@
         - removes a random value in set 
 
     - Dictionary
-        - dictionary to list,
-        - merge 2 dicts
-        - use np array as key
-        - kwargs
-        - list(dict) is dict.keys()
         - Theory. Python Dictionary implementation
             1. 散列表
                 <p align="center">
@@ -1079,6 +1024,24 @@
                 </p>
 
             2. Keys, values may be stored separately, So to return them is O(1), [github explanation](https://stackoverflow.com/questions/39219065/what-is-the-time-complexity-of-dict-keys-in-python), [Source code](https://github.com/python/cpython/blob/main/Include/cpython/dictobject.h)
+        - dictionary_basics [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+            1. if no value is found, get() will return default value (like None), dict[key]will raise an error
+            2. delete an element
+                - pop doesn't throw errors
+            3. when you do list(dict), iter(dict), they operate on keys.
+                - next(iter(dict)). need ```iter``` because dict is not an iterable
+                - my_dict.values() gives you an "value-view" object, not a list. Similarly, my_dict.items(), .keys() gives you "item-view" keys-view objects
+            4. merging 2 dicts
+            5. Sort dictionary by value (ascending order) and return items in a list
+        - test_dict_less_known_features
+            1. using np array as a key in dictionary, have to use to_bytes
+            2. Find min, max of keys, or values:    
+                - zip(keys(), values()), zip(values(), keys())
+                - just find the min key or min value. 
+                - just return the value of the min key. 
+            3. Finding commonalities bw two dicts: items-view, keys-view objects support set operations, but not values-view objects pq values can have duplicates. 
+                - Make a new dict with certain elements removed 
+
         - default_dict: 
             1. default value being 0 
             2. default value being list 
