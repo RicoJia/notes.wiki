@@ -75,7 +75,6 @@
 
 11. math 
     - [Math functions](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
-    - division, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
 
 ### Philosophy
 1. flaws of the python repo: 
@@ -85,7 +84,6 @@
 ## Keywords and Operators
 ========================================================================
 1. del, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
-    - test_tuples
 
 2. ```return``` keyword: automatically return none
 
@@ -95,9 +93,8 @@
 
 4. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
     - ```test is```
-              
 
-7. Keyword ```in```: 
+5. Keyword ```in```: 
     1. test if a contaienr has a value: 
         ```python
         a = [1,2,3]
@@ -105,13 +102,13 @@
         ```
     2. Traverse thru a loop: ```for i in ls```
 
-8. ```any``` see if anything in an iterable is true
+6. ```any``` see if anything in an iterable is true
     ```python
     ls = [1,2,3,4,5,5,4]
     any(num>10 for num in ls)
     ```
 
-9. ```/``` and ```//```
+7. ```/``` and ```//```
     - ```/``` **always gives floating point**i, ```17/5=3.4```
     - ```//``` gives integer ```17//5=3```
 
@@ -279,6 +276,8 @@
     ```
 
 6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
+    - How it works: (apart from kwargs support) partial is returning a wrapper with extended args
+
 
 ========================================================================
 ## OOP 
@@ -647,40 +646,7 @@
         [ls for i in range(3)]  # these are separate ls.
         (1,) * 3        # same thing for tuple
         ```
-### Tuple
-1. tuples are faster and smaller than list
-    ```python
-    def foo(): 
-        return 1,2
-    l = foo()   #1,2
-    ``` 
 
-2. **Quirk about tuple**: when constructing tuples of a **SINGLE** element, we have to append ,. In other cases (e.g, no elements), no need. 
-    ```python
-    tuple = (1) #error
-    tuple = (1, )
-    ```
-
-3. partial for binding: 
-    - How it works: (apart from kwargs support)
-        ```python
-        def partial(func, *part_args):
-            def wrapper(*extra_args):
-                args = list(part_args)
-                args.extend(extra_args)
-                return func(*args)
-            return wrapper
-        func_wrapper = partial(func, 1)
-        func_wrapper(12)        # pass 12 in as extra_args
-        ```
-    - kwargs
-        ```python3
-        from functools import partial
-        def func(a, b): 
-            print(a, b)
-        func_w = partial(func, b = 12)
-        func_w(a = 13)
-        ```
 ========================================================================
 ## Multithreading
 ========================================================================
@@ -752,26 +718,7 @@
 ### Lessons Learned
 1. If a thread has no response, maybe it's dead. 
     - if a thread appears with no response, then the thread is dead. 
-========================================================================
-## Data Structures
-========================================================================
-1. JoinableQueue vs Queue
-    ```
-    put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
-    ```
-    - ```queue.queue``` is a threadsafe data structure. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
 
-2. ```deque```
-    ```python
-    from collections import deque
-    q = deque (maxlen = 3)
-    q.append('a')
-    q.append('b')
-    q.append('c')
-    q.append('d')
-    print(q)    # see b c d
-    print(q.popleft())  #b
-    ```
 ========================================================================
 ## Low level 
 ========================================================================
@@ -1016,12 +963,6 @@
         @pytest.mark.skip(reason="Looks like encoding.py and video.py have been deprecated. Need to confirm with Santi")
         def test_extract_keyframes():
         ```
-========================================================================
-## Tools 
-========================================================================
-### Ipython
-- breakpoint: ```b file:line```
-
 
 ========================================================================
 ## Lessons Learned 
@@ -1046,6 +987,8 @@
         logging.debug("can't discard bag, there's relevance in history")
         return False
       ```
+3. Ipython
+    - breakpoint: ```b file:line```
 
 ## Good THINGS_YOU_WANT_TO_WRITE
 1. If you feel like there're a lot of params, then put them in a kwargs
@@ -1070,26 +1013,29 @@
         ...
     ```
 
-3. heapq
-    ```python
-    import heapq
-    li = [5, 7, 9, 1, 3]
-    heapq.heapify(li)
-    heapq.heappush(li,4)
-    print (heapq.heappop(li))
-    ```
-    - Error: truth value of array with more than one element error. [link](https://stackoverflow.com/questions/39504333/python-heapq-heappush-the-truth-value-of-an-array-with-more-than-one-element-is)
-pushing to the same heap, will see.
-        ```python
-        heapq.heappush(heap, (-60, np.array([1,2])))
-        heapq.heappush(heap, (-60, np.array([1,2])))
-
-        # sln: 
-        # also Python has a counter
-        from itertools import count
-        tiebreaker = count()
-        heapq.heappush(heap, (-60, next(count), np.array([1,2]))
+3. other data structures [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
+    - string related 
+        - format function
+        - join function
+    - deque
+        1. Natural choice for FIFO queue. pop, push O(1), while list is O(N)
+        2. Uses:
+            1. if no length specified, the queue is unbounded
+            2. popleft(): the left most element, pop(): the right most element
+    - heapq
+        1. By default, returns the smallest element 
+            - heapify - first element being the smallest
+        2. nLargest, nSmallest. Uses heapq, but also, if N == 1, just get min(). if N -> len(list), will do sorting first
+            - heapq.heappop(li) returns the smallest element
+        3. NOT threadsafe. 
+        4. Can work with tuple
+        5. Bugs:
+           - Error: truth value of array with more than one element error. [link](https://stackoverflow.com/questions/39504333/python-heapq-heappush-the-truth-value-of-an-array-with-more-than-one-element-is). This is because the np array will be compared if the first element is the same
+    - JoinableQueue vs Queue
         ```
+        put(block=true): will block until a free slot is available. Else, an ``` queue.Full``` will be raised. 
+        ```
+        - ```queue.queue``` is a threadsafe data structure. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
 
 4. [OOP](https://github.com/RicoJia/notes/blob/master/examples/python_examples/oop.py)
     - print class name 
@@ -1150,10 +1096,11 @@ pushing to the same heap, will see.
         - create a set using range
 
     - deep copy
-
-9. string related [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
-    - format function 
-    - joint function
+    - tuple 
+        1. can print type, 
+        2. del tuple[1] won't work
+        3. ==, < do work, by position 
+        4. Quirk about tuple: SINGLE element, we have to append ',' but no need in other cases (e.g, no elements)
 
 10. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
     - ignore warning
