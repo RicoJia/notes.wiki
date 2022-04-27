@@ -713,6 +713,7 @@
     ev.clear()
     ```
 6. multiprocess: [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_process.py)
+    - test_multiprocess_queue
 7. ```threadpool executor``` 
 
 ### Lessons Learned
@@ -1094,7 +1095,6 @@
     - range 
         - you can access range object like list 
         - create a set using range
-
     - deep copy
     - tuple 
         1. can print type, 
