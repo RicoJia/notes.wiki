@@ -205,75 +205,39 @@
     func1.__closure__[0].cell_contents   # see "hola"
     ```
 5. decorators: 
-    1. a function that takes in a function, do some stuff with it, and return another. That's a "format" to follow, but a basic understanding is it will run the function with a wrapper. 
-      - Without decorator, it'd look like this: 
-        ```python
-        def func(): 
-          print("hehe")
-        def outer_func(func)
-          def inner_func(): 
-            print("lol")
-            func()
-          return inner_func
+    1. New examples 
+        - test_decorator
+            1. Decorator is not to execute a function with extra args. Instead it will return a "decorated function" 
+                - Decorator is just a syntactic sugar for Foo = decorate(Foo)
+                - the way to use it is to add timethis on top of some_func.  
+                - with functions.wraps, we can have: 
+                    1. __name__ being "some_func" instead of "wrapper"
+                    2. Access the wrapped function
+                    3. Of course wraps is optional. Decorator can work without it
+            2. This is called "metaprogramming", which is to write a program that modified an existing program
+                - decorators heavily use closures and returns a callable
+                - **in python, an object with __call__() is a callable**
+    1. chaining decorators
+        ```python 
+        def func1(func): 
+          def inner(arg): 
+            print(func1.__name__)   #this is how you print the name 
+            func(arg)
+          return inner
 
-        another_func = outer_func(func)
-        another_func()
+        def func2 (func): 
+          def inner(arg): 
+            print(func2.__name__)
+            func(arg)
+          return inner
+
+        @func1
+        @func2
+        def func(msg):      #will first execute func1, then func2. 
+          print(msg)
+          
+        func("holi")
         ```
-      - with decorator
-        ```python
-        #Note that the order of functions also changes quite a bit
-        def outer_func(func):
-            def inner_func(): 
-              print("lol")
-              func()
-            return inner_func
-
-        @outer_func     #this plugs func into outer_func
-        def func(): 
-            print("hehe")
-            
-        func()      # you call the same exact function
-        ```
-      - Python is smart: it can relay the input args for you automatically: 
-       ```python
-        def outer_func(func):
-            def inner_func(a, b): 
-              print("lol")
-              func(a,b)
-            return inner_func
-
-        @outer_func     #this plugs func into outer_func
-        def func(msg_a, msg_b): 
-            print(msg_a)
-            print(msg_b)
-            
-        func("holi", "hola")      # python will relay the two args to the inner_func
-       ``` 
-      - decorators heavily use closures and returns a callable
-        - **in python, an object with __call__() is a callable**
-      - **functions that take in other funcs as arguments are called higher order functions**
-        - so map is also a higher-order function
-  2. chaining decorators
-    ```python 
-    def func1(func): 
-      def inner(arg): 
-        print(func1.__name__)   #this is how you print the name 
-        func(arg)
-      return inner
-
-    def func2 (func): 
-      def inner(arg): 
-        print(func2.__name__)
-        func(arg)
-      return inner
-
-    @func1
-    @func2
-    def func(msg):      #will first execute func1, then func2. 
-      print(msg)
-      
-    func("holi")
-    ```
 
 6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
     - How it works: (apart from kwargs support) partial is returning a wrapper with extended args
@@ -479,25 +443,6 @@
         2. Good for search, which decouples search process from the upper stream code
 
 ### Functions that supports iterables
-1. list.extend() adds an iterable's values to the list
-    ```python
-    list_1 = [1,2,3]
-    list_2 = [4,5,6]
-    list_1.extend(list_2)   # list_2 is an iterable,
-    list_1.extend(create_generator())   #generator is also an iterable
-    ```
-    - better than +=, because ```extend loads local, closure, and global variables```, but ```+=``` loads only legit local variables
-        ```python
-        def main(): 
-          l = [1,2,3]
-          def foo(): 
-            l.extend([4])
-          def bar(): 
-            l += [4]
-        foo()
-        bar() # will fail
-        ```
-
 2. higher order functions: 
     - map: apply a transform to the old iterable, and store in a new iterable
     - filter
@@ -554,6 +499,11 @@
     - str.split 
     - if str.endswith("s")
     - ```str_.center()```
+    - test_or(): 
+        1. Or actually returns the first input when it's 'truthy' or you've reached the end. And this is because it Works with "short-circuit", i.e., keep searching until it finds a true
+            - So if "sdf" is the first "truthy" value, then it will return it
+        2. and - returns the first "falsy" input
+        3. great for handling corner cases, where you might have None, or empty list. 
 
 2. Read pickled string: 
     ```python
@@ -953,16 +903,11 @@
     sys.maxsize: 2**31 - 1 or 2** 63 -1
     ```
 
-2. Basic Loop and for
-    ```python
-    if 10000 <= number <= 30000:
-        for j, c in ((0, dx >= 0), (1, dx < 0)):
-            print(j, " ", c)
-        =>
-        j = 0, c = False
-        j = 1, c = True
-        ...
-    ```
+2. Tools 
+    - counter
+        1. counter is a dictionary that counts how many times an item has shown up
+            - you can incorporate in another list
+        2. can do +, - counters, where - is to remove the intersection of two dictionaries
 
 3. other data structures [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
     - string related 
@@ -978,6 +923,7 @@
             - heapify - first element being the smallest
         2. nLargest, nSmallest. Uses heapq, but also, if N == 1, just get min(). if N -> len(list), will do sorting first
             - heapq.heappop(li) returns the smallest element
+            - use nsmallest(key=...) to find the smallest items
         3. NOT threadsafe. 
         4. Can work with tuple
         5. Bugs:
@@ -1002,6 +948,9 @@
     - closure in python: **must use non local**
     - func
     - typing
+    - test_get_attribute
+        1. When you call a member in class A, you will call A.__getattribute__() as well. So you might get recursion error
+        2. the calling with super().__getattribute__() will access the proper attribute. Not sure why? 
 
 7. Multithreaded 
     - [lock](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_related.py)
@@ -1054,7 +1003,8 @@
         4. Initialize 2D list, do not use *, use list comprehension
         5. unpack a list. if not enough params, we will run into error. Also we can do this in u, v
         6. find average
-
+    - zip
+        - Note zip creates an iterator (so it can be iterated only once)
     - range 
         - you can access range object like list 
         - create a set using range
