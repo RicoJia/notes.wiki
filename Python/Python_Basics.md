@@ -479,25 +479,6 @@
         2. Good for search, which decouples search process from the upper stream code
 
 ### Functions that supports iterables
-1. list.extend() adds an iterable's values to the list
-    ```python
-    list_1 = [1,2,3]
-    list_2 = [4,5,6]
-    list_1.extend(list_2)   # list_2 is an iterable,
-    list_1.extend(create_generator())   #generator is also an iterable
-    ```
-    - better than +=, because ```extend loads local, closure, and global variables```, but ```+=``` loads only legit local variables
-        ```python
-        def main(): 
-          l = [1,2,3]
-          def foo(): 
-            l.extend([4])
-          def bar(): 
-            l += [4]
-        foo()
-        bar() # will fail
-        ```
-
 2. higher order functions: 
     - map: apply a transform to the old iterable, and store in a new iterable
     - filter
@@ -953,16 +934,11 @@
     sys.maxsize: 2**31 - 1 or 2** 63 -1
     ```
 
-2. Basic Loop and for
-    ```python
-    if 10000 <= number <= 30000:
-        for j, c in ((0, dx >= 0), (1, dx < 0)):
-            print(j, " ", c)
-        =>
-        j = 0, c = False
-        j = 1, c = True
-        ...
-    ```
+2. Tools 
+    - counter
+        1. counter is a dictionary that counts how many times an item has shown up
+            - you can incorporate in another list
+        2. can do +, - counters, where - is to remove the intersection of two dictionaries
 
 3. other data structures [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
     - string related 
@@ -978,6 +954,7 @@
             - heapify - first element being the smallest
         2. nLargest, nSmallest. Uses heapq, but also, if N == 1, just get min(). if N -> len(list), will do sorting first
             - heapq.heappop(li) returns the smallest element
+            - use nsmallest(key=...) to find the smallest items
         3. NOT threadsafe. 
         4. Can work with tuple
         5. Bugs:
@@ -1054,7 +1031,8 @@
         4. Initialize 2D list, do not use *, use list comprehension
         5. unpack a list. if not enough params, we will run into error. Also we can do this in u, v
         6. find average
-
+    - zip
+        - Note zip creates an iterator (so it can be iterated only once)
     - range 
         - you can access range object like list 
         - create a set using range
