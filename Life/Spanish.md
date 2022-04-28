@@ -1,69 +1,19 @@
 ### This is a queue. Review 3 times at least until no problems
-1. I'd try to tackle the differences before: intentaria atacar las differencias antes(2)
-    - Instead of keeping the things that bother us: en vez de **guardarnos las cosas** q nos molestan
-    - A relationship has good and bad: una relacion tiene lo bueno y lo malo
-    - Nowadays:**en la actualidad** 
-    - Hurry up and everyone's running: rapido y todos corren
-    - all others: los demas
-    - He grabbed my hand: **me agorro** la mano
-    - it's a **commitment**: compromiso
-    - state of being in love: estado de enamoramiento
-    - I still don't know: no lo se aun
-    - To oneself: a uno mismo
-    - He's still one of my closest friends: incluso **sigue siendo** uno de mis amigos mas **cercanos**
-    - We discovered things very beautiful: descubrimos cosas muy bonitas
+1. Someone in the team suggested talking about rosalia - Alguien del equipo sugirio habla'ramos acerca de Rosalia. (1)
+    - after a few laughs: despues de algunas risas
+    - I stared researching and am finding out: me puse a investigar y me estoy enterando q
 
-2. from there: **a partir de ahi**  (2)
-    - whatever comes next: lo que venga
-    - evolve y mature: evoluncionar y madurar
-    - Until this day: hasta **la fecha de hoy** 
-    - What luck: que suerte
-    - my only one: el unico
-    - I met him when I was 13, lo conoci con 13 anos
-    - I don't remember well: no me acuerdo bien
-    - It ended after a few months: termino **al cabo de unos meses** 
-    - No difficult feelings: sin **rencores**
-
-3. Los sintomas
-    - Take a seat: tome asiento
-    - What can I help you with: En que puedo servirle?
-    - Have a good one: que le vaya bien
-    - Take care: cuidese
-    - I have some pain: Tengo dolor
-    - flu: Tiene **gripe** 
-    - test: la prueba
-    - are you having a (fever): Tiene**fiebre** 
-    - Are you bleeding:**estas sangrando?** 
-    - I fell from the bike: **Me cai** de la biciclta.
-    - My angle hurts: Me duele **el tobillo** 
-    - prescription: la receta
-
-4. Thanks for coming to visit me at work during my coffee break - Gracias por venir a verme al trabajo durante mi descanso para el cafe. (2)
-    - how many years do you think he has? cuantos anos crees que tendra? 
-    - Am I going to meeting someone normal sometime? Encontrare alguna vez un hombre normal? 
-    - I will think about it. Lo pensare.
-    - If you don;t relax, you won't bring positive energy to your life. Si no **te relajas** no **atraeras** energia positiva a tu vida. 
-    - I'm going to follow the remedies of my healers. Voy a seguir los remedios de mi **curandero**. 
-    - anyone: cualquier persona
-    - One of our singers is sick. Una de mis **coristas** esta enferma
-    - I thought they would be 15. Pense que **serian** quince
-    - at the end of the day:**al final de dia** 
-
-========================================================================
-## Trabajo 
-========================================================================
-
-5.  I suppose if we extend the tour, we will have enough time for 20 cities. Supongo q si alargamos la gira, tendremos tiempo para veinte ciudades
+5.  I suppose if we extend the tour, we will have enough time for 20 cities. Supongo q si alargamos la gira, tendremos tiempo para veinte ciudades (1)
     - I will put down a meeting with him in my agenda. **Pondre una reunion con el en mi agenda** 
     - Finalizing the details of the trip. Ultimar los detalles de la gira
     - I didn't see him around the recording studio - No lo he visto por el estudio de grabacion
-    - It exhausts me mentally - me agota mentalmente
+    - It exhausts me mentally - **me agota** mentalmente
     - I forgot - lo olvide
     - He's good (job) - Es bueno
     - My friend wants to know her better - Mi amiga quiere conocerlo mejor 
     - If we finish this late: si **terminamos tarde de esto**
 
-6. This sounds like how I usually work - asi suelo trabajar
+6. This sounds like how I usually work - asi suelo trabajar (1)
     - tend to. **soler: tend to**
     - Can you complete the two forms? Podra completar los dos formularios 
     - If not, we will return your money. Si no, devovelremos su dinero
@@ -72,7 +22,7 @@
     - another day: otro dia: We will continue this convo another day. seguiremos esta conversacion otro dia. 
     - I'm very busy, We will talk at night. Maybe dinner together? estoy tan ocupado. Hablaremos mas a la noche. quiza cenando juntos? 
 
-2. I (manage) run a family business: yo dirijo una empresa familiar
+2. I (manage) run a family business: yo dirijo una empresa familiar (1)
     - My company offers summer camps with sports and Esp classes. Mi empresa ofrece campamentos de verano con clases de deportes y espanol
     - 100% - cien por ciento
     - Every year I choose 4 schools to recieve here: Cada ano elijo cuadro escuelas para recibirlas aqui
@@ -88,6 +38,9 @@
     - I have 1 kayak: tengo **dispongo de** un kayak
     - At the beginning of the cam, I propose several activities: **al principio del campamento**, propongo varias actividades. 
     - Among the many activities, the students and the counselors choose the ones they prefer. **Entre las muchas actividades**, los estudiantes y **monitores** escogen las que ellos **prefieren**. 
+========================================================================
+## Trabajo 
+========================================================================
 
 3. I don't want to get in line before the store even opens. No quiero hacer cola antes de que siquiera abra la tienda
     - I usually listen to jazz on my way to work: yo suelo (soler) escuchar jazz de camino al trabajo
