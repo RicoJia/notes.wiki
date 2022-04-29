@@ -207,16 +207,17 @@
 5. decorators: 
     1. New examples 
         - test_decorator
-            1. Decorator is not to execute a function with extra args. Instead it will return a "decorated function" 
-                - Decorator is just a syntactic sugar for Foo = decorate(Foo)
-                - the way to use it is to add timethis on top of some_func.  
-                - with functions.wraps, we can have: 
-                    1. __name__ being "some_func" instead of "wrapper"
-                    2. Access the wrapped function
-                    3. Of course wraps is optional. Decorator can work without it
-            2. This is called "metaprogramming", which is to write a program that modified an existing program
-                - decorators heavily use closures and returns a callable
-                - **in python, an object with __call__() is a callable**
+        1. Decorator is not to execute a function with extra args. Instead it's a fucntion returning a wrapped function
+            - This is called "metaprogramming", which is to write a program that modified an existing program
+            - decorators heavily use closures and returns a callable
+            - **in python, an object with __call__() is a callable**
+        2. Func(a)(b) is actually calling a nested function
+            - Decorator is just a syntactic sugar for Foo = decorate(Foo) (if decorate takes in Foo), or Foo=decorate(args1)(Foo) (if nested func takes in Foo and decorate takes in args 1)
+        3. With functions.wraps, we can have:
+            1. __name__ being "some_func" instead of "wrapper"
+            2. Access the wrapped function
+        4. Of course wraps is optional. Decorator can work without it
+
     1. chaining decorators
         ```python 
         def func1(func): 
