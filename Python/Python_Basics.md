@@ -206,38 +206,25 @@
     ```
 5. decorators: 
     1. New examples 
-        - test_decorator
-            1. Decorator is not to execute a function with extra args. Instead it will return a "decorated function" 
-                - Decorator is just a syntactic sugar for Foo = decorate(Foo)
-                - the way to use it is to add timethis on top of some_func.  
-                - with functions.wraps, we can have: 
-                    1. __name__ being "some_func" instead of "wrapper"
-                    2. Access the wrapped function
-                    3. Of course wraps is optional. Decorator can work without it
-            2. This is called "metaprogramming", which is to write a program that modified an existing program
-                - decorators heavily use closures and returns a callable
-                - **in python, an object with __call__() is a callable**
-    1. chaining decorators
-        ```python 
-        def func1(func): 
-          def inner(arg): 
-            print(func1.__name__)   #this is how you print the name 
-            func(arg)
-          return inner
+        1. func(a)(b) is actually calling a function inside wrapper
+            - So decorator can be decorator(args1)
+        2. Decorator is not to execute a function with extra args. Instead it will return a wrapped function
+            - Decorator is just a syntactic sugar for Foo = decorate(Foo)
+            - the way to use it is to add timethis on top of some_func.
+            - with functions.wraps, we can have:
+                1. __name__ being "some_func" instead of "wrapper"
+                2. Access the wrapped function
+        3. Of course wraps is optional. Decorator can work without it
+        4. This is called "metaprogramming", which is to write a program that modified an existing program
+            - decorators heavily use closures and returns a callable
+            - **in python, an object with __call__() is a callable**
+    2. class decorators 
+        1. Motivation: make all class functions decorated the same way.
+            - Caution: __getattribute__() might be recursive
+        2. decorator(args1)(func/class)
 
-        def func2 (func): 
-          def inner(arg): 
-            print(func2.__name__)
-            func(arg)
-          return inner
-
-        @func1
-        @func2
-        def func(msg):      #will first execute func1, then func2. 
-          print(msg)
-          
-        func("holi")
-        ```
+    3. chaining decorators
+        1. execute top to bottom . func1(a)(b)...
 
 6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
     - How it works: (apart from kwargs support) partial is returning a wrapper with extended args
