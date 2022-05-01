@@ -224,6 +224,14 @@
 ========================================================================
 ## OOP 
 ========================================================================
+1. New code 
+    - test_sort_by_attr
+        1. by default, sorted is ascending order. operator.attrgetter
+    - test_abstract_method
+        1. abstract function is parent class function with no implementation. Parent class having at least 1 abstract function is an abstract class. Same as in C++
+        2. Should use ABC, else there won't be error
+            - but abstractmethod doesn't seem to do anything? 
+
 1. Making private variables with ```_``` prefix (but this not really "private", python doesn't have private members. )
     ```python
     class MyClass: 
@@ -592,6 +600,10 @@
     ```
 6. multiprocess: [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_process.py)
     - test_multiprocess_queue
+        1. Queue(max_size)
+        2. queue.put(), queue.get() by default will block the main thread and wait for an item to come
+        3. queue.put_nowait(), queue.get_nowait() will not block
+
 7. ```threadpool executor``` 
 
 ### Lessons Learned
@@ -936,12 +948,15 @@
 
 8. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
     - Set 
-        - remove will raise an error if not existing
-        - discard will not raise an error
-        - use frozenset
-        - += does not work on set
-        - "set" comprehension
-        - removes a random value in set 
+        1. Basics: add, remove; intersection (&), union(|), rest (-)
+            - discard will not raise an error, pop will
+            - pop() popping a random value
+            - does not support +=
+        2. Set comprehension
+        3. Can be used to remove duplicates in a Hashable function
+        4. frozenset
+            1. does not support indexing,
+            2. but can be used to unpack
 
     - Dictionary
         - Theory. Python Dictionary implementation
