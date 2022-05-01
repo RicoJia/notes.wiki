@@ -35,6 +35,9 @@
 9. indexing
     - ```np.any(axis)```: returns True any element along the axis has element true.
 
+10. np_random
+    1. random.randint(low, high=None, size=None, dtype=int)¶
+        - works with negative values as well
 
 ### numpy matrix
 
