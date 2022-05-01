@@ -427,6 +427,8 @@
     4. Design Patterns: 
         1. Good for stuff that's generated indefinitely, real time
         2. Good for search, which decouples search process from the upper stream code
+    5. Elegant way to reduce and transform data. max(), sum(), join(), no need to create a list
+        - alternatively, min(dic, key = ...)
 
 ### Functions that supports iterables
 2. higher order functions: 
@@ -988,6 +990,13 @@
             1. default value being 0 
             2. default value being list 
             3. provide custom default value 
+        - chainmap
+            1. ChainMap keeps a list of keys of multiple dictionaries, and can behave as one. Changes on each dict -> ChainMap; changes on ChainMap -> first dict
+                - value from the first dictionary will be returned, if there're repeating keys
+                - alternative: update, but that creates a totally new dict
+            2. You can add ChainMap, which is useful for variables of different scope.
+                - or return a new chainmap (without the first one) for searching.
+
 
     - List 
         1. None in list 
@@ -1007,6 +1016,10 @@
         2. del tuple[1] won't work
         3. ==, < do work, by position 
         4. Quirk about tuple: SINGLE element, we have to append ',' but no need in other cases (e.g, no elements)
+    - namedtuple
+        1. Still a tuple, can be unpacked, but instead of [1], you use field name
+        2. Can use _replace() to make a new namedtuple with new fields
+
 
 10. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
     - ignore warning
