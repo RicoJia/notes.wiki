@@ -492,6 +492,8 @@
             - So if "sdf" is the first "truthy" value, then it will return it
         2. and - returns the first "falsy" input
         3. great for handling corner cases, where you might have None, or empty list. 
+    - startswith
+        1. you can search for strings that starts with one of the following. But you need tuple
 
 2. Read pickled string: 
     ```python
