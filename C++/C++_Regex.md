@@ -58,11 +58,12 @@
     regex r("abc?");         // ? is [0,1] preceeding char of ?. equivalent to "ab", "abc"
     vector<string> vec {"ab", "abc", "abd", "abcd"};    // match, match, not match, not match (just one char only)
     ```
-5. any number of the preceeding char, \*
+5. any number of the preceeding char, \*, could be zero
     ```cpp
     regex r("abc*");         // * is [0, inf] of the preceeding char. equivalent to "ab", "abc"
     vector<string> vec {"ab", "abc", "abcc", "abccc", "abcd", "abcdd"};    // match, match, match, match, not match (must be preceeding char), not match
     ```
+    - ```\s*``` means any number of white spaces
 6. At least 1 preceeding char, +
     ```cpp
     regex r("abc+");         // * is [1, inf] of the preceeding char. equivalent to "ab", "abc"

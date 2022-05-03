@@ -206,7 +206,6 @@
     ```
 5. decorators: 
     1. New examples 
-        - test_decorator
         1. Decorator is not to execute a function with extra args. Instead it's a fucntion returning a wrapped function
             - This is called "metaprogramming", which is to write a program that modified an existing program
             - decorators heavily use closures and returns a callable
@@ -217,36 +216,22 @@
             1. __name__ being "some_func" instead of "wrapper"
             2. Access the wrapped function
         4. Of course wraps is optional. Decorator can work without it
-
-    1. chaining decorators
-        ```python 
-        def func1(func): 
-          def inner(arg): 
-            print(func1.__name__)   #this is how you print the name 
-            func(arg)
-          return inner
-
-        def func2 (func): 
-          def inner(arg): 
-            print(func2.__name__)
-            func(arg)
-          return inner
-
-        @func1
-        @func2
-        def func(msg):      #will first execute func1, then func2. 
-          print(msg)
-          
-        func("holi")
-        ```
+        5. chaining decorators - execute top to bottom . func1(a)(b)...
 
 6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
     - How it works: (apart from kwargs support) partial is returning a wrapper with extended args
 
-
 ========================================================================
 ## OOP 
 ========================================================================
+1. New code 
+    - test_sort_by_attr
+        1. by default, sorted is ascending order. operator.attrgetter
+    - test_abstract_method
+        1. abstract function is parent class function with no implementation. Parent class having at least 1 abstract function is an abstract class. Same as in C++
+        2. Should use ABC, else there won't be error
+            - but abstractmethod doesn't seem to do anything? 
+
 1. Making private variables with ```_``` prefix (but this not really "private", python doesn't have private members. )
     ```python
     class MyClass: 
@@ -441,6 +426,8 @@
     4. Design Patterns: 
         1. Good for stuff that's generated indefinitely, real time
         2. Good for search, which decouples search process from the upper stream code
+    5. Elegant way to reduce and transform data. max(), sum(), join(), no need to create a list
+        - alternatively, min(dic, key = ...)
 
 ### Functions that supports iterables
 2. higher order functions: 
@@ -504,6 +491,8 @@
             - So if "sdf" is the first "truthy" value, then it will return it
         2. and - returns the first "falsy" input
         3. great for handling corner cases, where you might have None, or empty list. 
+    - startswith
+        1. you can search for strings that starts with one of the following. But you need tuple
 
 2. Read pickled string: 
     ```python
@@ -614,6 +603,10 @@
     ```
 6. multiprocess: [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_process.py)
     - test_multiprocess_queue
+        1. Queue(max_size)
+        2. queue.put(), queue.get() by default will block the main thread and wait for an item to come
+        3. queue.put_nowait(), queue.get_nowait() will not block
+
 7. ```threadpool executor``` 
 
 ### Lessons Learned
@@ -958,12 +951,15 @@
 
 8. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
     - Set 
-        - remove will raise an error if not existing
-        - discard will not raise an error
-        - use frozenset
-        - += does not work on set
-        - "set" comprehension
-        - removes a random value in set 
+        1. Basics: add, remove; intersection (&), union(|), rest (-)
+            - discard will not raise an error, pop will
+            - pop() popping a random value
+            - does not support +=
+        2. Set comprehension
+        3. Can be used to remove duplicates in a Hashable function
+        4. frozenset
+            1. does not support indexing,
+            2. but can be used to unpack
 
     - Dictionary
         - Theory. Python Dictionary implementation
@@ -1002,6 +998,13 @@
             1. default value being 0 
             2. default value being list 
             3. provide custom default value 
+        - chainmap
+            1. ChainMap keeps a list of keys of multiple dictionaries, and can behave as one. Changes on each dict -> ChainMap; changes on ChainMap -> first dict
+                - value from the first dictionary will be returned, if there're repeating keys
+                - alternative: update, but that creates a totally new dict
+            2. You can add ChainMap, which is useful for variables of different scope.
+                - or return a new chainmap (without the first one) for searching.
+
 
     - List 
         1. None in list 
@@ -1021,6 +1024,10 @@
         2. del tuple[1] won't work
         3. ==, < do work, by position 
         4. Quirk about tuple: SINGLE element, we have to append ',' but no need in other cases (e.g, no elements)
+    - namedtuple
+        1. Still a tuple, can be unpacked, but instead of [1], you use field name
+        2. Can use _replace() to make a new namedtuple with new fields
+
 
 10. misc [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/misc_topics.py)
     - ignore warning
