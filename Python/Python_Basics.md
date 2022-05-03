@@ -430,7 +430,6 @@
 1. "Iterable": everywhere, like list, tuple, etc. [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
     1. You have to get an iterator, Then you can do next()
     2. or ```for i in``` calls the iterator inside an iterable
-    3. dict is an iterable. But iter(di) gives you the keys
     4. Once we have reached the bottom of an iterator, raises StopIteration 
     5. you must have ```__iter__``` and ```__next__``` for iterators
 
@@ -974,6 +973,13 @@
                 </p>
 
             2. Keys, values may be stored separately, So to return them is O(1), [github explanation](https://stackoverflow.com/questions/39219065/what-is-the-time-complexity-of-dict-keys-in-python), [Source code](https://github.com/python/cpython/blob/main/Include/cpython/dictobject.h)
+        - dict operations 
+            1. dict to list - need to convert items, values (values-view object) to list explicitly
+                - filter
+            2. Sort a dictionary based on key
+                1. Use operator.itemgetter is a bit faster. itemgetter is a callable that calls __getitem__
+                1. you can do sorted(dic, key = lambda k : dic[k])
+            3. max, min can use itemgetter as well
         - dictionary_basics [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
             1. if no value is found, get() will return default value (like None), dict[key]will raise an error
             2. delete an element

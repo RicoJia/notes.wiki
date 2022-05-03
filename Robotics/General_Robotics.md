@@ -72,5 +72,11 @@
     - Can be noisy 
     - Cannot accelerate very rapidly 
 
+### Sensors 
+1. torque sensor: there are two types: using "serial elastic actuator" (联动轴) and emasure angular differences, or measure strain with resistive strain gauge
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/166487015-78e6c9d1-7c73-44eb-8820-91e65d115d85.jpg""" height="500" width="width"/>
+    </p>
+    
 
 
