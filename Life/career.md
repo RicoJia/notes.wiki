@@ -69,6 +69,10 @@
     2. **BEGINNERS**, don't be too deep and too fine for things that you DO NOT need. When you need it, learn it deep, that's way more efficient than **为了学而学**. Otherwise, DO NOT BLAME yourself for not being able to write the same code and wasting your time going too deep into it.
         - Try run it yourself
 
+4. For starting a new job: 
+    1. Learn how to deploy code on store, fast. 
+        - might need to set up github on the robot. 
+
 ========================================================================
 ## Staff Engineer 
 ========================================================================
