@@ -72,6 +72,7 @@
 4. For starting a new job: 
     1. Learn how to deploy code on store, fast. 
         - might need to set up github on the robot. 
+    2. Learn how to debug code (python), etc.
 
 ========================================================================
 ## Staff Engineer 
