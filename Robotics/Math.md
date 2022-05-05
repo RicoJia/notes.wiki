@@ -213,6 +213,11 @@ There're errors in modern computers. We don't want A such that a small disturb o
 
 5. ```np.polyfit``` is better than ```scipy.curve_fit(non-linear, LM)```
 
+6. ```scipy.learn.leastsquares``` can do pretty much any levenberg-marquardt optimization. [see code](https://mmas.github.io/least-squares-fitting-numpy-scipy)
+    - inside it has linear and non-linear solvers
+    - Note that you return residual rather than the square itself. x is (1,n) array, residual is (1,m) array
+    - ```result = least_squares(FixtureCalibration.cost_func, pose, method = "trf", verbose = 2, max_nfev=30, ftol=1e-8, args=(marker_id, imgs_proj, all_detected_corners, self.camera_matrix, self.marker_size_m, P_origin_cam_dict))```
+
 ### Gradient Based Optimization
 1. minimization uses gradient based methods: iteratively find a ```delta x```, using gradient. Gradient descent, Newton, Gauss-Newton, LM
         <p align="center">
