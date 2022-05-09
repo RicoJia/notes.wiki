@@ -43,4 +43,10 @@ Hace un tiempo q no escribo diarios, aqui es lo q paso en la semana pasada.
         - aprender: I learned (heard) that
         - rechazar: reject
 
-
+- 2022-05-09 Lunes
+**Igual q el anterior**. El semana pasada (incluyendo los fines del semana): trabaje en: 
+    - el visualizer, aruco marker optimization & reprojection, beacon testing, calibration & spoofing
+    - Trabaje en el sabado y domingo para ultimar este proyecto tan pronto como posible.  
+    - Jueves estuve tan ocupado. Me quede en la comania hasta 9:00pm 
+    - AR no es mi destino... no tiene la pasion busco. Me emociono cuando trabajo en robotica, no solo software, pero lo electrical y mechanical tambien. Y me siento q me estoy acercando a mi sueno paso a paso.
+    - y Ayush sufre de depresion. **Me siento mal por el**, pero no puedo hacer nada, y no quiero acercarme a el tambien. Queiro vivir mi vida al maximo. 
