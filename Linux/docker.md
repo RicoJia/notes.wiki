@@ -115,6 +115,14 @@
 
     10. Another option: ```docker build - < Dockerfile```, ```-``` is used to take a docker file from ```stdin```
 
+    11. **make sure you have all dependencies in apt. Otherwise apt install may not install it.**
+
+    12. **always do**
+        ```bash
+        RUN apt update \
+        && apt install ros-noetic-joint-state-publisher-gui ; exit 0
+        ```
+
 3. force remove docker image: ```docker rmi -f ...```
 4. Download git repo and install it: [see code](https://github.com/RicoJia/SLAM)
     - **Experiment to get all the installation steps right**

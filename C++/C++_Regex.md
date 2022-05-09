@@ -118,7 +118,7 @@
     ```
 11. () is a sub_group, and ```\\1``` means to repeat the first sub_group
     ```cpp
-    regex r("(ab)\\1");         // 3 chars that are not in [cd] 
+    regex r("(ab)\\1");         // 3 chars that are not in [cd]. () is called capture group, which is the sequence matching "ab"
     vector<string> vec { "ab", "abab"};    //not match, match
     ```
     - with an +

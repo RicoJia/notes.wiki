@@ -1,18 +1,6 @@
 ========================================================================
 ## Basics 
 ========================================================================
-1. ways to print: 
-    1. ```%``` is ugly: "Hello %s, you're %s" % (first, last)
-    3. f-string formatted string
-        ```python
-        print(f"str: {'on' if true else 'false'}")
-
-        #103 is the number of blanks
-        print(f"{1.4567 : 103.2f}") 
-        >>>            1.46
-        ```
-        - nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
-
 2. Scope, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
     - test if scope
     - create_global, read_global
@@ -904,8 +892,14 @@
 
 3. other data structures [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
     - string related 
-        - format function
-        - join function
+        1. ljust returns a 20 char long str, with "O" padding char
+        2. to split a string into a list of words, based on delim
+        3. str.strip() remove trailing/ leading spaces
+        4. See if start with, end with 
+        5. find substring start index
+        6. Print number with certain digits f"{12.456:10.1f}"
+        7. nota: no escribe ```f"{arr[""]}"```, "" no se lleva bien con formatted string
+
     - deque
         1. Natural choice for FIFO queue. pop, push O(1), while list is O(N)
         2. Uses:

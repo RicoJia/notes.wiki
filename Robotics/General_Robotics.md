@@ -47,6 +47,31 @@
 ### General
 1. all motors work by magnets being attracted to & propelled from each other. 
 
+### Servo 
+1. [Nice vid](https://www.bilibili.com/video/BV1Sa4y1J7VB/?spm_id_from=333.788.recommend_more_video.0)
+    - velocity is defined: 60 deg/time. Usually 0.11-0.21/60deg
+    - Voltage: 4.8v, 6v. Higher the voltage, the better torque
+    - Current, usually not provided, but usually no load: <400mA, with load > 1A. Of course, motor near the ee has lower current. 6v, 5A power source is good.
+        - If on battery, need LDO (Linear regulator); 同时可能要稳压
+    - gear box is to reduce speed, and increase torque.
+        - 行星减速箱, planetary gears: transform very large torque in compact form.
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/167327749-88d1e669-4d61-4334-a010-a78175d02709.png""" height="400" width="width"/>
+            </p>
+        - at the ee, use 谐波减速器, harmonic gear drive
+        - harmonic drive: misaligned stator and output rings' teeth will become a wedge. Inserting the flex's tooth into them will cause the the two rings aligned. 
+            <p align="center">
+            <img src="https://user-images.githubusercontent.com/39393023/167340712-bbabb1d8-2f85-477e-91bd-c8649251890b.jpg""" height="400" width="width"/>
+            </p>
+
+
+
+2. Disadvantages: 
+    1. Closed loop control is pretty coarse: encoder needs to be more precise; 
+        - deadzone (or deadband) is certain input, but zero output
+    2. closure can be aluminum, better cooling
+    3. metal gear is harder
+
 ### Stepper Motor
 1. When one teeth is energized (usually as north), the rotor will come 
 2. Can do half stepping by energizing two neighboring teeth. 
@@ -69,7 +94,7 @@
 5. Disadvantages: 
     - torque will plummet as speed goes up 
     - need to overcome detent torque, which draws a lot of current
-    - Can be noisy 
+    - Can be noisy. 
     - Cannot accelerate very rapidly 
 
 ### Sensors 
