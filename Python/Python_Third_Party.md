@@ -49,21 +49,20 @@
     np.unravel_index([2,3], (3,4))
     (array([0, 0]), array([2, 3]))    #actually it's (0,2), (0,3)
     ```
-8. ```np.where(cond, arr1, arr2)```
-    - if arr1 meets cond, output arr1, else output arr2
-        ```python
-        a = np.array([[0, 1, 2],
-                      [0, 2, 4],
-                      [0, 3, 6]])
-        np.where(a<4, a, -1)
-        array([[ 0,  1,  2],
-               [ 0,  2, -1],
-               [ 0,  3, -1]])
-        ```
-    - return x, y idex of elements that meet certain criteria: 
-        ```python
-        x_idx, y_idx = np.where(a!=0)
-        ```
+8. ```np.where```
+    1. np allocates memory like C, so it's contiguous. 
+    2. Math operations can be applied to all elements, which is a lot faster than for loop and use math module: 
+        - +,-, * /
+        - np.sqrt(), np, cos
+        - select sub-region and change it
+        - broadcast is to apply a row/cln to the array. You can even use a LIST 
+        - Conditional Assignments using np.where
+            - np.where(cond, val1, val2). if arr1 meets cond, output arr1, else output arr2
+            - np.where(cond), return x, y idex of elements that meet certain criteria: 
+    3. np matrix - matrix stuff
+        1. solve linalg
+        2. eigen values, determinant
+
 9. meshgrid: 
     ```python
     np.mgrid[0:5, 0:1]

@@ -9,35 +9,6 @@
         )
         ```
 
-1. basic loop: 
-    ```python
-    import rospy
-    from std_msgs.msg import String
-
-    class MotionController: 
-        def __init__(self): 
-            self.pub = rospy.Publisher("commanded_angles", String, queue_size=10)
-            rospy.init_node("motion_controller", anonymous=True)     #anonymous=true ensures unique node name by adding random numbers
-
-        def pub_commanded_angles(self): 
-            commanded_angles = "hello_world"
-            self.pub.publish(commanded_angles)
-            rospy.loginfo("right_count: %f | left count: %f", 1,2)
-
-    if __name__ == '__main__': 
-        mc = MotionController()
-        rate = rospy.Rate(50)
-        while not rospy.is_shutdown(): 
-            mc.pub_commanded_angles()
-            #rospy.sleep vs rate.sleep() - 你尽量应该用rate。sleep， 因为这个比较准确！
-            rate.sleep() 
-
-    # CMakeLists.txt, need this to install to the right interpreter
-    catkin_install_python(PROGRAMS scripts/motion_controller.py
-      DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-    )
-    ```
-
 3. get params
    ```python
    val = rospy.get_param("~val")

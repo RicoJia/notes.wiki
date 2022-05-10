@@ -53,6 +53,9 @@
 
     # Ros bags, <space> for pause
     rosbag play bag
+
+    # Ros topic 
+    rostopic bw /topic #see bandwidth
     ```
 
 ========================================================================
