@@ -40,7 +40,6 @@
         - works with negative values as well
 
 ### numpy matrix
-
 7. ```np.unravel_index(indices, shape)```: convert index in a linear array, into that in an n-d array, specified in (shape)
     ```python
     np.unravel_index(6, (3, 4))
