@@ -39,7 +39,7 @@
 	- On a company level, see the storms of the business, not drawn in complacency. 
 	
 ## Career Thoughts
-- Keep Learning, Keep Asking. Some big companies don’t like spending time sharing knowledge. Ask to transfer to a different team. 
+1. Keep Learning, Keep Asking. Some big companies don’t like spending time sharing knowledge. Ask to transfer to a different team. 
 	- Don’t be afraid to reach out to strangers!
 	- Company expects loyalty but gives none in return. Get ready to be laid off. 
 	- The learning curve is logarithmic, the first 5 yrs is good, then you plateau 
@@ -55,9 +55,10 @@
     - Humble, Hungry & People Smart. We are not looking for perfection. Focus on what you can solve, be transparent on what you can’t.
 
 ### Coding-Specific
-- Your code is not personal, don’t be afraid of the criticism
-- Build a Bug list
-- Allow extra days not just development, but also for testing. Factor in everything. 
+1. Your code is not personal, don’t be afraid of the criticism
+2. Build a Bug list
+3. Allow extra days not just development, but also for testing. Factor in everything. 
+4. advice for integrating someone else's code: see the data structure (what's included) before you get started
 
 ### Diligent Robotics 
 1. robot autonomy team; learn from manipulation, perception
