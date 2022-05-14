@@ -84,6 +84,18 @@
           )
     ```
 
+2. Python ```impport``` has absolute and relative imports
+    ```
+    A.py
+    sub_dir/: 
+        B.py
+        C.py
+    ```
+    - By default, python uses absolute import. i.e., If in A: ```import B```, B has ```import C```, there 
+    will be an error, because absolute import will think C is in the same directory as A. 
+    - However, You can make B ```from . import C```, or ```import .C```, because this is relative import
+    - What if A has ```from .sub_dir import C```? it's fine but needs to run as ```python3 -m A.py```. Because 
+    relative import doesn't work with script being run as ```__main__```. ''
 ========================================================================
 ## Python Versioning 
 ========================================================================
