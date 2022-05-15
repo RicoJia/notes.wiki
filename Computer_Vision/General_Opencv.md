@@ -136,7 +136,8 @@
     - will compress jpg into serialized data, then return it as a buffer
     - e.g, [nice explanation](https://programmer.group/opencv-python-cv2.imdecode-and-cv2.imencode-picture-decoding-and-coding.html)
         ```python
-        img = cv2.imread('0122.jpg')
+        # cv2.imread cannot work with non-english filenames
+        img = cv2.imread('0122.jpg',cv2.IMREAD_COLOR)
         # '.jpg'means that the img of the current picture is encoded in jpg format, and the result of encoding in different formats is different.
         img_encode = cv2.imencode('.jpg', img)[1]
         # imgg = cv2.imencode('.png', img)

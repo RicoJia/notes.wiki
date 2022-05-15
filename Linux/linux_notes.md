@@ -298,6 +298,8 @@
     3. 2. nohup: once started, **stdin is not available to users**. And output will be directed to a file nohup.out 
     4. a & at the end will print the PID
 
+8. open file explorer from commandline:
+```nautilus --browser file_exchange_port/Fun_Projects```
 
 ### Key files
  - bashrc

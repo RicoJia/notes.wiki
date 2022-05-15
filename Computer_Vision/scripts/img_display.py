@@ -145,7 +145,7 @@ if __name__ == "__main__":
     # WARNING: DO NOT PUT MATPLOTLIB WITH CV2!
     # from matplotlib import pyplot as plt
     pic_file_path = "imgs/whyhard.png"
-    img = cv2.imread(pic_file_path)
+    img = cv2.imread(pic_file_path, cv2.IMREAD_COLOR)
     # edges = edge_detection_canny(img)
 
     # show_rgb_img(img)
