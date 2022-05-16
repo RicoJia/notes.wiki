@@ -22,6 +22,11 @@
     - Additional Notes: 
         1. ```source devel/setup.bash```: contains project-specific env variables. There's a global ```source devel/setup.bash```
         2. double tab to auto complete rosservice call /service_name
+        3. Function called by ros upon shutdown. Need to be called explicitly as ros doesn't call __del__ automatically? 
+            - but after sending shutdown signal, we can close the queues and processes
+            - rospy.on_shutdown(cb) calls cb after some objects get destructed
+            - [object_tracking](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/object_tracking)
+
     - message_filter? 
         - The tf::MessageFilter will take a subscription to any ros Message with a Header and cache it until it is possible to transform it into the target frame. Once data is ready, you can transform it to ```target_frame_```. 
         [see tutorial](http://wiki.ros.org/tf/Tutorials/Using%20Stamped%20datatypes%20with%20tf%3A%3AMessageFilter)  
@@ -29,6 +34,11 @@
 2. Launch File 
     1. [rjje_arm launch file](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/launch/rjje_arm.launch)
         - node name 
+    2. [demo.launch](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/launch/demo.launch)
+        - include other launch files
+        - arg, default
+    3. [object_tracking](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/object_tracking)
+        - get ros param
 
 3. [test_tf.cpp](https://github.com/RicoJia/notes/blob/master/examples/ros_examples/src/test_pkg/src/test_tf.cpp)
     - Affine Transforms 
