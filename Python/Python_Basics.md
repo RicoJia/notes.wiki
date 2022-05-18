@@ -707,18 +707,6 @@
 3. ```perf_counter()```: tick is much faster than time()
     
 
-### Serial 
-1. example 
-    ```python
-    import serial 
-    ser = serial.Serial("/dev/ttyUSB2", 9600, timeout=2)
-    byte = (0xFF).to_bytes(1, "little")
-    ser.write(byte)
-    while True: 
-      a = ser.read(1)
-      if a: 
-        print(ord(a))
-    ```
     
 ========================================================================
 ## Applications
@@ -884,11 +872,15 @@
     sys.maxsize: 2**31 - 1 or 2** 63 -1
     ```
 
-2. Tools 
+2. tools_and_hardware 
     - counter
         1. counter is a dictionary that counts how many times an item has shown up
             - you can incorporate in another list
         2. can do +, - counters, where - is to remove the intersection of two dictionaries
+    - test_serial
+        1. convert byte using to_bytes
+        2. serial write, read, etc.
+            - ord(char) -> unicode int
 
 3. other data structures [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/other_data_structure_related.py)
     - string related 

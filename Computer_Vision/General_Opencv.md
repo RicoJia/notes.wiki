@@ -59,6 +59,8 @@
     <p align="center">
     <img src="https://user-images.githubusercontent.com/77752418/165017904-1fb246f6-8ce6-41d0-811f-a5b051450a61.png" height="600" width="width"/>
     </p>
+    
+    - pip install opencv-contrib-python
 
 ### Shape
 1. ```cv.rectangle``` doesn't care about the bounds
