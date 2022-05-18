@@ -143,6 +143,7 @@
         # imgg = cv2.imencode('.png', img)
         data_encode = np.array(img_encode)
         ```
+    - cv2.imwrite(filename, img)
 
 5. put text
     ```python

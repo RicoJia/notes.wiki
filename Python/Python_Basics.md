@@ -999,7 +999,9 @@
             2. You can add ChainMap, which is useful for variables of different scope.
                 - or return a new chainmap (without the first one) for searching.
 
-
+        - iterable_extra_state(): 
+            1. Have extra state in the object: make iterable and add the state to it
+                - enumuerate(ls, start_index)
     - List 
         1. None in list 
         2. Sort
