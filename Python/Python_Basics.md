@@ -935,7 +935,35 @@
     - [lock](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_related.py)
         - ```with``` context manager
 
-8. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
+8. [Iterable Basics](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_basics.py)
+    - iterator_basics
+        1. Iterable is something you can iterate over, like a list, dictionary, using the iterator inside them. 
+            - Called Iterable protocol
+        2. you must have ```__iter__``` and ```__next__``` for iterators
+            - Use next() on iterables
+            - Iterator is an object with next(). Use ```iter()``` to get an iterator. 
+            - Once we have reached the bottom of an iterator, raises StopIteration 
+        3. iterable is an object with __iter__(), which returns an iterator
+            - Use ```for i in ``` to loop over
+        4. . dict is an iterable. But iter(di) gives you the keys
+    - generator_basics
+        1. Use yield, which is like return, but returns a generator object, which can be iterated only once. Generators are iterators
+            - Do not store all values in memory at once, generated on the fly
+            - It's a generator function, which has __next__(), like iterator. But it could be easier
+        2. By default, it raises StopIteration exception
+        3. So use for i in.... For loop calls next(iter(iterable)), and returns a generator
+        4. Design Patterns: 
+            1. Good for stuff that's generated indefinitely, real time
+            2. Good for search, which decouples search process from the upper stream code
+    - test_coroutine_basic_idea
+        1. A function with yield can be constructed as a generator object
+        2. To start the generator object, you need to call __next__. 
+            - generator object has the function send(), which is a bi-directional communcation to/from the generator
+            - Note that __next__ is essentially send(None). So you're only retrieving the yielded value back.
+        3. Each send() (including __next__()) function will start from the current yield, do the bi-directional comm, execute, and WAIT at the next yield
+        4. The basic idea of coroutine, is to pause a function, and come back into it. Two functions can use yield to achieve bi-directional comm, and the generator pauses at the next yield 
+
+9. [Iterable Related](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_related.py)
     - Set 
         1. Basics: add, remove; intersection (&), union(|), rest (-)
             - discard will not raise an error, pop will
