@@ -87,4 +87,9 @@
 ========================================================================
 1. move group [讲解](https://blog.csdn.net/qq_26565435/article/details/90246367)　
 
+========================================================================
+## Object Detection 
+========================================================================
+1. Yolo, [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/yolo_detect.py)
+2. Pointcloud2, Image: [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/object_tracking)
 
