@@ -2,53 +2,30 @@
 ## Namespace and Basic Cpp
 ========================================================================
 
-1. When you see INSTANTIATION A::B ... A 只可能是namespace， 而不会是parent。
-2. namespace    
-    - rename your namespace with an alias ```namespace on = one::nested;``` to conviniently represent a long name as a shorter one.
-        ```cpp
-        namespace ublas = boost::numeric::ublas;
-        ublas::vector<double> v;
+2. C++ 11 aka ```c++0x```
 
-        // You might be wondering what's the difference from using. Using is for datatypes, not for namespaces. 
-        ```
-    - Define helper functions for another namespace
-        E.g, when you want to compare two objects (in a vector, etc.), you need == for that purpose.  Therefore. you can define something like 
-        ``` cpp
-        namespace geometry_msgs{
-            bool operator== (const Point &p1, const Point& p2)
-        }
-        ```
-
-3. C++ 11 aka ```c++0x```
-
-5. goals: fast, do things right; statically type safe; no resource leaks
+3. goals: fast, do things right; statically type safe; no resource leaks
     - So we have range checks, RAII, nullptr check, dangling pointer check
     - Hard real time programming can't use dynamic allocation freely
 
-6. How to compile: C++, you need to download IterativeMacros
+4. How to compile: C++, you need to download IterativeMacros
     - ```g++ -std=c++14 -pthread A.cpp -o a.out```
     - ```g++ -E A.cpp``` - see the preprocessed code
     - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
 
-7. Nice resources: 
+5. Nice resources: 
     - https://cppinsights.io/
 
 ========================================================================
 ## Operators
 ========================================================================
-1. scope resolution operator :: 
-    - what is :: in C++? this is for global variable
-        ```cpp
-        int global_var; 
-        void Foo(){
-          int global_var; 
-          ::global_var = 3; 
-        }
-        ```
+1. namespace: can be defined only in public scope
+    - You might be wondering what's the difference from using. Using is for datatypes, not for namespaces.
 
-2. Lexical Scoping {}, good for managing RAII resources (mutex locks), etc. 
-
-3. "" is only for string, '' is for a char
+2. scope resolution operator :: 
+    1. anonymous structure is NOT part of the standard
+    2. :: here really is global variable
+    3. Lexical Scoping {}, good for managing RAII resources (mutex locks), etc. 
 
 4. precedence
     -  right associative and precedence: same precedence will go from right to left: *a++=*b++
@@ -56,7 +33,7 @@
     - chart: 
         ```cpp
         tier 1: 
-          ::	scope resolution
+            ::	scope resolution
         tier 2: 
           . -> [] member access
           a++ a-- 
