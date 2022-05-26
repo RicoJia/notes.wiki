@@ -69,3 +69,31 @@
     - liquidity means **How easy to cash your stock out**. So if the volume of a stock is too small, you can't sell a large number of stocks all at once. Real estate: you have to wait, bid, etc. to sell at your price. so **Iliquid**
     - Volume is an important indicator of **How many ppl believe the current trend is gonna continue**. If there's a 5% drop, the volume may stay the same, that means ppl believe this trend is temprorary. If volume goes up, the current trend may go up. Else, will go down.
 
+
+## 401 k 
+1. every year 19500 max
+  - 60 can take, 70 must take
+  - before 60, if take money out, fine (matched amount + returns)\*0.1
+    - with traditional 401k, (本金)\*0.1
+  - company matched amount is before tax
+2. Individual Retirement Account (IRA)
+  - annual deposit Roth + IRA < 6000
+3. Roth 员工将资金存入Roth IRA的时候需要缴纳个人所得税
+  - Can't do roth if annual income > 139,000
+  - Can take cash out after 5 yrs, no fine. But cannot deposit again
+  - 另外还有一点是Roth IRA是可以由配偶子女直接继承，即不需要取出资金
+3. How to choose: 401k with match > IRA till max > 401k 
+  - Traditional IRA: 
+    1. High income 
+    2. Think 30 yrs later tax rate < now; High chance to take money out
+  - Money flow: 401k -> Traditional -> Roth
+4. Roth back door - 家庭年收入大于203000的家庭，
+  1.新开一个Traditional IRA并将资金存入 
+  2.将这个Traditional IRA账户转换成Roth或者将里面的资金转移到一个已有的Roth IRA。
+
+## Fund 
+1. Bond - borrow ur money, like the gov. Good for conservatives
+    - Corporate fund: 根据信用，high grade fund, 
+2. Treasury Fund: 国债，T bill
+    
+    
