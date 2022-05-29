@@ -1,4 +1,19 @@
-## Vegeterian
+## Driver’s license - 04/29/2022
+Visit your nearby DMV office
+Complete Form DL44 - Driver License or Identification Card Application
+Provide proof of your full and true name; VISA,
+Provide 2 documents that prove your California residency, which includes mortgage bill, utility bills, or rental / lease agreement signed by landlord.
+Social Security Card
+Pay the $33 fee for driver's license
+Pass the written permit test
+No later than 4:30pm 
+Pass the behind-the-wheel test
+Routes, things to note. 
+
+========================================================================
+## Recipes 
+========================================================================
+### Vegeterian
 - 家常豆腐
 	- Ingredients
 		tofu

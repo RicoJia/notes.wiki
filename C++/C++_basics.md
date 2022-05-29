@@ -1,61 +1,43 @@
-========================================================================
-## Namespace and Basic Cpp
-========================================================================
+1. Basics
+    1. C++ 11 aka ```c++0x```
 
-2. C++ 11 aka ```c++0x```
+    2. goals: fast, do things right; statically type safe; no resource leaks
+        - So we have range checks, RAII, nullptr check, dangling pointer check
+        - Hard real time programming can't use dynamic allocation freely
 
-3. goals: fast, do things right; statically type safe; no resource leaks
-    - So we have range checks, RAII, nullptr check, dangling pointer check
-    - Hard real time programming can't use dynamic allocation freely
+    3. How to compile: C++, you need to download IterativeMacros
+        - ```g++ -std=c++14 -pthread A.cpp -o a.out```
+        - ```g++ -E A.cpp``` - see the preprocessed code
+        - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
 
-4. How to compile: C++, you need to download IterativeMacros
-    - ```g++ -std=c++14 -pthread A.cpp -o a.out```
-    - ```g++ -E A.cpp``` - see the preprocessed code
-    - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
-
-5. Nice resources: 
-    - https://cppinsights.io/
+    4. Nice resources: 
+        - https://cppinsights.io/
 
 ========================================================================
 ## Operators
 ========================================================================
-1. namespace: can be defined only in public scope
+1. namespace: can be defined only in public scope [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/notes_examples/basics.cpp)
     - You might be wondering what's the difference from using. Using is for datatypes, not for namespaces.
-
 2. scope resolution operator :: 
     1. anonymous structure is NOT part of the standard
     2. :: here really is global variable
     3. Lexical Scoping {}, good for managing RAII resources (mutex locks), etc. 
 
-4. precedence
+3. precedence
     -  right associative and precedence: same precedence will go from right to left: *a++=*b++
 这个是 *(a++) = *(b++) 而 a++ 先return, 再evaluate。 所以: *a = *b; ++a;++b; 
-    - chart: 
-        ```cpp
-        tier 1: 
-            ::	scope resolution
-        tier 2: 
-          . -> [] member access
-          a++ a-- 
-        tier 3: 
+    - chart:
+        - ::	scope resolution
+        - . -> [] member access a++ a-- 
+        - 
           ++a, --a; (so ++a++ will execute a++ first)
           & addr    //so &ptr.another_ptr *ptr->another_ptr, are valid 
           *a dereference
-        tier 4: 
-        tier 5: 
-        tier 6: a + b // so *a + 1 is not *(a+1)
-        tier 7: >> << 
-        tier 8: 
-        tier 9: 
-        tier 10: 
-        tier 11: 
-        tier 12: 
-        tier 13: | 
-        tier 14: 
-        tier 15: 
-        tier 16: = assignment, a?b:c
-        tier 17: , 
-        ```
+        - a + b // so *a + 1 is not *(a+1)
+        - >> << 
+        - | 
+        - = assignment, a?b:c
+        - , 
     - Implementing a++: 
         ```cpp
         class Foo{
