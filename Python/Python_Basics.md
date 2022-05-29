@@ -146,8 +146,16 @@
     - kwargs, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
         1. kwargs is just a dictionary
     - Normalmente ```args.flag``` es false por defecto
-2. Style 
-    1. ```def func() -> int: ``` this is a function annotation, with return type
+    - test_default_arg():
+        1. use immutables only as default args. mutables, such as list, is shared with future function calls, hence they can be changed
+            - This is really tricky!
+
+2. test_control_flow(): 
+    1. decorator that wraps a generator function, which launches an output queue 
+        - test() is the generator class here
+        - send(None) to start generator
+    2. Return Async, which takes in lambda as a computation func and a callback
+
 
 3. nested function and ```nonlocal```
     - nested function can access members
@@ -207,7 +215,15 @@
         5. chaining decorators - execute top to bottom . func1(a)(b)...
 
 6. partial, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
-    - How it works: (apart from kwargs support) partial is returning a wrapper with extended args
+    1. How it works: (apart from kwargs support). partial is returning a wrapper with extended args
+    2. equivalent implementation
+
+7. test_closure_as_class():
+    1. You can make a fake class by using a function: 
+        1. In the current function, you can get the functions using sys._getframe(1).f_locals
+        2. You can add attributes to the class by adding to self.__dict__
+        3. callable(value) to see if the value is a callable
+    2. This method is a bit faster than the conventional method because we are using a function, which doesn't have self. 
 
 ========================================================================
 ## OOP 
