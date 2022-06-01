@@ -13,6 +13,20 @@
     4. Nice resources: 
         - https://cppinsights.io/
 
+2. Compilation
+    1. optimization
+        - all codes are built with CMAKE_BUILD_TYPE=RelWithDebInfo optimization level.
+            - moderatly aggressive optimizations (-O2) as well as keeping debug info (-g)
+            - so you can get at least stack traces and be able to use a debugger at a basic level.
+            - The -O2 can reorder operations/inline stuff/etc pretty drastically though so stepping through code may be difficult.
+        - For better code stepping capabilities, then you can switch to `CMAKE_BUILD_TYPE=Debug`.
+            - This drops the optimization to `-O0`. Alternatively, you can go into the build folder for the particular
+    package and edit it with eg ```cmake . -DCMAKE_BUILD_TYPE=Debug```
+            - ? or via `ccmake` if you prefer a GUI. Note that if you do it this way, the next time you re-run the `build_XXX`, script it will reset the build type back to `RelWithDebInfo`.
+            - GCC recently-ish added a `-Og` optimization level specifically for debbuggging.
+                - Unlike `-O0` which disables all optimizations,
+                - `-Og` enables optimizations which don't interfere with stepping through code or analyzing the stack/memory. To take advantage of it, you can do something like the following:
+
 ========================================================================
 ## Operators
 ========================================================================

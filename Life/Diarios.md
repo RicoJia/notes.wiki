@@ -50,3 +50,16 @@ Hace un tiempo q no escribo diarios, aqui es lo q paso en la semana pasada.
     - Jueves estuve tan ocupado. Me quede en la comania hasta 9:00pm 
     - AR no es mi destino... no tiene la pasion busco. Me emociono cuando trabajo en robotica, no solo software, pero lo electrical y mechanical tambien. Y me siento q me estoy acercando a mi sueno paso a paso.
     - y Ayush sufre de depresion. **Me siento mal por el**, pero no puedo hacer nada, y no quiero acercarme a el tambien. Queiro vivir mi vida al maximo. 
+
+- 2022-06-01 Miercoles
+Ay, tantas para hacer. 
+    1. Primero, voy a checar mi cuenta por medico documento, 
+    2. luego voy reuniones de: retro planning, manipulation, check-in, perception, spring review. 
+        - organizar las notas
+        - llamar a Taya
+    3. Verificar mi systema y discutir las planes con Anjana 
+    4. Tambien me gustaria pregresar en Python por los ejemplos. 
+    5. Mas tarde voy a completar el formulario I983 
+
+2022-06-02
+Primero, voy a checar mi cuenta por medico documento

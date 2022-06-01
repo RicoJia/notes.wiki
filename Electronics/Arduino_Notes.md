@@ -28,6 +28,29 @@
     - ```Serial.println(String(execution_time));``` print byte
     - WARNING: ```serial.println``` will send stuff to serial
 
+### ESP32
+1. [Installation in Arduino](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/)
+    - Choose DOIT DEVKIT v1
+2. Modes
+    - 活动模式：在这种模式下，Wi-Fi和蓝牙发射器和接收器的所有部分都是活动的。在这种情况下，电流消耗在80和260mA之间。
+    - 调制解调器睡眠模式：处理器仍处于活动状态，但Wi-Fi和蓝牙已禁用。在这种情况下，电流消耗在3到20mA之间。
+    - 轻度睡眠模式：主处理器停止工作，但RTC单元和ULP处理器单元仍处于活动状态。电流消耗约为0.8 mA。
+    - 深度睡眠模式：只有RTC单元处于活动状态。在这种情况下，Wi-Fi和蓝牙通信的数据存储在RTC的存储器中。在此模式下，电流消耗在10到150μA之间。
+    - 休眠模式：除了用于时钟的RTC定时器和连接到RTC的一些I / O引脚外，所有单元均被禁用。 RTC定时器或连接的引脚可以将芯片从此状态唤醒。在这种情况下，电流消耗约为2.5μA。
+3. About ESP32
+    - [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf)
+      ![pic alt](https://circuits4you.com/wp-content/uploads/2018/12/ESP32-Pinout.jpg)
+    - RTC_GPIO is for low-power mode
+        - PWM channel generates a PWM.
+        - **vin** is 5v!
+    -  ```~``` means PWM.
+    - D for dual core. ours is dual core. MIFA antenna, F shaped antenna, high bandwidth per area
+    - has internal LED
+    - also has IR comm
+    - Power: 5-12v external power
+    - SPI flash: spi has choose line, but still slow for memory.
+
+
 ========================================================================
 ## Sensors
 ========================================================================

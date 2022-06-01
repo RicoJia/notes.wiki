@@ -8,6 +8,8 @@
 - Basics 
   - See [characterisitc IV curve](https://www.electronics-tutorials.ws/diode/schottky-diode.html)
   - there's a forward and backward region. 
+- RGB LED   
+    - if Common Anode: anode (like + in battery when discharge) should touch positive battery
 
 ## Regulators
 - Motivation: Provide a stable power (voltage) supply,even tho a lithium-ion battery might drop 4.2v - 2.7v, or there's fluctuations.
