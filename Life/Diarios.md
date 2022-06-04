@@ -61,5 +61,47 @@ Ay, tantas para hacer.
     4. Tambien me gustaria pregresar en Python por los ejemplos. 
     5. Mas tarde voy a completar el formulario I983 
 
-2022-06-02
-Primero, voy a checar mi cuenta por medico documento
+2022-06-02 Jueves
+Ayer fue muy bien, las tareas se completaron por la mayor parte
+    2. Preguntar a 
+        0. Frank pa floor detection (Still being built, and TRD because it doesn't go into the robot)
+        1. Beichen pa matrimonio
+        2. Rob y Anjana pa I983, EIN
+        3. NW por la cambia de direccion 
+    3. Pa trabajar:
+        1. Python Ejemplos
+            - slot
+        2. video
+        3. Logging
+            - logging
+    4. Ir a Houston, a 5:30pm - Con SSN card 
+
+2022-06-03 Viernes
+Ayer salio fantastico. Complete todas las tareas. Disfute El viaje de bus.
+Hoy voy a 
+    1. revisar Python que leei ayer en el autobus
+    2. Ir a DL appointment
+        - Comprar gel por el pelo
+    3. WIFI Proyecto
+
+2022-06-04 Sabado
+Ayer Salio bien, teniamos una buena cena con un abogado mayor y su esposa en old town spring
+    1. Book reservation for suits
+    2. Hablar con Roger, y pedirle que pregunte a Beichen 
+    3. WIFI Proyecto
+        - send 5 + 1 numbers to webserver, then show them
+        - send feedback back, 100 calls
+    4. Finalizar Python descriptor
+    Jugar con ROS test
+        - Llamar a Beichen
+    2. 
+
+2022-06-06
+1. reunir con brittany
+    1. obtaner los microfonos
+2. Primero, voy a checar
+    1. mi cuenta por medico documento
+3. Reunir con Stone
+    1. verificar mi systema
+    2. Walk me thru the stuff he has done
+

@@ -54,7 +54,9 @@
             <img src="1" height="400" width="width"/>
             </p>
 
-##Logic Circuits
+##Regular Components
+1. LCD screen:
+    - can show 16x2 chars, so see what can you do with it
 
 ### Mux (multiplexing)
 1. Basics
