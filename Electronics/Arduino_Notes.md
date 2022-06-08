@@ -54,7 +54,7 @@
 4. Communications 
     1. HTTP, run post and get, but HTTP is quite tricky
     2. WebSocket: persistent HTTP calls
-    3. MQTT, iot protocals
+    3. MQTT, iot protocals, light weight, industry standard
         
 
 

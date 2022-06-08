@@ -193,6 +193,7 @@
 1. Chrono lib addresses different systems have different clocks, and precision might be different. So it separates duration, and point of time from specific clocks. 
     - is both the header file and the **namespace**
     - Contains **all time-handling facilities used by thread library**
+    - Wall time vs CPU time, and [a super good doc](https://levelup.gitconnected.com/8-ways-to-measure-execution-time-in-c-c-48634458d0f9)
 2. clock: 
     1. has: 
         - ```std::chrono::steady_clock```: cannot be adjusted? ticks at mono-rate, like a stop-watch
