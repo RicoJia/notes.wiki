@@ -114,78 +114,9 @@ Basic procedure:
     10. 牛逼: f is frame, which is the level of the function stack you're in. so you can go back to the previous frame and print the variables there!!!!
 
 ========================================================================
-## Multi-threading 
+## Python ROS Test - unittest
 ========================================================================
-### mutex
-1. Basics
-  ```
-  std::mutex mtx; 
-  mtx.lock()
-  mtx.unlock(); 
-  ```
-2. recursive mutex
-  ```
-  void factorial (int i, int* result)
-  {
-      if(i == 0) return; 
-      std::lock_guard<std::mutex> lk(m);  // acquire lock in an RAII object, which will be destructed regardless of exceptions.
-      &result *= i;
-      factorial(i-1, result);  
-  }   //lockguard will automatically goes out of scope here. 
-  ```  
-
-### Lock 
-- Motivation and Features: mutex is dangerous, not RAII. Think of **critical section as a room, mutexes are the "latches" for the locks on the door.** [Good Example](https://en.cppreference.com/w/cpp/thread/scoped_lock)
-	- lock will be relinquished by mutex's destructor. 
-	- **A good practice is to use smart_pointers on mutexes** 
-	- ```#include <mutex>```
-
-### Basic Locks
-	- Lockguard 
-		- lock_guard is an older version of scoped_lock (C++2017)
-		- **Also works within a scoped block** 
-		- you can have only one mutex for the lock_guard!
-			```c++
-				static std::mutex mtx; 
-				{
-					// Waiting to scquire the lock
-					std::lock_guard<std::mutex> lg(mtx); 		
-					// do stuff
-				}
-			```
-	- scoped_lock
-		- can put multiple mutexes in
-			```c++
-				// waiting to be able to put mutexes in
-				std::scoped_lock lock(e1.m, e2.m);
-				e1.do_stuff()
-				e2.do_stuff()
-			```
-	- unique_lock: (TODO)
-		- keeps track of ownership of a mutex? 
-		- **It can unlock() while no one else can.** 
-			```c++
-			unique_lock::unlock()
-			``` 
-		- it can work on a "condition variable"
-			```c++
-				std::mutex mtx; 
-				std::condition_variable condition; 
-				void func1(){
-					std::unique_lock<mutex> ul(mtx); 
-					ul.unlock(); 
-					condition.notify_one(); 
-				}
-				void func2(){
-				std::unique_lock<mutex> ul(mu); 
-				condition.wait(ul);		//waiting on the other lock
-				lock.unlock(); 
-				}
-			```
-		- it can defer locking 
-			```c++
-				std::unique_lock<mutex> ul1(mtx1, std::defer_lock); 
-				std::unique_lock<mutex> ul2(mtx2, std::defer_lock); 
-				//DO STUFF
-				std::lock(ul1, ul2);	//locks atomically
-			```
+1. ```rostest``` is 100% compatible with roslaunch
+    - One difference is all nodes are shutdown automatically, once tests are done
+    - are tests launched one at a time?
+    

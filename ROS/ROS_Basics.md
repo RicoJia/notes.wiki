@@ -88,6 +88,13 @@
 1. move group [讲解](https://blog.csdn.net/qq_26565435/article/details/90246367)　
 
 ========================================================================
+## Gazebo 
+========================================================================
+1. URDF
+    1. How to spawn a model separately, [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm_moveit_config/launch/gazebo.launch)
+    2. Xacro example [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/urdf/rjje_arm.xacro)
+
+========================================================================
 ## Object Detection 
 ========================================================================
 1. Yolo, [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/yolo_detect.py)
