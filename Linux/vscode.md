@@ -6,7 +6,8 @@
     2. ```c+s+x``` see extensions
     3. ```c+,``` for settings
         - ```c+s+p``` for settings.json
-    4. ```ctrl + o``` 
+    4. ```ctrl + o```, open file
+        - ```ctrl + k + o``` opens folder
     5. see installations, ```<F1>```
     6. debug
         - f9 - breakpoint
@@ -27,6 +28,9 @@
     - AREPL: click on tab to see it
     - github copilot
     - autodocstring  
+    - relative go-to 
+      - when in doubt, **check out ~/.vscode**
+      - ```alt+s``` for select, ```alt+g``` with +/- numbers 
 
 3. TODOs
 代码补全
