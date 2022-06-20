@@ -2,29 +2,35 @@
 ## Basics
 ========================================================================
 1. hotkeys
-    1. ```c+~``` to open terminal
-    2. ```c+s+x``` see extensions
-    3. ```c+,``` for settings
+    1. Navigation
+       - ```c+~``` to open terminal
+       - ```ctrl+enter``` to open file in vertical split
+       - ```c+s+x``` see extensions
+    1. ```c+,``` for settings
         - ```c+s+p``` for settings.json
-    4. ```ctrl + o```, open file
+    2. ```ctrl + o```, open file
         - ```ctrl + k + o``` opens folder
-    5. see installations, ```<F1>```
-    6. debug
+    3. see installations, ```<F1>```
+    4. debug
         - f9 - breakpoint
         - f5 start debugging
         - ```c+` ``` to toggle console
         - ```c+s+` ``` for new terminal
-    7. c+f, local string search
+    5. c+f, local string search
         - c+s+f, cross file search 
+        - ```alt+f``` all search
+    
 
 2. Plugins 
     - markdown all in one 
       - https://github.com/yzhang-gh/vscode-markdown#keyboard-shortcuts-1
       - Note: I changed italic toggle ```c+i``` to code...
         - You can still use ```c+b``` for **bold**
+      - Note: changed strikethrough toggle to ```ctrl+s```
       - python review
         - c+k v, see code 
-
+    - tabine
+      - diabled "" autocomplete so autodocstring can work properly
     - AREPL: click on tab to see it
     - github copilot
     - autodocstring  
