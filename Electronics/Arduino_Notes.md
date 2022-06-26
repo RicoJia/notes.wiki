@@ -28,6 +28,9 @@
     - ```Serial.println(String(execution_time));``` print byte
     - WARNING: ```serial.println``` will send stuff to serial
 
+6. Problem with ```delete[]```
+    - Try not to delete[] arrays, there are certain complications that we don't find answers for yet. 
+
 ### ESP32
 1. [Installation in Arduino](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/)
     - Choose DOIT DEVKIT v1

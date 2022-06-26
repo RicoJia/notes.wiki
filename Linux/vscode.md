@@ -6,6 +6,7 @@
        - ```c+~``` to open terminal
        - ```ctrl+enter``` to open file in vertical split
        - ```c+s+x``` see extensions
+       - ```ctrl+shift+-``` for previous cursor position. ```ctrl+alt+-``` for next cursor position
     1. ```c+,``` for settings
         - ```c+s+p``` for settings.json
     2. ```ctrl + o```, open file

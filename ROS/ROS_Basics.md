@@ -51,6 +51,12 @@
 4. Laser Scans 
     - [Basic Parsing](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/tests/test_2d_scan_processor.cpp)
 
+5. rostest
+    - need roscore, but don't need rostest: upper level
+        - load_params.test go into launch
+    - nice explanation [](https://www.theconstructsim.com/ros-5-mins-054-unit-test-loading-ros-param/)
+    - rostest is 100% compatible with roslaunch
+
 ### Misc Commands 
 1. see all ros commands ```export | grep ROS```
 2. rosbash commands (defined in setup.bash)

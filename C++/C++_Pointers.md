@@ -2,7 +2,7 @@
 ## raw pointers 
 ========================================================================
 ### Basics
-1. new and delete: new must be deleted, **otherwise there will be a memory leak!!**
+1. new and delete: new must be deleted, **otherwise there will be a memory leak!!**. [see code](https://github.com/RicoJia/notes/blob/master/examples/c%2B%2B_examples/dynamic.cpp)
     - new
         - new will call default initialization (if we don't have args ofc). 
     - new[]:**size must be provided as part of the signature** 
