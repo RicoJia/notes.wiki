@@ -419,7 +419,8 @@ $ su
         ```bash
         scp -r -oProxyCommand="ssh -W %h:%p aradmin@10.101.4.14" some_directory aradmin@10.1.6.2:/home/aradmin/
         ```
-
+    4. You might have one-way traffic for ssh: there's a proxy you have to jump through. The proxy forwards you through the port to the robot, but you are not exposed to the robot. So the robot can't see you. 
+        - So to scp, you have to do this on your local machine: ```scp moxi@moxi2:/home/moxi/moxi_dev/test.wav .```
 
 ### Misc
 1. Binary Compatible: you can swap it out with another binary without noticing any changes. 
@@ -454,6 +455,9 @@ $ su
         ```
 
 8. record screen: ```c-s-alt-r```
+9. ```switch on link sink```:
+    - ```pacmd list-sinks``` to see the index of audio sink
+    - ```pacmd set-default-sinks index``` to switch on the audio sink
 
 ### Common Errors & Small Adjustments
 1. Dummy output in sound

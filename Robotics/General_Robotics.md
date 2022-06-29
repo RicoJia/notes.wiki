@@ -64,14 +64,14 @@
             <img src="https://user-images.githubusercontent.com/39393023/167340712-bbabb1d8-2f85-477e-91bd-c8649251890b.jpg""" height="400" width="width"/>
             </p>
 
-
-
 2. Disadvantages: 
     1. Closed loop control is pretty coarse: encoder needs to be more precise; 
         - deadzone (or deadband) is certain input, but zero output
     2. closure can be aluminum, better cooling
     3. metal gear is harder
 
+3. Nice article for troubleshooting [see article](https://its201.com/article/fang_chuan/51557069)
+    - 
 ### Stepper Motor
 1. When one teeth is energized (usually as north), the rotor will come 
 2. Can do half stepping by energizing two neighboring teeth. 
@@ -91,7 +91,7 @@
     - has "detent torque", will hold things in place 
     - Only the shaft bearing will wear out
 
-5. Disadvantages: 
+5. Disadvantages:
     - torque will plummet as speed goes up 
     - need to overcome detent torque, which draws a lot of current
     - Can be noisy. 

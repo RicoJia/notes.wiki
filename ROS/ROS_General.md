@@ -2,6 +2,8 @@
     https://github.com/cpeavy2/botvac_node 
     camp@camppeavy.com 
 
+2. [Good read](https://blog.csdn.net/cookie909/article/details/79698925)
+
 ========================================================================
 ## Installation
 ========================================================================
