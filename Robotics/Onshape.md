@@ -50,3 +50,7 @@
     </p>
 
 9. Revolve: always sketch **the half of an object!**
+
+10. Measure, resize
+    - "Transform", and choose "Scale uniformly" 
+    - default unit
