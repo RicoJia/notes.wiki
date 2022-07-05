@@ -38,7 +38,13 @@
     - relative go-to 
       - when in doubt, **check out ~/.vscode**
       - ```alt+s``` for select, ```alt+g``` with +/- numbers 
-
+    - Arepl
+      ```
+      from arepl_dump import dump
+      dump()
+      ```
+    - vsnips
+      - Currently we cannot add snippets to vsnips. Check out https://www.youtube.com/watch?v=yjNDBk9cP38 instead to add snippets to vscode
 3. TODOs
 代码补全
 静态检查报错
