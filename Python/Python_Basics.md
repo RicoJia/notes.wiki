@@ -621,7 +621,7 @@
 ## Low level 
 ========================================================================
 ### Logging and Warning
-1. You can set what level of log can be printed to console. By default it'd be "INFO"?
+1. You can set what level of log can be printed to console. By default it'd be "ERROR". So do ```logging.info("something")``` may not print
 2. Logger can be attached to a filter, but that filter can filter based on the name of the filter. 
     - So if name doesn't match, no log comes out
     - ```module_name.filter_name```

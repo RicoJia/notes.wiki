@@ -1,6 +1,12 @@
 ## Misc
 1. Free pdf: https://www.sejda.com/pdf-editor
 2. Passport renewal (2022), [see link](http://losangeles.china-consulate.gov.cn/chn/lszj/hzlxz/hzlxzxz/202106/t20210601_9021828.htm)
+3. How to make passport photos
+    1. use phone/webcam to take a photo. Will work better if you have single color in your background (e.g., a wall).
+        - https://github.com/ted-piotrowski/webcam-passport-photo
+    2. Use this free webapp to resize your pictures
+        - https://github.com/dpar39/ppp
+
 ## Vegeterian
 - 家常豆腐
 	- Ingredients
