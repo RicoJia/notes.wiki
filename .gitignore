@@ -1,6 +1,7 @@
-__pycache__
-.idea
+.vscode
+*.log
+build
+devel
 *.so
-*.a
 *.out
-build/
+*.pyc
