@@ -72,7 +72,7 @@
     - Then by ```GET /_cluster/health```, you should see status as green
     - check ```GET /_cat/shards?v```, then you can see replicas being assigned two 2 nodes
 
-6. Operations
+5. Operations
     ```
     # Basics: node, index, shards info
     #_means the cluster name, _ is optional. But you can see which nodes are running there
@@ -197,6 +197,8 @@
     { "doc": { "name":"espresso55" } }
     ```
 
+6. Bulk API, text Analysis & mapping
+    ```
     ################################################
     # Send bulk API 
     # each has a \r\n at the end
@@ -206,3 +208,62 @@
     # @ means a file in the current directory, not a path
     curl --cacert ~/third_party_pkgs/elastic_stack/elasticsearch/config/certs/http_ca.crt -u elastic:TZ_dpNUD+goTGKzQ68h_ -H "Content-Type: application/x-ndjson" -XPOST https://localhost:9200/prod/_bulk --data-binary "@products-bulk.json"
 
+    ################################################
+    # Text Analysis
+    # Text processing = character filter + tokenizer (break down a sentence to words in a list) + token filter (to lower case)
+    # Outside of the analyzer, token is called "term"
+    POST /_analyze
+    {
+      "text": "I love BEer",
+      "analyzer": "standard"
+    }
+
+    # inverted index is a term. created for each field. Maintained by Apache Lucene
+    # Terms are sorted alphabetically, for Relevance Scoring
+    # Numbers are stored in BKD tree, for geospatial search
+    https://drive.google.com/file/d/1SG7vPlKAqwuQjGVhhmbm0tDwFproSxKV/view?usp=sharing
+    # Mapping is structure of the documents: fields, data types
+
+    # Datatypes.
+    # Object is a JSON object, and they can be nested as well. 
+    # But if there's an array of objects, then internally these objects are stored like field_1 [], field_2 []... and the order of each field might be different? So we use array below 
+    # Properties are used for storing data types. Then Object is transfored to a valid JSON object for Apache Lucene, e.g., "properties.name"
+    DELETE /pages
+    GET /pages
+    PUT /pages
+    {
+      "mappings": {
+        "properties": {
+          "name": { "type": "text" },
+          "page_numer":{ "type": "double" },
+          "manufacturer": {
+            "properties": {
+              "name": { "type": "text" }
+            }
+          }
+        }
+      }
+    }
+
+    # nested
+    # so each nested type is stored in a separate hidden document on itsown
+    PUT /pages
+    {
+      "mappings": {
+        "properties": {
+          "name": { "type": "text" },
+          "page_numer":{ "type": "double" },
+          "manufacturer": { "type": "nested" }
+        }
+      }
+    }
+
+    # keyword
+    # search exact values. "text" type will break a sentence down to words in tokenizer, but keyword will not do anything (i.e., the keyword analyzer is noop analyzer) . 
+    # useful in aggregation, filter, sorting. E.g., email addresses
+    POST /_analyze
+    {
+      "text": "ricoruotongjia@gmail.com",
+      "analyzer": "keyword"
+    }
+    ```
