@@ -3,7 +3,9 @@
 ##  Theory
 ========================================================================
 1. push/pull-architecture: pull architecture uses a broker (a message queue) and server will just pull stuff from it. Push is client -> request
-2. https://pdai.tech/md/db/nosql-es/elasticsearch.html
+2. Ref: https://pdai.tech/md/db/nosql-es/elasticsearch.html
+    - [Own diagram](https://drive.google.com/file/d/1SG7vPlKAqwuQjGVhhmbm0tDwFproSxKV/view?usp=sharing)
+
 3. Roles of nodes 
     1. Master node: responsible for creating & deleting indices
         - A node with the role is not automatically the master node, unless there're no other master-eligible nodes
