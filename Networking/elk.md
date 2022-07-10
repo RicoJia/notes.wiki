@@ -1,57 +1,208 @@
-5. ELK
-    1. push/pull-architecture: pull architecture uses a broker (a message queue) and server will just pull stuff from it. Push is client -> request
-    2. https://pdai.tech/md/db/nosql-es/elasticsearch.html
-    3. Hands-on
-        - ```bin/elasticsearch-create-enrollment-token --scope kibana``` 
-            - it's valid every 30 min
-        - Install kibana https://www.elastic.co/guide/en/kibana/current/targz.html
-        - elastic server is port 9200, kibana is ```localhost:5601```. Go to this one
-        - Log into elastic server, generate a new password: ``` bin/elasticsearch-reset-password -u elastic ```
-            - ```elastic, PASSWORD```
-
-    4. Console queries (under dev-tools on the right hand side)
+# ELK
+========================================================================
+##  Theory
+========================================================================
+1. push/pull-architecture: pull architecture uses a broker (a message queue) and server will just pull stuff from it. Push is client -> request
+2. https://pdai.tech/md/db/nosql-es/elasticsearch.html
+3. Roles of nodes 
+    1. Master node: responsible for creating & deleting indices
+        - A node with the role is not automatically the master node, unless there're no other master-eligible nodes
+    2. Data node:
+        - performing queries
+    3. ingest node (absorb):
+        - ingest pipeline is a series of steps (processors) performed when indexing docs
+        - A simplified logstash pipeline. You can change fields, etc.  ```node.ingest: true```
+    4. Machine Learning. ```node.ml```. Run machine learning jobs?
+    5. Coordination node: Distribute queries and aggregate results
+    6. See nodes: ``` GET /_cat/nodes?v ```
+        - dim means data, ingest, master.  The first node launched is chosen as the master
+4. sharding is done on index level, not on node/cluster level. Because an index can have arbitrary number of documents. Each node has a disk space limit.
+    - each shard is an apache lucene
+    - allows parallel search across sharding
+    - see sharding: ```GET /_cat/indices?v```. pri means primary shards.
+    - after ```elastic 7```, there are 1 default shard. Before there were 5, and that causes oversharding on small indicies
+    - has split and shrink API
+    - routing: ```GET /INDEX/_doc/id -> routing(INDEX) -> shard -> primary shard```
+    - Potential issues: everything is done async, so things can go wrong
         ```
-        GET /_cluster/health    #_means the cluster name, _ is optional. But you can see which nodes are running there
-
-        GET /_cat/nodes?v       #cat is CAT format, human readable. nodes will list all nodes running inside the cluster, v is to make it descriptive
-
-        GET /_cat/indices?v&expand_wildcards=all    # see all indices, including system indices shared with kibana. The ones starting with ```.``` means hidden
-        # kibana stores configuration such as dashboard into an index. So when you launch an instance of kibana, that dashboard gets loaded
+        shard A updated, shard B not updated due to network error
         ```
-    5. Bash query ```curl --cacert config/certs/http_ca.crt -u elastic:TZ_dpNUD+goTGKzQ68h_ -X GET https://localhost:9200```
+        1. "primary terms": counter how many times each shard has been changed
+        2. Sequency num: number of total write operations on each index
+        3. versioning: number that ++ for every modification to a doc. Now there's a better way
+
+5. replicas: for fault-tolerance.
+    - replicas of shards. Number specified at index creation. 
+    - Primary shard + replicas = 1 replica group
+    - So store replica on a different node (machine) from the primary shard, but they can be on the same machine for higher throughput
+    - Can take snapshots on indices as well
+
+========================================================================
+## Hands-on 
+========================================================================
+1. Set up 
+    - ```bin/elasticsearch-create-enrollment-token --scope kibana``` 
+        - it's valid every 30 min
+    - Install kibana https://www.elastic.co/guide/en/kibana/current/targz.html
+    - elastic server is port 9200, kibana is ```localhost:5601```. Go to this one
+    - Log into elastic server, generate a new password: ``` bin/elasticsearch-reset-password -u elastic ```
+        - ```elastic, PASSWORD```
+
+2. Curl queries
+    1. Bash query ```curl --cacert config/certs/http_ca.crt -u elastic:TZ_dpNUD+goTGKzQ68h_ -X GET https://localhost:9200```
         - you need to provide cacert certificate; 
         - ```-u```: user + password
         - ```-X GET``` is to get the basic info of the cluster
-    6. Query to list all products: ```curl --cacert config/certs/http_ca.crt -u elastic:TZ_dpNUD+goTGKzQ68h_ -X GET  -H "Content-Type:application/json" https://localhost:9200/products/_search -d '{ "query": { "match_all": {} } }'```
+    2. Query to list all products: ```curl --cacert config/certs/http_ca.crt -u elastic:TZ_dpNUD+goTGKzQ68h_ -X GET  -H "Content-Type:application/json" https://localhost:9200/products/_search -d '{ "query": { "match_all": {} } }'```
         - ```Content-Type:``` how the data is serialized. ```application/json``` is a common one
         - ```products/_search``` is to search in ```products``` index
         - ```-d``` means data, which expects you to submit an exact form format
-    7. sharding is done on index level, not on node/cluster level. Because an index can have arbitrary number of documents. Each node has a disk space limit.
-        - each shard is an apache lucene
-        - allows parallel search across sharding
-        - see sharding: ```GET /_cat/indices?v```. pri means primary shards.
-        - after ```elastic 7```, there are 1 default shard. Before there were 5, and that causes oversharding on small indicies
-        - has split and shrink API
-    8. replicas: for fault-tolerance.
-        - replicas of shards. Number specified at index creation. 
-        - Primary shard + replicas = 1 replica group
-        - So store replica on a different node (machine) from the primary shard, but they can be on the same machine for higher throughput
-        - Can take snapshots on indices as well
 
-    9. Creat A new index ```PUT /index_name```
-        - automatically creates 1 primary, 1 replica. The replica has not been assigned a node yet, so status is yellow (in ```GET /_cat/indices?v```)
-        - Can verify that by ```GET /_cat/shards?v```. The primary one has started
-        - The kibana shards will automatically add 1 replica once we have > 1 node.
-    10. SPin a second node:
-        - extract the elastic tar.gz file
-        - add this to ```config/jvm.options.d/custom.options``` to **ALL NODES, including the main**
-           ```
-           -Xms1g
-           -Xmx1g
-           ``` 
-        - run the main node
-        - generate a node level token in the **main token shell** : ```./bin/elasticsearch-create-enrollment-token --scope node```
-        - go to the second node, change node name in ```config/elasticsearch.yml```, ```node.name```
-        - launch the node ```./bin/elasticsearch ----enrollment-token <TOKEN>```
-        - Then by ```GET /_cluster/health```, you should see status as green
+4. SPin a second node:
+    - extract the elastic tar.gz file
+    - add this to ```config/jvm.options.d/custom.options``` to **ALL NODES, including the main**
+       ```
+       -Xms1g
+       -Xmx1g
+       ``` 
+    - run the main node
+    - generate a node level token in the **main token shell** : ```./bin/elasticsearch-create-enrollment-token --scope node```
+    - go to the second node, change node name in ```config/elasticsearch.yml```, ```node.name```
+    - launch the node ```./bin/elasticsearch ----enrollment-token <TOKEN>```
+    - Then by ```GET /_cluster/health```, you should see status as green
+    - check ```GET /_cat/shards?v```, then you can see replicas being assigned two 2 nodes
+
+6. Operations
+    ```
+    # Basics: node, index, shards info
+    #_means the cluster name, _ is optional. But you can see which nodes are running there
+    GET /_cluster/health
+    #cat is CAT format, human readable. nodes will list all nodes running inside the cluster, v is to make it descriptive
+    GET /_cat/nodes?v
+    # see all indices, including system indices shared with kibana. The ones starting with ```.``` means hidden
+    # kibana stores configuration such as dashboard into an index. So when you launch an instance of kibana, that dashboard gets loaded
+    GET /_cat/indices?v&expand_wildcards=all
+    GET /_cat/indices?v
+    GET /_cat/shards?v
+
+    # create a new index, which is optional
+    # automatically creates 1 primary, 1 replica. 
+    # The replica has not been assigned a node yet, so status is yellow (in ```GET /_cat/indices?v```)
+    # Can verify that by ```GET /_cat/shards?v```. The primary one has started
+    # The kibana shards will automatically add 1 replica once we have > 1 node.
+    PUT /pages
+    # Create a new document, with default id
+    POST /prod/_doc
+    {
+      "date": "12-02",
+      "timestamp": "12:00",
+      "msg": "hello"
+    }
+    # add or replace the existing index='sample_id' document
+    PUT /prod/_doc/sample_id
+    {
+      "date": "12-05",
+      "timestamp": "3:00",
+      "msg": "helloll"
+    }
+    # Check the document
+    GET /prod/_doc/sample_id
+
+    #######################################################################
+    # change a field in the document, just do POST with another field. Under the hood, **each document is an immutable**. But elastic made it look like a field has been updated/added
+    POST /prod/_doc/sample_id
+    {
+      "msg": "herrff"
+    }
+
+    #post the update in a scripted way
+    # Note you need ```_update```, and you need ```ctx._source``` to update the field
+    POST /prod/_update/sample_id
+    {
+     "script": {
+       "source": "ctx._source.msg = 'balalba'"
+      }
+      # you can do 
+       "source": "ctx._source.field += 1"
+       # or even use param
+       "source": "ctx._source.field += param"
+       "params":{
+        "foo": 2
+       }
+    }
+    # Post change only if the primary term and sequence number match. This is for concurrency control
+    # Note you need _update
+    POST /prod/_update/sample_id?if_primary_term=1&if_seq_no=19
+    {
+      "doc": {
+        "msg": "baz2"
+      }
+    }
+
+    POST /prod/_delete_by_query
+    {
+      "query": {
+          "match_all": {}
+      }
+    }
+    ################################################
+    # list all documents under the same index
+    # without size, default is 10
+    GET /prod/_search?size=100
+    {
+        "query": {
+            "match_all": {}
+        }
+    }
+    # update all matching documents. Note we need to use the script
+    # Internally, a snapshot is taken, and all replica groups are searched simutaneously
+    # "conflicts" means when there's a version conflict. Proceed means to skip docs in conflict, not the entire index 
+    POST /prod/_update_by_query
+    {
+      "conflicts": "proceed", 
+      "script":{
+        "source": "ctx._source.msg='sdf'"
+      }
+    }
+    #######################################################################
+    # Delete the doc
+    DELETE /prod/_doc/sample_id
+
+    # Post change only if the primary term and sequence number match
+    POST /prod/_update/sample_id?if_primary_term=1&if_seq_no=19
+    {
+      "doc": {
+        "msg": "baz2"
+      }
+    }
+
+    ################################################
+    # bulk, which is using ndjson, not json. MUCH MORE EFFICIENT THAN a single POST
+    # "create" will fail with version error if the document already exists
+    # "index" will replace
+    POST /_bulk
+    { "index":{ "_index":"prod", "_id":"sample_id" } }
+    { "name":"espresso", "price": 499 }
+    { "index":{ "_index":"prod", "_id":"sample_id" } }
+    { "name":"espresso3", "price": 499 }
+
+    # Update one field, using update, doc
+    POST /_bulk
+    { "update":{ "_index":"prod", "_id":"sample_id" } }
+    { "doc": { "name":"espresso44" } }
+
+    # can specify index name here
+    POST /prod/_bulk
+    { "update":{ "_id":"sample_id" } }
+    { "doc": { "name":"espresso55" } }
+    ```
+
+    ################################################
+    # Send bulk API 
+    # each has a \r\n at the end
+    # Last line of the file should be empty
+
+    # First part of the command is cacert. Note we are using ndjson. 
+    # @ means a file in the current directory, not a path
+    curl --cacert ~/third_party_pkgs/elastic_stack/elasticsearch/config/certs/http_ca.crt -u elastic:TZ_dpNUD+goTGKzQ68h_ -H "Content-Type: application/x-ndjson" -XPOST https://localhost:9200/prod/_bulk --data-binary "@products-bulk.json"
 
