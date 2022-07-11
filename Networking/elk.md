@@ -260,6 +260,8 @@
       }
     }
 
+    # date - there's a date as well
+
     # keyword
     # search exact values. "text" type will break a sentence down to words in tokenizer, but keyword will not do anything (i.e., the keyword analyzer is noop analyzer) . 
     # useful in aggregation, filter, sorting. E.g., email addresses
@@ -267,5 +269,169 @@
     {
       "text": "ricoruotongjia@gmail.com",
       "analyzer": "keyword"
+    }
+
+    # ECS: uniform fields for common tasks such as logging. Elastic Common Schema
+
+    # Type Coercion - The first time we post the field, if you put 7.4, then later all inputs will be "coerced" into floats.
+    # i.e, if you put "7.4", it may still be converted to 7.4 (float). But if you
+    # have "7.4m", then there'd be trouble
+    PUT /pages/_doc/1
+    {
+      "price_f": "600"
+    }
+    GET /pages
+
+    # Arrays
+    # Arrays do not exist. They're just flattened
+    # In array, they should be of the same data type. Else, type coercion will come in.
+    POST /pages/_doc
+    {
+      "tags": ["a", "b"]
+    }
+
+    GET /pages/_search
+    ```
+
+7. Term-level Querying
+    ```
+    ################################################
+    # Term level Query
+    # fetch by id
+    GET /prod/_search
+    {
+      "query": {
+        "ids": {
+          "values": [1,2]
+        }
+      }
+    }
+
+    # how to search for partial date? Search by range
+    # default date format is 2001/12/31
+    GET /prod/_search
+    {
+      "query": {
+        "range": {
+          "created": {
+            "gte": "01-01-2001",
+            "lte": "01-01-2005",
+            "format": "dd-MM-yyyy"
+          }
+
+        }
+      }
+    }
+
+    # Matched to non-null queries
+    # "" in Elastic search is NOT null
+    # So here, if tags is empty, it will be filtered out
+    GET /prod/_search
+    {
+      "query": {
+        "exists": {
+          "field": "tags"
+        }
+      }
+    }
+
+    # prefix: only for text/keyword/wildcard types
+    GET /prod/_search
+    {
+      "query": {
+        "prefix": {
+          "tags":  "win"
+        }
+      }
+    }
+
+    # wildcard
+    GET /prod/_search
+    {
+      "query": {
+        "wildcard": {
+          "tags":  "*lco*"
+        }
+      }
+    }
+    ```
+8. Date math
+    ```
+    ################################################
+    # date math, date +/- yr, with || separate
+    GET /prod/_search
+    {
+      "query": {
+        "range": {
+          "created": {
+            "gte": "2001/01/01||-1y"
+          }
+        }
+      }
+    }
+    # you can do now alone or have relative as well the math
+    GET /prod/_search
+    {
+      "query": {
+        "range": {
+          "created": {
+            "gte": "now-1y"
+          }
+        }
+      }
+    }
+
+    ```
+
+9. Full text Queries
+    ```
+    ################################################
+    # Full text Queries
+    # see fields & datatypes of an index
+    GET /prod/_mapping
+
+    # See results that partially contain the keywords. Because by default, we or the tokens inside the description
+    GET /prod/_search
+    {
+      "query": {
+        "match": {
+          "description": "Pellentesque asdfa"
+        }
+      }
+    }
+
+    # Now see the exact match, by changing that to boolean and
+    # Note that the order of "at" and "Pellentesque" still doesn't affect the result
+    GET /prod/_search
+    {
+      "query": {
+        "match": {
+          "description": {
+            "query": "at Pellentesque" ,
+            "operator": "and"
+          }
+        }
+      }
+    }
+
+    # Now let's match the exact
+    GET /prod/_search
+    {
+      "query": {
+        "match_phrase": {
+          "description": "Pellentesque at"
+        }
+      }
+    }
+
+    # Search the same term in two fields
+    GET /prod/_search
+    {
+      "query": {
+        "multi_match": {
+          "query": "at",
+          "fields": ["description", "tags"]
+        }
+      }
     }
     ```

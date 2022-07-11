@@ -630,6 +630,12 @@
     - only pass in the logging dict without formatting; 
     - or having logging.log to use StructLog formatting at the same time.
 
+4. Other loggers, 
+    - Sentry: Sentry is an event logging platform primarily focused on capturing and aggregating exceptions
+    - Struct Log: structlog makes structured logging in Python easy by augmenting your existing logger. It allows you to split your log entries up into key/value pairs and build them 
+    - JSON Logging https://github.com/bobbui/json-logging-python
+2. See ELK logs.
+    - How to push a log and have it seen?
 
 
 ### OS
