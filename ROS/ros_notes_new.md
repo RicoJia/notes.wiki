@@ -556,9 +556,7 @@ Even tho ROScpp subscribers are executed in single thread, if you have a large f
 1. use `key_teleop` node, which gives you linear and angular velocities. 
 
 
-## Gazebo ---------------------------
-### Command line
-1. load a world: gazebo worlds/pioneer2dx.world
+
 
 ## Navigation Stack ---------------------------
 ### Services

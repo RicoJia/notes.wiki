@@ -6,6 +6,11 @@
         - https://github.com/ted-piotrowski/webcam-passport-photo
     2. Use this free webapp to resize your pictures
         - https://github.com/dpar39/ppp
+4. I983
+    1. STEM opt: upload Jan
+    2. Stem OPT validation: do it every 6 months.
+    3. Employer update: bottom half of I1983 only
+
 
 ## Vegeterian
 - 家常豆腐

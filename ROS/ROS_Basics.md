@@ -97,8 +97,34 @@
 ## Gazebo 
 ========================================================================
 1. URDF
-    1. How to spawn a model separately, [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm_moveit_config/launch/gazebo.launch)
+    1. How to spawn a model separately, [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/launch/launch_gazebo/gazebo.launch)
     2. Xacro example [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/urdf/rjje_arm.xacro)
+       1. meshes might be mis-scaled, because of unit setting when created. so do ```<meshscale="0.01 0.01 0.01">``` under xacro
+       2. multiply everything in ```origin_xyz``` is difficult. [See here](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/urdf/definitions.xacro)
+       3. use ```xacro property``` as a parameter
+       4. 
+2. load a world: ```gazebo worlds/pioneer2dx.world```
+3. spawn a model ```gz model -f rjje_arm.xacro.urdf -m "rjje_arm"```. Note that gazebo uses libsdformat, which can read both SDF and URDF files
+   1. There might be problems?
+
+4. ROS Controllers
+    1. Types
+        1. effort - output is torque
+            - input: joint position, velocity, etc.
+        2. joint_state
+        3. **position controller** ``` sudo apt-get install ros-noetic-position-controllers```
+        4. velocity controller
+        5. joint_trajecotry
+    2. Hardware interface
+        - URDF: need gazebo ros_control, transmission
+        - config: joints (j1, j2), type (controller position), etc.
+        - launch file: controller manager, 
+    3. Setup
+       1. [controller.yaml](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/config/rjje_arm_gazebo_controller.yaml)
+       2. [control.urdf](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/urdf/ros_control.xacro) 
+       3. [gazebo_launch](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/launch/launch_gazebo/gazebo.launch)
+    4. api
+       1. ```rostopic pub /joint_2_controller/command std_msgs/Float64 "data: -1.0"```
 
 ========================================================================
 ## Object Detection 
