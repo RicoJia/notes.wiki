@@ -46,6 +46,7 @@
     - ```#!/usr/bin/env python3``` for ROS Noetic. Shbang tells which interpreter to use. 
     - shbang with```env``` is better than ```#!/usr/bin/python``` because it env will figure out which python to use. 
 
+9. ROS-python, naming convention: https://www.ros.org/reps/rep-0008.html#id19
 ========================================================================
 ## TF
 ========================================================================
