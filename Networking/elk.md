@@ -435,3 +435,29 @@
       }
     }
     ```
+========================================================================
+## Work 
+========================================================================
+1. Metric beat is much easier than filebeat
+```
+@statsd.timer("foo.bar")
+def foo(self):
+    pass
+=> becomes field "statsd.foo.bar", metricbeat-<beatversion>-<date>, deleted manually
+```
+2. Logs: (logstash)
+    - system module logs (preprocessed by filebeat), like ssh history, etc. Bash pipeline cleans up system module formatting; grok 
+    - Input logs: (moxi log), logging pipeline. Aggregating logs together (most processing)
+     - both pipelines are run at the same time in a single process
+
+3. Logstash -> elastic search
+    - a transform in elasticsearch is a constant need for getting stats about
+
+4. \* heartbeat
+    - heartbeat is going to directly going to Elasticsearch
+    - SSL?
+
+5. TLS - overhead?
+    - ELK has an SSL 
+    - 3 month policy? 
+    - Lifecycle management

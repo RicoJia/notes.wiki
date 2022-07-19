@@ -43,6 +43,19 @@
 		- Ask salespeople: **what are customers getting from competitors, not us?** 
 		- Style: work early? Form of communication 
 
+
+### Joel's 12 tests 
+1. "Zero defects policy": once you shipped the code, it's much harder to track down the bug. 
+2. Have a schedule
+3. Bug database
+    - reproduce the bug
+4. Test
+    - all test strings must have a comment ```assert something // should always ...```
+    - Unit test should be most common
+    - catch ros: https://github.com/AIS-Bonn/catch_ros
+    - Must create automated test
+    - Xray ticket
+
 ### Coding-Specific
 1. Your code is not personal, don’t be afraid of the criticism
 2. Build a Bug list
