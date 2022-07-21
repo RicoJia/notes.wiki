@@ -738,6 +738,12 @@
 ========================================================================
 ## Applications
 ========================================================================
+1. Read lines:
+    ```python
+    with open("/var/log/diligent/rico_test.log", "r") as f:
+        while line:= f.readline():        
+            di = json.loads(line)
+    ```
 2. How to test the vaVlidity of YAML?
     ```python
     import yaml

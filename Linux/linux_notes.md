@@ -164,7 +164,6 @@
      4. Kali Linux: for Hacker. Hacking tools. Accessing to system. 
      5. Suse: 1994. IBM Watson OS. IBM is a huge fan of it. 
 
-
 ========================================================================
 ## File System
 ========================================================================
@@ -300,6 +299,8 @@
 
 8. open file explorer from commandline:
 ```nautilus --browser file_exchange_port/Fun_Projects```
+
+9. min file size is 4k. That's one block
 
 ### Key files
  - bashrc

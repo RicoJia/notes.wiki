@@ -3,6 +3,7 @@
 ##  Theory
 ========================================================================
 1. push/pull-architecture: pull architecture uses a broker (a message queue) and server will just pull stuff from it. Push is client -> request
+    - [Complete Guide](https://logz.io/learn/complete-guide-elk-stack/#installing-elk)
 2. Ref: https://pdai.tech/md/db/nosql-es/elasticsearch.html
     - [Own diagram](https://drive.google.com/file/d/1SG7vPlKAqwuQjGVhhmbm0tDwFproSxKV/view?usp=sharing)
 
