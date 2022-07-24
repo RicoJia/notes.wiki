@@ -45,10 +45,18 @@
       ```
     - vsnips
       - Currently we cannot add snippets to vsnips. Check out https://www.youtube.com/watch?v=yjNDBk9cP38 instead to add snippets to vscode
+      - disabled
     - gitlens
         1. see commit, diff
+            - ```<F1>-git all changes``` 
+            - ```<F1> file history```
+            - gitlens arrow icon, click multiple times
         2. make commit quickly
+            - ```<F1> -> git commit``` 
+            - undo a commit: gitlens
         2. open file remotely; open pr
+            - Without any changes to ```git remote```, do ```remotes->globe icon```
+            - Else, do ```gitlens -> remote -> + ```
 
     - vscode-vim: insertion mode works
         - <c-x> -> ```<c-w>```
