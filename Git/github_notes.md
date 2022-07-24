@@ -236,14 +236,17 @@ Resources:
 7. ```git commit -m "message"```
     - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
 
-8. Git Submodules
-  - git clone recursive clones the module and all submodules
-  - update/download submodules: ```git submodule update --init --recursive```
+8. Git Submodules - This has bee n a pain
+  - ```git clone recursive``` clones the module and all submodules
   - Add git submodules: 
     ```
-    git submodule add <remote_url> <destination_folder>
+    # 1 go to destination folder
+    # 2. do this directly 
+    git submodule add <remote_url>
+    # 3. see list of submodules
+    git submodule--helper list
     ```
-  - verify: ```git submodule status```
+  - update/download submodules: ```git submodule update --init --recursive```
 
 9. To download a concrete branch, first ```git checkout -b```, then git pull
 

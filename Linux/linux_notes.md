@@ -241,6 +241,7 @@
    - change owner if you get readonly issues: 
      ```
      sudo su    # 1. chown needs sudo priviledge, so User needs to be in sudo admin group.   
+     sudo su - USER_NAME is to log in to a different account
      chown (-R for folder) $USER:$USER folder_or_file 
      chgrp (-R for folder) $USER:$USER folder_or_file 
      ```   
