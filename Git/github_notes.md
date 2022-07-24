@@ -218,7 +218,6 @@ Resources:
 				git rebase develop
 				#solve conflict
 			```
-
 5. git push 
     - ```git push -u```: -u is to make sure the branch on the remote host will be tracked, so git pull will work seamlessly. 
     - ```git push origin --delete name```, delete remote branch

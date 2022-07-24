@@ -45,6 +45,23 @@
       ```
     - vsnips
       - Currently we cannot add snippets to vsnips. Check out https://www.youtube.com/watch?v=yjNDBk9cP38 instead to add snippets to vscode
+    - gitlens
+        1. see commit, diff
+        2. make commit quickly
+        2. open file remotely; open pr
+
+    - vscode-vim: insertion mode works
+        - <c-x> -> ```<c-w>```
+        - disable
+            ```
+            "vim.handleKeys": {
+                "<C-x>": false,
+                "<C-w>": false,
+                "<C-l>": false,
+            },
+            ```
+        - "vim.useSystemClipboard": true
+
 3. TODOs
 代码补全
 静态检查报错
