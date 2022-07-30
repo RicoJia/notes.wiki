@@ -70,7 +70,10 @@
             ```
         - "vim.useSystemClipboard": true
 
-3. TODOs
+3. Keybindings
+   1. reference: https://code.visualstudio.com/docs/getstarted/keybindings
+   2. when accepts a bool variable
+4. TODOs
 代码补全
 静态检查报错
 代码无法跳转
