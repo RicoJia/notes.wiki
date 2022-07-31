@@ -73,6 +73,17 @@
 3. Keybindings
    1. reference: https://code.visualstudio.com/docs/getstarted/keybindings
    2. when accepts a bool variable
+    3. custom commands are a pain. 
+       1. You can do something like with built-in variables
+        ```
+        {
+            "key": "ctrl+shift+y",
+            "command": "workbench.action.terminal.sendSequence",
+            "args": {
+                "text": "echo -n '${fileDirname}' | xclip -sel clip \u000D"
+            }
+        },  
+      ```
 4. TODOs
 代码补全
 静态检查报错
