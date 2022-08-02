@@ -122,3 +122,8 @@
     - Ask clarifying questions, make sure you understand the questions and scope of the problem you are trying to solve.
     - Be collaborative. Use the other resources in the room (interviewers).
     - Humble, Hungry & People Smart. We are not looking for perfection. Focus on what you can solve, be transparent on what you can’t.
+
+========================================================================
+## Career
+========================================================================
+[Story of Polymath Robotics](https://news.ycombinator.com/item?id=32307773)

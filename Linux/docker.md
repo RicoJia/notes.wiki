@@ -279,6 +279,10 @@
 1. Run a command in this running container. ```docker exec -ti my_container sh -c "echo a && echo b"```
 2. login to a container as root: 
 docker exec -it --user root omnid_dockint /bin/bash
+3. How to decrease build time?
+        1. Separate docker files
+        2. time DOCKER_BUILDKIT=1 docker build -t node-14-second-bad-cache-with-buildkit .
+        3. https://geshan.com.np/blog/2020/10/docker-build-example-faster-docker-build/
 4. Docker commit: save a container into a new image. 
     ```bash
     docker commit CONTAINER_ID  svendowideit/testimage:version3

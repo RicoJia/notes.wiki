@@ -482,6 +482,12 @@ $ su
             1. type 1, native baremetal: hardware -> VMM -> guest OS. Fast 
             2. type 2 hosted: hardware -> host OS -> app... VM -> guest OS
     - KVM is built into Linux. which is actually below linux. So it's type 1 baremetal
+
+2. systemd process?
+    - cockpit - replace byobu,
+    - gRPC server,  - anjana
+    - cron jobs James
+
 ### GPU
 1. See Process: nvidia-smi
 If multiple GPUs are not available, use another one. 

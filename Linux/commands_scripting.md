@@ -529,4 +529,6 @@
 2. condition truly is: ```if return_value```: ```if groups $USER | grep -q docker; then ...``` is totally valid. ```grep -q docker``` returns 1 if keyword is found. ```-q``` means quiet
 
 3. ```tail -n1``` shows the first item on the top
+4. ```set -euo pipefail```, [see ref](https://gist.github.com/vncsna/64825d5609c146e80de8b1fd623011ca)
+    - This is set because by default, bash script doesn't halt at errors. Here any errror will stop the script, and fails loudly
 
