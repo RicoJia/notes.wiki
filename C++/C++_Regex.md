@@ -21,7 +21,7 @@
       return 0;
     }
     ```
-2. simple matching: 
+2. match anything but newline: ```.*```
 1. exact matches
     ```cpp
     regex r("abc");         //exact match
