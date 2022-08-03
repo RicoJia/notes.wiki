@@ -246,6 +246,7 @@ Resources:
     git submodule--helper list
     ```
   - update/download submodules: ```git submodule update --init --recursive```
+    - **branch might have been switched** 
 
 9. To download a concrete branch, first ```git checkout -b```, then git pull
 
