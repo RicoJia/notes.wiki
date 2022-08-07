@@ -236,8 +236,8 @@ Resources:
     - commit with a message. **BE SURE IT's IN YOUR BRANCH!!**
 
 8. Git Submodules - This has bee n a pain
-  - ```git clone recursive``` clones the module and all submodules
-  - Add git submodules: 
+    - ```git clone recursive``` clones the module and all submodules
+    - Add git submodules: 
     ```
     # 1 go to destination folder
     # 2. do this directly 
@@ -245,8 +245,32 @@ Resources:
     # 3. see list of submodules
     git submodule--helper list
     ```
-  - update/download submodules: ```git submodule update --init --recursive```
-    - **branch might have been switched** 
+    - update/download submodules: ```git submodule update --init --recursive```
+        - **branch might have been switched** 
+    - Tricky situation: 
+        1. say you are in ```~/non_git_repo```, and you have```~/non_git_repo/git_repo``` 
+        - if you have ```~/non_git_repo/git_repo/bash_file``` that does ```git submodule update --init --recursive```
+        - do ```./git_repo/bash_file``` will fail, because you can't run ```git submodule``` in a non-git root
+        2. How to remove a submodule
+            ```
+            Delete the relevant section from the .gitmodules file.
+            Stage the .gitmodules changes git add .gitmodules
+            Delete the relevant section from .git/config. This caches the older submodule HEAD
+            Run git rm --cached path_to_submodule (no trailing slash).
+            Run rm -rf .git/modules/path_to_submodule (no trailing slash).
+            Commit git commit -m "Removed submodule "
+            Delete the now untracked submodule files rm -rf path_to_submodule
+            ```
+            - When you test, If you have submodule inside a submodule
+                - you must make sure you are on the right branch in every repo. Otherwise, you might see 
+                    ```
+                    fatal: remote error: upload-pack: not our ref 578dd0a0ac8fe1104e9cafee6f6670d4561baddc
+                    ```
+                - that means the cached submodule in ```~/root/.git/config``` has been removed, but your submodule has not been updated. So delete your submodules and start over
+                    ```
+                    fatal: 'git status --porcelain=2' failed in submodule nonros/scheduler
+                    ```
+
 
 9. To download a concrete branch, first ```git checkout -b```, then git pull
 
