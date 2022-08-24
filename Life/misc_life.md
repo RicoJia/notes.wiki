@@ -1,6 +1,9 @@
 ## Misc
 1. Free pdf: https://www.sejda.com/pdf-editor
-2. Passport renewal (2022), [see link](http://losangeles.china-consulate.gov.cn/chn/lszj/hzlxz/hzlxzxz/202106/t20210601_9021828.htm)
+2. Passport renewal (2022), [see link](https://www.mfa.gov.cn/ce/ceus/chn/lszj/hzlxz/t1234455.htm)
+    - 美国使馆：
+        1. get 2 photos (store in USB)
+        2. 回邮信封
 3. How to make passport photos
     1. use phone/webcam to take a photo. Will work better if you have single color in your background (e.g., a wall).
         - https://github.com/ted-piotrowski/webcam-passport-photo
