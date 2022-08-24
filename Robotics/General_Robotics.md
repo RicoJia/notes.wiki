@@ -42,6 +42,24 @@
         </p>
 
 ========================================================================
+## Behvaviors 
+========================================================================
+1. Behavior Tree 
+    - [Ref](https://roboticseabass.com/2021/05/08/introduction-to-behavior-trees/)
+    - [Pytree reference](https://roboticseabass.com/2021/05/08/introduction-to-behavior-trees/)
+
+2. Intro 
+    - executable nodes are: conditional node (1 tick), and executable node
+        - leaf nodes = executable nodes
+        - Tree starts from left to right. If root returns failure, then it's a failure
+    - 4 types of control nodes: 
+        1. sequence (all nodes must return true)
+        2. fallback (one node returns true)
+        3. Parallel (nodes will execute in parallel, not necessarily true parallelism)
+        4. Decorator (modifies result of child), can invert, force a result, or repeat
+            - Only one child!
+
+========================================================================
 ## Motor
 ========================================================================
 ### General
