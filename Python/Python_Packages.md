@@ -31,6 +31,10 @@
         dist/config.yaml: src/config.yaml
             cp -f src/config.yaml dist/config.yaml
         ```
+4. ROS - ```setup.py```: export a python module to other packages in the same workspace. [see code](https://duckietown.mit.edu/media/pdfs/1rpRisFoCYUm0XT78j-nAYidlh-cDtLCdEbIaBCnx9ew.pdf)
+    - example for structure: https://github.com/sea-bass/turtlebot3_behavior_demos/tree/main/tb3_autonomy
+    - Need to run ```catkin_make``` 
+    - User need to use ```rosrun```
 
 ========================================================================
 ## Pip

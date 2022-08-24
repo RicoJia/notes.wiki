@@ -46,6 +46,7 @@
 ========================================================================
 1. Behavior Tree 
     - [Ref](https://roboticseabass.com/2021/05/08/introduction-to-behavior-trees/)
+        - example: https://github.com/sea-bass/turtlebot3_behavior_demos
     - [Pytree reference](https://roboticseabass.com/2021/05/08/introduction-to-behavior-trees/)
 
 2. Intro 
@@ -58,6 +59,15 @@
         3. Parallel (nodes will execute in parallel, not necessarily true parallelism)
         4. Decorator (modifies result of child), can invert, force a result, or repeat
             - Only one child!
+    - Infrastructure
+        1. Blackboard: 
+            <p align="center">
+            <img src="https://i0.wp.com/roboticseabass.com/wp-content/uploads/2021/05/bt_mobile_robot_blackboard-2-2.png?w=930&ssl=1" height="400" width="width"/>
+            </p>
+3. Pros and Cons: 
+    - reactivity: check if battery is okay at every single step. Easier to do it wtih state machines, than with BT
+    - So finite state machine with bt in it.
+        
 
 ========================================================================
 ## Motor

@@ -75,7 +75,7 @@
     ```
 
 ========================================================================
-## Navigation 
+## Navigation
 ========================================================================
 1. [gmapping](https://github.com/RicoJia/SLAM/blob/master/rico_gmapping/src/rico_gmapping/development_notes.md)
     - base_scan 
@@ -133,3 +133,10 @@
 1. Yolo, [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/yolo_detect.py)
 2. Pointcloud2, Image: [see code](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/scripts/object_detection/object_tracking)
 
+========================================================================
+## Docker 
+========================================================================
+1. Behavior Tree: example for Docker + makefile: [see code](https://github.com/sea-bass/turtlebot3_behavior_demos)
+    - You can specify files for building: ```docker build -f```
+2. with GUI: [see link](http://wiki.ros.org/docker/Tutorials/GUI)
+    - ```xhost +local:root # for the lazy and reckless``` letting all apps running as root to access xserver. Vulnarable as a malicious app can display something on the screen. 

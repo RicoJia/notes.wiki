@@ -488,6 +488,10 @@ $ su
     - gRPC server,  - anjana
     - cron jobs James
 
+3. X Server 
+![unnamed](https://user-images.githubusercontent.com/39393023/186486706-6a115b9a-9c92-46d1-b1e7-542d1a62191b.jpg)
+
+
 ### GPU
 1. See Process: nvidia-smi
 If multiple GPUs are not available, use another one. 
