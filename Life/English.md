@@ -14,3 +14,4 @@
     - janky
     - throw anything down (put down a meeting)
     - take a crack at a problem
+3. "I don't think I quite understand the problem well enough yet"
