@@ -36,6 +36,12 @@
     - Need to run ```catkin_make``` 
     - User need to use ```rosrun```
 
+5. **Powerful Use: ** import a class using its name all classes included in __init__ will be visible. 
+    ```
+    module = importlib.import_module('diligent.plannable_steps')
+    getattr(module, classname)
+    ```
+
 ========================================================================
 ## Pip
 ========================================================================
