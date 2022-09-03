@@ -67,6 +67,9 @@
 3. Pros and Cons: 
     - reactivity: check if battery is okay at every single step. Easier to do it wtih state machines, than with BT
     - So finite state machine with bt in it.
+
+4. The combo: py_trees, py_trees_ros, rqt_py_trees
+    - py_trees_ros publishes all nodes in tick()
         
 
 ========================================================================
