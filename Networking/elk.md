@@ -437,7 +437,22 @@
     }
     ```
 ========================================================================
-## Work 
+## Logstash 
+========================================================================
+
+1. Logstash if [field] will evaluate false if the field itself is false, or the field doesn't exist. So a hack is:
+    ```ruby
+    mutate {
+      add_field => { "[@metadata][some_field] =" => "NULL" }
+      copy => { "[moxi][some_field]" => "[@metadata][some_field]"}
+    }
+    if [@metadata][some_field] {
+      ...
+    }
+    ```
+
+========================================================================
+## Whole System
 ========================================================================
 1. Metric beat is much easier than filebeat
 ```
@@ -447,7 +462,7 @@ def foo(self):
 => becomes field "statsd.foo.bar", metricbeat-<beatversion>-<date>, deleted manually
 ```
 2. Logs: (logstash)
-    - system module logs (preprocessed by filebeat), like ssh history, etc. Bash pipeline cleans up system module formatting; grok 
+    - system module logs (preprocessed by filebeat), like ssh history, etc. Bash pipeline cleans up system module formatting; grok
     - Input logs: (moxi log), logging pipeline. Aggregating logs together (most processing)
      - both pipelines are run at the same time in a single process
 
@@ -459,6 +474,8 @@ def foo(self):
     - SSL?
 
 5. TLS - overhead?
-    - ELK has an SSL 
-    - 3 month policy? 
+    - ELK has an SSL
+    - 3 month policy?
     - Lifecycle management
+
+
