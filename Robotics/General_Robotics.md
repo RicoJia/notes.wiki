@@ -128,6 +128,15 @@
     - Can be noisy. 
     - Cannot accelerate very rapidly 
 
+6. Zero-gravity?
+    1. In low gravity, Korioli force and M are small. Only consider Gravity & friction terms
+        ![v2-845a6a3743095cd8b574f45e297d44f9_1440w](https://user-images.githubusercontent.com/106101331/188288389-d7041017-7ab3-4855-8931-260c194f8157.jpg)
+    2. H(G) is a matrix of trigonometric functions of joint angles.
+        ![v2-93d5ab6e9c4a3c337f7b0fc3e395ee16_1440w](https://user-images.githubusercontent.com/106101331/188288654-662aa251-7c31-44ed-8e90-4b38b60d218f.jpg)
+    3. There's a solution to H. But we need to estimate ```Pi_G```. So we let the joint travel at very low speed, forward and backward, measure the torques. Then we can get an estimate of ```Pi_G``` as the psudo-inverse as shown below
+        ![v2-c00760df5cc59d02d573b7539feca8ea_1440w](https://user-images.githubusercontent.com/106101331/188288653-a6de5682-d43c-46b7-b721-efdf22cc3d90.jpg)
+        ![v2-3fe25632e7e1f6706a4ff4223e016f23_1440w](https://user-images.githubusercontent.com/106101331/188288656-a1f6d16c-b3ba-4983-98c1-34550d601ce6.jpg)
+
 ### Sensors 
 1. torque sensor: there are two types: using "serial elastic actuator" (联动轴) and emasure angular differences, or measure strain with resistive strain gauge
     <p align="center">
