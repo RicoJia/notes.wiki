@@ -444,10 +444,14 @@
     ```ruby
     mutate {
       add_field => { "[@metadata][some_field] =" => "NULL" }
-      copy => { "[moxi][some_field]" => "[@metadata][some_field]"}
+      copy => { "[MSG_FIELD]" => "[@metadata][some_field]"}
     }
-    if [@metadata][some_field] {
-      ...
+    if [@metadata][some_field] != "NULL" {
+      aggregate {
+        task_id => "%{host}"
+        code => "map['some_field'] = event.get('[MSG_FIELD]')"
+        map_action => "create_or_update"
+      }
     }
     ```
 

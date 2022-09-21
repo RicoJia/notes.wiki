@@ -193,9 +193,8 @@ Resources:
       - ```no-ff``` is no fast forward: if BRANCH is a newer branch, then instead of bring head to BRANCH, you go one step further and create a new commit on top of it
 
 3. ```git stash``` Should there be a merging conflict, 
-  - git stash: after ```git stash pop```, you might get conflicts
-    - to solve it, do ```git add```
-  - More comprehensively,
+    - git stash: after ```git stash pop```, you might get conflicts. to solve it, do ```git add```
+    - More comprehensively,
     ```bash
       git stash                                       #save your work aside for working on higher priority tasks. make sure everything is commited or stashed
       git stash list                                  #check out a list of stashes, what is stashed from which branch. 
@@ -203,7 +202,11 @@ Resources:
       git stash apply stash@{0}                       #you can save the changes back to your branch. Note: this step does not remove the stash
       git stash drop stash${1}                                   #to  dump stash here.
       git merge branchB                               #on branch B, merging branch A
-     ```
+    ```
+    - ```git stash show```, see files in most recent stash
+    - ```git stash show -p``` see diff
+    - git stash save -m "msg" just like ```git stash```
+
 
 4. ```git pull``` pull all branches
     - ```git pull origin BRANCH```

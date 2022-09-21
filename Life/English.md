@@ -15,3 +15,29 @@
     - throw anything down (put down a meeting)
     - take a crack at a problem
 3. "I don't think I quite understand the problem well enough yet"
+    - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
+    - umpteenth: many
+    - Is there anyway that we could get this looked at today?
+    - rope me back in
+    - snoop (investigate)
+    - got the better of me: trick someone. **Elastic got a better of me**
+    - smoking gun: incontrovertible evidence
+    - Drooped: bend and hang. ```arm is drooped```
+    - have the weight to force the issue
+    - Awesome I will keep my eyes peeled
+    - the moxi_data wrangling is becoming a way of life for us
+    - please confirm just for sanity that ...
+    - let's knock it out in a hackathon
+    - For the sake of encapsulating this for product management, would be right to think the following?
+        1. ...
+        2. Sounds right?
+    - scratch that: disgard it
+    - 3x or 4x cognitive effort to deal with this hospital.
+    - drill down to the cause  of this issue.
+    - I'm not really sure what I'm looking at, obviously I believe you, just trying to understand
+    - Would you say you don't have the bandwidth to really look into this right now due to all the other stuff that's happening?
+    - it's a major barrier to utilization
+    - just hang tight
+    - nothing lights a fire faster under support's butt than ...
+    - as sidd is not available, who is the next line of defense? ping you as well for awareness, for visibility
+
