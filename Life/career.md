@@ -101,18 +101,32 @@
 1. Books
     1. [staff engineer](https://github.com/mgp/book-notes/blob/master/staff-engineer.markdown)
 
-1. Types 
-    - tech lead, like jimmy, 1 for 8 engineers, coordinating teams, unblocking them, close to product manager; delegate task, specific technical goals, and might step in to solve problems.
-    - architect: domain expert, large company
-    - right hand: engineering vp, something like that
-2. Resposibilities: 
-    1. setting technical directions, to solve real needs, help other engineers grow, instead of working on something you're excited about, and personal heroics
-    2. Mentorship 
-    3. write code because you're comfortable, not because it's important
-    4. Do invisible "glue" work
-3. Compensation for this role probably not so different than senior engineers
-4. Staff engineer: feedback loop cycle is longer. Expectations around your impact is growing, time available for work shrinks. **Pace your work to your life** 
+2. What is right for you?
+    - What energizes you? This is important because you need to be engaged.         
+        - I like robots actually doing good things for you. Not particularly fixated on a technology (e.g., detecting X through webcam, or localizing the robot using X and Y sensors.)
+    - Tech Lead is a good idea. Tight sense of community. Sometimes your work is not a top company priority.
+
+3. What do Staff Engineers do: 
+    - write code, coordinate projects, build relationships. But also more about API design, setting directions, not by personal interest, but for business choices.
+    - Mentor others
+    - Engineering decisions. Unexpected meetings + regular. 
+    - Explore. We are hill climibing: go to the highest point in your area, keep doing that, hoping that it will work out. Staff engineers are always the one doing that. 
+    - Some days, you feel like accomplishing nothing ... This is because early in your career, your create -> test -> ship cycle comes fast. But later, your cycle becomes weeks ...
+    - You don't have to prove your value so much. But your interest will be different
+    - Types 
+        - tech lead, like jimmy, 1 for 8 engineers, coordinating teams, unblocking them, close to product manager; delegate task, specific technical goals, and might step in to solve problems.
+        - architect: domain expert, large company
+        - right hand: engineering vp, something like that
+
+4. What life is like feedback loop cycle is longer. Expectations around your impact is growing, time available for work shrinks. **Pace your work to your life** 
     - avoid snacking: just focus on low impact, easy work
+    - Compensation for this role probably not so different than senior engineers
+
+
+5. fast growing startups
+    - Problem: disk space runs out 
+    - Should have staff engineers doing the invisible "glue" work.
+
 
 ## Interview Experiences
 1.  Torc Robotics 
