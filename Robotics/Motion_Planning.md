@@ -848,3 +848,5 @@
             <img src="https://user-images.githubusercontent.com/39393023/138566938-80fc8acd-e74f-4a94-974f-c3acaa53d34c.png" height="400" width="width"/>
             </p>
 
+6. Compliant control
+    - Nice explanation: https://robotics-explained.com/impedancecontrol
