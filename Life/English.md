@@ -41,3 +41,4 @@
     - nothing lights a fire faster under support's butt than ...
     - as sidd is not available, who is the next line of defense? ping you as well for awareness, for visibility
 
+4. huffing and puffing
