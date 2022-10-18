@@ -127,6 +127,34 @@
     - Problem: disk space runs out 
     - Should have staff engineers doing the invisible "glue" work.
 
+6. As you continue in your career, expectation on your impact will keep growing. You tried to deprive your other time, but work maintains an aloof indifference to your sacrifice. Rather than rewarding it. [Good read on how to pace yourself](https://lethain.com/forty-year-career/)
+    - Pace yourself. For seniors, you need to achieve more in less time
+        1. find meaningful work (yes, robotics)
+        2. pace yourself, **Let burnout happen later**. Overall quality of your work reflects your mental health. Also, you need to stay in the same environment for a long time to build depth.
+        3. So you need long term energy management: 
+            - How anxious do you feel about work? If work anxiety is constant, maybe it's a good time for vacation
+            - **Sustained impact, not spikes**
+
+7. Senior engineer what to avoid
+    - Avoid snacking. Keep most of your focus on high-impact items, even though they're large.
+    - Avoid preening (bird feather to look nice)
+    - What company values and your personal growth. Folks who focus on their energy on appearance rather than your progress? If you can't meet this, you will slip backwards.
+    - Avoid chasing the ghost: low-impact, high effort items (you're so familiar with it, but this is not what brings you the most benefit)
+        - know the status quo first.
+        - Know that success may not get attributed to you.
+    - Existential issues: financial 
+
+8. People: 
+    - Serendipity is where you find most interesting opportunities. So be out there, and do it.
+    - Join a large company, meet people, and they will spread across the industry. 
+    - **Compounding values of maintaining a good relationship with coworkers is HUGE**. Long after you stop working together...
+        - Advice on difficult situations
+        - Investors of a start-up.
+    - Learn to leverage experts
+
+9. prestige
+    - prestige, unfortunately, is important. FAANG, students from elite schools.
+    - **Accumulate each bit of prestige**
 
 ## Interview Experiences
 1.  Torc Robotics 
