@@ -144,4 +144,11 @@
     </p>
     
 
+========================================================================
+## 3D Printing 
+========================================================================
+
+1. You need a "slicer" to convert stl to steps. https://www.learnrobotics.org/blog/convert-stl-g-code-3d-printing/
+
+
 
