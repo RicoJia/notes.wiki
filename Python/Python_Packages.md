@@ -2,11 +2,6 @@
 ## Package Management
 ========================================================================
 1. package structure
-    - package = module
-        - every package and subpackage needs ```__init__.py```
-        - Importing searches on ```sys.path```. The directory of the script will be put at the very front, so modules with the same name in the dir is preferred over the ones in lib directory. **So Subpackages don't need absolute path**
-        - **Convention: __main__.py** always contains the main py file
-        - ```from ... import var, class, Func```
     - Files included automatically: ```setup.py, README.md```
         - ```setup.py``` contains metadata needed during installation time. 
         - It can even read stuff from **README.md and changelog**, but they need to be included. That's where **MANIFEST.in comes into play.**
