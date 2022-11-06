@@ -15,6 +15,7 @@ Resources:
        - git clone the repo
        - git checkout -b NEW_BRANCH 
        - git add, git commit
+        - ```git add``` doesn't add empty dirs
        - git push origin NEW_BRANCH   #you can see you've pushed to a new branch
        - comapre and make pull request, so in the pull request tab, you can see it. # the owner can merge 
     #the pull request 
