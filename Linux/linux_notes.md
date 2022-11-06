@@ -442,7 +442,6 @@ $ su
          info: emac style keys. 
              info for the "new tools"? it's better than man
    ```
-6. make .bak to back up your stuff
 
 7. services 
     - restart forticlient
@@ -455,6 +454,30 @@ $ su
         journalctl -fu service --since "24 hour ago | grep -i restart"
         journalctl --since "2015-06-26 23:15:00"
         ```
+    - ln?
+        - hardlink:
+            - has the same actual content, even tho the orignal file has been moved/removed. But it's still a reference, not the content
+                - ```ln src, dst```
+            - has the same permission, inode numbers
+            - Doesn't work with dirs
+            - **hardlink must work under** the same file system
+        - Softlink:
+            - it's pointed to the path of the content. So if the original file has been moved, it wouldn't work
+            - ```ln -s src, dst```
+            - Can work under a different file system
+    - Create a service ```dummy_echo.service```:
+        1. create script
+            - Note: add shebang (first line), make sure filepath is right.
+            - doesn't have to be in ```/usr/local/bin```
+        2. In ```/etc/systemd/system```, create ```dummy_echo.service```
+            - Service file Doesn't need to be executable
+            - when you change the service file, need to ```sudo systemctl daemon-reload``` (there'll be a reminder)
+        3. Start service:
+            ```sudo systemctl restart dummy_echo.sh```
+        3. check output: ```sudo journalctl -f -u dummy_echo```. -f means realtime
+            - ```tail -f log```: print to file thru watching
+    - File permision.
+        - ```chmod XX5```, will make the file not visible to you, if you're not owner, group (i.e., the file is root), because 5 means no write priviledge.
 
 8. record screen: ```c-s-alt-r```
 9. ```switch on link sink```:

@@ -42,3 +42,11 @@
     - as sidd is not available, who is the next line of defense? ping you as well for awareness, for visibility
 
 4. huffing and puffing
+    - play-by-play
+    - tabled
+    - can you nix my two demos
+    - well-worn: idea repeated so many times, that it has no interest.
+    - for good measures: in addition
+    - hunch: 直觉
+    - barter: 物物交换
+

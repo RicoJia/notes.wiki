@@ -73,6 +73,7 @@
     # Ros topic 
     rostopic bw /topic #see bandwidth
     ```
+    - image topics rosbag are slow, they may cause topics not being able to receive the full messages/
 
 ========================================================================
 ## Navigation

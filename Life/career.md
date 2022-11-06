@@ -169,3 +169,16 @@
 ## Career
 ========================================================================
 [Story of Polymath Robotics](https://news.ycombinator.com/item?id=32307773)
+
+1. Reinforcement learning:
+    - data driven when Boston dynamics engineers are not available. <100hz is slow. For drones, up to 500hz. Radio -> ROS -> GPU is very important.  You simulate action candidates across time horizon at 10hz. That is low level Pytorch model & CUDA optimized.
+    - Robotics startups failed because they can't do tasks cheaply
+    - Model-based learning allows you to see which pieces are being evaluated?
+    - Facebook is using reinforcement learning to mitigate hate speech.
+        - Timnit Gebru: AI ethics
+        - Reinforcement learning: 4.6M to train GPT3, openAI. Too expensive. Being used in Google datacenters' cooling system. Because 1. we know how to control and how the environment reacts very well. 2. We have a back-up. But it's trained on Reddit corpus
+    - Amazon ring security robot: security camera flies through your house. Roomba is simple, but cheap. That's why it's successful. Dishwasher unloading robot is extremely challenging. You might train one robot for one dishwasher, but others?
+    - Google deepmind: modular robots. **Why don't we have Robots at home**? Too big of a scale.
+    - Ray, Rlib from berkeley: for param tuning.
+    - Sensitive to small differences. Mujoco 1.5 vs 2.0, different.
+

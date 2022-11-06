@@ -462,3 +462,23 @@
         - fuse the images together, and the brightest part is the top
         - find the brightest part, then do cv2.fitrectangle. see if you can get a small error
     4. project the item to each surface, then visualize in meshlab/open3d as mesh object
+
+## Head-Arm Calibration
+1. Preparation
+![](https://pictshare.net/lqvshd.jpg)
+2. Eye-in-hand
+![](https://pictshare.net/ugqma4.jpg)
+3. Eye to hand is also Ax = xB solver!
+![](https://pictshare.net/p3gwhc.jpg)
+    - **Important note**: Our notation, Transform(A->B) is "in A, where is B", which is ROS's parent frame vs child frame. In openCV, they refer Transform(A->B) to the transform we need to applyto the coordinates of a point in A, so we get the point's coordinates in B. That's ROS's source frame and target frame. So it's Transform(B->A) in our notation. Therefore, their X is our X<sup>-1</sup>. 
+        ![](https://pictshare.net/3izytq.png)
+        - So we have below mapping: 
+        ```
+        gTb =  T_gripper_base
+        bTc = T_base_camera
+        cTt = T_camera_board
+        X = X^(-1)
+        ```
+        - ```CALIB_HAND_EYE_DANIILIDIS``` is recommended
+    - rvec in openCV is actually ```rotation * theta```, [see here](https://docs.opencv.org/2.4/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#rodrigues)
+

@@ -705,3 +705,28 @@ Also, **you can supply more than args required!**
 ========================================================================
 - Undefined reference: you cannot find the function definition. So you need other cpp files. 
 - Your Library file cannot file header file: change ```target_link_libraries``` property to public or something. This can happen in make.  
+
+========================================================================
+## Catkin Build Tools 
+========================================================================
+- Catkin build:
+    - Features 
+        - build-time cross-talk?
+            - No vars from other packages. Each package's build space is isolated
+        - Can build plain CMake packages, if they have package.xml with <build type> tag
+        - No need to depend on other packages for ROS messages
+        - All dependencies are built before the current package.
+
+    - migrating from ```catkin_make``` to ```catkin_build```:
+        - ```find_package``` was not necessary for ```catkin_mane``` if packages are in the same ws
+    - Advantages
+        - Robust to config changes, since each pkg is isolated
+        - Faster, parallel
+        - can use ```catkin clean```, instead of ```rm -rf```
+        - Can be called anywhere, not just top level
+        - ```catkin_make --only-pkg-with-deps <target_pkg>``` 
+            - build one pkg with deps
+            - **But this will set a persistent env var**, which makes future builds only build the current pkg. 
+            - So you have to use ```catkin_make -DCATKIN_WHITELIST_PACKAGES=""``` to switch back
+            - ```catkin build``` doesn't have such a problem
+
