@@ -340,7 +340,7 @@ Resources:
 ## Misc
 ========================================================================
 1. How to write .gitignore? 
-    - just file names, or *
+    - ```*``` matches any char in file name, ```**``` matches dirs before it
     - if you want to exclude a file in the current directory: /CMakeLists.txt
     - or a directory: /dist . / means directory, and is relative to where .gitignore resides. 
     - git ignore
