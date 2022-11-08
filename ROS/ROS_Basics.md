@@ -57,12 +57,12 @@
     - nice explanation [](https://www.theconstructsim.com/ros-5-mins-054-unit-test-loading-ros-param/)
     - rostest is 100% compatible with roslaunch
 
-6. file structure of a package that goes into python space
-        ```
-        ros_utils/setup.py -> scripts as the src folder
-        ros_utils/scripts/SimpleRoboticsPythonUtils/__init__.py
-        ros_utils/scripts/SimpleRoboticsPythonUtils/OtherFiles
-        ```
+6. file structure of a package that goes into python space, ROS Python Package: http://wiki.ros.org/rospy_tutorials/Tutorials/Makefile
+    ```
+    ros_utils/setup.py -> scripts as the src folder
+    ros_utils/scripts/SimpleRoboticsPythonUtils/__init__.py
+    ros_utils/scripts/SimpleRoboticsPythonUtils/OtherFiles
+    ```
 
 ### Misc Commands 
 1. see all ros commands ```export | grep ROS```
