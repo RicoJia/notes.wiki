@@ -64,7 +64,7 @@
     vector<string> vec {"ab", "abc", "abcc", "abccc", "abcd", "abcdd"};    // match, match, match, match, not match (must be preceeding char), not match
     ```
     - ```\s*``` means any number of white spaces
-    - ```.``` is wild card
+    - ```.``` is wild card for any character
 6. At least 1 preceeding char, +
     ```cpp
     regex r("abc+");         // * is [1, inf] of the preceeding char. equivalent to "ab", "abc"
