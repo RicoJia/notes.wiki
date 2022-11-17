@@ -57,3 +57,8 @@
     - flipflop (switch)
     - snuggly (comfy)
     - need-to-know basis
+    - the meeting is running a bit over
+    - point taken
+    - at odds with each other
+    - doubly
+    - topical: (topical interest)

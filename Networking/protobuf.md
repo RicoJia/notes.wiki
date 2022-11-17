@@ -598,3 +598,60 @@ msg.WhichOneof('ONEOF_FIELD_NAME') == "ONEOF_FIELD_TAG"
           300 = 10 0101100 
           => (1)010 1100 (0000 00)10
         ```
+
+========================================================================
+## gRPC basics 
+========================================================================
+1. Intro
+    - It's an IDL & underlying messaging format: 
+        - IDL (Interface Description Language): allows programs written in different languages to talk to each other. 
+        - protobuf, rest, JSON
+    - User Work flow
+        ```cpp
+        client.say_hello() -> client stud sends request -> Server receives request, process it, sends SayHelloResponse back -> client stud receives it, and return value to client.say _hello()
+        ```
+    - ```.proto``` is a text file that defines the service
+        ```
+       // The greeter service definition.
+        service Greeter {
+          // Sends a greeting
+          rpc SayHello (HelloRequest) returns (HelloReply) {}
+        }
+
+        // The request message containing the user's name.
+        message HelloRequest {
+          string name = 1;
+        } 
+        
+        // The response message containing the greetings
+        message HelloReply {
+          string message = 1;
+        }
+        ```
+    - This needs to be compiled by the ```protoc``` compiler
+    - ```pb2``` here ```2``` means **protobuf Python API 2**
+2. A bit about the code:
+    - server: 
+        1. Launches a grpc server with a threadpool
+        2. Add the user-supplied server code to the server
+    - Client:
+        1. set up insecure channel with IP
+        2. Through the channel, call the server through gRPC.
+3. Prep steps
+    ```
+    python -m pip install --upgrade pip
+    python -m pip install grpcio
+    # Need to install the latest protobuf
+    pip install --upgrade protobuf
+    python -m pip install grpcio-tools
+    ```
+4. Run steps:
+    1. compile
+        ```
+        python -m grpc_tools.protoc -I <PROTO_PATH> --python_out=<MAINFILE_DIR> --pyi_out=<MAIN_FILE_DIR> --grpc_python_out=<MAIN_FILE_DIR> <PROTO_FILE_NAME>
+        ```
+5. Functionalities 
+    - Two types of gRPC responses / requests: ```stream```, vs ```unary```
+    - ```insecure_channel``` doesn't have HTTP
+    - Can server and client in ```synchronous```, and ```asynchronous``` manner
+

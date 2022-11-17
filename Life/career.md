@@ -182,3 +182,7 @@
     - Ray, Rlib from berkeley: for param tuning.
     - Sensitive to small differences. Mujoco 1.5 vs 2.0, different.
 
+2. Work tips
+    - Add gif for evidence, to show that your work is valid
+
+
