@@ -63,6 +63,11 @@
 
     - pip install opencv-contrib-python
 
+7. QR code vs aruco?
+    - QR code can store much more info than aruco.
+        1. 3 points for localizing the rectangle
+        2. You also have localizing patterns to detect where bits will go.
+        3. a column in each block is a byte
 ### Shape
 1. ```cv.rectangle``` doesn't care about the bounds
 

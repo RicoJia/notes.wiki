@@ -124,3 +124,13 @@
     - https://samx18.io/blog/2018/09/05/python3_raspberrypi.html
     - https://www.raspberrypi.org/forums/viewtopic.php?t=291310
 
+========================================================================
+## Python Packaging 
+========================================================================
+1. if you have a file that directly import a file without relative import
+    ```
+    import SOME_MODULE
+    ```
+    - and you can't change it (e.g., Read-only, or auto-generated code), add the root directory into sys path: ```sys.path.append(DIR)```
+
+

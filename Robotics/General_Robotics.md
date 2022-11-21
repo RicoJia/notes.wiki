@@ -151,4 +151,9 @@
 1. You need a "slicer" to convert stl to steps. https://www.learnrobotics.org/blog/convert-stl-g-code-3d-printing/
 
 
+========================================================================
+## Misc 
+========================================================================
+1. docking & undocking: **kobuki** has some interesting stuff there.
+http://wiki.ros.org/kobuki/Tutorials/Automatic%20Docking
 
