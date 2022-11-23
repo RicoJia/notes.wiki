@@ -654,4 +654,6 @@ msg.WhichOneof('ONEOF_FIELD_NAME') == "ONEOF_FIELD_TAG"
     - Two types of gRPC responses / requests: ```stream```, vs ```unary```
     - ```insecure_channel``` doesn't have HTTP
     - Can server and client in ```synchronous```, and ```asynchronous``` manner
+    - status check, [Link](https://github.com/avinassh/grpc-errors/blob/master/python/client.py)
+
 

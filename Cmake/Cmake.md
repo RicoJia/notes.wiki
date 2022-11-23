@@ -181,6 +181,23 @@
               /srv/ocean/util/imaging/util/util_jpeg_compressor.h:54: undefined reference to `jpeg_std_error'
               ```
 
+### Misc Examples
+1. Execute a command that gets run everytime (in this case proto generation)
+    ```
+    add_custom_command (
+      OUTPUT dummy_output
+      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/some_dir
+      COMMAND bash -c "python -m grpc_tools.protoc -I . --python_out=. --pyi_out=. --grpc_python_out=. YOUR_PROTO.proto"
+      DEPENDS PATH_TO_YOUR_PROTO
+      VERBATIM
+      )
+
+    add_custom_target(proto_target ALL 
+                    DEPENDS image_click_proto_output)
+    ```
+    - Idea is to define a custom command in working directory, and add it to custom target so it can be run everytime.
+    - Another alternative is to use ```execute_process```. But this method does not get run if no updates are made to the ```CMakeLists.txt``` or not in a clean environment
+
 ========================================================================
 ## Commands
 ========================================================================
