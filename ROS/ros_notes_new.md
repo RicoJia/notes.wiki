@@ -38,14 +38,14 @@ If the service call succeeded, call() will return true and the value in srv.resp
 ### Messaging 
 1. MessageEvent - Used to retrieve metadata, such as publisher node name, time of receipt. 
 e.g, 
-```cpp
-void callback(const ros::MessageEvent<std_msgs::String const>& event)
-{
-  const std::string& publisher_name = event.getPublisherName();
-  ros::Time receipt_time = event.getReceiptTime();
-  const std_msgs::StringConstPtr& msg = event.getMessage();
-}
-```
+    ```cpp
+    void callback(const ros::MessageEvent<std_msgs::String const>& event)
+    {
+      const std::string& publisher_name = event.getPublisherName();
+      ros::Time receipt_time = event.getReceiptTime();
+      const std_msgs::StringConstPtr& msg = event.getMessage();
+    }
+    ```
 
 2. echo
     - echo once: ```rostopic echo /topic -n1```

@@ -185,4 +185,13 @@
 2. Work tips
     - Add gif for evidence, to show that your work is valid
 
+========================================================================
+## MBA 
+========================================================================
+1. What do you get: 
+    - Investment banking?
+    - MBB consulting, senior manager, director, corporate ladder
+        - Northwestern has collaboration with these schools
+    - Consulting, boring
+        
 
