@@ -185,6 +185,12 @@
 2. Work tips
     - Add gif for evidence, to show that your work is valid
 
+3. How to make money?
+    - early stage: you need tech, and service. Find big companies
+        - Need vision, localization, control
+    - big client - data - algorithm - small clients
+        - At last, there'd be 3,4 big companies, with small companies for specific scenarios
+
 ========================================================================
 ## MBA 
 ========================================================================

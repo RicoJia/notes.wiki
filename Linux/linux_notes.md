@@ -318,20 +318,16 @@
 1. check if something has been mounted
  
 #### udev rules
-1. Turn on the udevadm monitor 
-```
-$ su
-# udevadm monitor
-```
-
-    - Udev rule? TODO
+1. Turn on the udevadm monitor
+    1. udev means ```userspace /dev```. You can see idVendor, idProduct by ```lsusb```
+    2. Udev rule? 
     ```
-    SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="06c2", ATTRS{idProduct}=="00[3-a][0-f]", MODE ="666"
+    SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="06c2", ATTRS{idProduct}=="00[3-a][0-f]", MODE ="666", SYMLINK="something%n"
     ```
-    once you copy the udev rules to /etc/udev/rules.d, your usb device will be recognized. 
-
-    - reload rules
-    ```sudo udevadm control --reload-rules``` 
+        - once you copy the udev rules to /etc/udev/rules.d, your usb device will be recognized. (as anything)
+        - ```%n``` is a macro for the index from the kernel.
+    3. reload rules ```sudo udevadm control --reload-rules``` 
+    4. see: https://opensource.com/article/18/11/udev
 
 2. see attr... of a device from udev rules:  udevadm info /dev/video2
 3. see output of a video ```ffplay /dev/video0```
