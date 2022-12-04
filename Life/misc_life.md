@@ -67,3 +67,64 @@
 
 ## Singing
 https://yixuanhan.com/about/
+
+========================================================================
+## Fitness 
+========================================================================
+- fitness goals? Lower body fat to ~11% and maintain. Pre-competition stage.
+    - What does it take?
+        - [x] coaches: competition preparation, posing, Tanning
+            - Just one PT is fine
+        - 6 month plan
+        - How far we can go
+        - [x] $5000, could involve travelling. What for?
+            - No need for that.
+    - Diet: https://www.bodybuilding.com/fun/1st_bodybuilding_show_prep.htm
+       - Tyson chicken breast in bulk. Eat every 3h
+       - Pre-workout (1.5h before training):
+        - 1 scoop protein + Slow digesting carbs
+        - 1.5 scoop protein
+        - no rice, just bread
+
+- Plan: (re-evaluate: 2022 Dec 23)
+    - What a day looks like: (2wks)
+        - 8:00am breakfast: oats + yogurt
+        - 11:00am : 2 pieces of whole wheat bread: 2 eggs + 4 eggwhite
+        - 14:00pm : 1 large apple, 0.4lb chicken breast (55g protein, or 1/2 cup of cheese + 0.3 lb chicken)
+        - 17:00pm : Whey + slow-digested carbs
+            - Work out
+        - 20:00pm : 0.4lb chicken breast, 1 sweet potato, 1 steamed broccoli, oranges
+    - Target Macros:
+        - 178g protein
+        - 88g fat
+        - 2643 cal
+
+    - Groceries:
+        - chicken breast + turkey: 5.6lb?
+        - 7 apples
+        - 7 sweet potatoes
+        - 2 large bags of brocolli?
+        - 1 bag of oranges, 0.25 bag of blueberries
+        - david bread
+
+    - soccer: 2 twice a week
+        - Sunday: jog,
+            1. Chest:
+                - Incline Barbell Bench Press: 2 warm-up sets of 15 reps and then 5 sets of 5 reps, going as heavy as possible on my last set, while still reaching 5.
+            2. Biceps: Barbell Curls: 2 x 15 reps, 5 x 6
+            3. Shoulders: Smith Machine Seated Military Press: 3 sets of 5 reps.
+            4. Back:  3 sets of 6 reps.
+            5. Triceps: Skullcrushers: 2 sets of 6 reps.
+        - Monday:
+            1. Barbell Squats: 5 sets of 5, 2 warm-up sets.
+            2. Straight Leg Deadlift: 5 sets of 5, 2 warm-up sets.
+            3. Lying Leg Curls: 3 sets of 6.
+            4. Leg-Press Calf Raises: 5 sets of 8.
+        - Wednesday: Soccer
+            - Back and triceps are two of my better body parts so I keep those together on Day 4. (hypertrophy)
+        - Thursday: (Hypertrophy)
+            - I hit legs first, and then a small volume of shoulders as I feel those are my best.
+        - Friday: Jog (hypertrophy)
+            - legs first, and then a small volume of shoulders
+
+
