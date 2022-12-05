@@ -65,3 +65,16 @@
     - guilty party
     - doxing: 人肉
     - won't bore you with ... 
+
+6. all of this is to say; 
+    - In a surprising turn of events
+    - hodgepodge: 大杂烩
+    - wrangle
+    - PTAL
+    - clobber
+    - I need to slip out a little early
+    - small pang (sharp pain), sympathetic pain
+    - I can't really speak much to those issues, if I'm honest. 
+    - amenable: willing to be compliant
+    - fly-on-the-wall: unnoticed observer.
+    - surreptitiously: 
