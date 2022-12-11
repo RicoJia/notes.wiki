@@ -78,3 +78,10 @@
     - amenable: willing to be compliant
     - fly-on-the-wall: unnoticed observer.
     - surreptitiously: 
+    - NLT: no later than
+    - antithesis: the direct opposite
+    - epilog: at the end of a book 
+    - ad nauseaum: to sickness
+    - I'm mystified that ... it looks like
+
+

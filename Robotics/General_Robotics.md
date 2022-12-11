@@ -71,6 +71,120 @@
 4. The combo: py_trees, py_trees_ros, rqt_py_trees
     - py_trees_ros publishes all nodes in tick()
         
+### Py trees
+1. pytree ros
+    1. Installation: ```py_trees``` need ot be ```pip install .```
+
+2. Code review (read the behavior tree example first)
+    1. 5 elements: Selectors, Sequences, Parallels, Decorator, and Behavior
+    2. Behavior
+        - behavior.attach_blackboard_client: create blackboard client, store it, and return it
+        - Setup_with_descendents: call setup() on descendents too
+        - tick():
+            1. call initialise() if not running 
+            2. call update()
+            3. update status
+            4. yield itself. So you must use for ...
+        - tick_once():
+            1. for _ in self.tick()
+        - iterate():
+            yield the leaf child nodes first, then finally itself.
+        - stop():
+            calls terminate(). terminate(new_status)
+        - had_parent_with_name(): searches through all parents
+    3. composites: Selector(Fallback), Sequences, Parallels
+        - Selector: keeps going until one succeeds
+        - Sequence: keeps going until one fails
+        - Parallel:
+            - in one tick, all behaviors are ticked (though sequentially, on a single thread)
+    3. render dot tree:/home/rjia/third_party_installs/py_trees/py_trees/demos/context_switching.py
+    4. decorators: 
+        '''
+        decorator class: 
+            - Init
+                1. check if child are Behaviour
+                2. has children (only one child?). decorated is its first child
+            - tick:
+                1. initialise  itself
+                2. call decorated.tick() (all its children too)
+                3. self.update()
+        Condition(Decorator):
+            - self.update():
+                1. check if decorated is in a desire state (default is SUCCESS). 
+                    - If so, return SUCCESS
+                    - Else: return FAILURE
+        SUCCESS_IS_X:
+            - self.update(): returns X when state becomes SUCCESS
+        FAILURE_IS_X:
+            - self.update(): returns X when state becomes FAILURE
+        Inverter:
+            - self.update(): returns not(state)
+        Oneshot: 
+            1. self.tick(): ticks through all children. When final_state is set, call self.update(), and calls self.stop() 
+            2. self.update(): keep running and return decorated status until final_state is set. 
+            - self.terminate(): called when decorated status is not RUNNING. 
+                - Then check if final_state is set, and check if it's policy value. Set final_state
+        Timeout:
+            - self.update(): when time is up, return failure
+        EternalGuard?
+        '''
+
+    5. Blackboard: fake "Singleton" by using class variables and static methods
+        ```
+        1. client = Behaviour.attach_blackboard_client: create Client object: -> Blackboard.clients[Client.unique_identifier ] = Client.name
+        2. client.register_key("number_of_noodles", Access.write): Blackboard.metadata[remapped_key].write.write.add() # write is actually a Set object. this param is added to this set
+        3. self.state.number_of_noodles = 32 # now you can write to this param, Note, you are calling this __getattr__ func, so the attr will be fetched from here
+
+        ```
+    6. tree:
+        ```
+        1. behaviour_tree = py_trees.trees.BehaviourTree( root=root): just setting vars
+
+        2. behaviour_tree.setup(timeout=15)
+
+        3. def print_tree(tree):
+            print(py_trees.display.unicode_tree(root=tree.root, show_status=True))
+
+        try:
+            behaviour_tree.tick_tock(
+                period_ms=500,
+                number_of_iterations=py_trees.trees.CONTINUOUS_TICK_TOCK,
+                pre_tick_handler=None,
+                post_tick_handler=print_tree
+            )
+        except KeyboardInterrupt:
+            behaviour_tree.interrupt()
+
+        explaination: tick_tock is calls self.tick(pre_tick_handler, post_tick_handler), until interruption -> tick: 
+            call all pre-handlers (can be a list) -> Call all ticks: (let all visitors to visit?) -> call iterate on all tree nodes
+            call post_tick_handler
+        ```
+
+    7. Additionals
+        1. Conditional
+            ```
+            conditional_behavior = Conditional(
+                condition=check_blackboard_predicate,
+                blackboard_keys={'board_waypoint'}
+        )
+
+            class Conditional(py_trees.behaviour.Behaviour):
+                def __init__(self, name: str, condition, blackboard_keys: Union[List[str], Set[str]]):
+                    super(Conditional, self).__init__(name)
+                    self.blackboard = py_trees.blackboard.Client(name=name)
+                    for key in blackboard_keys:
+                        print(f"registering {key} for read access")
+                        self.blackboard.register_key(key, py_trees.common.Access.READ)
+                    self.condition = condition
+
+                def update(self):
+                    return self.condition(self.blackboard)
+            ```
+        2. Visitors:
+            ```
+
+            ```
+
 
 ========================================================================
 ## Motor
@@ -156,4 +270,5 @@
 ========================================================================
 1. docking & undocking: **kobuki** has some interesting stuff there.
 http://wiki.ros.org/kobuki/Tutorials/Automatic%20Docking
+
 

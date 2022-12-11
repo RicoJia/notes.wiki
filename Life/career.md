@@ -6,6 +6,7 @@
 - Learning what jobs you don’t want is also cool
 - Perception of your work gives true value to your work! 
 	- Company exec: so much money, your job is to be in meetings. 
+
 2. Long Term Items
 	- **Write a letter to your future self, what do you want to be?**
 	- Stand on a strategic level sometimes, don't drown yourself in day-to-day operations
@@ -16,6 +17,10 @@
 		- Personal Finances
 		- HR
 	- On a company level, see the storms of the business, not drawn in complacency.
+
+3. What a good documentation should have
+    - minimal example. (short and sweet)
+    - illustrative description that documents its purpose
 
 
 ### First 90 days by Michael Watkins
