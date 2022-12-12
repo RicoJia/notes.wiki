@@ -134,30 +134,29 @@
         1. client = Behaviour.attach_blackboard_client: create Client object: -> Blackboard.clients[Client.unique_identifier ] = Client.name
         2. client.register_key("number_of_noodles", Access.write): Blackboard.metadata[remapped_key].write.write.add() # write is actually a Set object. this param is added to this set
         3. self.state.number_of_noodles = 32 # now you can write to this param, Note, you are calling this __getattr__ func, so the attr will be fetched from here
-
         ```
+
     6. tree:
         ```
         1. behaviour_tree = py_trees.trees.BehaviourTree( root=root): just setting vars
 
         2. behaviour_tree.setup(timeout=15)
 
-        3. def print_tree(tree):
-            print(py_trees.display.unicode_tree(root=tree.root, show_status=True))
-
-        try:
-            behaviour_tree.tick_tock(
+        3. behaviour_tree.tick_tock(
                 period_ms=500,
                 number_of_iterations=py_trees.trees.CONTINUOUS_TICK_TOCK,
                 pre_tick_handler=None,
                 post_tick_handler=print_tree
             )
-        except KeyboardInterrupt:
-            behaviour_tree.interrupt()
-
-        explaination: tick_tock is calls self.tick(pre_tick_handler, post_tick_handler), until interruption -> tick: 
-            call all pre-handlers (can be a list) -> Call all ticks: (let all visitors to visit?) -> call iterate on all tree nodes
-            call post_tick_handler
+        tick_tock is to call self.tick(pre_tick_handler, post_tick_handler), until interruption -> tick: 
+            1. call all pre-handlers (can be a list)
+                - calls all visitor.initialise() 
+            2. Call all ticks: (let all visitors to visit?)
+                - call all ticked node.visit(visitor)
+            3. call iterate on all tree nodes
+                - calls all iterated nodes.visit()
+            4. Calls all visitor.finalise()
+            5. call post_tick_handler
         ```
 
     7. Additionals
@@ -181,8 +180,25 @@
                     return self.condition(self.blackboard)
             ```
         2. Visitors:
-            ```
+            ```python
+            1. class SnapshotVisitor()
+                - initialize visited, previously visited ()
+                - And a bunch of other variables
 
+            2. def post_tick_handler(snapshot_visitor, behaviour_tree):
+                print(
+                    tree_str = py_trees.display.unicode_tree(
+                        behaviour_tree.root,
+                        visited=snapshot_visitor.visited,
+                        previously_visited=snapshot_visitor.visited
+                    )
+                )
+                - This displays a tree.
+            3. behaviour_tree.add_post_tick_handler( functools.partial(post_tick_handler, snapshot_visitor))
+                - This binds snapshot_visitor to post_tick_handler
+                - adds the print as post_tick_handler
+            4. behaviour_tree.visitors.append(snapshot_visitor)
+            5. behaviour_tree.tick_tock()
             ```
 
 
@@ -261,9 +277,34 @@
 ========================================================================
 ## 3D Printing 
 ========================================================================
-
 1. You need a "slicer" to convert stl to steps. https://www.learnrobotics.org/blog/convert-stl-g-code-3d-printing/
 
+2. Things to check for 3D printing: 
+    1. Y-axis bolts. (bottom)
+    2. Bed should be loose. 
+    3. Bed motion should be smooth  
+        - Check rollers below the bed. Rollers should be loose
+    4. Lower the nozzle to the lowest. There should be a gap between the nozzle and the bed. 
+
+3. Work flow:
+    1. Connect to power. 
+        - Preheat PLA
+    2. ```prepare -> autohome```
+    3. move-> Z to zero
+    4. Disable stepper motor
+    5. ```move -> manually change z offset to fit a piece of paper underneath```
+        - Springs should turn to the right to lower the bed
+    6. Auto leveling
+        - It goes to 4x4 positions to find the level spot
+
+4. Nozzle cleaning: 
+    1. The 90 deg method
+        1. heat up your nozzle to 200. 
+        2. go to ```control```, change nozzle temp to 90
+        3. when it hits 90, pull the filament out.
+
+5. Misc:
+    1. Tnut
 
 ========================================================================
 ## Misc 
