@@ -97,9 +97,10 @@
         - Sequence: keeps going until one fails
         - Parallel:
             - in one tick, all behaviors are ticked (though sequentially, on a single thread)
+            - Note that if one child fails, SuccessOnOne doesn't work (it only works with child that that's invalid/success)
     3. render dot tree:/home/rjia/third_party_installs/py_trees/py_trees/demos/context_switching.py
     4. decorators: 
-        '''
+        ```
         decorator class: 
             - Init
                 1. check if child are Behaviour
@@ -127,7 +128,8 @@
         Timeout:
             - self.update(): when time is up, return failure
         EternalGuard?
-        '''
+
+        ```
 
     5. Blackboard: fake "Singleton" by using class variables and static methods
         ```

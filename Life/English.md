@@ -84,4 +84,8 @@
     - ad nauseaum: to sickness
     - I'm mystified that ... it looks like
 
+7. punt 
+    - I'm a little unexcited by ... 
+    - Put in the leg work 跑腿
+    - 
 
