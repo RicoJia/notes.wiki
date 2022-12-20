@@ -196,6 +196,8 @@
     - big client - data - algorithm - small clients
         - At last, there'd be 3,4 big companies, with small companies for specific scenarios
 
+4. How to manage a software company:
+    - stack health. make a chart, use some rubrics on its style tests, sim.
 ========================================================================
 ## MBA 
 ========================================================================
