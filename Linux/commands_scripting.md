@@ -10,6 +10,15 @@
 
 2. some commands are not shell built-in, like ```uptime``` (they might be random shell scripts, programs, stored in ```/usr/bin/whatever```). 
 
+3. Run a script: 
+    ```
+    # 1. create a separate shell, so shell variables exist in a separate shell
+    ./PATH_TO_SCRIPT
+    # 2. source or "dot space script"
+    . PATH_TO_SCRIPT 
+    source PATH_TO_SCRIPT
+    ```
+
 ### Non-system commands
 1. read -p VARNAME1 VARNAME2 #reading variables from stdin.
     - read values into variables
@@ -142,6 +151,16 @@
         - **locate respects the sudo priviledges, so you need sudo to see the hidden ones.**
     4. you might need **find, which searches the sub-directories under a given path in real time, slower**
         - find PATH -name userdel
+
+6. foreground, background:  
+    1. Motivation: you can run processes in parallel
+        - ```prog &```: puts things on the background (e.g., uncompress something large)
+        - background job will still print on the screen, but it is a child process
+        - Otherc child processes: things enclosed in ```()```, redirection using pipes
+        - cannot communicate with the parent I/O, so it can be achieved through reading/writing to different files
+
+    2. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 
+    3. fg %PID - foreground a job 3. bg % 
 
 ### Operators
 1. ```\``` is the to switch lines

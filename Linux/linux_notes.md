@@ -118,7 +118,6 @@
 
 8. Process
     - ctrl + z: put process in sleep, and it's still in memory. **ctrl + c kills foreground processes** 	ctrl+c, to kill a processes, quit. it sends a signal to kernel. 
-    - foreground, background:  1. check jobs(or ps, which is to see all processes ), top (you can sort by CPU using top!). 2. fg %PID - foreground a job 3. bg % 
         - ```top,  then hit 1``` can see how many cores. then technically you can get ```n*100%``` usage
     - kill a process
         1. check a list of processes that contain a specific name: ```ps aux | grep something```
