@@ -37,6 +37,7 @@
 8. ```echo THINGS_YOU_WANT_TO_WRITE >> file``` 
 9. ```eval $STRING``` run a string as a command:
 10. ```ls -halt```
+    - More common: ```ls o*```: all files starting with o
 11. Create soft link: ```sudo ln -s EXISTING_FILE```
 
 ### System commands: **many of these can be found in man bash**
@@ -333,9 +334,16 @@
         2. use a different delimiter, right after s. / is just the default delimiter here.  
             ``` echo "/home/etc | sed `s#/home/etc#/lol/lool#`"```
 
-2. replace using ```tr```: 
+3. replace using ```tr```: 
   - ```tr -s 'CHAR' \\012```
   - ```\\012``` means '\n'
+
+4. if a string contains a substring: 
+    ```bash
+    if [[ "$STR" == *"something"* ]]
+    ```
+    - quoting: ```''``` is the strong quote, where everything is treated literally, whereas ```""``` is the weak quotes, some chars are treated in special ways
+    - ```$``` is variable expansion. So ```$STR``` expands STR without putting that into a string.
 
 ### cut, awk
 1. **Basic concept**: cut, awk both separates a file line by line, according to delimiters
