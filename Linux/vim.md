@@ -24,6 +24,7 @@
 
 - Terminology
     - ^f means C-f
+    - ```#``` is to find the last single words, similar to ```viw, 8```
 
 ## Basic Concepts
 - Registers: storage locations for yanking

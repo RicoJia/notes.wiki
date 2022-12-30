@@ -87,5 +87,9 @@
 7. punt 
     - I'm a little unexcited by ... 
     - Put in the leg work 跑腿
-    - 
+    - there's no expectation that this is true
+    - I'd chalk it up to inexperience (attribute)
+    - Pin down the tech debt so that interest doesn't grow
+    - I'd like call that one done
+    - Have diminished capacity
 

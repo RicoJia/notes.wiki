@@ -38,6 +38,7 @@
 9. ```eval $STRING``` run a string as a command:
 10. ```ls -halt```
     - More common: ```ls o*```: all files starting with o
+    - ```ls [op]*``` see all files starting with o or p
 11. Create soft link: ```sudo ln -s EXISTING_FILE```
 
 ### System commands: **many of these can be found in man bash**
