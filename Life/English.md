@@ -92,4 +92,8 @@
     - Pin down the tech debt so that interest doesn't grow
     - I'd like call that one done
     - Have diminished capacity
+    - I'm making developer faces. Can you continue? 
+    - a primer?
+        - expedient: fast. 
+        - set a bad precedent
 

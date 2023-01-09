@@ -100,3 +100,25 @@ c+s+f, c+f global
 3. Explore
 version lens
 Sync
+
+========================================================================
+## C++ Setup 
+========================================================================
+1. Install Clangd
+2. Make Clangd aware of the commands
+    ```
+    cmake -B build -S . -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+    cmake --build build/
+    cp build/compile_commands.json . #in the project folder where CMakeLists.txt gets defined
+    ```
+    - for moxi_dev
+    ```
+    catkin profile add compile_commands
+    catkin profile set compile_commands
+    catkin config --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+    catkin config -x suffix
+    # run this command at diligent_ws.
+    python collect_compile_commands.py buildcompile_commands(The build dir)
+    ```
+
+
