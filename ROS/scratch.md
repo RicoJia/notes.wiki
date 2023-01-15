@@ -12,6 +12,7 @@ Questions:
     # This includes autocomplete for moxilaunch and scripts/ folder being on PATH
     catkin_add_env_hooks(20.install_moxi_utils SHELLS sh bash zsh)
     ```
+    - env_hooks are scripts already sourced.
 
 5. TODO: 
        - MOXI.yaml

@@ -113,6 +113,7 @@
     target_link_library(MyEXE PRIVATE Poco::Net Poco::Util)
     ```
   - ```set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14" )``` has no use
+  - ```dunder methods```
 
 ### Library Examples 
 1. Example with an library (main.cpp **does not specify the lib name yet!**)
