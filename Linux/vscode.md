@@ -20,6 +20,8 @@
     5. c+f, local string search
         - c+s+f, cross file search 
         - ```alt+f``` all search
+    6. ```c-s-e``` is emoji. 
+        - go to ```sudo ibus-setup``` (without sudo you will see import error of gi)
     
 
 2. Plugins 

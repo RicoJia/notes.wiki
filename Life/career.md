@@ -199,12 +199,20 @@
 4. How to manage a software company:
     - stack health. make a chart, use some rubrics on its style tests, sim.
 ========================================================================
-## MBA 
+## Career Paths 
 ========================================================================
+### MBA
 1. What do you get: 
     - Investment banking?
     - MBB consulting, senior manager, director, corporate ladder
         - Northwestern has collaboration with these schools
     - Consulting, boring
         
+### TPM: Technical Product Manager
+The role is between product manager and engineers. Planning -> Dependency Management -> Tracking Progress
+    - Program Engineer: closer to the engineers.
+- Product manager: 
+    - Pain points
+    - measuring success
+
 

@@ -1,4 +1,24 @@
 ========================================================================
+## Learning Path
+========================================================================
+```mermaid
+flowchart LR
+    html/css
+    -->基础Dom
+    -->编程原生JS
+    -->学习JQuery,EasyUi,AngulaJS
+    -->Flask;
+```
+- Books: [If you are looking for intro, these Zhihu posts are good][1]
+    - flask webdevelopment 
+        - Templates (HTML code with logic)
+            - comes from template engine, called Jinja
+        - great for prototyping, while FastAPI is natively asynchronous
+            - Use WSGI
+    - scrapy?
+    - SQL (Structured Query Language) is relational. Not suitable for Big Data, where there's a lot of concurrency. MongoDB (nosql). 
+
+========================================================================
 ## Basics
 ========================================================================
 1. server & client 
@@ -11,16 +31,30 @@
     4. read() (wait for client to send finish)
         - client sends eof
     5. close
+    6. Web Structure:
+        ```mermaid
+        %% graph TD
+        flowchart LR
+            C(client) --> N(nginx server)
+            N --> U(uwsgi server)
+
+            %% This is how you highlight
+            classDef measurement stroke-width:4px
+            class N,U measurement
+        ```
+        - WSGI (Python Web Server Gateway Interface) can talk to nginx
 
 2. HTTP: on top of TCP/IP, HTTP Header|HTTP body (html header, html body)
     - TCP: checks connection, being able to tell if order is wrong,etc
     - UDP: Completely ignores connection, no formal connection setup; one device yelling to another
 
-3. GET vs POST 
-    1. Both are on top of tcp/ip. 
-        - POST has content in HTTP content, for changing something on the server. Cannot be saved by browser, so safer
-        - GET has everything in HTTP header, for queries, no side effects. Can be saved by browser
-    2. GET ```curl http://10.0.1.85/L``` is doing GET /L```
+3. HTTP Request: top of tcp/ip. 
+    - GET has everything in HTTP header, for queries, no side effects. Can be saved by browser
+        2. GET ```curl http://10.0.1.85/L``` is doing GET /L```
+    - HEAD: ask for header of a page.
+    - POST has content in HTTP content, for changing something on the server. Cannot be saved by browser, so safer
+    - PUT: ask the server to replace something, with the content
+    - DELETE: delete a page
 
 3. what is a socket?
 	1. an "endpoint" (**end point is not a networking term**) of a bi-directional inter-process communication flow. 
@@ -90,6 +124,7 @@
 					- message is sent at one shot (8kb)
 					- no error-checking
 					- So light weight, but unliable 
+
 3. Serialize & deserialization, [Good Read](https://developers.google.com/protocol-buffers/docs/cpptutorial)
 	- nanopb (serialization) vs protobuf (deserialization) is for transmitting a data structure over the wire
 	- protobuf (proto buffer)
@@ -122,6 +157,10 @@
 				- 1,2,4 are field tags, so they can be used for replacing the actual words. 
 		- protobuf can be compiled to generate code in the user's programming language. 
 		- **Might be too easy to crack, like pokemon go using MitM Attack**
+
+4. Broadcasting: 
+    - This is only in UDP. Everytime someone comes on, they broadcast to all machines.
+        1. You can broadcast to exchange? (network switch)
 
 ### Server
 1. Create a socket
@@ -191,6 +230,9 @@
 	```
 	app.port(18080).multithreaded().run();
 	```
+
+### Flask
+1. MVC: model is database, V is view (rendering views), C is controller (business logic)
 ========================================================================
 ## OSI model (Open System Interconnect)
 ========================================================================
@@ -233,3 +275,5 @@
     - ```<strong>```: bold
     - ```<a href="ref">some text</a>```
 
+
+[1]: https://www.zhihu.com/people/he-he-da-92-32-97/posts?page=4

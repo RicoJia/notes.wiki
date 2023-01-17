@@ -1,4 +1,6 @@
-## Misc
+========================================================================
+## Immigration
+========================================================================
 1. Free pdf: https://www.sejda.com/pdf-editor
 2. Passport renewal (2022), [see link](https://www.mfa.gov.cn/ce/ceus/chn/lszj/hzlxz/t1234455.htm)
     - 美国使馆：
@@ -15,7 +17,10 @@
     3. Employer update: bottom half of I1983 only
 
 
-## Vegeterian
+========================================================================
+##  Food 
+========================================================================
+### Vegeterian
 - 家常豆腐
 	- Ingredients
 		tofu
@@ -71,6 +76,7 @@ https://yixuanhan.com/about/
 ========================================================================
 ## Fitness 
 ========================================================================
+### Planning 
 - fitness goals? Lower body fat to ~11% and maintain. Pre-competition stage.
     - What does it take?
         - [x] coaches: competition preparation, posing, Tanning
@@ -86,7 +92,7 @@ https://yixuanhan.com/about/
         - 1.5 scoop protein
         - no rice, just bread
 
-- Plan: (re-evaluate: 2022 Dec 23)
+- Plan: (re-evaluate: 2022 Dec 23): pretty effective.
     - What a day looks like: (2wks)
         - 8:00am breakfast: oats + yogurt
         - 11:00am : 2 pieces of whole wheat bread: 2 eggs + 4 eggwhite
@@ -127,9 +133,7 @@ https://yixuanhan.com/about/
         - Friday: Jog (hypertrophy)
             - legs first, and then a small volume of shoulders
 
-========================================================================
-## Athletics 
-========================================================================
+
 ### Squats 
 1. lower back pain: lower back directly; from sitting?
     - Causes: 
@@ -158,3 +162,8 @@ https://yixuanhan.com/about/
     - Topical Relief: capsicum hot patch;**Ibuprofen** 
     - Physical Therapy
 
+
+### Hikes
+1. Where? entrance, exits? 
+    - Go back to where we parked
+    - entrances: https://www.austinchronicle.com/daily/events/2018-03-30/guide-to-austin-greenbelt-entrances/
