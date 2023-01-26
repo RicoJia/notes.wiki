@@ -81,6 +81,12 @@
     1. Learn how to deploy code on store, fast. 
         - might need to set up github on the robot. 
     2. Learn how to debug code (python), etc.
+5. TODO items:
+    - In daily updates, tell the team who can be unblocked
+    - Be that "spark", who opens up an 30% effort and makes a difference.
+    - Think about higher-level mgmt, calibration tool, when to do what.
+    - Beware of solution bias.
+    - Absorb the changes along the way
 
 ## Medium Term Plan 
 1. Electrical Engineering Skills 
@@ -189,6 +195,19 @@
 
 2. Work tips
     - Add gif for evidence, to show that your work is valid
+    - How to manage a software project: 
+        - Have a user on your team, or you become a user.
+            - Shrink and rethink about your goals, until you have something useful
+        - Have a backlog
+            - Client can remove backlog work anytime.
+            - Changing ongoing work is a bit of a stretch.
+        - Make the actual software
+            - Changes a lot! Features will change. 
+            - So build your stuff incrementally. A sprint of work is good for a review
+            - **YOU GOTTA MAKE useful stuff during that sprint**
+        - Review and change plans
+        - Improve your process
+    - Merge dev more frequently to resolve problems
 
 3. How to make money?
     - early stage: you need tech, and service. Find big companies
@@ -198,6 +217,16 @@
 
 4. How to manage a software company:
     - stack health. make a chart, use some rubrics on its style tests, sim.
+
+5. Business decisions
+    - CIS and growth team (what decisions have been reached)
+    - AMAs, executive
+    - Technical direction (Peter) decision making. Scope: longevity product
+        - Behind the scene: revisiting the checks
+            - start quieter, We know what people can start on
+            - Liftnet: there are some unknowns. IS THIS GOING TO A MORE DEFINED TASK.
+                - Robot Autonomy, Container defined
+
 ========================================================================
 ## Career Paths 
 ========================================================================
@@ -215,4 +244,8 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - Pain points
     - measuring success
 
+### Questions
+1. What are some of the "big goals" you'd like to achieve in say 10 yrs, 5 yrs, and 2 yrs?
+2. Do you have side "fun" projects
+Needs
 

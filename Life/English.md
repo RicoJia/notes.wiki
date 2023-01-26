@@ -97,4 +97,10 @@
         - expedient: fast. 
         - set a bad precedent
     - final verdict: 
+    - rock on 
+    - No good deed goes unpunished
+    - Due diligence(reasonable steps taken by person to satisfy a legal requirement)
+    - air quotes
+
+
 

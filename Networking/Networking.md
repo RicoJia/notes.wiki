@@ -21,32 +21,22 @@ flowchart LR
 ========================================================================
 ## Basics
 ========================================================================
-1. server & client 
-    1. listening to socket (socket() -> bind() -> listen() -> accept()->block until connection is established)
-        - client is socket() -> connect()
-    2. read() (while client is writing)
-        - client is write()
-    3. write() (analyze request -> if valid, calculate (run CGI and return result, or just return text) -> make HTTP request)
-        - client is read()
-    4. read() (wait for client to send finish)
-        - client sends eof
-    5. close
-    6. Web Structure:
-        ```mermaid
-        %% graph TD
-        flowchart LR
-            C(client) --> N(nginx server)
-            N --> U(uwsgi server)
+1. Web Structure:
+    ```mermaid
+    %% graph TD
+    flowchart LR
+        C(client) --> N(nginx server)
+        N --> U(uwsgi server)
 
-            %% This is how you highlight
-            classDef measurement stroke-width:4px
-            class N,U measurement
-        ```
-        - WSGI (Python Web Server Gateway Interface) can talk to nginx
-
-2. HTTP: on top of TCP/IP, HTTP Header|HTTP body (html header, html body)
-    - TCP: checks connection, being able to tell if order is wrong,etc
-    - UDP: Completely ignores connection, no formal connection setup; one device yelling to another
+        %% This is how you highlight
+        classDef measurement stroke-width:4px
+        class N,U measurement
+    ```
+    - WSGI (Python Web Server Gateway Interface) can talk to nginx
+    - challenge in front end: new features may not be supported by browser.
+        - CSS (how things look, there are selectors we can use.)
+        - Javascript: powerful, supports gadgets without reloading pages, etc.
+    - mozilla dev tools: <F12>, then you can edit on the page. refresh the page then they will come back
 
 3. HTTP Request: top of tcp/ip. 
     - GET has everything in HTTP header, for queries, no side effects. Can be saved by browser
@@ -96,8 +86,17 @@ flowchart LR
 ## Building a Server 
 ========================================================================
 ### Socket 
-1. Windows and Linux are different.
-	- Build threads, so we have multi-clients. 
+1. Workflow
+    1. listening to socket (socket() -> bind() -> listen() -> accept()->block until connection is established)
+        - client is socket() -> connect()
+    2. read() (while client is writing)
+        - client is write()
+    3. write() (analyze request -> if valid, calculate (run CGI and return result, or just return text) -> make HTTP request)
+        - client is read()
+    4. read() (wait for client to send finish)
+        - client sends eof
+    5. close
+
 2. Definitions: 
 	- Server listening on  a port and an iP. 
 	- clients will send reqeusts
@@ -124,7 +123,6 @@ flowchart LR
 					- message is sent at one shot (8kb)
 					- no error-checking
 					- So light weight, but unliable 
-
 3. Serialize & deserialization, [Good Read](https://developers.google.com/protocol-buffers/docs/cpptutorial)
 	- nanopb (serialization) vs protobuf (deserialization) is for transmitting a data structure over the wire
 	- protobuf (proto buffer)

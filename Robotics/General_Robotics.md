@@ -76,10 +76,11 @@
     1. Installation: ```py_trees``` need ot be ```pip install .```
 
 2. Code review (read the behavior tree example first)
-    1. 5 elements: Selectors, Sequences, Parallels, Decorator, and Behavior
+    1. 5 elements: Selectors, Sequences, Parallels (these are composites), Decorator, and Behavior
     2. Behavior
         - behavior.attach_blackboard_client: create blackboard client, store it, and return it
         - Setup_with_descendents: call setup() on descendents too
+            - Alternatively: py_trees.trees.BehaviourTree.setup()
         - tick():
             1. call initialise() if not running 
             2. call update()
@@ -91,10 +92,12 @@
             yield the leaf child nodes first, then finally itself.
         - stop():
             calls terminate(). terminate(new_status)
+            - terminate() is called when a behavior ends
         - had_parent_with_name(): searches through all parents
     3. composites: Selector(Fallback), Sequences, Parallels
         - Selector: keeps going until one succeeds
         - Sequence: keeps going until one fails
+            - memory: if previous tick is RUNNING, resume from there.
         - Parallel:
             - in one tick, all behaviors are ticked (though sequentially, on a single thread)
             - Note that if one child fails, SuccessOnOne doesn't work (it only works with child that that's invalid/success)
@@ -127,8 +130,10 @@
                 - Then check if final_state is set, and check if it's policy value. Set final_state
         Timeout:
             - self.update(): when time is up, return failure
+        StatusToBlackboard: 
+            - init: creates a blackboard, gets a variable, rip the variable's first part before '.', 
+            - update: set blackboard variable to value: child.status (success/failure)
         EternalGuard?
-
         ```
 
     5. Blackboard: fake "Singleton" by using class variables and static methods
