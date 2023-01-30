@@ -102,5 +102,9 @@
     - Due diligence(reasonable steps taken by person to satisfy a legal requirement)
     - air quotes
 
+8. Carousel
+    - Flew over my head: didn't understand what was happening
+    - in the midst of
+
 
 
