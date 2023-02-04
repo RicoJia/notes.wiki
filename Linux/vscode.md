@@ -86,15 +86,6 @@
             }
         },  
       ```
-4. TODOs
-代码补全
-静态检查报错
-代码无法跳转
-缺少代码提示
-rainbow_brackets 
-github integration: 
-c+g, c+s+p, autosave 
-c+s+f, c+f global 
 
 3. Use mouse less
     - How to switch panes?
@@ -122,5 +113,9 @@ Sync
     # run this command at diligent_ws.
     python collect_compile_commands.py buildcompile_commands(The build dir)
     ```
+========================================================================
+## Quirks
+========================================================================
+1. when you see that your changes in vscode is not showing up in ```git status```,  likely it's vscode not saving.
 
 

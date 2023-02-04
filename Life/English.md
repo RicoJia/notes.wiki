@@ -105,6 +105,9 @@
 8. Carousel
     - Flew over my head: didn't understand what was happening
     - in the midst of
+    - Take up the ladder
+    - holler: loud shout to complain: he hollers when wants feeding
+    - I've warned about this issue
 
 
 

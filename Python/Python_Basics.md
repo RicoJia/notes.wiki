@@ -856,6 +856,12 @@
             def test_my_fruit_in_basket(my_fruit, fruit_basket):
                 assert my_fruit in fruit_basket
           ```
+        - If you want to have class level setup / teardown:
+            ```python
+            class TestMapIdInitialization:
+                @classmethod
+                def setup_class(cls):
+            ```
     3. Good practice: 
       - try to use assert() for exit
 
