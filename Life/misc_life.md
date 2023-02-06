@@ -152,7 +152,7 @@ https://yixuanhan.com/about/
           2. Not too deep. 
           3. Always in control, maintain a good form.**
 
-      - Warm ups for Squats: 
+     u - Warm ups for Squats: 
           1. glutes, 
           2. stretching, range of motions
       - Physio-therapist: assement on source of pain. 
@@ -167,3 +167,32 @@ https://yixuanhan.com/about/
 1. Where? entrance, exits? 
     - Go back to where we parked
     - entrances: https://www.austinchronicle.com/daily/events/2018-03-30/guide-to-austin-greenbelt-entrances/
+
+### Cleats
+1. Dicks (wide-width, Turf)
+    - Return Policy 
+    - Choices:
+        - Adidas 
+            - Speedportal
+            - Copa sense 3 ($80)
+                adidas Copa Sense .3 Turf Soccer Cleats
+        - Nike: 
+            - Mercurial, $54
+                Synthetic leather upper features small textured details that provides grip for better ball control when dribbling at quick speeds
+                A comfortable lining wraps your foot for a natural, close-fitting feel
+
+========================================================================
+## Insurance 
+========================================================================
+1. 2023, Diligent Robotics
+    - HSA, FSA: Setting aside money for medical expenses, tax free. Can carry over year after year
+        - Can even invest? Interests are tax-free (NEED TO COMPARE HSA ACCOUNT HERE)
+            - Can have joint HSA. 
+        - glasses, medical supplies, contacts, dental cleaning, physical therapy
+        - belongs to you forever
+        - HDHP (high deductible health plan), good for young ppl
+            - Usage: High deductible: $300 for specialist visit, $150
+            - Simple example: putting $200 per month -> $2400/year; say 5% increase, for 10 years, -> $30000 increase + 24000 * 20% - 24000 = 10800. But deductible is high - $1000 on meds, that'd be $10000. 
+        - Before 65%, 20% fine for not using on non-medical expenses; Afterwards, pay taxes like 401k
+    - Buy-up: $218, $13, 4: $234
+    - FSA: covers tax free money for **not-covered** costs
