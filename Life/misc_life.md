@@ -51,6 +51,12 @@
 			- Add a bit water + oyseter saunce
 			- Add tofu in, stir fry for 30 s
 			- Add green onions in, stir fry for 30 s
+
+- Pan fry dumplings
+    - spread oil on the pan, then add dumplings in
+    - Pan fry for 2 min. 
+    - Add 1 cup of water, wait for another 2 min
+    - Wait for 2.5 min, while flipping dumplings to the other side, then turn off the heat
 			
 ## Non-Vegeterian
 - Chicken Wings 
@@ -73,6 +79,9 @@
 ## Singing
 https://yixuanhan.com/about/
 
+## Lifestyle
+- Hangover: make sure airway is good; water; electrolyte
+- JE likes cadburry  eggs
 ========================================================================
 ## Fitness 
 ========================================================================
@@ -196,3 +205,8 @@ https://yixuanhan.com/about/
         - Before 65%, 20% fine for not using on non-medical expenses; Afterwards, pay taxes like 401k
     - Buy-up: $218, $13, 4: $234
     - FSA: covers tax free money for **not-covered** costs
+
+2. Sports glasses eyewear
+    - Complete the Out-of-Network Reimbursement Form for your provider. Below you will find forms for some of the most popular providers, as well as a blank form for any others.
+    - Attach your itemized Rx-Safety.com order receipt or invoice (these will be emailed to you and included with your actual purchase).
+    - Submit the receipt along with the form to your vision insurance company.

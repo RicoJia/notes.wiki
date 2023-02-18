@@ -94,6 +94,17 @@
             calls terminate(). terminate(new_status)
             - terminate() is called when a behavior ends
         - had_parent_with_name(): searches through all parents
+        - Behaviors:
+            ```
+            ConditionalBlackboardSet: generic condicitonal that writes values to blackboard on success/failure of the outcome.
+                - In init: 
+                    - get blackboard keys, success_write (function(blackboard)), default None, and failure_write
+                    - get ```condition(blackboard)```
+
+                - In update:
+                    - Check condition(blackboard). If success, then try checking success_write if defined. Else, try failure_write 
+
+            ```
     3. composites: Selector(Fallback), Sequences, Parallels
         - Selector: keeps going until one succeeds
         - Sequence: keeps going until one fails
@@ -101,8 +112,8 @@
         - Parallel:
             - in one tick, all behaviors are ticked (though sequentially, on a single thread)
             - Note that if one child fails, SuccessOnOne doesn't work (it only works with child that that's invalid/success)
-    3. render dot tree:/home/rjia/third_party_installs/py_trees/py_trees/demos/context_switching.py
-    4. decorators: 
+    4. render dot tree:/home/rjia/third_party_installs/py_trees/py_trees/demos/context_switching.py
+    5. decorators: 
         ```
         decorator class: 
             - Init
@@ -136,7 +147,7 @@
         EternalGuard?
         ```
 
-    5. Blackboard: fake "Singleton" by using class variables and static methods
+    6. Blackboard: fake "Singleton" by using class variables and static methods
         ```
         1. client = Behaviour.attach_blackboard_client: create Client object: -> Blackboard.clients[Client.unique_identifier ] = Client.name
         2. client.register_key("number_of_noodles", Access.write): Blackboard.metadata[remapped_key].write.write.add() # write is actually a Set object. this param is added to this set
