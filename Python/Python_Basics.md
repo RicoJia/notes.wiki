@@ -1,4 +1,12 @@
 ========================================================================
+## PR Review 
+========================================================================
+1. If you feel like there're a lot of params, then put them in a kwargs
+2. If you have an xray that needs to be squished into a unit test file, make a switch so it won't be run automatically.
+3. "double negatives" "disable_something = False", try to avoid that
+
+
+========================================================================
 ## Basics 
 ========================================================================
 2. Scope, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
@@ -899,8 +907,6 @@
 3. Ipython
     - breakpoint: ```b file:line```
 
-## Good THINGS_YOU_WANT_TO_WRITE
-1. If you feel like there're a lot of params, then put them in a kwargs
 
 
 ========================================================================
@@ -969,10 +975,6 @@
     - test_get_attribute
         1. When you call a member in class A, you will call A.__getattribute__() as well. So you might get recursion error
         2. the calling with super().__getattribute__() will access the proper attribute. Not sure why? 
-
-7. Multithreaded 
-    - [lock](https://github.com/RicoJia/notes/blob/master/examples/python_examples/multithreading_related.py)
-        - ```with``` context manager
 
 8. [Iterable Basics](https://github.com/RicoJia/notes/blob/master/examples/python_examples/iterable_basics.py)
     - iterator_basics
