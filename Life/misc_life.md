@@ -170,6 +170,8 @@ https://yixuanhan.com/about/
     - **Use bodyweight exercises** 
     - Topical Relief: capsicum hot patch;**Ibuprofen** 
     - Physical Therapy
+    - back pain appt: http://centraltexasbrainandspine.com/services/spine.dot.
+        - Mukai seems to be good: https://www.aimukaimd.com/meet-the-doctor/
 
 
 ### Hikes
