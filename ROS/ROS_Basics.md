@@ -34,6 +34,7 @@
 2. Launch File 
     1. [rjje_arm launch file](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/launch/rjje_arm.launch)
         - node name 
+        - ```roslaunch --wait``` will wait for a roscore to come up
     2. [demo.launch](https://github.com/RicoJia/Fun_Projects/blob/master/RJJE_Arm/rjje_arm_ws/src/rjje_arm/launch/demo.launch)
         - include other launch files
         - arg, default
