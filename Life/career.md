@@ -88,23 +88,12 @@
     - Beware of solution bias.
     - Absorb the changes along the way
 
-## Medium Term Plan 
-1. Electrical Engineering Skills 
-    - 硬件电子电路系统设计开发, 
-    - PCB板开发，
-    - 多传感器信号的处理, 
-    - 嵌入式软件算法的设计调试优化;
-    - 负责电子系统常见物料的选型,以及供应商选择; 负责电子系统信号完整性、电源完整性的分析;
-2. Projects, 买回来折腾，学习焊接，看原理图. 不建议倒回来从事电子工程师行业. 不要相信三个月学完两三年的知识, 理论知识可以，但是实践很重要
-    1. L1 
-        - 心形跑马灯
-        - 时钟
-        - 摇摇棒
-        - 光立方
-    2. L2, 把这些都吃透一遍，嵌入式软硬件电子工程师的基础就打的很结实了。达到：嵌入式软硬件工程师助理 
-        - 智能小车 - 避障 - 巡线 - 遥控等
-        - 是开源四轴飞行器
-    3. 学习单片机操作系统：ucos, freeRTS, RThread. robomaster , robocon. 到达：嵌入式软硬
+6. Design Review:
+    - Problem background: what is ride mgmt?
+    - Existing Solutions
+    - High level: what pieces are required? which pieces are simple (boiler-plate), and which ones are not: 
+        - Work out a structure, 
+    - Implementation PLan: production-ready -> feature-ready 
 
 ========================================================================
 ## Staff Engineer 
@@ -135,7 +124,7 @@
 
 
 5. fast growing startups
-    - Problem: disk space runs out 
+    - Problem: disk space runs out
     - Should have staff engineers doing the invisible "glue" work.
 
 6. As you continue in your career, expectation on your impact will keep growing. You tried to deprive your other time, but work maintains an aloof indifference to your sacrifice. Rather than rewarding it. [Good read on how to pace yourself](https://lethain.com/forty-year-career/)
@@ -227,6 +216,8 @@
             - Liftnet: there are some unknowns. IS THIS GOING TO A MORE DEFINED TASK.
                 - Robot Autonomy, Container defined
 
+6. JFrog:
+    - some ppl injected malicious code that steals discord, google  accounts: [article](https://jfrog.com/blog/malicious-pypi-packages-stealing-credit-cards-injecting-code/)
 ========================================================================
 ## Career Paths 
 ========================================================================
@@ -247,5 +238,17 @@ The role is between product manager and engineers. Planning -> Dependency Manage
 ### Questions
 1. What are some of the "big goals" you'd like to achieve in say 10 yrs, 5 yrs, and 2 yrs?
 2. Do you have side "fun" projects
-Needs
 
+### Business Thoughts
+- Robotics is cool. But it
+    - has high dependency on hardware. Getting it to work with hardware is difficult, expensive, and long way to go?
+    - Market share of commercial robotics is not high? 
+        - I think it's high, for domestic / personal robotcs (TODO: how high in each market)
+        - but even with a system like saycan, we don't have proven / reliable technology that does: go to sink, retrieve something.  (TODO: checkout saycan? How does it work?). 
+        - Therefore, our fields of choices are still specialized, which means limited market share in general. Unless you do those with clear applications & relatively easy implementations, like autonomous driving, auto-lawnmowers, Otherwise, it's difficult to be profitable. 
+            - Diligent Robotics is one of the "lucky" start up that has a clear application with "proven" way to implement, and potential to grow into a more "generic". Accel robotics, also had a good
+
+- What about buying up accel robotics? The business DOES have a "proven" way to succeed; a potentially large market share; (retail + real estate??)
+    - Need to meet with creditors of the business; 
+
+    - 

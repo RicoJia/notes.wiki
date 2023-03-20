@@ -193,6 +193,18 @@ https://yixuanhan.com/about/
                 A comfortable lining wraps your foot for a natural, close-fitting feel
 
 ========================================================================
+## Small Purchases 
+========================================================================
+1. vaccum robot: 
+    - Can mop, can vacuum; Separate mopping & vacuuming area
+    - KPI: suction: 1500pa ; motion planning?
+        - nav: binocular > LIDAR
+    - noise. App: not so much; virtual wall;
+    - DreametechP: L10 > D9. mopping is weak
+
+2. Projector: with tripod: https://www.amazon.com/ELEPHAS-Projector-Display-Compatible-Laptop/dp/B07YY87FXP/ref=sr_1_3?crid=2JXXGHLV3ZJJ&keywords=mini+projector&qid=1679257178&sprefix=mini+projector%2Caps%2C121&sr=8-3&ufe=app_do%3Aamzn1.fos.006c50ae-5d4c-4777-9bc0-4513d670b6bc
+
+========================================================================
 ## Insurance 
 ========================================================================
 1. 2023, Diligent Robotics
@@ -212,3 +224,4 @@ https://yixuanhan.com/about/
     - Complete the Out-of-Network Reimbursement Form for your provider. Below you will find forms for some of the most popular providers, as well as a blank form for any others.
     - Attach your itemized Rx-Safety.com order receipt or invoice (these will be emailed to you and included with your actual purchase).
     - Submit the receipt along with the form to your vision insurance company.
+

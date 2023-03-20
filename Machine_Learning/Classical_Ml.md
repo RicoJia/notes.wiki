@@ -53,3 +53,14 @@
         - bias is if you have many classes, then in training you see a lot more negatives than positives. 
         - in total, 4*k*n data points.
 
+========================================================================
+## Recommendation System 
+========================================================================
+1. Thomson Sampling 
+2. Collaborative Filtering
+    - User - User
+
+3. Project Ideas:
+    - If there's an "ingredient dictionary"? 
+    - Make sure you have a "large" enough base to recommend. Mysql
+

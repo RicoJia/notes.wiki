@@ -939,6 +939,8 @@
 
     - deque
         1. Natural choice for FIFO queue. pop, push O(1), while list is O(N)
+            - pros: append / popleft is O(1), while list is O(N)
+            - cons: internally it's a doubly linked list (larger memory, 2 pointers/node instead of 1), while list is array. 
         2. Uses:
             1. if no length specified, the queue is unbounded
             2. popleft(): the left most element, pop(): the right most element

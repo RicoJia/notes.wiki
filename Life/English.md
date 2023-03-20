@@ -110,6 +110,10 @@
     - I've warned about this issue
     - derailing? Cause the train to leave the course
     - drive that effort
+    - then yours truly is the one to blame: yours truly: oneself
+    - redemption arc: story line where an immoral character redeems themselves
+    - ancillary: affiliated
+    - wee hours
 
 
 
