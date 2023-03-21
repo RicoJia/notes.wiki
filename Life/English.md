@@ -107,6 +107,7 @@
     - in the midst of
     - Take up the ladder
     - holler: loud shout to complain: he hollers when wants feeding
+        - harf: bark
     - I've warned about this issue
     - derailing? Cause the train to leave the course
     - drive that effort
@@ -114,6 +115,7 @@
     - redemption arc: story line where an immoral character redeems themselves
     - ancillary: affiliated
     - wee hours
+
 
 
 

@@ -2,6 +2,12 @@
 ========================================================================
 ##  Theory
 ========================================================================
+
+0. Basic architecture:
+    ![Elasticsearch_component_relation-1024x834](https://user-images.githubusercontent.com/106101331/226674824-151b02a9-7f21-494c-865a-286cbd537563.png)
+    - shard is a piece of an index. shards of multiple shards can be stored on a single server.
+    - see [link](https://devopsideas.com/different-elasticsearch-components-and-what-they-mean-in-5-mins/)
+    
 1. push/pull-architecture: pull architecture uses a broker (a message queue) and server will just pull stuff from it. Push is client -> request
     - [Complete Guide](https://logz.io/learn/complete-guide-elk-stack/#installing-elk)
 2. Ref: https://pdai.tech/md/db/nosql-es/elasticsearch.html
