@@ -333,3 +333,11 @@ http://wiki.ros.org/kobuki/Tutorials/Automatic%20Docking
 2. Simulators:
     - Gazebo: Physics Engine, ODE, bullet, simbody, DART -> OGRE(object-oriented graphics rendering engine)
     - Webots come as a close second
+
+3. robot code: 
+    - Know what can fail: Manip, perception ..., and add error handling
+    - Important rule: **LOG EVERYTHING**: the world is more hairy than you think. Reproducing the issue 
+    - Have different types of errors, not just a simple return True
+    - Decorator: on high level of the stack, we need to wait for hardware to respond, etc., time spent gets lost in noise
+    - If it's training, save the intermediate results in a rolling buffer (if something breaks)
+
