@@ -59,8 +59,16 @@
 1. Thomson Sampling 
 2. Collaborative Filtering
     - User - User
+    - How does 
 
 3. Project Ideas:
     - If there's an "ingredient dictionary"? 
     - Make sure you have a "large" enough base to recommend. Mysql
 
+
+========================================================================
+## Reinforcement Learning 
+========================================================================
+- Resource: 
+    - 动手写RL, 教程。https://datamachines.xyz/the-hands-on-reinforcement-learning-course-page/ 
+    - 中文： https://hrl.boyuai.com/chapter/1/%E5%88%9D%E6%8E%A2%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0

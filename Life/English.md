@@ -115,6 +115,10 @@
     - redemption arc: story line where an immoral character redeems themselves
     - ancillary: affiliated
     - wee hours
+    - you beat me to it
+    - Screw the pooch extra hard: pooch: dog. making humiliating mistakes
+    - X-posting: cross posting
+    - hard-won experience: worked hard to achieve something
 
 
 

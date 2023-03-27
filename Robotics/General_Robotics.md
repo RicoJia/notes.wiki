@@ -330,4 +330,6 @@
 1. docking & undocking: **kobuki** has some interesting stuff there.
 http://wiki.ros.org/kobuki/Tutorials/Automatic%20Docking
 
-
+2. Simulators:
+    - Gazebo: Physics Engine, ODE, bullet, simbody, DART -> OGRE(object-oriented graphics rendering engine)
+    - Webots come as a close second

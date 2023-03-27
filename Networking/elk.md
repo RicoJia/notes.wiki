@@ -488,4 +488,6 @@ def foo(self):
     - 3 month policy?
     - Lifecycle management
 
+6. elastic can see command keywords
+bash.command.keyword : * and agent.hostname.keyword : moxi32
 
