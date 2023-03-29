@@ -911,9 +911,13 @@
 ## Profiling 
 ========================================================================
 1. py-spy
+    ```python
+    sudo env "PATH=$PATH" py-spy record -o ~/Desktop/logger.speedscope.json --format speedscope --pid $(ps aux | grep "python test_logger.py" | grep -v grep | tr -s ' ' | cut -d' ' -f2)
+    ```
     - speedscope TIL:
     - Total time is the time spent in a function and all its callees. Self time is the time spent in a function, excluding its callees.
     - Sandwich time is a very convenient time aggregation that we can use. One confusing point is that the same function can appear multiple times. That is because sandwich mode aggregates functions based on their callstack info. So each major step under this function shows up once under the same function name. 
+
 
 
 
