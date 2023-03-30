@@ -2,6 +2,11 @@ from img_display import open_img, to_np_array, show_np_img, draw_blob, show_feat
 import numpy as np
 import cv2
 
+def median_filter(img):
+    from scipy.signal import medfilt
+    # median filter: take the median inside a kernel
+    pass
+
 def sobel(img):
     """
     Input: img - RGB image
