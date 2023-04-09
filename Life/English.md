@@ -120,6 +120,8 @@
     - X-posting: cross posting
     - hard-won experience: worked hard to achieve something
 
+9. I will make noise when it's ready for review
+
 
 
 

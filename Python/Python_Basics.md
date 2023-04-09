@@ -918,8 +918,15 @@
     - Total time is the time spent in a function and all its callees. Self time is the time spent in a function, excluding its callees.
     - Sandwich time is a very convenient time aggregation that we can use. One confusing point is that the same function can appear multiple times. That is because sandwich mode aggregates functions based on their callstack info. So each major step under this function shows up once under the same function name. 
 
-
-
+2. pdb: ```python -m pdb xxx.py```
+    - b lineno, or b filename:lineno, b function
+    - try: tb (temporary break, which is deleted after first time it gets run)
+    - cl: lineno
+    - w: where (current stack); u (up the stack), h (help); d (down the stack)
+    - s, n, r, c are the same; 
+    - l: list source code
+    - run: restart debugging 
+    - q: quit
 
 ========================================================================
 ## Common Code 

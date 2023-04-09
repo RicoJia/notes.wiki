@@ -122,25 +122,17 @@ https://yixuanhan.com/about/
         - 1 bag of oranges, 0.25 bag of blueberries
         - david bread
 
-    - soccer: 2 twice a week
-        - Sunday: jog,
-            1. Chest:
-                - Incline Barbell Bench Press: 2 warm-up sets of 15 reps and then 5 sets of 5 reps, going as heavy as possible on my last set, while still reaching 5.
-            2. Biceps: Barbell Curls: 2 x 15 reps, 5 x 6
-            3. Shoulders: Smith Machine Seated Military Press: 3 sets of 5 reps.
-            4. Back:  3 sets of 6 reps.
-            5. Triceps: Skullcrushers: 2 sets of 6 reps.
-        - Monday:
-            1. Barbell Squats: 5 sets of 5, 2 warm-up sets.
-            2. Straight Leg Deadlift: 5 sets of 5, 2 warm-up sets.
-            3. Lying Leg Curls: 3 sets of 6.
-            4. Leg-Press Calf Raises: 5 sets of 8.
-        - Wednesday: Soccer
-            - Back and triceps are two of my better body parts so I keep those together on Day 4. (hypertrophy)
-        - Thursday: (Hypertrophy)
-            - I hit legs first, and then a small volume of shoulders as I feel those are my best.
-        - Friday: Jog (hypertrophy)
-            - legs first, and then a small volume of shoulders
+### soccer
+1. Pick up TILs
+    - Tired because: 
+        - start & stop are so fast. When the ball is out, leave it to the beginning of the line
+        - Frustrated because the bounds are small. 
+            - Not making the field bigger because bigger bounds in "real life" may not be meaningful, either
+    - Practice TODO items:
+        - Ball brush + shoot; immediate shooting. 
+        - Ball brush in general 
+        - Dribble with head up. 
+        - The real feint with hopping
 
 
 ### Squats 
