@@ -509,6 +509,8 @@
 3. X Server 
 ![unnamed](https://user-images.githubusercontent.com/39393023/186486706-6a115b9a-9c92-46d1-b1e7-542d1a62191b.jpg)
 
+4. Keyboard: 
+    - if alt and windows keys are swapped: FN+P swaps Mac Layout to PC ( hold for 3 seconds) FN + O swaps PC Layout to Mac ( hold for 3 seconds)
 
 ### GPU
 1. See Process: nvidia-smi
