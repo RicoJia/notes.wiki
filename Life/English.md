@@ -121,6 +121,10 @@
     - hard-won experience: worked hard to achieve something
 
 9. I will make noise when it's ready for review
+    - C&P: copy and paste
+    - I grant you that ... : I agree that .... but ...
+    - muck: I really mucked up the conversation
+    - Kerfuffle: fuss. there was a bit of kerfuffle at the airport when ...
 
 
 
