@@ -67,6 +67,7 @@
 5. Liquidity
     - volume is how many shares are being traded over a period of time.
     - liquidity means **How easy to cash your stock out**. So if the volume of a stock is too small, you can't sell a large number of stocks all at once. Real estate: you have to wait, bid, etc. to sell at your price. so **Iliquid**
+        - liquidity: buy and sell
     - Volume is an important indicator of **How many ppl believe the current trend is gonna continue**. If there's a 5% drop, the volume may stay the same, that means ppl believe this trend is temprorary. If volume goes up, the current trend may go up. Else, will go down.
 
 
@@ -97,3 +98,24 @@
 2. Treasury Fund: 国债，T bill
     
     
+## Roth IRA
+- Types:
+    - ETF: buying a basket of stocks, bonds, assets. Stocks and ETF's prices can fluctuate
+- Market Types
+    - Market: Executes at the current market price
+    - Limit: Executes at a price you specify or at a better price
+    - Stop: Once the stop price is met, the order becomes a market order and executes at the current market price
+        - turns into a market order, which is executed as soon as possible
+        - So no price specified
+        - Difference b/w price and your set-price is called slippage
+    - Stop limit: Once the stop price is met, the order becomes a limit order to execute at the limit price or at a better price
+- How long the order needs to be active:
+    - Day: Valid through the current trading day
+    - Good 'til canceled: Remains active for 1 year unless it is filled or canceled
+    - On the open: Executes as close as possible to the market’s opening price
+    - On the close: Executes as close as possible to the market's closing price
+    - Immediate or cancel: All or part of the order executes immediately or is canceled
+- ProShares Trust ProShares Short S&P 500: betting in decline in value of S&P500
+- May not track long term effects
+- VOO: the performance of the S&P 500 Index, safe
+

@@ -125,7 +125,11 @@
     - I grant you that ... : I agree that .... but ...
     - muck: I really mucked up the conversation
     - Kerfuffle: fuss. there was a bit of kerfuffle at the airport when ...
-
+    - vestigial: features that evolved to be much smaller, in terms of usefulness. Tail bone is vestigial
+    - Omniscience: divine being knows everything
+    - Leap frog: if we want to leap frog something: fast-track something
+    - Make concerted effort: great deal of effort
+    - thread the needle: great skill at doing something. Making precise passes between defenders
 
 
 
