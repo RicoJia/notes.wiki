@@ -5,10 +5,12 @@
 2. If you have an xray that needs to be squished into a unit test file, make a switch so it won't be run automatically.
 3. "double negatives" "disable_something = False", try to avoid that
 
-
 ========================================================================
 ## Basics 
 ========================================================================
+1. cache invalidation, naming things, and off-by-one errors.
+    - As they say, the two toughtest problems in Compsci are cache invalidation and naming things.
+
 2. Scope, [see code](https://github.com/RicoJia/notes/blob/master/examples/python_examples/functions_related.py)
     - test if scope
     - create_global, read_global

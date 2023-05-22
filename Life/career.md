@@ -269,7 +269,7 @@ The role is between product manager and engineers. Planning -> Dependency Manage
         - circadian rhythm; sleep schedule;
         - leaning behavior choices; software architecture design, natural language processing
 
-### Coffee CHat
+### Coffee Chats
 - Peter: Too young for the job; interview for job in columbus. Book Loft: bookstore
 - Marcel: amazon robotics; 11 month contract; massachutes; grilling at amazon, warehouse robots at work walkways AMR. Robot arm;
 - Senthil: AR, computer vision.
@@ -296,3 +296,20 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - Michael
     - Sherry: UX researcher. User Painpoints.
 
+### Lean Canvas
+1. Problem, Solution, Key metrics, unique Value Proposition. Unfair Advantage (can't be easily bought/copied), target segments. Customer Segments (early adopters, be specific about the demographics). 
+    - unfair advantge: professor, make a name there.
+2. Better to be monopoly in a small market, serving the most underserved.
+3. Criteria
+    - MOST IMPORTANT: DID YOU talk to customers? Are you solving a problem? Have you identified a target market?
+    - A mvp or prototype? Show your wireframe;
+    - Business plan:
+        - How do you plan on making this a success
+        - Are you solving a problem?
+        - Is your idea unique?
+    - Resource: https://www.techstars.com/communities/startup-weekend/organize-a-startup-weekend/plan-your-event/tools-for-participants
+4. I know you guys sometime cook cultural foods. Tell me how you shop. (OPEN-ENDED QUESTION! )
+    - If starting with: How many times in a week do you have trouble finding ingredients from your local grocery store?  People may likely say no
+    - If they mention "couldn't find ingredients", How do you get around the problem of not finding the ingredients.
+    - Goal: see if this business case is valid.
+    - Michaels' Startup spent > $100000 in first year, just because they didn't talk to customers.
