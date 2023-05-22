@@ -1,3 +1,20 @@
+========================================================================
+## Curriculum 
+========================================================================
+- Projects
+
+    Build a spam filter
+    Classify images of flowers
+    Predict the price of a house
+    Recommend products to users
+- Online courses:
+
+    Machine Learning for Absolute Beginners by Andrew Ng
+    Stanford's Introduction to Machine Learning course
+    Coursera's Machine Learning course
+
+
+This is just a suggested curriculum, and you may need to adjust it based on your own interests and goals. It is important to note that machine learning is a complex field, and it takes time and effort to learn. Be patient and persistent, and you will eventually succeed.
 ## SVM
 1. Linear SVM [material](https://zhuanlan.zhihu.com/p/49331510)
     1. hard margin

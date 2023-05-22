@@ -67,6 +67,8 @@
             stats = pstats.Stats(pr)
             stats.dump_stats('blob_tracker_test.prof')
         ```
+        - `mprof run roslaunch ... =   <node pkg="my_package" type="my_node" name="my_node_instance" launch-prefix="mprof" />` mprof can be run; and launch prefix can be used to launch profiling
+        
 10. [pysimple gui](https://pysimplegui.readthedocs.io/en/latest/screenshots_demos/)
 
 11. math 

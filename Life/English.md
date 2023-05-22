@@ -132,7 +132,11 @@
     - thread the needle: great skill at doing something. Making precise passes between defenders
     - Mebbe: maybe
     - Vengeance: revenge
-    - 
+    - Do we want to preface this?
+
+10. Atrocity: I'm innocent of the atrocity of something (brutal & violent something)
+    - - Understand health records in layman's terms: in simple terms
+
 
 
 

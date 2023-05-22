@@ -1,7 +1,6 @@
 # Web Development
 
 ## HTML
-
 1. button
     - type
 
@@ -9,7 +8,6 @@
         <!-- use email and password as types, so 1password would know -->
         <input type="email" name="email/"> 
         ```
-
 
 ## css
 
@@ -42,6 +40,7 @@
         from flask import session
         session.get("email")
         ```
+    - If a page takes too long to load: then may flask returns EOF
 
 2. Get VS Post
 
@@ -84,6 +83,13 @@
             {{para}}<br>
         {% endfor %}
         ```
+
+### Jinja
+
+- set variable in jinja
+- | join filter in jinja
+- macros for post processing (if certain items exist, append somethign to it. Good separation)
+
 
 ## TIL
 

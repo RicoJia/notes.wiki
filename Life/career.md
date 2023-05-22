@@ -204,10 +204,22 @@
     - big client - data - algorithm - small clients
         - At last, there'd be 3,4 big companies, with small companies for specific scenarios
 
-4. How to manage a software company:
+### When starting your business
+1. How to manage a software company:
     - stack health. make a chart, use some rubrics on its style tests, sim.
 
-5. Business decisions
+2. Dockerization
+    - What is scope of code & data? 
+        - docker moxi_dev; semantic_data version
+        - But simply dockerizing moxi_dev already gives us a huge boost
+        - Nice
+    - in the release: Where is it going?
+        - JIRA, coda
+
+3. JFrog:
+    - some ppl injected malicious code that steals discord, google  accounts: [article](https://jfrog.com/blog/malicious-pypi-packages-stealing-credit-cards-injecting-code/)
+
+4. Business decisions
     - CIS and growth team (what decisions have been reached)
     - AMAs, executive
     - Technical direction (Peter) decision making. Scope: longevity product
@@ -216,8 +228,6 @@
             - Liftnet: there are some unknowns. IS THIS GOING TO A MORE DEFINED TASK.
                 - Robot Autonomy, Container defined
 
-6. JFrog:
-    - some ppl injected malicious code that steals discord, google  accounts: [article](https://jfrog.com/blog/malicious-pypi-packages-stealing-credit-cards-injecting-code/)
 ========================================================================
 ## Career Paths 
 ========================================================================
@@ -251,4 +261,38 @@ The role is between product manager and engineers. Planning -> Dependency Manage
 - What about buying up accel robotics? The business DOES have a "proven" way to succeed; a potentially large market share; (retail + real estate??)
     - Need to meet with creditors of the business; 
 
-    - 
+- Andrew Stout:
+    - 1999 - 2003 bachelors, swarthmore college. UM amherst for masters, and unfinished PhD;
+    - Alderbaran: 11-13, pepper; boston studio manager, 2013 - 2016; 
+    - Anki: 
+        - Vector: voice controls, characterful reactions; behavior tree viz tools; app integration
+        - circadian rhythm; sleep schedule;
+        - leaning behavior choices; software architecture design, natural language processing
+
+### Coffee CHat
+- Peter: Too young for the job; interview for job in columbus. Book Loft: bookstore
+- Marcel: amazon robotics; 11 month contract; massachutes; grilling at amazon, warehouse robots at work walkways AMR. Robot arm;
+- Senthil: AR, computer vision.
+- Alex: chilli's; alex: recycle old system76
+    - Drive by wire
+    - https://en.wikipedia.org/wiki/Drive_by_wire
+
+### Tech Stars Meet
+- Michael Popchuk: the host, very familiar with running restaurant costs
+- Eric Han: Engineering Manager at Instabase. Senior Engineer, now a manager. Language building app.
+- Zhen Song: Siemens Guy in building, senior data scientist;
+- Hemesh: Manager, instacart delivery designs; Going thru web bootcamps in 2019, know ruby, react, etc.
+- Preston: the paper aggregation & auto-recommendation guy.
+- The recommendation system guys:
+    - william ? (blond hair mexican)
+    - Aaria ? (mongo db Atlas), also got experience in flast, docker, MongoDB
+- The immigration paper guys
+    - Sujith: UCLA ms in ECE; ADAS 
+    - Gianmarco: eVoTL, his immigration paper idea is interesting.
+    - Ramiro: sales, northwestern kellog
+    - Nick Marcatelli: Digital Marketing, SEO
+    - Sanjay: 20 years old, programmer, impressive!
+- My team
+    - Michael
+    - Sherry: UX researcher. User Painpoints.
+
