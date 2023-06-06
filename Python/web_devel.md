@@ -1,13 +1,19 @@
 # Web Development
 
 ## HTML
-1. button
-    - type
+
+- button: 
+  - type
 
         ```html
         <!-- use email and password as types, so 1password would know -->
         <input type="email" name="email/"> 
         ```
+
+- list: Can use [bootstrap](https://github.com/RicoJia/notes/blob/d07e3ef29c4df1db7dbc328a914b05fb88457713/examples/python_examples/web_devel/website_playground/templates/list_test.html#L11)
+
+
+- Search Bar hiding & showing:
 
 ## css
 
@@ -16,6 +22,23 @@
 ### Conventions
 
 1. double underscore (e.g., `form__button`)is used in BEMs (Block, Element, Modifier) in html and css
+
+
+========================================================================
+## Javascript
+========================================================================
+1. AJAX: asynchronous Javascript and XML
+    - Funcitonality:
+        -  ```On event, create XMLHttpRequest object and send to server -> Server processes it, create a response back -> Process response using Javascript, update page```
+        - Not a launguage, but a built-in XMLHTTPRequest object (to request data from server) + DOM for JavaScript and HTML (Document Object Model). You Can also use JSON / plain text, not just XML.
+    - Side notes:
+        - DOM represents a page in a tree structure, which is object oriented. Then, a webpage can be manipulated by Javascript. For example:
+
+            ```javascript
+            // document is the html page itself in DOM, so js can access.
+            const paragraphs = document.getDocumentElementById('paragraphs');
+            ```
+        - Technically, you can use DOM in python directly as well, though People always use JS for it
 
 ## Basics
 

@@ -135,7 +135,10 @@
     - Do we want to preface this?
 
 10. Atrocity: I'm innocent of the atrocity of something (brutal & violent something)
-    - - Understand health records in layman's terms: in simple terms
+    - Understand health records in layman's terms: in simple terms
+    - I will blast if ...
+    - Keep people on their toes: Cause people to be alerted and prepared to deal with problems
+    - My piece is that ... 
 
 
 
