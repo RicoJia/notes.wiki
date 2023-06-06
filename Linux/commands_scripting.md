@@ -535,11 +535,10 @@
     - ```echo "lolsdf" | sed 's/.$/9/'. sed 's/REGEX/string/', . is any char but new line, $ means at the end of line```
 
 ========================================================================
-## Scripts with Examples
+## Common Commands
 ========================================================================
-1. Bash Basics
-    - show_addition_and_func_name
-    - delete
+1. Pip
+    - pip show pedantic, that gives you **version**, **required_by**, metadata, etc.
 
 ========================================================================
 ## General tips

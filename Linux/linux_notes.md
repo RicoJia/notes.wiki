@@ -520,8 +520,6 @@ If multiple GPUs are not available, use another one.
 1. ```DNS```: domain name system. ```www.google.com -> 192.168.1.2``` 
 2. ```DHCP``` Dynamic Host Configuration Protocol
     - In small networks, IP addresses can be assigned manually. But in larger ones, you need DHCP.
-        
-
  
 
     
