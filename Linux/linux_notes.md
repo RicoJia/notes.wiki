@@ -315,6 +315,34 @@
 ========================================================================
 ### USB
 1. check if something has been mounted
+
+### File Descriptors
+- File descriptors vs file handles
+    - File descriptor is a **non-negative** integer given by Linux to an open file, as an index.
+    - File handle is in high level programming languages, which has write(), read(), close(), etc. Internally, it uses file descriptors, e.g., `file.fileno()` gives you that numebr
+- memory mapped vs non memory mapped
+    - if you have 1G file, but 500MB memory, mmap allows you to access memory like an array. But deeper down, it manages what to load / unload from the memory (address space) & disk. Note: loading is on a "page" level.
+    - `lsof` mem means "memory mapped files". usually shared libraries
+    - `txt` is program text, including code and data
+- `REG`: there are DIR, unix files that I see.
+- Linux
+- `[]` and `[[ ]]`: `[]` is called test. It doesn't allow `&&` and `||`. But `[[ ]]` is only specific to bash.
+- `/proc/PID` is a window to a running process. It has `fd` (all open files, status: status info about the process, environ: )
+- `>` vs `>>`: `>>` appends to a file.
+- `grep -v`: select files do NOT match the file. `grep -c X`: count how many has X.
+- `find {DIR}` shows files matching your criteria in `DIR`
+- hard link vs soft links: hardlink points to file data, soft link point to datapath
+    - use `ls -l` to see them.
+        ```
+        123456 -rw-r--r-- 2 user group 0 Jun 17 12:34 file1
+        ```
+        - 2 is the number of hardlinks
+- `xargs -0`  means inputs are terminated by null cahr, instead of white space. Usually used with `find X -print0`
+- `readlink`, read the softlink provided.
+- `awk -F'[:]' '{print $1}'` in gawk, print the first field is 1 (field before separateors), not 0.
+- htop: gives PID?
+- `$(date)` gives date like: `Wed 14 Jun 2023 01:52:09 PM CDT`
+
  
 #### udev rules
 1. Turn on the udevadm monitor

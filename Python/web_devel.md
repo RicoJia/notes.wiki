@@ -14,6 +14,8 @@
 
 
 - Search Bar hiding & showing:
+- Pain points:
+    - datalist automatically hides options that do not contain your input string. E.g., if input = "stewed beef", then suggestion "stew beef" is skipped.
 
 ## css
 
