@@ -197,6 +197,8 @@
         - Review and change plans
         - Improve your process
     - Merge dev more frequently to resolve problems
+    - If you have related tickets, **design them together, at least before implementation**
+        - Lesson Learned: in failure logging ticket, I didn't do a thorough enough design session. I should have thought more about what options I had. (adding params to flexbe states)
 
 3. How to make money?
     - early stage: you need tech, and service. Find big companies

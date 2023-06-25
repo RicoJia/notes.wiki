@@ -54,6 +54,11 @@
 
     - What aspects of machine learning do you want to work on? The ones in robotics already?
 
+### Syllabus
+- Intro to Machine Learning
+    https://www.udacity.com/course/intro-to-machine-learning–ud120
+- Machine Learning
+    https://www.coursera.org/learn/machine-learning
 
 ========================================================================
 ## Other's Stories 

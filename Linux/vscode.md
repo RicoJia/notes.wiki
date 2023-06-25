@@ -71,6 +71,9 @@
             },
             ```
         - "vim.useSystemClipboard": true
+    - Web development
+        - installed prettier: code formatter: typescript, javascript, html, css, graphQL; live preview: see the html page; 
+        - vscode icons
 
 3. Keybindings
    1. reference: https://code.visualstudio.com/docs/getstarted/keybindings

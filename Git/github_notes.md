@@ -83,6 +83,7 @@ Resources:
     git checkout -- file (remove all unstaged changes made to a file)   # -- means to a file, VERY IMPORTANT
     git restore --staged dir
     ```
+    - `git checkout BRANCH -- FILE_PATH`: replace `FILE_PATH` on the current branch with the on `BRANCH`
 2. delete files
     ```bash
     git checkout --filename   #恢复
