@@ -1,6 +1,7 @@
 # Web Development
 
 ## HTML: hyper text transfer protocol
+- with flask, CSS, JS, html can be loaded with refresh.
 - It's a protocol to follow. ```<F12>``` -> network 
     - There's return codes: 301(redirected), 200 is ok
     - IP (192.xxx) vs https://www...(URL, uniform resource locator)

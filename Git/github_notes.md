@@ -373,6 +373,13 @@ mirror push to your own repo:
 
 6. [adding another account on your computer](https://code.tutsplus.com/tutorials/quick-tip-how-to-work-with-github-and-multiple-accounts--net-22574)
 
+7. `git bisect` to find the bad commit that was causing trouble
+    1. `git bisect bad HEAD` -> `git bisect good <KNOWN_GOOD_COMMIT>`
+    1. Then git will jump to the middle commit
+    1. Keep doing this, until we hit the bad apple
+    1. `git bisect reset`. when you're done to jump back to HEAD
+
+
 ========================================================================
 ### Gitlab
 ========================================================================
