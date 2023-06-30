@@ -23,3 +23,9 @@
 	5. Robotics: Sim2Real farm? Large language model? Developer tools, or interfacing with customers? Hotel robots? Elevator panel detection?
 	6. A good business model should be simple and clear.
 		a. Tons of good engineers, but not entrepreneurs
+
+6. Some Concepts:
+    - MRR: amount we bill clients monthly. ARR: MRR * 12
+    - GROSS margin: (revenue - cost)/revenue
+    - Start up: Enterprise Application
+
