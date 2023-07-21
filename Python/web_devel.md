@@ -46,6 +46,25 @@
         app.jinja_env.trim_blocks = True
         ```
 
+- HTMX: allows us to partially update the page instantly
+    - Partially refresh the page, only 
+        ```
+        <script src="https://unpkg.com/htmx.org@1.6.1"></script>
+        <form> htmx ..., target = "target"
+            <input field>
+        <form>
+
+        <display>
+
+        - In python:
+            def func():
+                return func
+        ```
+    - We want:
+        - If text only: display them. This I'm not sure if htmx will support: because in other cases, we want to reload the page. So, we have "return redirect_url()", which returns a response object.
+        - If it were text only return, it will be easier
+        - So, it's tricky to just update the page
+
 
 ## css
 
@@ -195,3 +214,42 @@
             - Add login callback URL there, too
         flask run --cert=cert.pem --key=key.pem 
         ```
+
+========================================================================
+## Syllabus
+========================================================================
+### stage 1: Recipe Website (Done):
+- Flask
+- HTML
+- CSS
+- JavaScript
+### Stage 2
+- Web Crawler
+    - People's linked in updates
+    - React front end, node backend
+- Regular courses 
+- JS up & going, JavaScript Good Parts
+### Stage 3
+- JERJ Robotics 
+
+========================================================================
+## Web Scapper
+========================================================================
+1. Setup
+    - nvmrc
+    - Cheerio
+    - node-fetch
+    - typescript
+    - ts-node
+1. Test set (the dom)
+1. Send search request to linkedin
+1. Fetch website
+    - fetch
+    - async vs await
+1. Get elements
+1. Crawl the links (linked in search page)
+1. Ignore seen link
+1. Stay on the same page
+    1. urlParser.parse
+1. absolute vs relative links
+1. download content
