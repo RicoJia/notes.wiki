@@ -249,6 +249,8 @@ Resources:
     git submodule add <remote_url>
     # 3. see list of submodules
     git submodule--helper list
+    # VERY IMPORTANT:
+    git add & git commit
     ```
     - update/download submodules: ```git submodule update --init --recursive```
         - **branch might have been switched** 
