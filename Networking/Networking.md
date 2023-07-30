@@ -275,3 +275,56 @@ flowchart LR
 
 
 [1]: https://www.zhihu.com/people/he-he-da-92-32-97/posts?page=4
+
+========================================================================
+## MQTT 
+========================================================================
+What is MQTT:
+    - We have one broker, and everybody else is a client. 
+        ```
+        Client -- publish --> broker <-- subscribe -- subscriber 1, subscriber 2...
+        ```
+    - The broker can be run on a local machine, or in private AWS, Azure, etc, or a public one
+    - Typical workflow:
+        1. Clients establish TCP/IP connection with broker
+        1. Client publishes to a certain topic. Broker receives it, then direct it to the listening clients
+MQTT is great for IoT applications 
+    - has a very light weight client implementation, .
+    - Its message headers are very short
+    - has 3 Quality of Security (QoS) levels:
+        - QoS 0 : message is delivered at most once (so it can get lost)
+        - QoS 1: message is delivered at least once
+    - Has TLS (transport layer security), and SSL encryption. 
+    - Can choose between clean session or persistent session, after client reconnecting to a previously disconnected session
+        - clean session: when reconnected, messages published while it's offline is not available
+    - Will
+        - message to be sent after a certain time after a disconnection
+MQTT topic subscription supports wild cards:
+    - `topic/+` supports listening to `topics/x`, `topic/y`
+    - `topic/#` supports `topic/x/a`, `topic/y/b`, etc.
+    - These wild cards cannot be used when publishing
+
+When Creating an MQTT client:
+    - ServerURL, port (SSL is 8883)
+    - end point
+    - Cert, key
+    - on_connection_interrupted, on_connection_resumed
+    - client id
+    - clean_session, keep_alive_secs
+    - on_connection_success, on_connection_failure, on_connection_closed
+
+- Question:
+    ```
+    sslopts.set_trust_store("/path/to/ca.crt");
+    sslopts.set_key_store("/path/to/client.crt");
+    sslopts.set_private_key("/path/to/client.key");
+    sslopts.set_enabled_cipher_suites("TLSv1.2");
+    sslopts.set_enable_server_cert_auth(true);
+    ```
+
+./build/basic-connect --endpoint "akx2axdo1d3zl-ats.iot.us-east-1.amazonaws.com" --cert "./pcdu0/pcdu0-device.pem.crt" --key "./pcdu0/pcdu0-private.pem.key" --ca_file "./Amazon-root-CA-1.pem" --port_override 8883 --client_id "pcdu0"
+
+
+
+
+    

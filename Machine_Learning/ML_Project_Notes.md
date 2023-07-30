@@ -84,10 +84,6 @@
 
 
 ### Machine Learning Specialization on Coursera (4months)
-- And on udacity for implementation
-
-
-
 - Harjatin:
     - Robotics: dataset hard to find; Saycan: 
     - DATA; Sim2real: data problem: randomize in simulation. Learn everything (friction coeffiction,
@@ -103,7 +99,6 @@
     - Computer vision; go stores: shutdown;
     - Things took off; LLM: afterthought; Has to happen in robotics. 10x cheaper;
 
-
 - Next things in Robotics:
     - Data2Real; Machine Learning Based. Train Everything. RL - simulation will 
         - Model free RL.
@@ -111,3 +106,22 @@
             - https://www.youtube.com/watch?v=JHrlF10v2Og&list=PL_iWQOsE6TfX7MaC6C3HcdOf1g337dlC9
 
     - Harjatin: track record. Open Source everything you make: github, blog post;
+
+### Reinforcement Learning: 
+Check here:
+- Schedule: https://web.stanford.edu/class/cs234/
+- Solution: https://github.com/tallamjr/stanford-cs234/tree/master/slides
+- Sample implementation https://github.com/zlpure/CS234/blob/master/assignment1/vi_and_pi.py
+1. July 27 - 29: 
+    - Finite MDP Lecture, https://github.com/tallamjr/stanford-cs234/blob/master/slides/lecture02.pdf
+        - Take notes
+        - Read the material
+        - Homework
+1. July 30 - 31:
+    - Frozen Lake Implementation
+    - Organize the MDP notes.
+1. Aug 1- 4:
+    - Problem Session
+
+
+
