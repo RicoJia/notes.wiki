@@ -324,7 +324,40 @@ When Creating an MQTT client:
 
 ./build/basic-connect --endpoint "akx2axdo1d3zl-ats.iot.us-east-1.amazonaws.com" --cert "./pcdu0/pcdu0-device.pem.crt" --key "./pcdu0/pcdu0-private.pem.key" --ca_file "./Amazon-root-CA-1.pem" --port_override 8883 --client_id "pcdu0"
 
+========================================================================
+## MODBUS 
+========================================================================
+guide: https://www.debugself.com/2020/01/01/modbus_guide/
+1. 3 main types of Modbus interfaces: ASCII, TCP/IP (over ethernet), RTU (over RS-232, 485).
+    - RS-232 is older, and only meant for point-point, short range. RS-485 is point-multiple point, long range
+    - Represent binary as hex, as it's easier to read
+    - in Modbus ASCII, hex number `0F` will be represented as "0" and "F" (2 chars, so 2 bytes), then being sent over. Modbus RTY will just do `0F` in 1 byte binary. 
+1. Modbus RTU: (remote terminal unit)
+    - Master initiates: |Address of Slave, 1B|Function Code (action being take, read or write) 1B| number of data | required data (nB) | CRC low byte, CRC high Byte|
+        1. address 1B + 3.5 byte time gap. This time, all slaves will decode and see if this is sent to them
+        1. 
 
+1. 4 types of registers (Data types). Each type of register's address starts from 0, so writing to them individually doesn't affect them
+    1. Coil - aka bit (coil on a relay switch), R/W
+    1. Discrete input - 1bit, read only
+    1. input registers - 16bits, read only
+    1. Holding register, 16 bit, read write
+
+1. Funciton codes (1byte): specify which operation to be done on which registers. E.g,
+    - Public ones, defined in modbus manual
+        - 0x01, batch reading register 0 (coils)
+        - 0x02, batch reading register 1 (discrete input digits)
+        - ...
+    - User defined ones: see register map
+
+1. PDU (Protocol Data unit): function code + payload
+    - Request: start address and count of registers
+    - Response: each register's data is packed into 2 bytes. first bytes are high, seconds bytes are low.
+    
+
+1. Modbus RTU over TCP/IP:
+no more slave address, and CRC, but with function code and payload. Because TCP already handles the two for you.
+    - Modbus is half duplex (one person can talk at a time, 半双工), but TCP is full duplex (全双工)
 
 
     
