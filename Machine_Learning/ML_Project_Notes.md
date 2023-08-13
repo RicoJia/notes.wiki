@@ -117,11 +117,16 @@ Check here:
         - Take notes
         - Read the material
         - Homework
-1. July 30 - 31:
-    - Frozen Lake Implementation
+1. July 30 - 31: (Actually: July30 - Aug 5, 4 days late)
+    - Frozen Lake Implementation 
     - Organize the MDP notes.
-1. Aug 1- 4:
-    - Problem Session
+    - Lessons Learned:
+        - FIFA game was a huge distraction. (1-2 days)
+        - 1 day spent on debugging and solving Julia Import problems.
+1. Aug 5-6:
+    - Model Free methods, notes
+1. Aug 13-15, 15-17:
+    - Model Free Assignments
 
 
 

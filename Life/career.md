@@ -271,6 +271,21 @@ The role is between product manager and engineers. Planning -> Dependency Manage
         - circadian rhythm; sleep schedule;
         - leaning behavior choices; software architecture design, natural language processing
 
+### Feedback of Project Blackberry
+    - In general I'm happy to hear the discussion points at the meeting!
+        - I think the ambition to become a unicorn is exciting. This sounds like a good goal for a successful start up
+        - Project blackberry is ambitious, but a reasonable step towards higher levels of autonomy we try to reach
+        - Vivian spent a few slides talking about communication. I think creating a culture of sharing achievements, and trusting others to fix problems together is really key.
+        - We have achieved a lot! (doors, elevators are not easy tasks)
+        - It's great that we are actively summarizing our learned lessons. In Q1, we learned that:
+            - a major feature rollout takes a lot of coordination to interrupt regular services
+            - Simple vs complex sites ratio estimation was off originally.
+            - Time of day is vastly in our favor
+            - Hardware reliability can shift a site's readiness greatly
+        - To mitigate cash burn, we introduced project blackberry (establish remote ROC station at hospitals). CRT (Clinical Robot Technician). I think this is a smart move: providing more incentive for people, while reducing our cash burn.
+
+
+
 ### Coffee Chats
 - Peter: Too young for the job; interview for job in columbus. Book Loft: bookstore
 - Marcel: amazon robotics; 11 month contract; massachutes; grilling at amazon, warehouse robots at work walkways AMR. Robot arm;

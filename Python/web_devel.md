@@ -228,7 +228,10 @@
     - People's linked in updates
     - React front end, node backend
 - Regular courses 
-- JS up & going, JavaScript Good Parts
+    - Node backend? Swagger? Curl API in node?
+    - React front end?
+    - SQL? Deploy the service on server?
+    - JS up & going, JavaScript Good Parts
 ### Stage 3
 - JERJ Robotics 
 

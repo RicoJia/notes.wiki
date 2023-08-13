@@ -38,25 +38,6 @@ flowchart LR
         - Javascript: powerful, supports gadgets without reloading pages, etc.
     - mozilla dev tools: <F12>, then you can edit on the page. refresh the page then they will come back
 
-3. HTTP Request: top of tcp/ip. 
-    - GET has everything in HTTP header, for queries, no side effects. Can be saved by browser
-        2. GET ```curl http://10.0.1.85/L``` is doing GET /L```
-    - HEAD: ask for header of a page.
-    - POST has content in HTTP content, for changing something on the server. Cannot be saved by browser, so safer
-    - PUT: ask the server to replace something, with the content
-    - DELETE: delete a page
-
-3. what is a socket?
-	1. an "endpoint" (**end point is not a networking term**) of a bi-directional inter-process communication flow. 
-    2. an endpoint = IP address + port number. A socket is bound to an endpoint. 
-        - IP address is 4 bytes. 
-        - Every TCP has 2 endpoints (does that mean I need to create 2 sockets??)
-            -A: true, your lib creates 1 endpoint for a TCP socket . But the endpoint at the client's side is implemented by them. Additionally, you're using ServerSocket, which implements a socket servers can use to listen on a port and accept connections.
-
-        - Once we accept a connection, a new socket is created bound to the same local point, and has a remote endpoint set to the client address and port. 
-        - Can we connect this to the web? 
-            - A: unless you use URL sockets, which is a related class. 
-        - Make sure your socket doesn't clash with other nodes. 
 4. Ip address is part of TCP/IP protocol. TCP is transmission control protocol, IP is internet protocol. 
     1. An IP address can be public, assigned by ISP, or private, assigned by router. 
         - ```192.168.x.x``` is the "localhost" of a server on the same network
@@ -70,6 +51,38 @@ flowchart LR
         - A loop back test is used to test if the device can send/receive signals, for hardware failures. 
         - It's always 127.0.0.1, which is called localhost during web server setup. (the local machine)
         - It's not the address your computer uses to communicate with other machines. 
+1. Half duplex, full duplex, multiduplex
+    - HTTP is half duplex. 
+
+1. Polling: client periodically asks the server for updates. HTTP 1/2 has persistent connection that last for a few request-responses. THe server will send a response back, but for updates, client still needs to poll.
+    - short polling: if no updates from server, server won't hold it
+    - long polling: if there are updates, then server will hold it
+    - Websocket is Full duplex is full bidirectional, with a long-lived connection. so once there's an update, the client gets it immediately. No more polling
+
+### Protocols
+1. HTTP Request: top of tcp/ip.
+    - GET has everything in HTTP header, for queries, no side effects. Can be saved by browser
+        2. GET ```curl http://10.0.1.85/L``` is doing GET /L```
+    - HEAD: ask for header of a page.
+    - POST has content in HTTP content, for changing something on the server. Cannot be saved by browser, so safer
+    - PUT: ask the server to replace something, with the content
+    - DELETE: delete a page
+
+1. what is a socket?
+	1. an "endpoint" (**end point is not a networking term**) of a bi-directional inter-process communication flow.
+    2. an endpoint = IP address + port number. A socket is bound to an endpoint.
+        - IP address is 4 bytes.
+        - Every TCP has 2 endpoints (does that mean I need to create 2 sockets??)
+            -A: true, your lib creates 1 endpoint for a TCP socket . But the endpoint at the client's side is implemented by them. Additionally, you're using ServerSocket, which implements a socket servers can use to listen on a port and accept connections.
+
+        - Once we accept a connection, a new socket is created bound to the same local point, and has a remote endpoint set to the client address and port.
+        - Can we connect this to the web?
+            - A: unless you use URL sockets, which is a related class.
+        - Make sure your socket doesn't clash with other nodes.
+
+1. RTP, RTSP, TCP
+RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles synchronization of media streams, identifying lost packet (there's a packet number to each packet). RTP can be transmitted over UDP or TCP
+
 ### ref: 
 1. https://www.eet-china.com/mp/a46691.html
     - http 权威指南 / 第1~5章

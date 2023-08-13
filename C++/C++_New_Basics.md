@@ -1,5 +1,5 @@
 1. Basics
-    1. C++ 11 aka ```c++0x```
+    1. C++ 11 aka `c++0x`
     2. goals: fast, do things right; statically type safe; no resource leaks
         - So we have range checks, RAII, nullptr check, dangling pointer check
         - Hard real time programming can't use dynamic allocation freely
@@ -9,6 +9,7 @@
         - ```g++ -I /ABSOLUTE_PATH_TO LIB ```
     4. Nice resources: 
         - https://cppinsights.io/
+    1. Function prototype vs signature: signature = param types + return types; prototype = signature + function name (but no function body) 
 
 2. Compilation
     1. optimization
