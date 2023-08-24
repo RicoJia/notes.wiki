@@ -132,7 +132,20 @@
 1. Header and multiple definitions 
     - a cpp file will become an ```.o``` file, which will become a translational unit of itself. To make a final executable, multiple translational units will be linked together.
     - if two ```cpp``` files include the same header file, the include guard will prevent each single cpp file from including the the header file twice, but it doesn't do anything for linking. 
-    - However, if you define your **class member functions inside the function body, with the declaration**, then compiler will see it as inline functions, which is okay. Also, you can declare your enum class with its definition as well. 
+        - In hfile, `void foo()` will be linked twice, that's multiple definition error
+        - In hfile, `inline void foo()` will be copied to the two translational units. 
+        - This is **one definition rule**: (ODR)
+
+    - **class member functions inside the function body, with the declaration**, then compiler will see it as inline functions, which is okay. Also, you can declare your enum class with its definition as well. 
+        ```cpp
+        // header.hpp
+        class Foo(){
+            // this is ok
+            void foo(){
+            }
+        }
+        
+        ```
 
 2. The multiple Definition Error
     1. check include guard
