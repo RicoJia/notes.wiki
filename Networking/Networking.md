@@ -48,6 +48,8 @@ flowchart LR
     2. **a switch is faster than a router** 
     3. Lo
         - In ifconfig, lo means "loopback interface", which is the physical connection bw the device with itself or another device of the same type. 
+            - 127.0.0.1 is called the "loop back" address. No external machine can be connected to that
+            - 0.0.0.0 is accessible to all external machines
         - A loop back test is used to test if the device can send/receive signals, for hardware failures. 
         - It's always 127.0.0.1, which is called localhost during web server setup. (the local machine)
         - It's not the address your computer uses to communicate with other machines. 
