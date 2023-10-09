@@ -5,7 +5,7 @@
     - XYZ (x pointing forward, mobile vehicle)
     - ZYX (z pointing forward, gripper)
 
-2. Angular Velocity ```R_dot = w x R```
+2. Angular Velocity `R_dot = w x R`
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/143315025-4a60f5ba-b03b-40be-a919-58d3774ef734.JPEG" height="400" width="width"/>
     </p>
@@ -15,7 +15,7 @@
         <img src="https://user-images.githubusercontent.com/39393023/143718806-847d20da-0b85-467c-9887-dd6137c81216.png" height="100" width="width"/>
         </p>
 
-3. Another way to prove ```R_dot = w x R``` due to rotation is from rodrigue's formula, ```R = e^(w theta)```. Notice the use of skew-matrix
+3. Another way to prove `R_dot = w x R` due to rotation is from rodrigue's formula, `R = e^(w theta)`. Notice the use of skew-matrix
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/143374609-3076ce2b-f79a-4c96-b69a-59eb71ea00f5.jpeg" height="400" width="width"/>
     </p>
@@ -103,7 +103,6 @@
 
                 - In update:
                     - Check condition(blackboard). If success, then try checking success_write if defined. Else, try failure_write 
-
             ```
     3. composites: Selector(Fallback), Sequences, Parallels
         - Selector: keeps going until one succeeds
@@ -285,12 +284,27 @@
         ![v2-c00760df5cc59d02d573b7539feca8ea_1440w](https://user-images.githubusercontent.com/106101331/188288653-a6de5682-d43c-46b7-b721-efdf22cc3d90.jpg)
         ![v2-3fe25632e7e1f6706a4ff4223e016f23_1440w](https://user-images.githubusercontent.com/106101331/188288656-a1f6d16c-b3ba-4983-98c1-34550d601ce6.jpg)
 
-### Sensors 
+========================================================================
+## Sensors  
+========================================================================
+ 
 1. torque sensor: there are two types: using "serial elastic actuator" (联动轴) and emasure angular differences, or measure strain with resistive strain gauge
     <p align="center">
     <img src="https://user-images.githubusercontent.com/39393023/166487015-78e6c9d1-7c73-44eb-8820-91e65d115d85.jpg""" height="500" width="width"/>
     </p>
-    
+2. LIDAR technology
+    - Tech
+        - HDDM: high definition distance measurement; 1.5km retro-reflective tape
+        - Laser (Light Amplification by Stimulated Emission of Radiation) can operate in IR range.
+        - Sick: tim571, 0.05m - 25m, Hokuyo: 10m
+    - diffuse reflectors, like matte surface, or reflective tape, scatter light in many directions
+    - specular reflectors, like a mirror, reflect infrared in different angles. So you may not get a signal at all.
+    - glasses, light rays can be refracted and bend light travel paths
+3. Ethernet cable is better than USB:
+    - more physically robust
+    - More robust in electrically noisy env
+    - faster speed: Ethercat can do real time. USB3.1 10Gbps, 3.2 20Gbps; ethernet: 10, 25, 40, 100 Gbps
+    - Power over Ethernet
 
 ========================================================================
 ## 3D Printing 

@@ -141,7 +141,7 @@
     - My piece is that ... 
     - Gitlab math is pretty next level
     - Take a bit of a tangent
-    - 
+    - inordinately: excessively
 
 
 

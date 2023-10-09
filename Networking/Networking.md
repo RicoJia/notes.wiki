@@ -374,3 +374,13 @@ no more slave address, and CRC, but with function code and payload. Because TCP 
 
 
     
+========================================================================
+## AWS VPC, EC2
+========================================================================
+1. VPC is like a parking log
+    - each section of the VPC is a **subnet**
+    - a subnet can have a public facing route
+    - Availability zone: choose your data center?
+
+2. How to create a VPN server: t2 micro
+

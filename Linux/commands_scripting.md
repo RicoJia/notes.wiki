@@ -258,6 +258,9 @@
     ```
     - ${OPTIND}: index of the **next argument to be read, starting at 1**.
       
+6. `df`: disk free. check disk space usage.
+
+
 ========================================================================
 ## Math and Find
 ========================================================================

@@ -227,7 +227,7 @@ Resources:
     - ```git push -u```: -u is to make sure the branch on the remote host will be tracked, so git pull will work seamlessly. 
     - ```git push origin --delete name```, delete remote branch
 
-6. git add: 
+5. git add: 
   ```
     git add . is dangerous
     git add -p file  # you can incrementally add files 
@@ -277,6 +277,10 @@ Resources:
                     ```
                     fatal: 'git status --porcelain=2' failed in submodule nonros/scheduler
                     ```
+    - git submodule sync
+        1. submodule host url changes 
+        2. update local `.gitmodules` for the url
+        3. run `git submodule sync` to update the local configs
 
 
 9. To download a concrete branch, first ```git checkout -b```, then git pull
