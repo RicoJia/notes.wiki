@@ -24,7 +24,7 @@
         ```
     - If a page takes too long to load: then may flask returns EOF
 
-2. Get VS Post
+2. [HTTP request and reponse](https://github.com/RicoJia/notes/blob/master/examples/node_js_examples/hello_world_ts/error_filters.ts#L19). Get VS Post
 
     - Post: Change part of the server
     - When you refresh your page, you actually submits the form
@@ -46,6 +46,7 @@
     - This is in contrast to OOP
     - Reactive Programming: asynchronous data, event driven, of-course
         - stream: ongoing sequence of data, like ros subscription, it's reactive. In games, there's double buffering. You can async buffer another frame, then swap it
+
 5. Model, Controller, View
     - Model: business logic
     - View: HTML code
@@ -65,7 +66,10 @@
     ```
 
 8. Error Codes:
-    - 2xx are successful. 4xx are client errors (401 unauthorized, 403 no access); 5xx is server error
+    - 2xx are successful. 4xx are client errors (401 unauthorized, 403 no access, 404 not found); 5xx is server error
+    - Forbidden Exception (you simply don't have permission)
+    - Bad Request (if part of your request is missing) 
+    - Not found: resource not available
 
 ========================================================================
 ## HTML: hyper text transfer protocol
@@ -330,3 +334,11 @@
     1. Modify `liftnet-config.entity.ts`
     2. do "migrate:create". 
     3. Append description to the end of the migration file
+
+========================================================================
+## Common Practices
+========================================================================
+1. Env vars:
+    1. `env.example`
+    2. `npm run setup` generates `.env`, which copies the env example there
+    3. put env vars there.

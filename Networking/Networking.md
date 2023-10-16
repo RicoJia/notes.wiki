@@ -38,6 +38,13 @@ flowchart LR
         - Javascript: powerful, supports gadgets without reloading pages, etc.
     - mozilla dev tools: <F12>, then you can edit on the page. refresh the page then they will come back
 
+2. Networking Basics
+    - Lan (local area network) vs WAN (wide area network)
+    - NAT: network address translation: rerouting packets to a routing server
+        - usually in physical lan, route requests from one IP to corresponding backend server
+    - MAC (Medium Access Protocol): distinguish specific devices; Each device has a unique address
+    - SSH is on application layer
+
 4. Ip address is part of TCP/IP protocol. TCP is transmission control protocol, IP is internet protocol. 
     1. An IP address can be public, assigned by ISP, or private, assigned by router. 
         - ```192.168.x.x``` is the "localhost" of a server on the same network
@@ -244,6 +251,48 @@ RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles sy
 	app.port(18080).multithreaded().run();
 	```
 
+========================================================================
+## AWS VPC, EC2
+========================================================================
+### Basics
+1. VPC is like a parking log
+    - each section of the VPC is a **subnet**
+    - a subnet can have a public facing route
+    - Availability zone: choose your data center?
+    - 2 types
+        - site-to-site (connect remote offices to corporate network),
+            - VPN connect the robot and the laptop;
+        - client-to-client
+            - client VPN: single client, need VPN client
+                - client endpoint: https://us-east-2.console.aws.amazon.com/vpc/home?region=us-east-2#CreateClientVpnEndpoint
+                - https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html#what-is-limitations
+                - VPN pricing: https://aws.amazon.com/vpn/pricing/#AWS_Client_VPN_pricing
+
+2. VPN server: t2 micro is free tier (Can allow 2 machines max) 
+    1. Set up an Amazon VPN server. [video](https://www.youtube.com/watch?v=KqjC9HDIuWo)
+        - Getting into ssh server: `sudo ssh -i "vpn.pem" openvpnas@ec2-3-22-234-161.us-east-2.compute.amazonaws.com`
+            - `vpn.pem` should be downloaded there.
+        - Choose "use routing" instead of "use NAT" 
+        - In `advanced VPN settings`, enable `Inter-Client Communication`
+    2. On client computers: [Install Client](https://community.openvpn.net/openvpn/wiki/OpenVPN3Linux?_ga=2.78629399.2042198401.1697082600-120749110.1697082600&_gl=1*1jlya1d*_ga*MTIwNzQ5MTEwLjE2OTcwODI2MDA.*_ga_SPGM8Y8Y79*MTY5NzA4NTAwNS4yLjEuMTY5NzA4NjU4MS4wLjAuMA..)
+        ```
+        sudo wget https://swupdate.openvpn.net/repos/openvpn-repo-pkg-key.pub
+        sudo apt-key add openvpn-repo-pkg-key.pub
+        ```
+    3. How to connect
+        1. Go to [EC2 AWS Console](https://us-east-2.console.aws.amazon.com/ec2/home?region=us-east-2#InstanceDetails:instanceId=i-0d24ca8ee730a9a8c)
+        2. find Public IPv4 Address, under `EC2->Instances->i-0d24ca8ee730a9a8c`
+        3. Admin: `https://3.22.234.161:943/admin`. username is `openvpn`
+        4. For client, do `https://3.22.234.161:943/`, username is also `openvpn`
+        5. On local machine, `openvpn3 session-start --config profile-4.ovpn`
+        6. To Disconnect: `openvpn3 session-manage --session-path /net/openvpn/v3/sessions/3d98ca84sd46cs437ds9b80s5484f1bc6726 --disconnect`
+            - or `openvpn3 session-manage --session-path $(openvpn3 sessions-list | grep "Path" | sed 's/Path://g') --disconnect`
+    4. How to connect on rpi: 
+        - [Install OpenVPN](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwiD8rHI_vCBAxUfmGoFHVYNCRgQFnoECA0QAw&url=https%3A%2F%2Fwww.ovpn.com%2Fen%2Fguides%2Fraspberry-pi-raspbian&usg=AOvVaw3ArArfzNAhJGrEicmeXc2j&opi=89978449)
+        - Get the openvpn profile.
+        - `sudo openvpn --config profile-4.ovpn`
+
+
 ### Flask
 1. MVC: model is database, V is view (rendering views), C is controller (business logic)
 ========================================================================
@@ -274,6 +323,15 @@ RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles sy
 7. Physical Layer: network card
 
 - **Worth mentioning that TCP/IP predates OSI, so it uses Internet Protocol Suite. Just a different partitioning of things**
+
+- each network is isolated from each other. Inside each network, addresses are unique.
+    - To connect different subnet, we have NAT (Network Address Translation)
+    - I.e., 192.168.0.1 can be in every single subnet
+- IPV4 vs IPV6:
+   - IPV4 192.168.0.1 is IPV4, 1100 0000 - 1010 1000 -  0000 0000 - 0000 0101 (32 bits)
+   - Where as IPV6: 12 03-8f e0 - fe 80 - b897-8990-8a7c-99bf-323d... (128 bits)
+- subnetting:
+   - ```192.168.0```, ```192.168.1``` are subnets. then you have the hosts.
 
 ========================================================================
 ## Commandline tools
@@ -376,13 +434,3 @@ no more slave address, and CRC, but with function code and payload. Because TCP 
 
 
     
-========================================================================
-## AWS VPC, EC2
-========================================================================
-1. VPC is like a parking log
-    - each section of the VPC is a **subnet**
-    - a subnet can have a public facing route
-    - Availability zone: choose your data center?
-
-2. How to create a VPN server: t2 micro
-

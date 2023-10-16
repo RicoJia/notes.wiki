@@ -382,7 +382,7 @@
 
 3. awk: cut cannot handle delimiters with multiple chars
     - basic usage: 
-        - ```$awk '{print $1}'```  print the first "column" of the whole sentence, before space
+        - ```$awk '{print $1}'```  print the first "column" of the whole sentence, **the natural delimeter is space** 
         - ```echo "1,2,3" | awk -F ',' '{print $2"  ,"$3'}' # field_1, field_2, field_3```    
         - ',' is the delimiter, {} is actions, "   ," is what to print instead of the input delimiter. 
         - Natively, cut keeps the delimiters, but awk prints spacing.  
