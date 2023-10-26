@@ -52,7 +52,8 @@
 7. Networking
     - netstat: shows ports, like TCP, UDP ports . Use netstat -nutl | grep -Ev "FIRST LINE"
 8. Reloading a bash file
-    -  . ~/.bashrc
+    -  `. ~/.bashrc`
+    - If you have `.bash_aliases`, they need to be sourced explicitly
 
 ### Misc Commands            
 1. zip & unzip

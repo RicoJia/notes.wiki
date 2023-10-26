@@ -313,7 +313,7 @@ docker exec -it --user root omnid_dockint /bin/bash
     5. VOLUME: sets a disk share
     6. COPY: creates files from disk into image
     7. LABEL: maintainer of the image. old way is "MAINTAINER"
-    8. ENV: environment variable to a container.
+    8. ENV: environment variable to a container. [Dream Mobile Platform Example](https://github.com/RicoJia/The-Dream-Robot/blob/master/src/dream_mobile_platform/Dockerfile#L36-L37). It can persist across images.
     9. ENTRYPOINT: decides what executable to run when container starts. 
         - should be at the end of the docker files
         - CMD will follow it to **specify the args to the executable**
