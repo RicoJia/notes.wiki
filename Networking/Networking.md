@@ -1,14 +1,6 @@
 ========================================================================
 ## Learning Path
 ========================================================================
-```mermaid
-flowchart LR
-    html/css
-    -->基础Dom
-    -->编程原生JS
-    -->学习JQuery,EasyUi,AngulaJS
-    -->Flask;
-```
 - Books: [If you are looking for intro, these Zhihu posts are good][1]
     - flask webdevelopment 
         - Templates (HTML code with logic)
@@ -307,6 +299,7 @@ RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles sy
 4. Transport Layer
 	- packages, addresses, sends data from session layer (TCP, UDP is here)
 	- Firewall 
+    - TLS, transport layer protocal is a successor to SSL. Has digital certs: authenticate server, HTTPS (HTTP secure) is over TLS
 
 5. Network Layer: main purpose: finds the way thru. 
 	- routes: finds how to get the packet to the socket. Then frame it, and reassemble packets of data (so it will become a complete packet again)

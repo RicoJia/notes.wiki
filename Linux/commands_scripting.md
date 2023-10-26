@@ -231,31 +231,32 @@
        echo "SOMETHING" | sudo tee -a /etc/hosts   #use tee instead
     ```
 5. **getopts**
-    ```bash 
-    while getopts 'vl:s' OPTION 
-            #1. getopts are used more often, '' is optional, h: means argument is following. OPTION will store the current option, a built-in OPTARG will store the argument. 
-            #2. Also, use a while loop to parse all arguments.  
-            #if an Option is not there, OPTION will have a random char.
-        do 
-        case ${OPTION} in
-            v)
-                echo "VERBOSE"
-                ;;
-            l)
-                PASSWORD_LEN=${OPTARG}
-                echo "now length is ${PASSWORD_LEN}"
-                ;;
-            s)
-                echo "SPECIAL CHAR"
-                ;;
-            ?)  #? is for one single character. 
-                echo "Please supply valid options" >&2  #send this to STDERR
-                exit 1
-                ;;
+    - [Example in dream byobu](https://github.com/RicoJia/The-Dream-Robot/blob/master/src/dream_mobile_platform/scripts/dream_byobu#L18)
+        ```bash 
+        while getopts 'vl:s' OPTION 
+                #1. getopts are used more often, '' is optional, h: means argument is following. OPTION will store the current option, a built-in OPTARG will store the argument. 
+                #2. Also, use a while loop to parse all arguments.  
+                #if an Option is not there, OPTION will have a random char.
+            do 
+            case ${OPTION} in
+                v)
+                    echo "VERBOSE"
+                    ;;
+                l)
+                    PASSWORD_LEN=${OPTARG}
+                    echo "now length is ${PASSWORD_LEN}"
+                    ;;
+                s)
+                    echo "SPECIAL CHAR"
+                    ;;
+                ?)  #? is for one single character. 
+                    echo "Please supply valid options" >&2  #send this to STDERR
+                    exit 1
+                    ;;
 
-        esac
-    done
-    ```
+            esac
+        done
+        ```
     - ${OPTIND}: index of the **next argument to be read, starting at 1**.
       
 6. `df`: disk free. check disk space usage.
@@ -299,8 +300,15 @@
     - for docs, pipe them into less, aka a (pager): can do searches, etc. 
         
 ========================================================================
+
 ## Word Processing
+
 ========================================================================
+
+### heredoc
+heredoc is a multi-line function - it's treated as a separate file.
+[dream byobu example](https://github.com/RicoJia/The-Dream-Robot/blob/4fef05bbc541acc06d27740c309f8485fcb740a1/src/dream_mobile_platform/scripts/dream_byobu#L6)
+
 ### sed (Stream Editor), tr
 1. Stream: text from one process to another thru pipe; one file to another thru redirect; one device to another. 
     - Standard input is standard input stream
@@ -414,9 +422,13 @@
     - -c count how many are unique. 
 5. wc: word count
 6. ```du -ch *08-Mar*``` is to find the total size of certain files
+
 ========================================================================
-## Control Flow 
+
+## Control Flow
+
 ========================================================================
+
 1. case
     ```bash
     case ${1} in
@@ -555,6 +567,7 @@
 ## Reminders
 ========================================================================
 1. condition: ```if [-n "$NULL_STRING"]```: returns true if string is NOT null.  ```if [-z $NULL_STRING]``` returns true if string is Null 
+    - `[[ -d FILE_PATH ]]` if file path exists
 
 2. condition truly is: ```if return_value```: ```if groups $USER | grep -q docker; then ...``` is totally valid. ```grep -q docker``` returns 1 if keyword is found. ```-q``` means quiet
 

@@ -14,6 +14,9 @@
         ```
 
     - User can see the cookie content!
+
+2. Session is multiple HTTP transactions, where you can share data across multiple transactions.
+    - can reuse session for http requests. Can get session ID. [Example](https://github.com/RicoJia/notes/blob/master/examples/python_examples/context_lib_examples.py#L7)
     - Per session, Permanent (before the browser is closed), or after the browser is closed
         - `Flask.session` is dict like object
     - Example
@@ -65,11 +68,12 @@
     }
     ```
 
-8. Error Codes:
+8. Error Codes, status code:
     - 2xx are successful. 4xx are client errors (401 unauthorized, 403 no access, 404 not found); 5xx is server error
     - Forbidden Exception (you simply don't have permission)
     - Bad Request (if part of your request is missing) 
     - Not found: resource not available
+    - [Funny cat pics for status code](https://http.cat/)
 
 ========================================================================
 ## HTML: hyper text transfer protocol
@@ -284,6 +288,20 @@
 2. Nodes: virtual machines. They can be the same physical servers as well
 3. cluster: Nodes are grouped together there
 4. Control plane: controls k8s clusters
+
+### State
+We have three more layers 
+    1. (Route 53, DNS resolver). Route 53 is not free.
+    2. NLB (network load balancer), can fail, 1 or 2 failures per year), 
+        - whitelisting happens here
+        - Layer 4: TCP/UDP ports loadbalancing. Layer 5 manages sessions to connect to different devices
+        - TLS
+    3. Ingress controller (Nginx docker container) 
+        - ingress is to direct external traffic to correponding services
+    4. Kubernetes (pod): in front it, they may return HTML. So, do not believe the response is the one you intentionally want get. Have a header check.
+    5. On the robot -> remote access point -> AT&T hospital network -(Bi-directional VPN authorization)-> AWS
+
+
 
 ========================================================================
 ## Syllabus
