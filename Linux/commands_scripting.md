@@ -97,7 +97,7 @@
           ls -l !$  #!$ is FILE here.
         ```
 
-7. cat
+7. cat (display file on stdout. But can be used to redirect file, too)
     - ```cat file1 >> file2 (file direction)``` will append to file2
     - ```cat file1 > file2 (file direction)``` will overwrite to file2
 
@@ -262,6 +262,9 @@
       
 6. `df`: disk free. check disk space usage.
 
+7. `here document?` 
+    - in many shell scripting languages
+    - section of code, treated like text
 
 ========================================================================
 ## Math and Find

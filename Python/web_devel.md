@@ -71,8 +71,11 @@
 8. Error Codes, status code:
     - 2xx are successful. 4xx are client errors (401 unauthorized, 403 no access, 404 not found); 5xx is server error
     - Forbidden Exception (you simply don't have permission)
-    - Bad Request (if part of your request is missing) 
-    - Not found: resource not available
+    - HTTP code 500 vs 400x
+        - 400: the client's fault
+            - Bad Request (401) (if part of your request is missing) 
+            - Not found (404): resource not available
+        - 500: request is valid, but file system is causing issue; database cannot respond
     - [Funny cat pics for status code](https://http.cat/)
 
 ========================================================================

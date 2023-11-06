@@ -284,9 +284,14 @@ RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles sy
         - Get the openvpn profile.
         - `sudo openvpn --config profile-4.ovpn`
 
+========================================================================
+## Edge Server, K8S 
+========================================================================
+Whole Process
+    1. edge device: car with 50 CPU, with quite some computing power
+    2. edge server: IT equipment to monitor production process. Talk to many edge devices. Each is run in containers. (distributed by K8S)
+    3. security matters, because edge server is not in our central datacenter
 
-### Flask
-1. MVC: model is database, V is view (rendering views), C is controller (business logic)
 ========================================================================
 ## OSI model (Open System Interconnect)
 ========================================================================

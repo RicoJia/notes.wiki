@@ -142,7 +142,7 @@
     - Avoid chasing the ghost: low-impact, high effort items (you're so familiar with it, but this is not what brings you the most benefit)
         - know the status quo first.
         - Know that success may not get attributed to you.
-    - Existential issues: financial 
+    - Existential issues: financial
 
 8. People: 
     - Serendipity is where you find most interesting opportunities. So be out there, and do it.
@@ -151,6 +151,7 @@
         - Advice on difficult situations
         - Investors of a start-up.
     - Learn to leverage experts
+    - mentoring: **mentor people that you will work for oneday; Push them harder, treat them better; Interns I mentor**; 
 
 9. prestige
     - prestige, unfortunately, is important. FAANG, students from elite schools.
