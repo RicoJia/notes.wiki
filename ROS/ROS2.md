@@ -15,7 +15,6 @@
         - structural pattern, like you have to attach callbacks to configure a node, so the node will be configured, active, finalized. 
 3. ROS 2 Structure https://medium.com/software-architecture-foundations/robot-operating-system-2-ros-2-architecture-731ef1867776
 4. Moveit - sdf for multi-linkage
-    - Gazebo 
+    - Gazebo
     - vs Unity?
 5. Do we have a unified planning platform for robot arm and mobile platform navigation? (full rewrite)
-

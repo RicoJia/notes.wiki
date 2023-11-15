@@ -77,6 +77,8 @@
             - Not found (404): resource not available
         - 500: request is valid, but file system is causing issue; database cannot respond
     - [Funny cat pics for status code](https://http.cat/)
+        - response will be a well structured json
+    - throw an error and let the framework handle that, if any bad requests happen
 
 ========================================================================
 ## HTML: hyper text transfer protocol
@@ -301,6 +303,8 @@ We have three more layers
         - TLS
     3. Ingress controller (Nginx docker container) 
         - ingress is to direct external traffic to correponding services
+        - controller is the boundary with ingress and egress. Good idea to return a promise, because HTTP is async
+
     4. Kubernetes (pod): in front it, they may return HTML. So, do not believe the response is the one you intentionally want get. Have a header check.
     5. On the robot -> remote access point -> AT&T hospital network -(Bi-directional VPN authorization)-> AWS
 
