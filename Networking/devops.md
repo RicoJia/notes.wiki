@@ -14,6 +14,24 @@
 ========================================================================
 ## Gitlab CI 
 ========================================================================
- 
-    1. `CI_COMMIT_TAG, CI_COMMIT_BRANCH` are pre-defined.
+1. `CI_COMMIT_TAG, CI_COMMIT_BRANCH` are pre-defined.
 
+========================================================================
+## Ansible
+========================================================================
+1. Ansible Env vars:
+    1. Create liftnet_api_keys.yml
+    2. encrypt it using `ansible-vault encrypt filename`
+    3. ansible-playbook playbooks/robot_specific.yml -v -e site=$SITE -kK --limit $ROBOT 
+2. How to create API keys:
+    1. make sure you can see the `ansible-vault` password on 1password
+    2. If you are creating a yml file, do
+        ```
+        ansible-vault create <NAME>.yml
+        ```
+    3. Then, populate Yaml in the form. Or, you can take a look at existing examples, using the diligent credentials above
+        ```
+        ---
+
+        FIELD: Value
+        ```

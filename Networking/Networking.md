@@ -174,6 +174,11 @@ RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles sy
     - This is only in UDP. Everytime someone comes on, they broadcast to all machines.
         1. You can broadcast to exchange? (network switch)
 
+5. Websocket
+- If already joined a room, rejoining it will block. 
+- socket will try connecting in a lazy fashion
+
+
 ### Server
 1. Create a socket
 	```
