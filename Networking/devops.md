@@ -15,6 +15,13 @@
 ## Gitlab CI 
 ========================================================================
 1. `CI_COMMIT_TAG, CI_COMMIT_BRANCH` are pre-defined.
+2. can create a deb package. Which installs scripts to `/usr/sbin`: 
+    ```
+    driver-armhf-build:
+      script:
+        - mkdir -p ${DEB_NAME}_${DEB_VERSION}${DEB_BRANCH_SUFFIX}_${DEB_ARCH}/usr/sbin
+        - cp bash_scripts/* ${DEB_NAME}_${DEB_VERSION}${DEB_BRANCH_SUFFIX}_${DEB_ARCH}/usr/sbin/
+    ```
 
 ========================================================================
 ## Ansible
