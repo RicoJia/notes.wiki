@@ -45,6 +45,17 @@
 
 3. roslaunch me495_image_processing something.maybe you need to remap cam name. Also you need to run the bridge for seeing the image proesssing node, so run the bridge node. 
 
+4. `ros_numpy` can convert `geometry_msgs.Point, Transform...` to numpy data structures.
+    ```python
+    from sensor_msgs.msg import Image
+    import numpy as np
+    import ros_numpy
+    img_np = np.zeros((480, 640, 3), dtype=np.uint8)
+
+    # Convert NumPy array to ROS Image message
+    img_msg = ros_numpy.msgify(Image, img_np, encoding='rgb8')
+    ```
+
 5. image pipeline: activate then process the image together. **Applies to point clouds and stereo vision** 
     1. camera calibration package. Tutorals - [checkerboard](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration), [package](http://wiki.ros.org/camera_calibration). purpose: **finds the intrinsic parameters, using checkerboard and openCV?** 
         1. ```publish to /camera_info``` 
