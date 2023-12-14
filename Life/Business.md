@@ -29,3 +29,12 @@
     - GROSS margin: (revenue - cost)/revenue
     - Start up: Enterprise Application
 
+========================================================================
+## Product Ideas 
+========================================================================
+- aesthetic usability effect: if your product is beautiful, they trust it's better quality
+
+========================================================================
+## Team Management 
+========================================================================
+- What makes the best team by google: teams feel psychologically safe to contribute, without worrying about ideas being shot down
