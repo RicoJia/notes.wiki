@@ -10,7 +10,7 @@ Resources:
 ## Sample Workflows
 ========================================================================
 - Pull Request, feature branch model  
-    ```shell script
+    ```bash
        - fork the repo on github.com
        - git clone the repo
        - git checkout -b NEW_BRANCH 
@@ -21,7 +21,7 @@ Resources:
     #the pull request 
     ```
 - Fix Bugs
-    ```shell script
+    ```bash
       - git diff BRANCH1 BRANCH2
       - Then go to your branch, check out the <<<<< ==== >>>> marked lines, Edit them?
       - Add and commit
@@ -31,7 +31,7 @@ Resources:
       - git log --one line to simplify the output, see what commits there are
     ```
 - Undo undesired changes:		
-    ```shell script
+    ```bash
   	  # Before staging
   	  git stash							#temporarily store all changes somewhere else.
       or 
@@ -47,6 +47,7 @@ Resources:
 		git checkout feature
 		git merge develop
 		```
+
 - Check changes you've made
 	```bash
 	git checkout develop
@@ -84,29 +85,26 @@ Resources:
     git restore --staged dir
     ```
     - `git checkout BRANCH -- FILE_PATH`: replace `FILE_PATH` on the current branch with the on `BRANCH`
-2. delete files
-    ```bash
-    git checkout --filename   #恢复
-    git add filename    #delete filename from stage
-    ```
-3. clone a branch, or tag
+    - `-- File` indicates what follows is a file
+
+2. clone a branch, or tag
   - **git clone a branch**, ```git clone -b <branch_name> ...```
   - **clone a tag:** 
     - You might find a version in tags. ```git clone -b <tag_name> --single-branch repo```
 
-4. **Create a new branch from an exisiting branch** 
-  - ```  git checkout -b NEW_BRANCH branch2?```
+3. **Create a new branch from an exisiting branch** 
+  - ```git checkout -b NEW_BRANCH branch2?```
   - or 
     ```
       git branch NEW_BRANCH     #so please do git branch -a, not git branch a
       git checkout NEW_BRANCH
     ```
-5. rename a branch: 
+4. rename a branch: 
   ```
   git branch -m <BRANCH_NAME>
   ```
 
-6. **Undo the last changes**
+5. **Undo the last changes**
 	- ```git reset --hard HEAD~1``` remove the changes since last commit. 
 	- ```git reset --soft HEAD~1 (or SHA1)``` -- still keeps the changes. but as unstaged
 	- ```git revert``` (TODO) ,adds the unstaged changes as a new commit? (yes, but found some changes were not undone. Need further investigation)
@@ -298,6 +296,7 @@ Resources:
     - ```git --no-pager diff --name-status origin/develop``` will show on the screen what pkgs have been changed
 
 - ```git log``` : show commit history
+    - `git log --format="%aN" -- FILE_NAME` shows the authors of a `FILE_NAME`
 - ```git show FILE_NAME```: show the file content; ```git show``` just shows **files changed from the previous commits!!**
    
 ========================================================================

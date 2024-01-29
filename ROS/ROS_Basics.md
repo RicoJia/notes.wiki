@@ -65,6 +65,10 @@
     ros_utils/scripts/SimpleRoboticsPythonUtils/OtherFiles
     ```
 
+7. printing
+    - enable ros debug: you have to specify a rosconsole config file, then export it to `ROSCONSOLE_CONFIG_FILE`. 
+    [debug print set up](https://github.com/RicoJia/The-Dream-Robot/blob/dream_gmapping/src/dream_gmapping/tests/dream_gmapping_ros.test)
+
 ### Misc Commands 
 1. see all ros commands ```export | grep ROS```
 2. rosbash commands (defined in setup.bash)

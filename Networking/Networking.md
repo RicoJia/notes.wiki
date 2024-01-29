@@ -36,6 +36,9 @@
         - usually in physical lan, route requests from one IP to corresponding backend server
     - MAC (Medium Access Protocol): distinguish specific devices; Each device has a unique address
     - SSH is on application layer
+    - Network interface
+        - Could be newtwork interface card, or operating system level software. Includes virtual interfaces like loopback.
+        - Identified by a unique MAC address
 
 4. Ip address is part of TCP/IP protocol. TCP is transmission control protocol, IP is internet protocol. 
     1. An IP address can be public, assigned by ISP, or private, assigned by router. 
@@ -84,17 +87,35 @@
 1. RTP, RTSP, TCP
 RTSP controls videos streaming (like play, pause, etc.) over RTP. RTP handles synchronization of media streams, identifying lost packet (there's a packet number to each packet). RTP can be transmitted over UDP or TCP
 
-### ref: 
-1. https://www.eet-china.com/mp/a46691.html
-    - http 权威指南 / 第1~5章
-    - Unix 网络编程 / 第1~5章
-    - 网络是怎么连接的 / 第1、2、6章
-    - 深入理解 Nginx 模块;
+========================================================================
+## Networking Workflows
+========================================================================
+1. Router 
+    1. has a Route table, where to send packets to. It is a set of rules
+    2. local network VLANS (virtual local area networks, subnets)
+        - easy to find them on router
+        - ARP (address resolution protocol) scans could be only limited to the current segment. ARP scans are using.
+            - ARP: Address Resolution Protocol: Purpose: find MAC address of machine:
+                1. Two devices communicate with each other must know their MAC addresses. 
+                2. If given IP address, send an ARP request to the device to find MAC
+                    - The device can choose not to respond
+                3. If not, broadcast; then update ARP table.
+                4. It's ARP protocol, not ICMP
+            - ARP-scan is network discovery, scanning the current network segment
+        - ICMP protocol (Internet Control Message Protocol, same layer as IP), ping. Used for diagnostics, no data
+    3. A proxy: IPv6 doesn't have private address: they could be routable through: 10 years ago. only Ipv4 has private IP. private ip address is not routable
 
-5. Configure IP
-    1. https://www.cnblogs.com/freeweb/p/5335973.html
-    - Need router to be set as static.
+2. VPN-Firewall
+    - palo alto firewall is great capacity, 7000, vs Unify, by cisco, $80000. malware can reach all other devices. DNS filtering, different levels of subscriptions, come with global protect suite. Blocking other vpn tools.
+    - Split tunel
+        - specific traffic will be "routed". VPN takes over internet gateway (NAT), handling the subnet. Subnet block
 
+3. Docker Container
+    - Network is the same as the linux networking. 
+    - network resolution
+        ```
+
+        ```
 
 ========================================================================
 ## Building a Server 

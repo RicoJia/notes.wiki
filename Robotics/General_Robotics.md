@@ -355,3 +355,19 @@ http://wiki.ros.org/kobuki/Tutorials/Automatic%20Docking
     - Decorator: on high level of the stack, we need to wait for hardware to respond, etc., time spent gets lost in noise
     - If it's training, save the intermediate results in a rolling buffer (if something breaks)
 
+4. Snapshot-logger Kafka: Say we have `/point_cloud` on the robot.
+    1. serialize the message using protobuf.
+    2. ros bridge: -> kafka topics
+    3. On the server, need java to run kafka, and the zoo keeper (sync)
+    4. create kafka topic using a kafka script
+        - What does a kafka log look like? Stored as ordered, immutable partitions, which then are ordered, immutable segments in files: each segment has `.index` and `.log` Each `.log` has records `timestamp, key-value, metadata`
+        - store events as logs temporarily with a retention policy. Otherwise, you have to have a huge monolith database.
+        - timescale db to permanently store; else, Amazon S3.
+        - Can read with an `index`
+    5. Kafka consumer subscribes to the topic.
+- What you get from kafka:
+    - retention
+    - Fault tolerance
+    - Partition: a topic can be broken down to different partitions
+        - from a list of brokers, the zoo keeper elects the leader broker, the broker that handles the current partition
+        - So consumers' reading can be parallelized
