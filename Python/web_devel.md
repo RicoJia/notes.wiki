@@ -267,6 +267,24 @@
         ```
 
 ========================================================================
+## NestJS 
+========================================================================
+1. how to initialize class member variabes?
+    ```
+    export class Foo{
+        private readonly someNum: int = 0;
+    };
+    ```
+2. what is 36e5? that's 36 * 10^5
+3. How to implement a failure case in nest js successfully? 
+    - create a [custom module following this guide](https://wanago.io/2021/10/11/api-nestjs-health-checks-terminus-datadog/)
+4. Can I add `async` to a function without await? - nope. However you can silence it if you ahve a good reason
+5. How do I run a test? `npx jest TEST_NAME`
+6. Is there only 1 describe in a jest test? YEs you can have multiple
+7. In a jest test, how to post?
+    quite a few steps: TODO
+8. how to await sleep? in 1 line: `await new Promise(resolve=> setTimeout(resolve, 4000))`
+========================================================================
 ## Kubernetes
 ========================================================================
 - monolith: code in a single code base. UI, server side app, database, tight-coupling
