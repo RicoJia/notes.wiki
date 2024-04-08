@@ -22,6 +22,28 @@
     - minimal example. (short and sweet)
     - illustrative description that documents its purpose
 
+### Goals
+- Goal? Robots: navigation, and manipulation, and task management
+    - Conventional method: non-deep reinforcement learning based methods
+    - deep reinforcement learning model for those.
+    - I believe it's the right time technically, to do it.
+    - So we need to make conditions for that
+
+- Method
+    necessary to switch? Ideal.
+    Can you switch? Company?
+        - Encorporate into the company goal?
+
+- Find representative methods to work on:
+    - Nav team?
+    - Task Execution?
+
+- Find More experienced people.
+
+- Houston:
+    - Market Research? Find an AI position
+    - Remote positions? Will be tough, but could be beneficial
+
 
 ### First 90 days by Michael Watkins
 1. Big Principles
@@ -156,6 +178,12 @@
 9. prestige
     - prestige, unfortunately, is important. FAANG, students from elite schools.
     - **Accumulate each bit of prestige**
+
+10. Management problem:
+    - short attention span: have to hear a problem, and make a decision soon. But you haven't 
+    - At BART we talked about life, we had ppl from range of ages, we really have a "family vibe"
+        - Meanwhile, I didn't feel that way from Robot Software
+
 
 ## Interview Experiences
 1.  Torc Robotics 

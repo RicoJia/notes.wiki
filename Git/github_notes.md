@@ -310,8 +310,7 @@ Resources:
         - deletes a local branch
     3. ```git branch -m rico/Refactored_REST_endpoint```, change name of branch
 
-2. ```git tag```
-    1. a pointer pointing to a commit
+2. ```git tag```:  a pointer pointing to a commit
     2. ```git tag v1.0``` create a new tag
         - ```git tag v0.9 f52c633``` create a new tag on this commit
         - ```git tag -a v0.1 -m "version 0.1 released" 1094adb``` add some msg
@@ -321,6 +320,7 @@ Resources:
         - ```git push origin :refs/tags/v0.1``` delete a remote tag, you don't have to delete the local tag
     5. ```git push origin v0.1 ``` push this tag to the remote machine
         - ```git push origin --tags``` push all tags 
+        - `git push origin v0.1`: so you can push a tag successfully
 
 ## Jimmy's Github Rules
 1. Create a branch off of develop
