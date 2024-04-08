@@ -38,3 +38,4 @@
 ## Team Management 
 ========================================================================
 - What makes the best team by google: teams feel psychologically safe to contribute, without worrying about ideas being shot down
+

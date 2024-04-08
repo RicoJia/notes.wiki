@@ -23,7 +23,8 @@
     - before IPO, private companies, raise funds thru funds. 
     - After IPO, stocks are exchanged publicly, funds are raised globally
     - Public companies need to report financies, private just worries about IRS and CRA
-    - Market opens 9:00am - 3:30pm worldwide
+    - Market opens 9:00am - 3:30- https://littleosbook.github.io/
+- https://github.com/cfenollosa/os-tutorialpm worldwide
     - Price quote is what the last price was by 3:30pm. But the price is fluctuating all the time. 
 5. Stock trade: Two types of stock trades: market order, limit order
     1. market order: buy/sell shells instantly at any price depending on the last quoted price. 
@@ -98,6 +99,9 @@
 2. Treasury Fund: 国债，T bill
     
     
+========================================================================
+##  Accounts
+========================================================================
 ## Roth IRA
 - Types:
     - ETF: buying a basket of stocks, bonds, assets. Stocks and ETF's prices can fluctuate
@@ -118,4 +122,8 @@
 - ProShares Trust ProShares Short S&P 500: betting in decline in value of S&P500
 - May not track long term effects
 - VOO: the performance of the S&P 500 Index, safe
+
+## CD
+- CD account, remain untouched until may 31, expect 5% ish interest?
+- 5.12%, 8 month CD account: First 10 days. 5.25%
 
