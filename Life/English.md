@@ -14,6 +14,8 @@
     - janky
     - throw anything down (put down a meeting)
     - take a crack at a problem
+    - pithy
+
 3. "I don't think I quite understand the problem well enough yet"
     - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
     - umpteenth: many
