@@ -1,0 +1,2 @@
+- https://littleosbook.github.io/
+- https://github.com/cfenollosa/os-tutorial
