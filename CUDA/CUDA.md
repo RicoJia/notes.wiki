@@ -55,6 +55,9 @@
             __device__ __host__ void init(int _w, int _h, int _subs) {}
 
             ```
+5. [tutorial](https://zhuanlan.zhihu.com/p/34587739)
+Nice to have a "grid-stride" loop. That is, increment by a 2d-grid size. This way, you can fully expand along the number of the grid size. 
+    - Also, this can maximize memory coalescing (global memory is also allocated in a logical "grid" fashion, so if thread 0 executes 0, 1256, ... within a single warp, we can maximize the number of threads accessing the same shared memory block, which reduces number of memory loading). See [here](https://developer.nvidia.com/blog/cuda-pro-tip-write-flexible-kernels-grid-stride-loops/)
 
 ## CMake
   - For cuda, ```.cu``` file is required, so you have to build a static lib with that. (D)
