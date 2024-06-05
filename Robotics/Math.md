@@ -110,10 +110,21 @@
             $$
 
 2. Condition Number
-There're errors in modern computers. We don't want A such that a small disturb on b will cause a lot of change on C. So, we measure this: 
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/136995749-d3558e0a-8f2d-42a4-b940-074b7161376e.JPEG" height="400" width="width"/>
-    </p>
+    - Definition: largest / smallest eigen value.
+        $$
+        c = \frac{\lambda_{max}}{\lambda_{min}}
+        $$
+    - When one eigen value is 0, we have a singular matrix.
+    - Example of poorly conditioned matrix Assume we have A being nearly singular
+        $$
+        A = \begin{bmatrix}
+        2, 2.01,\\
+        2, 2.00
+        \end{bmatrix}
+        $$
+        - Then, $Ax=b$ could have very unstable $x$, where small changes in $b$ would result in huge changes in b.
+        - There're errors in modern computers. So that's bad. You can find this in Gauss Newton method.
+    - For an ill-conditioned matrix, its eigen ellipsoid is very flat.
 
 3. Cross product can be written as matrix multiplication
     <p align="center">
@@ -257,8 +268,10 @@ Problem formulation: for Gradient descent, the problem is minimization of the le
     \\
     \Delta x = -(J^TJ)^{-1}Jf(x_0), where H = (J^TJ)
     $$
-
-    - H should be positive definite, but in reality it could be semi-positive definite. So (JTJ)-1 could be unstable.This is to adjust the step size
+    - Disadvantages:
+        - H should be positive definite, but in reality it could be semi-positive definite. So (JTJ)-1 could be unstable.This is to adjust the step size
+        - As with LM, GN is sensitive to initial values.
+        - Need to calculate Jacobians.
 
 3. LM: add a regularization term to penalize on the absolute value of delta x.
     $$
@@ -276,13 +289,28 @@ Problem formulation: for Gradient descent, the problem is minimization of the le
             3. If $\rho$ is close to one, or even negative. Reject $x_{new}$, increase $\mu$: $\mu = \mu \beta$
         1. **The trust region is about assessing the agreement between the model and the actual objective function.**
 
-    - Why would regularization work?
+    - Advantage: LM is a lot more robust than GN. Why would regularization work?
         1. When $H \approx J^TJ$ is ill-conditioned, $\mu$ can stablize step size $\mu$
         2. Gradient descent is more robust but slower. Gauss-Newton is more adaptive but more unstable. The larger the $\mu$, the more "gradient descent" like behavior this indicates (that is, we don't have approximation of Hessian using $J^TJ$). It's good when we are far from a minimum. The smaller the $\mu$, then more "Gauss-Newton" like behavior is observed.
+    - Disadvantages:
+        - $\mu$ - one more parameter to tune. **In Neural Networks**, regularization parameter stays the same
 
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/147775425-0ad70fb4-d75c-4f23-82da-8a07c3386311.JPEG" height="400" width="width"/>
-    </p>
+4. Powell's DogLeg: an explicit combo of GN and gradient descent.
+    - Steepest descent: $F(x) = 1/2 |r(x)|^2$. So update would be: $\Delta x_{sd} = - \alpha J^T(x) r(x)$
+    - GN: $F(x) = 1/2 |r(x_0) + r'(x_0)\Delta x|^2$ so update would be $\Delta x_{gn} = -(J^T(x_0)J(x_0))^{-1}J(x_0)f(x)$
+    - Make update
+        - If $|\Delta x_{gn}| < \Delta_{gn}$, then $\Delta = |\Delta x_{gn}$
+        - If $|\Delta x_{gd}| > \Delta_{sd}$, then $\Delta = \Delta_{gn}
+        \frac{\Delta x_{sd}}{|\Delta x_{sd}|}$
+        - Otherwise, find $\tau$ such that $||\Delta x_{sd} + \tau(\Delta x_{gn}-\Delta x_{sd})|| = \Delta$, and set $\Delta x = \Delta x_{sd} + \tau(\Delta x_{gn}-\Delta x_{sd})$
+    - Good for scenario when Hessian as in computational cost of LM is prohibitive
+
+
+
+
+### When Could Gauss-Newton and LM go crazy
+1. when $J^T(x_0)f(x_0) = 0$, GN basically stops. That happens when we have converged, either to a saddle point, or a minimum
+2. When $J^T(x_0)J(x_0)$ is singular / near singular, the cost function $F(x_0)$ is likely in flat region, where there are infinitely many gradient directions. In that case, it's ill-conditioned (see the condition number section)
 
 ### Program
 1. ```np.polyfit``` is better than ```scipy.curve_fit(non-linear, LM)```
