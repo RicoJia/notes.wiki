@@ -77,33 +77,37 @@
             </p>
 
 ========================================================================
-## Optimization
-========================================================================
-1. Lagrange Multiplier
-    1. Geometric Intuition: the value of ```f(x,y)``` and the constraint **it must stay on** are tangent to each other.
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/122949585-670a5f00-d341-11eb-8cd1-9055c7238239.png" height="400" width="width"/>
-    </p>
-
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/122791945-509bcf00-d27f-11eb-8904-e0700dc8a7fb.jpeg" height="500" width="width"/>
-    <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
-    </p>
-
-### Convex Optimization
-1. convex function and convex set
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/144301859-649a2c21-dfdc-42b0-9398-f3490c5f6b7d.JPEG" height="300" width="width"/>
-    </p>
-
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/144301861-5fe75d24-8c8a-4952-918a-3f4f77666551.JPEG" height="200" width="width"/>
-    </p>
-
-========================================================================
 ## Linear Algebra
 ========================================================================
 1. [Good Linear Algebra Book](https://textbooks.math.gatech.edu/ila/overview.html)
+    - Differentiate Scalar w.r.t Vector:
+        - Case 1
+            $$
+            f(x) = Ax = [A_0x_0 + A_1x_1...]
+            \\
+            \frac{\partial(f(x))}{\partial(x)} = [A_0 | A_1 ...]  = A
+            $$
+        - Case 2
+            $$
+            f(x) = x^TA = [x^TA_0 | x^TA_1 ...] = [x^TA_0, x^TA_1 ...]
+            \\
+            \frac{\partial(f(x))}{\partial(x)} = 
+            \begin{bmatrix}
+            a_{0,0} & a_{1,0} ... \\
+            a_{0,1} & a_{1,1} ... \\
+            ...
+            \end{bmatrix}
+            = A^T
+            $$
+        - Case 3:
+            $$
+            f(x) = x^TAx = x_0(a_{00}x_0 + a_{01}x_1 ...) + x_1(a_{10}x_0 + a_{11}x_1 + ...) 
+            \\
+            = x_0(a_{00}x_0 + a_{01}x_1 + ... a_{10}x_1 + a_{20}x_2 ...) + ...
+            \\
+            \frac{\partial(f(x))}{\partial(x)} = [\sum_j a_{j0}x_j | \sum_j a_{j1}x_1] + [\sum_i a_{0i}x_i | \sum_i a_{1i}x_i]
+            = A^Tx + Ax
+            $$
 
 2. Condition Number
 There're errors in modern computers. We don't want A such that a small disturb on b will cause a lot of change on C. So, we measure this: 
@@ -160,85 +164,133 @@ There're errors in modern computers. We don't want A such that a small disturb o
 ========================================================================
 ## Optimization
 ========================================================================
+1. Lagrange Multiplier
+    - Goal: maximizea $f(x,y)$, where$xy+1$, given constraint $g(x,y)=c$, where $x^2+y^2=1$
+    - Geometric Intuition: the value of ```f(x,y)``` and the constraint **it must stay on** are tangent to each other. That is, a small perturbation along the constraint curve will not cause change in the value function, hence a potential extrema is achieved.
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/122949585-670a5f00-d341-11eb-8cd1-9055c7238239.png" height="400" width="width"/>
+    </p>
+
+    - So this is equivalent to: $L=f(x)-\lambda g(x)$, and get $[\frac{\partial{L}}{\partial{x}}, \frac{\partial{L}}{\partial{\lambda}}] = 0$
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/122791945-509bcf00-d27f-11eb-8904-e0700dc8a7fb.jpeg" height="500" width="width"/>
+    <figcaption align="center">Lagrange Multiplier: Finding extremas of function in a given constraint = finding where they're tangent to each other</figcaption>
+    </p>
+
+### Convex Optimization
+1. convex function and convex set
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144301859-649a2c21-dfdc-42b0-9398-f3490c5f6b7d.JPEG" height="300" width="width"/>
+    </p>
+
+    <p align="center">
+    <img src="https://user-images.githubusercontent.com/39393023/144301861-5fe75d24-8c8a-4952-918a-3f4f77666551.JPEG" height="200" width="width"/>
+    </p>
+
+
 ### Least Squares
-1. Basic Motivation
-    - To minimize the "vertical distance", i.e., distance between y, we can write in 2D 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136428699-900a995c-bb27-474a-8aca-b7697b3a37dc.jpeg" height="200" width="width"/>
-        </p>
+
+Least Squares Minimization is a standard approach for computing a set of solutions that minimizes total squared error of an "overdetermined system". An over determined system where you have more equations than unknown variables:
+    $$
+    2x + 3y = 26
+    x + y = 10
+    x - y =2
+    $$
+- Write the system of equations in 
+    $$
+    A=\begin{bmatrix}
+    2, 3, \\
+    1, 1 \\
+    1, -1
+    \end{bmatrix}
+    \\
+    x - [x,y]
+    \\
+    b = [26, 10, 2]
+    \\
+    Ax = b
+    $$
+- Solve the problems using
+    $$
+    argmin(|Ax-b|^2)
+    \\
+    x^TA^TAx - 2(Ax)^Tb + b^Tb
+    \\
+    x = (A^TA)^{-1} A^Tb
+    $$
 
 
-    - We can find the parameters, x, using derivatives: 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136427957-08775755-e462-48db-b00e-da2146fc529d.JPEG" height="400" width="width"/>
-        </p>
+6. Advantages vs Disadvantages:
+    - Advantages: native solution to linear cost function $|Ax-b|^2$
+    - Disadvantages: In large dataset, getting $A^TA$ is very expensive. Also, when there's new data coming, you can apply regularization on gradient descent easily.
 
-    - If we are lucky, the two columns of A are orthogonal, then we can directly right out the params, x, as the projection on tp the orthogonal vectors
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136428429-4a76ea67-7720-43cd-add9-f217505a0f8b.JPEG" height="400" width="width"/>
-        </p>
+### Gradient Based Optimization
+Problem formulation: for Gradient descent, the problem is minimization of the least squares problem: $|F(x)|^2$. For others, above least squares problem is for the linear case, where $F(x) = Ax-b$.
+1. Gradient Descent:
+<p align="center">
+<img src="https://user-images.githubusercontent.com/39393023/147775428-67281907-f823-46ed-914b-ebcc1bf92f9c.JPEG" height="400" width="width"/>
+</p>
 
-2. However, Vertical Distance Least-Squares are more sensitive to small shifts in parameters, when the line is almost vertical.
+- Advantages: easy to compute. For SGD, only one sample in a batch is needed. So it's fast to compute. Also, since the variance between single updates is higher than that of mini-batch gradient, we might be able to jump from one local minima to the global minimum
+- Disadvantages: oscillation near local minima. 
+    - So, momentum is added to counteract the sudden changes in gradient.
+
+2. Newton-Raphson (solution to non-linear function)
+    $$
+    f(x) = 0
+    \\
+    xf'(x_0) + f(x_0) - x_0f'(x_0) = 0
+    \\
+    x_0 = x_n - f(x_n)/f'(x_n)
+    $$
+    - This is one of the fastest converging function out there, And we are already adjusting the step size
+
+
+3. Gauss-Newton (for least squres problem, using Newton's method to get zero derivative)
+    $$
+    x = argmin(F(x)^2)
+    \\ 
+    F(x) = f(x_0) + J(x)\Delta x
+    \\
+    \frac{\partial F(x)^2}{\partial \Delta x} = 2J^TJ \Delta x + 2Jf(x_0)
+    \\
+    \Delta x = -(J^TJ)^{-1}Jf(x_0), where H = (J^TJ)
+    $$
+
+    - H should be positive definite, but in reality it could be semi-positive definite. So (JTJ)-1 could be unstable.This is to adjust the step size
+
+3. LM: add a regularization term to penalize on the absolute value of delta x.
+    $$
+    \Delta x = argmin(|f(x_0) + J(x_0) \Delta x|^2 + \frac{\mu}{2}(\Delta x)^2)
+    \\
+    \frac{\partial F}{\partial \Delta x} = 2J(x_0)^TJ\Delta x + 2J^Tf(x_0) + \mu \Delta x
+    \\
+    \Delta x = -(J^TJ + \mu I)^{-1}J^Tf(x_0)
+    $$
+    - Initialize $\mu$ to a small positive value. In one iteration
+        1. Calculate $J(x_{new})$ after the update $\Delta x$
+        1. If the expected change in f w.r.t the new change, `actual improvement of cost / predicted improvement of cost` is within a region, (trust region), we can adjust $\mu$ accordingly. A trust region fo LM, is $\rho = \frac{J(x_{new}) - J(x_0)}{\Delta x^T (J^TJ \Delta x + J^Tr)}$. 
+            1. If $\rho \approx 1 $. Then there's good agreement between the model prediction (with jacobians) and actual values. Then Accept $x_{new}$, decrease $\mu$: $\mu = \frac{\mu}{\beta}$
+            2. If $\rho$ is smaller but above a threshold, then keep the $\rho$ and accept $x_{new}
+            3. If $\rho$ is close to one, or even negative. Reject $x_{new}$, increase $\mu$: $\mu = \mu \beta$
+        1. **The trust region is about assessing the agreement between the model and the actual objective function.**
+
+    - Why would regularization work?
+        1. When $H \approx J^TJ$ is ill-conditioned, $\mu$ can stablize step size $\mu$
+        2. Gradient descent is more robust but slower. Gauss-Newton is more adaptive but more unstable. The larger the $\mu$, the more "gradient descent" like behavior this indicates (that is, we don't have approximation of Hessian using $J^TJ$). It's good when we are far from a minimum. The smaller the $\mu$, then more "Gauss-Newton" like behavior is observed.
+
     <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/136433877-46575386-bcc9-491c-b48a-036f5664a69c.JPEG" height="200" width="width"/>
+    <img src="https://user-images.githubusercontent.com/39393023/147775425-0ad70fb4-d75c-4f23-82da-8a07c3386311.JPEG" height="400" width="width"/>
     </p>
 
-3. So we have "total least squares", i.e., looking at the projection of points onto the line. 
-    - One line can be written with d, the distance
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136433881-4965d7d3-2b59-455a-976b-5c51614ad5f2.JPEG" height="400" width="width"/>
-        </p>
+### Program
+1. ```np.polyfit``` is better than ```scipy.curve_fit(non-linear, LM)```
 
-    - Technically it can be written this way
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136434152-590e4f13-53f0-4584-aead-3dc748fd72ff.JPEG" height="400" width="width"/>
-        </p>
-
-    - But we've found a way to simplify it 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136434160-47d9370d-da66-43a4-ba65-92c381a05bcb.JPEG" height="500" width="width"/>
-        </p>
-
-    - So we have a similar solution, but we need to use SVD? TODO to solve this h, which is **the eigen vector corresponding to the smallest eigen value**
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/136434164-f96e048c-5e72-4331-b947-1028752e8fa9.JPEG" height="600" width="width"/>
-        </p>
-
-4. However, **even total least squares is sensitive to outliers**. So we have **Robust Estimator**, whose error saturates for a single outlier
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/136706558-73774b65-3014-4dcf-97d8-a4d5d7821bc8.jpeg" height="400" width="width"/>
-    </p>
-    
-    - Disadvantages: sigma is really important!
-
-5. ```np.polyfit``` is better than ```scipy.curve_fit(non-linear, LM)```
-
-6. ```scipy.learn.leastsquares``` can do pretty much any levenberg-marquardt optimization. [see code](https://mmas.github.io/least-squares-fitting-numpy-scipy)
+2. ```scipy.learn.leastsquares``` can do pretty much any levenberg-marquardt optimization. [see code](https://mmas.github.io/least-squares-fitting-numpy-scipy)
     - inside it has linear and non-linear solvers
     - Note that you return residual rather than the square itself. x is (1,n) array, residual is (1,m) array
     - ```result = least_squares(FixtureCalibration.cost_func, pose, method = "trf", verbose = 2, max_nfev=30, ftol=1e-8, args=(marker_id, imgs_proj, all_detected_corners, self.camera_matrix, self.marker_size_m, P_origin_cam_dict))```
-
-### Gradient Based Optimization
-1. minimization uses gradient based methods: iteratively find a ```delta x```, using gradient. Gradient descent, Newton, Gauss-Newton, LM
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/147775428-67281907-f823-46ed-914b-ebcc1bf92f9c.JPEG" height="400" width="width"/>
-        </p>
-
-    - Gauss-Newton
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/147775427-63e81bf4-5b4b-4ff6-b141-32c3159ec68a.JPEG" height="300" width="width"/>
-        </p>
-
-    - Newton's Method: Use a second order surface to approximate
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/147775426-eabdf53a-d0af-4e58-a0e0-66260d1c1415.JPEG" height="400" width="width"/>
-        </p>
-
-    - LM: add another param ```u``` which adapts to ```(actual_step)/step```
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/147775425-0ad70fb4-d75c-4f23-82da-8a07c3386311.JPEG" height="400" width="width"/>
-        </p>
-
 ========================================================================
 ## PCA, SVD
 ========================================================================
@@ -370,4 +422,3 @@ There're errors in modern computers. We don't want A such that a small disturb o
     <img src="https://user-images.githubusercontent.com/39393023/124863635-4dd1f700-df6c-11eb-8ebb-7cc36d24a536.jpeg" height="400" width="width"/>
     <figcaption align="center">Bhattacharya Coefficient is the sum of square root of element-wise product, and is the cosine</figcaption>
     </p>
-

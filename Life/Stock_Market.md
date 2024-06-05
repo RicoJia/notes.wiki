@@ -126,4 +126,3 @@
 ## CD
 - CD account, remain untouched until may 31, expect 5% ish interest?
 - 5.12%, 8 month CD account: First 10 days. 5.25%
-

@@ -284,6 +284,12 @@
 7. In a jest test, how to post?
     quite a few steps: TODO
 8. how to await sleep? in 1 line: `await new Promise(resolve=> setTimeout(resolve, 4000))`
+9. How to run a test in nestjs?
+    - `npx jest PATH_TO_TEST` run this in node's root folder
+    - What is `jest.fn()`: it's a mock function. in `getLastUpdateTime: () => jest.fn(),` We can mock return value on this.: 
+    - In nest, how to return an optional object
+    - sleep: `await new Promise((resolve)=> setTimeout(resolve, 1000))`
+
 ========================================================================
 ## Kubernetes
 ========================================================================
@@ -385,3 +391,25 @@ We have three more layers
     1. `env.example`
     2. `npm run setup` generates `.env`, which copies the env example there
     3. put env vars there.
+
+
+========================================================================
+## Front end Testing 
+========================================================================
+1. Use selenium to simulate button clicks? 
+    - However, if you need to perform automated tests without launching a visible browser window, you can use Selenium with a "headless" browser. 
+    - For an automated test, how does it launch mbot?  (use the ECR docker)
+    - Behavior-Driven Development (BDD) basics
+        - `.feature` gherkin files, used in BDD framework like `Behave`. a feature file represent a scneario under testing
+        - `step`: defines each feature
+        - `environment.py`: set up and teardown, like data base initialization
+
+    - QA bart? test env. Server: EC2. Mbot needs ui-sim
+
+
+2. Steps:
+    1. Create an instance of Mbot container - pull ui-sim dependencies
+    2. Create a Behave Testing Container through docker-compose
+    3. run the instance everyday in a QA-BART server, if gitlab doesn't play well?
+
+    - ML/AI testing?? COREY IS AN ML LOVER!! Learn How ROC uses it.

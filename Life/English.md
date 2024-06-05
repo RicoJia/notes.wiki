@@ -15,6 +15,8 @@
     - throw anything down (put down a meeting)
     - take a crack at a problem
     - pithy
+    - spit-balling: quickly suggest things without thinking much about it.
+    - Laissez-Faire: allow to do
 
 3. "I don't think I quite understand the problem well enough yet"
     - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
@@ -66,9 +68,9 @@
     - topical: (topical interest)
     - guilty party
     - doxing: 人肉
-    - won't bore you with ... 
+    - won't bore you with ...
 
-6. all of this is to say; 
+6. all of this is to say;
     - In a surprising turn of events
     - hodgepodge: 大杂烩
     - wrangle
@@ -96,10 +98,10 @@
     - Have diminished capacity
     - I'm making developer faces. Can you continue? 
     - a primer?
-        - expedient: fast. 
+        - expedient: fast.
         - set a bad precedent
-    - final verdict: 
-    - rock on 
+    - final verdict:
+    - rock on
     - No good deed goes unpunished
     - Due diligence(reasonable steps taken by person to satisfy a legal requirement)
     - air quotes
@@ -140,11 +142,11 @@
     - Understand health records in layman's terms: in simple terms
     - I will blast if ...
     - Keep people on their toes: Cause people to be alerted and prepared to deal with problems
-    - My piece is that ... 
+    - My piece is that ...
     - Gitlab math is pretty next level
     - Take a bit of a tangent
     - inordinately: excessively
 
-
-
-
+11. Strike iron while it's hot
+    - earmark: like marking cattles to show ownership. Earmarking money for a project is usually done in political projects.
+    - strip mall: most common malls you'd see in the states

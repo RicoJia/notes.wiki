@@ -34,12 +34,25 @@
     - Lan (local area network) vs WAN (wide area network)
     - NAT: network address translation: rerouting packets to a routing server
         - usually in physical lan, route requests from one IP to corresponding backend server
+            - every time docker starts, it tries to get on to a new subnet. So docker network create mynetwork creates that new subnet.
+                `docker network inspect mynetwork`
+                - docker network inspect: gives subnet, and ID; 
+                    - config ip a should 
+                    - when you do `docker run -p 80:80` to run nginx, then do `IP address:80`, you can see it
+        - bridge vs natting: br- in IP
+            - wireshark can run tcpdump, but need to run with sudo
+                - capture everything, then filter
+                - linux networking: create a VPN: see network interface. Route network interface to the new?
+            - Pritunl: a new network interface. Bridge
+                - create a new subnet
+                - External network interface 
     - MAC (Medium Access Protocol): distinguish specific devices; Each device has a unique address
     - SSH is on application layer
-    - Network interface
+    - Network interface: every device has one. --> switch (like a network port expander.) --> Router (will assign IPs to MAC.)
         - Could be newtwork interface card, or operating system level software. Includes virtual interfaces like loopback.
         - Identified by a unique MAC address
-
+        - a switch is a network bridge, combining two networks together, with inbound and outbound ethernet ports. Analyze incoming traffic, and direct that to the device. 
+            - An old network hub will blast all the traffic to all outbounds ports, shortcoming!
 4. Ip address is part of TCP/IP protocol. TCP is transmission control protocol, IP is internet protocol. 
     1. An IP address can be public, assigned by ISP, or private, assigned by router. 
         - ```192.168.x.x``` is the "localhost" of a server on the same network

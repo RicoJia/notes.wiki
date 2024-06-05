@@ -66,6 +66,10 @@
   - Add 1 cup of water, wait for another 2 min
   - Wait for 2.5 min, while flipping dumplings to the other side, then turn off the heat
 
+- 辣子鸡： 胡椒粉，料酒，酱油， 盐，淀粉，油（酥）， 香油
+    - 炸三次
+    - 炸花椒，辣椒，糖，料酒，酱油，蒜粉，洋葱
+
 ## Non-Vegeterian
 
 - Chicken Wings
