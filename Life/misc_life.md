@@ -91,6 +91,15 @@
 - Salmon + Onion + Eggs
   - 分开炒
 
+- 番茄牛肉
+    1. 牛腩氽水(with wine)
+    2. Cut tomatoes
+    3. Cut Carrots
+    4. Stir Fry sugar, then add beef. Then boil for 20min
+    5. Add ginger, and carrots,
+    6. Boil for 2h
+    7. Add cilantro
+
 ## Singing
 
 https://yixuanhan.com/about/

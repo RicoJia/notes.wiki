@@ -1,38 +1,15 @@
 ========================================================================
 
-## Basics
-
-========================================================================
-
-========================================================================
-
 ## Success to a deep learning project
 
 ========================================================================
-
-- Topics to learn about, (weathertop)
-
-  - Who invented YOLO? The history
-  - what's the core technology? Transformer?
-  - Scaling Questions
-    - Where does the training take place? Amazon lambda? Sage Maker Ground truth?
-    - Apprenticeship learning? Dino v2?
-      - No object detection, just segmentation?
-    - How to deploy it
-      - Docker
-      - Amazon S3 to have weights file
-      - Apt install using JFrog artifactory?
-      - Image: amazon elastic container registry?
-  - Project management questions:
-    - How much time did you guys have?
-
-- Tools to learn:
-  - rqt_image_image_view
-  - Make it a systemd service,
-  - Gitlab CI
-  - Poetry:
-    - inv style
-    - inv build
+1. Data mgmt: data is sepated into validation set and test set. You need to train different models to see which one performs the best
+    - Make sure, your dev and training sets are from the same distributions
+    - Overfitting = high variance, underfitting = high bias.
+        - Variance means the difference from "high performance in training data, low performance in test data", and that's "overfitting".
+        - Bias means the error compared to human error from overly simplistic model. Poor performance on training set is "underfitting". High bias 
+            - So if your human error is 15%, then the 15% ML model error rate is not considered high bias.
+            - The same model could be high biased in certain landscapes, and high variance in others.
 
 ========================================================================
 ## Deep Learning Math
@@ -299,43 +276,98 @@ However, now with more tricks like batch normalization,
             - Its max is 0.25. This could be a huge disadvantage given that nowadays with more layers, this gradient diminishes fast
         - Could be moderately expensive to train (with exponentials)
 
-### Exploding Derivatives
-When initialized poorly, or learning rates are too high, gradients can grow exponentially
-    - Initialization Alternatives: Xavier and He
-        - Xavier initialization: TODO
-        - He initialization: TODO
+### Exploding Derivatives && Vanishing Gradients
+- **When you have VERY DEEP NETWORKS,** your gradients will grow exponentially large or small. 
+ initialized poorly, or learning rates are too high
+    - Initialization Alternatives: Xavier and He. 
+        - Xavier initialization: for sigmoid or tanh
+        - He initialization: this preseves a variance of $2/n$ in its weights, which is impirically good for ReLu
     - Gradient Clipping
     - Normalization Layers: use batch normalization or layer normalization
         - layer normalization:
         - Batch Normalization: TODO
 
-### Overfitting - Regulation
+- A really helpful way to debug a network is to implement gradient check. ONLY TO CHECK!!
+    1. Do a forward and backward pass. Get gradient $d = \frac{\partial J}{\partial w}$, and total cost $J$
+    2. perturb 1 parameter $W^L_i$ by $\epsilon$. forward pass, get the cost J'. 
+    3. Calculate gradient: $d' = (J-J')/ \epsilon$. 
+        $$
+        \frac{|d-d'|}{|d| + |d'|}
+        $$
+        - If gradient is $ < 10^{-7}$, great! If smaller than $10^{-3}$, bad
+    4. Note:
+        - Run again after some training, because initialization might randomly yield good results there
+        - Need to add regularization terms here
+        - Doesn't work with Drop out
+
+
+### Overfitting - Regulation 
 - Capacity: ability to fit a wide variety of functions. Models with complex patterns may also be overfitting, thus have smaller capacity.
-- Regulation is to reduce overfitting by penalizing the "complexity" of the model. Common methods include:
-    - L1 and L2 regularization: 
-        - L1 encourages sparsity: 
+- Technique 1: Regulation is to reduce overfitting by penalizing the "complexity" of the model. Common methods include:
+    - L1 and L2 regularization:
+        - L1 encourages sparsity: **NOT SUPER COMMON**
         - L2 penalizes large weights: TODO
     - Dropout: force a fraction of neurons to zero during each iteration. Redundant representation
+        - at each training, randomly select neurons to turn on. Say you want 80% to be kept. This means we will not rely on certain features. Instead, we shuffle that focus, which spreads the weights
+        - **VERY IMPORTANT**: computer vision uses this a lot. Because you have a lot of pixels, relying on every single pixel could be overfitting
+    - So, there are fewer neurons effectively in the model, hence makes the decision boundary simpler and more linear.
+
+- Note: when the activation is tanh, when w is small, the intermediate output z of the neuron is small. tanh is linear near zero. So, the output model is more like a perceptron network, which learns linear decision boundaries. (Hence, the model is less likely to be overfitting)
+
+- Technique 2 is data augmentation. Like getting a reflection of a cat. And random distortions, and additions
+
+- Technique 4: early stopping - stop train as you validate on the dev set. If you know realize that your training error is coming back up, use the best one
+
+### Training Set Up 
+- Normalize data. Shift the mean, and even the variance?? If your input data comes from very different sources, doing min-max could be helpful.
 
 ========================================================================
 ## Convolutional Neural Network
 ========================================================================
 1. Filters (aka kernels): "Pattern Detectors". Each filter is a small matrix, which you can drag along an image and multiply pixel values with (convolution). They can detect edges, corners, and later, parts of dogs. 
-    ![Screenshot from 2024-06-01 18-19-24](https://github.com/RicoJia/The-Dream-Robot/assets/39393023/2f7cb993-50d7-40f2-bd21-9f5b168722f9)
-    - Difference with convolution in signal processing: in signal processing, we need to reverse the filter horizontally and vertically. Why?
-        $$
-        1,2
-        \\
-        3,4
-        \\
-        =>
-        \\
-        4,3
-        \\
-        2,1
-        $$
-        - In 1D signal processing, a causal system could have an impulse response [1,2,3]. If we now send an impulse, which is `[1,0,0]` at `[t1, t2, t3]`, we expect to see [1,2,3], but to represent that in a sliding window "[0, 0, 1]"  (flipped in time) so at t1 we get 1, t2 we get 2, t3 we get 3. This is the causality consistency, or "the correctness of sequence of outputs"
-        - For feature detection, we don't need to flip the kernel. Consider we want to detect a 1D slope [1,0]. Say we have a slope: `[3,2,1,0]`. If we flip the kernel, we will get negative responses! So, no need to flip the kernel for CNN. It's actually called "cross-correlation"
+    <p align="center">
+    <img src="https://github.com/RicoJia/The-Dream-Robot/assets/39393023/2f7cb993-50d7-40f2-bd21-9f5b168722f9" height="400" width="width"/>
+    <figcaption align="center">Filter</figcaption>
+    </p>
+    
+
+2. Difference with convolution in signal processing: in signal processing, we need to reverse the filter horizontally and vertically. Why?
+    $$
+    1,2
+    \\
+    3,4
+    \\
+    =>
+    \\
+    4,3
+    \\
+    2,1
+    $$
+- In 1D signal processing, a causal system could have an impulse response [1,2,3]. If we now send an impulse, which is `[1,0,0]` at `[t1, t2, t3]`, we expect to see [1,2,3], but to represent that in a sliding window "[0, 0, 1]"  (flipped in time) so at t1 we get 1, t2 we get 2, t3 we get 3. This is the causality consistency, or "the correctness of sequence of outputs"
+- For feature detection, we don't need to flip the kernel. Consider we want to detect a 1D slope [1,0]. Say we have a slope: `[3,2,1,0]`. If we flip the kernel, we will get negative responses! So, no need to flip the kernel for CNN. It's actually called "cross-correlation"
+
+- Padding:
+    - The image above is zero padding. But there are also two types of padding:
+        - 'same': output is the same as the input
+        - 'full', the kernel pads the input image, but to start first the first non-zero value.
+    $$
+    \begin{bmatrix}
+    1 & 2 & 3 \\
+    4 & 5 & 6 \\
+    7 & 8 & 9
+    \end{bmatrix}
+    =>
+    \begin{bmatrix}
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 1 & 2 & 3 & 0 \\
+    0 & 4 & 5 & 6 & 0 \\
+    0 & 7 & 8 & 9 & 0 \\
+    0 & 0 & 0 & 0 & 0
+    \end{bmatrix}
+    => output is 3x3
+    $$ 
+    - $\frac{n + 2p - k}{s} + 1$, where n is input size, k is kernel size, k is kernel size.
+
 2. Max pooling: get the max within a window, to retain the most salient feature. Move the kernel to the right and to the left by stride after 1 operation. Given 
     ```
     1  3  2  4
@@ -356,9 +388,80 @@ When initialized poorly, or learning rates are too high, gradients can grow expo
     - 1 Example: say we have an 32x32x1 grayscale image:
         1.  convolutional layer with 2 3x3 filters with stride = 1 with no padding, get 30x30x2 outputs, each output is a feature map -> activation function -> pooling layer of 2x2, stride =1 -> output of 15x15x2
         2. convolutional layer with 4 3x3x2 filters with stride = 1 with padding of 2 (so input and output layer size are the same). Each filter takes in both channel, then convolve with the two input channels, add them, then outputs. So you will get 15x15x4 -> activation function -> pooling layer.
-        3. Flattening layer: 15x15x4 -> 900 x1 vector
+        3. Flattening layer: 15x15x4 -> 900 x1 vector. Note that all channels are flattened into one
         4. Fully connected layer
 
 
 3. How does back propagation work? I got an example from [Youtube channel far1din](https://www.youtube.com/watch?v=z9hJzduHToc)
 Neural Net: example https://github.com/TheIndependentCode/Neural-Network
+    - If we expand:
+        $$
+        y_{11} = x_{11}k_{11} + x_{12}k_{12} + x_{13}k_{13} + ... 
+        \\
+        y_{12} = x_{12}k_{11} + x_{13}k_{12} + x_{14}k_{13} + ...
+        \\
+        y_{21} = x_{21}k_{11} + x_{22}k_{12} + x_{23}k_{13} + ...
+        $$
+    - We need to get $\frac{J}{W}$ and $\frac{J}{X}$. 
+        $$
+        \frac{J}{x_11} = \frac{J}{y_11}k_11
+        \frac{J}{x_12} = \frac{J}{y_11}k_12 + \frac{J}{y_12}k_11
+        $$
+    - This is equivalent to:
+        $$
+        y_{11}K + [0, y_12]K + ...
+        $$
+
+    - For kernel gradient $\frac{J}{K}$, it's actually cross correlation: $x \ast \frac{\partial J}{\partial y}$
+        $$
+        \frac{J}{k_{11}} = \frac{J}{y_{11}}x_{11} + \frac{J}{y_{12}}x_{12} + \frac{J}{y_{21}}x_{21} + \frac{J}{y_{22}}x_{22}
+        \\
+        \frac{J}{k_{12}} = \frac{J}{y_{11}}x_{12} + \frac{J}{y_{12}}x_{13} + \frac{J}{y_{21}}x_{22} + \frac{J}{y_{22}}x_{23}
+        $$
+    - For bias gradient, there is only 1 bias value per output channel; so, we apply it to all elements of one channel. Its gradient is the sum across all channels:
+        $\frac{J}{b}$, it's output gradient $\sum_c \frac{\partial J}{\partial y_c}$
+    - For input gradient, $\frac{J}{X}$, it's actually convolution: $k \circledast \frac{\partial J}{\partial y}$
+        $$
+        \frac{J}{x_{11}} = \frac{J}{y_{11}}k_{11} 
+        \frac{J}{x_{12}} = \frac{J}{y_{11}}k_{12} + \frac{J}{y_{12}}k_{11}
+        \frac{J}{x_{13}} = \frac{J}{y_{11}}k_{13} + \frac{J}{y_{12}}k_{12} + \frac{J}{y_{12}}k_{11}
+        ...
+        $$
+        - See? This is convolution!
+
+4. how do we handle batches? 
+    output: `List(batch, output channel, x, y)`
+
+### Implementation
+A small input to a CNN has 4 dimensions: [Batch dimension, input channel, Image Height, Image Width]
+```python
+a = np.array(
+    [
+        # Batch dimension
+        [
+            # input channel
+            [
+                [-1, 2, 3], 
+                [-4, 5, 6], 
+                [-7, 8, 9]
+            ]         
+        
+        ]
+    ], dtype=np.float32
+)
+# WE need to convert this into a torch tensor
+# Then, we need to enable grad so that the tensor will start accumulating its gradients.
+# Quirk 1: from_numpy itself does NOT create a copy of a. 
+torch.from_numpy(a).requires_grad_(True)
+```
+
+========================================================================
+## Alex Net
+========================================================================
+[Impl](https://github.com/dansuh17/alexnet-pytorch/blob/d0c1b1c52296ffcbecfbf5b17e1d1685b4ca6744/model.py#L40) 
+
+### Architecture
+1. Convolution Layer
+2. Relu: 
+    - Learns non-linearity in features
+    - Feature Scaling: ensuring negative values do not pass thru. Reducing multiplications
