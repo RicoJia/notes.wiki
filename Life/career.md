@@ -1,6 +1,5 @@
 ## Career Thoughts
 1. Keep Learning, Keep Asking. Some big companies don’t like spending time sharing knowledge. Ask to transfer to a different team. 
-	- Don’t be afraid to reach out to strangers!
 	- Company expects loyalty but gives none in return. Get ready to be laid off. 
 	- The learning curve is logarithmic, the first 5 yrs is good, then you plateau 
 - Learning what jobs you don’t want is also cool
@@ -229,35 +228,37 @@
     - If you have related tickets, **design them together, at least before implementation**
         - Lesson Learned: in failure logging ticket, I didn't do a thorough enough design session. I should have thought more about what options I had. (adding params to flexbe states)
 
-3. How to make money?
+- When onboarding a new job:
+    - Expectation, onboarding doc
+    - Have a 30 min session to introduce yourself. Build Trust.
+    - Schedule 1-1 with team members: ask them what they are working on
+    - Everybody's growth path? critical feedback?
+    - Onboarding peers: problems in the teams, because your boss may not tell you that
+    - Try to build some relationships: First year, no exceed?
+    - Ask tech leads to draw some flowcharts
+
+    - Start from fixing bugs, and reviews,
+    - Use the "I'm new card".
+    - Sometimes ppl don't have good comm skills. Explain in one sentence without 3 sentences.
+    - Ask others to explain certain things to you
+
+    - Watch previous all-hands
+    - Promise something, then deliver it.
+
+    - There's no "good/bad", just "fit/not-fit" for your career goals
+    - 在一个行业，you gotta reach a very high level, then once you want to pick it up, it will be easy. If not, 一毛半毛的，很容易退化
+    - 现在投入的多，以后更轻松
+
+
+### When starting your business
+1. How to manage a software company:
+    - stack health. make a chart, use some rubrics on its style tests, sim.
     - early stage: you need tech, and service. Find big companies
         - Need vision, localization, control
     - big client - data - algorithm - small clients
         - At last, there'd be 3,4 big companies, with small companies for specific scenarios
 
-### When starting your business
-1. How to manage a software company:
-    - stack health. make a chart, use some rubrics on its style tests, sim.
 
-2. Dockerization
-    - What is scope of code & data? 
-        - docker moxi_dev; semantic_data version
-        - But simply dockerizing moxi_dev already gives us a huge boost
-        - Nice
-    - in the release: Where is it going?
-        - JIRA, coda
-
-3. JFrog:
-    - some ppl injected malicious code that steals discord, google  accounts: [article](https://jfrog.com/blog/malicious-pypi-packages-stealing-credit-cards-injecting-code/)
-
-4. Business decisions
-    - CIS and growth team (what decisions have been reached)
-    - AMAs, executive
-    - Technical direction (Peter) decision making. Scope: longevity product
-        - Behind the scene: revisiting the checks
-            - start quieter, We know what people can start on
-            - Liftnet: there are some unknowns. IS THIS GOING TO A MORE DEFINED TASK.
-                - Robot Autonomy, Container defined
 
 ========================================================================
 ## Career Paths 
@@ -301,17 +302,17 @@ The role is between product manager and engineers. Planning -> Dependency Manage
         - leaning behavior choices; software architecture design, natural language processing
 
 ### Feedback of Project Blackberry
-    - In general I'm happy to hear the discussion points at the meeting!
-        - I think the ambition to become a unicorn is exciting. This sounds like a good goal for a successful start up
-        - Project blackberry is ambitious, but a reasonable step towards higher levels of autonomy we try to reach
-        - Vivian spent a few slides talking about communication. I think creating a culture of sharing achievements, and trusting others to fix problems together is really key.
-        - We have achieved a lot! (doors, elevators are not easy tasks)
-        - It's great that we are actively summarizing our learned lessons. In Q1, we learned that:
-            - a major feature rollout takes a lot of coordination to interrupt regular services
-            - Simple vs complex sites ratio estimation was off originally.
-            - Time of day is vastly in our favor
-            - Hardware reliability can shift a site's readiness greatly
-        - To mitigate cash burn, we introduced project blackberry (establish remote ROC station at hospitals). CRT (Clinical Robot Technician). I think this is a smart move: providing more incentive for people, while reducing our cash burn.
+- In general I'm happy to hear the discussion points at the meeting!
+    - I think the ambition to become a unicorn is exciting. This sounds like a good goal for a successful start up
+    - Project blackberry is ambitious, but a reasonable step towards higher levels of autonomy we try to reach
+    - Vivian spent a few slides talking about communication. I think creating a culture of sharing achievements, and trusting others to fix problems together is really key.
+    - We have achieved a lot! (doors, elevators are not easy tasks)
+    - It's great that we are actively summarizing our learned lessons. In Q1, we learned that:
+        - a major feature rollout takes a lot of coordination to interrupt regular services
+        - Simple vs complex sites ratio estimation was off originally.
+        - Time of day is vastly in our favor
+        - Hardware reliability can shift a site's readiness greatly
+    - To mitigate cash burn, we introduced project blackberry (establish remote ROC station at hospitals). CRT (Clinical Robot Technician). I think this is a smart move: providing more incentive for people, while reducing our cash burn.
 
 
 
@@ -342,6 +343,19 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - Michael
     - Sherry: UX researcher. User Painpoints.
 
+### You Gotta Pick A Team
+- Pick your mentors:
+    - Nav: Shangzhou -> Matt -> 
+    - Deep Learning: Nhat? Harjatin? Adam?
+    - Meet with them often.
+
+- Pick your team: doing courses alone is comfy, but having a team can help you check your sanity, and a lot more fun. They can provide potentially more creativity. Also, they can join your lifelong network.
+- Ask how they would like to tackle the projects:
+    - Machine learning: what kind of networks they would use to tackle your intended project, 
+    - go about finding data sources
+    - what tooling they are comfortable with (Colab, AWS)
+- Some people do end up quitting.
+
 ### Lean Canvas
 1. Problem, Solution, Key metrics, unique Value Proposition. Unfair Advantage (can't be easily bought/copied), target segments. Customer Segments (early adopters, be specific about the demographics). 
     - unfair advantge: professor, make a name there.
@@ -359,3 +373,4 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - If they mention "couldn't find ingredients", How do you get around the problem of not finding the ingredients.
     - Goal: see if this business case is valid.
     - Michaels' Startup spent > $100000 in first year, just because they didn't talk to customers.
+

@@ -179,9 +179,27 @@ https://yixuanhan.com/about/
      - get the ball off the ground.
      - repeat, repeat, repeat
 
-- 2 mile run
+    - Antermo: they have 3 players at the goal, no space. You had to shoot outside
+    - When the attack, they do it as a group.
+        - Our back is uncovered.
 
-3. Feet
+    - Had many shots. They were not on target. Whom, me or, 
+        - Work as a group.
+        - Weak foot: shots were weak. Not enough power. Black: shots were weak; Work on shooting with power.
+            - The way you put your foot.
+            - Both feet are on the air. The other leg should follow through, using the momentum.
+
+    - Dribble. Release the ball. when the other guy pushed me? 
+        - Dribble twice. After dribbling past one person, have to look for an option; Frustrating to teammates.
+        - Second half: I lost the fire.
+
+    - Subs need to be organized: when you make the sub, that's an advantage for 
+        - When to sub: in a not-dangerous time. E.g., a corner;
+        - The players need to wait until the right moment. Ma
+            - Action Item: when we are not in danger.
+
+    - Pre and post game chats.
+        - 1 on 1s
 
 ### Squats
 

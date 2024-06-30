@@ -348,6 +348,52 @@
         </p>
 
 ========================================================================
+## ORB Features (Oriented FAST and Rotated BRIEF)
+
+### Principle
+[Paper - ORB: an efficient alternative to SIFT or SURF](https://gaoyichao.com/Xiaotu//papers/2011%20-%20ORB%20an%20efficient%20alternative%20to%20SIFT%20or%20SURF%20-%20Rublee%20et%20al.pdf)
+    - By Rublee, Gary Bradski, et al. Willow Garage
+
+<p align="center">
+<img src="https://github.com/RicoJia/The-Dream-Robot/assets/39393023/90f44985-6c87-4a1d-8663-462b74e4b651" height="300" width="width"/>
+</p>
+
+
+1. Fast Feature Identification
+    1. Find a pixel. Draw a circle with a radius of 3 pixels (16 pixels)
+    2. If you can find more than N consecutive pixels with an intensity greater than T, then this pixel is a keypoint.
+        - N=12 is FAST-12. For that, you can check pixel 1,5,9,13 to rule out.
+    3. Repeat this on other pixels
+    4. Apply non-maximal suppresion to avoid keypoint clustering
+
+2. Orientation Identification (Not in Fast)
+    - Compute the image moments, then the intensity centroid. Using the center of the 3x3 patch as the origin $O$
+        $$
+        m_{pq} = \sum_{x,y} x^{p} y^{q} I(x,y)
+        \\
+        C = [\frac{m_{10}}{m_{00}}, \frac{m_{01}}{m_{00}}]
+        $$
+        - So, $x, y \in [-3, 3]$ for the entire image patch. $p, q \in [0,1]$ for the zeroth and first order image moments.
+    - Calculate orientation of $\vec{OC}$ using **the quadrant-aware** atan2
+        $$
+        \theta = atan2 (m_{01}, m_{10})
+        $$
+3. Represent the descriptor in steered BRIEF
+    - Pre-select 256 pairs of pixels. 
+    - Steer the descriptor. From the "normalized image" to the rotated one (the patch we have):
+        $$
+        S = R(\theta)[x_1,y_1; ... x_n, y_n]
+        $$
+    - Compare their intensities. If $I(p1) > I(p2)$ then you get a 1, else 0. Put it in a 256-bit array
+4. Repeat the same process in an image pyramid for scale invariance. This is needed because some features are not ORB features anymore if you zoom in/out.
+
+- Example C++ Application (OpenCV)
+
+### Find Nearest Neighbor FLANN (Fast Nearest Neighbor )?
+- An alternative is called LSH (Locality Sensitive Hashing), also a probablility datastructure for finding an approximate nearest neighbor
+- 
+
+========================================================================
 ## RANSAC - random sample consensus
 ========================================================================
 1. Main Idea: 
@@ -406,3 +452,48 @@
     1. Computational time grows a almost exponentially with the # of params. 
     2. Not good for fitting multiple fits. 
     3. REALLY NOT GOOD if your model is not what you think of (a plane, etc.)
+
+### K Means
+
+Example:Given a list of points: `(2,3),(5,4),(3,8),(8,8),(7,2),(6,3)(2,3),(5,4),(3,8),(8,8),(7,2),(6,3)`, with K=2 clusters
+
+1. Randomly pick two centroids: `(2,3)`, `(8, 8)`
+2. For each point, compare its distance to each centroid. Get 
+    ```
+    (2, 3) → Cluster 1
+    (5, 4) → Cluster 1
+    (3, 8) → Cluster 2
+    (8, 8) → Cluster 2
+    (7, 2) → Cluster 1
+    (6, 3) → Cluster 1
+    ```
+3. Find new centroids of each centroid, by calculating the new averages:
+    ```
+    (2+5+7+6)/4,(3+4+2+3)/4=(5,3)
+    (3+8)/2,(8+8)/2=(5.5,8)(3+8)/2,(8+8)/2=(5.5,8)
+    ```
+
+4. Repeat Assignment. If the result is the same, then the algorithm converges.
+
+There's a chance kmeans could alternate. In that case, need to initialize differently.
+
+### KD tree
+
+1. Example:
+    - Insert (7, 2)
+    - Insert (5, 4). (x) 5<7, so left of (7,2)
+    - Insert (9, 6). (x) 9>7, so right of (7,2)
+    - Insert (4, 7). (x) 4<7, so left of (7,2). (y): 7 >4, so right of (5,4)
+    ```
+             (7, 2)
+            /       \
+        (5, 4)      (9, 6)
+        /    \        /
+    (2, 3) (4, 7) (8, 1)
+    ```
+    - Find the nearest neighbor of (4.7, 7.1)
+        1. Find each area's best possible distance:
+        <p align="center">
+        <img src="https://github.com/RicoJia/The-Dream-Robot/assets/39393023/00d0f1a9-1d17-4267-b0f9-ea4064443480" height="400" width="width"/>
+        <figcaption align="center">Go down the tree, can find each region's best possible distance</figcaption>
+        </p>

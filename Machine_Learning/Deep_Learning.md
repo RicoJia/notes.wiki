@@ -289,7 +289,7 @@ However, now with more tricks like batch normalization,
 
 - A really helpful way to debug a network is to implement gradient check. ONLY TO CHECK!!
     1. Do a forward and backward pass. Get gradient $d = \frac{\partial J}{\partial w}$, and total cost $J$
-    2. perturb 1 parameter $W^L_i$ by $\epsilon$. forward pass, get the cost J'. 
+    2. perturb 1 parameter $W^L_i$ by $\epsilon$. forward pass, get the cost J'.
     3. Calculate gradient: $d' = (J-J')/ \epsilon$. 
         $$
         \frac{|d-d'|}{|d| + |d'|}
@@ -346,26 +346,35 @@ However, now with more tricks like batch normalization,
 - In 1D signal processing, a causal system could have an impulse response [1,2,3]. If we now send an impulse, which is `[1,0,0]` at `[t1, t2, t3]`, we expect to see [1,2,3], but to represent that in a sliding window "[0, 0, 1]"  (flipped in time) so at t1 we get 1, t2 we get 2, t3 we get 3. This is the causality consistency, or "the correctness of sequence of outputs"
 - For feature detection, we don't need to flip the kernel. Consider we want to detect a 1D slope [1,0]. Say we have a slope: `[3,2,1,0]`. If we flip the kernel, we will get negative responses! So, no need to flip the kernel for CNN. It's actually called "cross-correlation"
 
-- Padding:
-    - The image above is zero padding. But there are also two types of padding:
+- Padding: 
+    - Why padding?
+        - Keeps info at the borders. Information at the borders will be washed away too quickly
+        - Allows us to design deeper neural networks, Otherwise the inputs will diminish
+    - The image above is zero padding. But there are also three types of padding:
+        - 'valid' : no padding at all.
+            ```
+            [1, 2, 3]
+            [1, 1, 1]
+            => [6]
+            ```
         - 'same': output is the same as the input
-        - 'full', the kernel pads the input image, but to start first the first non-zero value.
-    $$
-    \begin{bmatrix}
-    1 & 2 & 3 \\
-    4 & 5 & 6 \\
-    7 & 8 & 9
-    \end{bmatrix}
-    =>
-    \begin{bmatrix}
-    0 & 0 & 0 & 0 & 0 \\
-    0 & 1 & 2 & 3 & 0 \\
-    0 & 4 & 5 & 6 & 0 \\
-    0 & 7 & 8 & 9 & 0 \\
-    0 & 0 & 0 & 0 & 0
-    \end{bmatrix}
-    => output is 3x3
-    $$ 
+            ```
+            [0, 1, 2, 3, 0]
+            [1, 1, 1]
+                [1, 1, 1]
+                    [1, 1, 1]
+            => [3, 6, 5]
+            ```
+        - 'full', Pads even more zeros, so each pixel in input touches the kernel same number of times
+            ```
+            [0, 0, 1, 2, 3, 0, 0]
+            [1, 1, 1]
+               [1, 1, 1]
+                  [1, 1, 1]
+                     [1, 1, 1]
+                        [1, 1, 1]
+            => [1, 3, 6, 5, 3]
+            ```
     - $\frac{n + 2p - k}{s} + 1$, where n is input size, k is kernel size, k is kernel size.
 
 2. Max pooling: get the max within a window, to retain the most salient feature. Move the kernel to the right and to the left by stride after 1 operation. Given 
