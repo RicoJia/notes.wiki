@@ -389,16 +389,30 @@
 
 - Example C++ Application (OpenCV)
 
-### Find Nearest Neighbor FLANN (Fast Nearest Neighbor )?
-- An alternative is called LSH (Locality Sensitive Hashing), also a probablility datastructure for finding an approximate nearest neighbor
-- 
+### Fast Library For Approximate Nearest Neighbor (FLANN)
+
+There are two potentially parallel ways to find an approximate nearest neighbor, when **number of dimensions is high**. The traditional KD Tree search will degrade largerly in that situation. This is an alternative is called LSH (Locality Sensitive Hashing), also a probablility datastructure for finding an approximate nearest neighbor
+    - Need to specify a precision. 
+
+1. Randomized KD Tree. 
+    - Find D number of dimensions with the highest variances. 
+    - Each randomized KD tree has a randomly selected number of dimensions among these D dimensions, or split points. 
+    - One can instantiate multiple randomized KD tree so each tree has a suboptimal tree. You can search them in parallel, too. 
+    - Termination condition: if a pre-determined number of nodes are visited. (Precision?)
+
+2. K means trees:
+    - There are multiple levels. Each level has K clusters. 
+    - Search: have a priority queue. Everytime you go to a level, add other branches to this priority queue.
+    - If a pre-determined number of nodes are visited
+
+3. Use Lowe's ratio to filter out good matches, if `(first_neighbor_hamming_dist)/(second_neighbor_hamming_dist) < 0.7`
 
 ========================================================================
 ## RANSAC - random sample consensus
 ========================================================================
 1. Main Idea: 
     1. Draw ```N``` sets, each set has ```s``` points
-    2. Calculate the transform from this set
+    2. Come up with a propose transform
     3. Apply the transform, see how many point are within a threshold ```D``` from the model. They are called inliers. 
         - Points outside this threshold are called outliers
     4. If there're enough inliers, 

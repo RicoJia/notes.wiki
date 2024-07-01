@@ -100,13 +100,20 @@ Sync
 ========================================================================
 ## C++ Setup 
 ========================================================================
-1. Install Clangd
-2. Make Clangd aware of the commands
+1. UnInstall Clangd
+2. Use compilation database (`compile_commands.json`).
     ```
     cmake -B build -S . -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+    # equivalently in cmakelist.txt
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
     cmake --build build/
     cp build/compile_commands.json . #in the project folder where CMakeLists.txt gets defined
     ```
+3. Go to `Edit UI`. [See here if you don't see it](https://stackoverflow.com/questions/72673961/visual-studio-code-c-c-extension-commands-dont-exist)
+4. Configure `c_cpp_properties.json`
+    - And to start using parameter clicking, put vim in insert mode
+
+5. Graveyard
     - for moxi_dev
     ```
     catkin profile add compile_commands
