@@ -22,11 +22,20 @@
     - illustrative description that documents its purpose
 
 ### Goals
-- Goal? Robots: navigation, and manipulation, and task management
-    - Conventional method: non-deep reinforcement learning based methods
-    - deep reinforcement learning model for those.
-    - I believe it's the right time technically, to do it.
-    - So we need to make conditions for that
+- 最后是职业发展。我们对导航感兴趣，并打算往那个方向深耕。
+    - 过去:
+        1. AGV. AGV uses electro-magnetic tracks to navigate. (1953)
+    - 现在
+        1. Multi-view geometry needs clear theoretical background. Deeplearning Blackboxes are not so successful yet. Deep learning does not require a very high bar - no need for computer vision basic knowledge. But SLAM does: needs: Bundle Adjustment, Camera Model, Epipolar Geometry, and Feature Extraction.
+        2. 在国内，有indemind 做视觉导航
+    - 我不知道做导航的未来怎么样？
+        1. 机器人必将更加广泛化。大多数机器人都需要导航。自动拖拉机等非传统机器人也将会有应用
+        2. 未来可能前景：- FSD 端到端; language LLM + localization + planning。Multimodality (image, text, face)
+            - Method 1:
+                - Use lots of synthetic data
+            - Method 2: VinT from UCB, visual-nav-transformer. (Goal observation --network-->embedding, observations --network-->embedding) --> attention
+
+        Goal: Phase 1: graph optimization. G2O, GTSAM; Front end visual slam, NDT, ICP; Phase 2: 在工作中寻找机会应用深度神经网络技术，逐步积累经验。之后，一定会有更多行人识别等深度学习的项目
 
 - Method
     necessary to switch? Ideal.
@@ -36,13 +45,6 @@
 - Find representative methods to work on:
     - Nav team?
     - Task Execution?
-
-- Find More experienced people.
-
-- Houston:
-    - Market Research? Find an AI position
-    - Remote positions? Will be tough, but could be beneficial
-
 
 ### First 90 days by Michael Watkins
 1. Big Principles
@@ -182,6 +184,8 @@
     - short attention span: have to hear a problem, and make a decision soon. But you haven't 
     - At BART we talked about life, we had ppl from range of ages, we really have a "family vibe"
         - Meanwhile, I didn't feel that way from Robot Software
+    - Eng Manager:
+        - People: diversity: young vs old 
 
 
 ## Interview Experiences
@@ -257,7 +261,16 @@
         - Need vision, localization, control
     - big client - data - algorithm - small clients
         - At last, there'd be 3,4 big companies, with small companies for specific scenarios
+2. Are there constant new sales? That's how mabu failed. 
+    - Cory had a hard time finding ppl that he could trust. Letting go of responsibilities, they become bigger
 
+### Houston Robotics Market TODO https://builtin.com/companies/location/houston/type/robotics-companies
+- [Square Robots](https://www.squarerobots.com/), Underwater Robotics
+- [Nauticus Robotics](https://nauticusrobotics.com/careers/) Underwater Robotics
+- [Rugged Robotics](https://boards.greenhouse.io/ruggedrobotics) construction robotics
+- [Cognitive Space](https://www.cognitivespace.com/career/): aerospace
+- [Arix Tech](https://www.arix-tech.com/), might be
+- [Coco](https://www.cocodelivery.com/careers), silicon valley
 
 
 ========================================================================

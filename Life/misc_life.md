@@ -155,6 +155,20 @@ https://yixuanhan.com/about/
     - david bread
 
 ### soccer
+- 健身，我们的目标又是什么？足球呢？
+    制定一个合适的健身计划，包括有氧运动、力量训练和柔韧性训练。
+    定期评估进展，可以通过测量体重、体脂率等指标。
+        - 对比赛摄像，分析动作
+        - 需要有人的指点
+        - 需要多踢比赛，暴露问题
+    足球
+        - 找到当地的足球俱乐部或业余联赛，定期参加比赛。
+        - 制定训练计划，包括技术练习、体能训练和战术训练。
+        - 设定比赛目标，例如进多少球或者达到什么样的比赛表现。
+- 唱歌，到现在还没有培训。我们要什么时候开始呢？
+    找到合适的声乐老师或培训班，开始学习基础知识。 同意，需要基础知识
+    每周安排固定的练习时间，逐步提高技能
+    最后，公开演出或录制自己的歌曲。
 
 1. Pick up TILs
 
@@ -291,3 +305,28 @@ https://yixuanhan.com/about/
    - Complete the Out-of-Network Reimbursement Form for your provider. Below you will find forms for some of the most popular providers, as well as a blank form for any others.
    - Attach your itemized Rx-Safety.com order receipt or invoice (these will be emailed to you and included with your actual purchase).
    - Submit the receipt along with the form to your vision insurance company.
+
+========================================================================
+## LASIK
+========================================================================
+- puff for Glaucoma instead of invasive procedure that requires numbing eye drops?
+    - dialation,
+    - scans
+
+- Pupillometer instead of pupil pen light gauge?
+    - aborrometer, 0.1 mm
+
+- What's your topology technology, and lasik tech
+    - aborrometer? lower side stigtimastics,
+    - topographer: 
+        - Pentacam
+        - Not using countoura, wavefront optimized, but not guided, 
+
+- wavefront guided procedure
+    - LASIK: wavefront guided.
+        - second laser to treat thin layer: wavefront guided surgery
+        - flat: create a flat. Fempto Seconds 
+
+- $4800, cash, FSA, HSA; medication is $79
+    - Vision insurance is the only source of discount
+    - No discount for further

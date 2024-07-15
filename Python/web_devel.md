@@ -50,11 +50,6 @@
     - Reactive Programming: asynchronous data, event driven, of-course
         - stream: ongoing sequence of data, like ros subscription, it's reactive. In games, there's double buffering. You can async buffer another frame, then swap it
 
-5. Model, Controller, View
-    - Model: business logic
-    - View: HTML code
-    - Controller: intermediary between view and controller
-
 6. UUID (universal unique ID): 128 bit number. No centralized entity monitors it. (time and macaddress, or random number are two methods to generate them).
 
 7. Dependency Injection: importing an object from another module
@@ -80,6 +75,38 @@
         - response will be a well structured json
     - throw an error and let the framework handle that, if any bad requests happen
 
+9. Javascript Terms
+    - a static website hosts fixed html, css, javascript
+        - An API server is to provide HTTP endpoints
+    - Artifact: output of a compilation, source maps
+        - Javascript compilation: bundles and transpilation (from modern JS (ES6+) to an older version) 
+        - bundled and minified javascript: `dist/bundle.js`. Example:
+
+            ```javascript
+            // module1.js
+            export function greet(name) {
+                return `Hello, ${name}!`;
+            }
+
+            // module2.js
+            import {greet} from "./module1.js"
+            console.log(greet('Rico'))
+
+            ===> Webpack
+            // dist/bundle.js
+            (()=>{"use strict"; console.log("Hello Rico!")})();
+            ```
+
+    - Source maps: {reduced_map: original code, good for debugging}
+    - Asset: images, fonts, media files. They might be optimized for deployment
+    - Transactional vs streaming: TCP vs UDP; Batching vs streaming
+    - SLA: things like: respond in 10s, monitor report is out every month.
+    - ACID: Say we have a bank system
+        - Atomicity: Each transaction needs to debit A and gives B credit. These should happen without interruption
+        - Consistency: Each database operation puts the system in a valid state.
+        - Isolation: One transaction should be isolated from the other.
+        - Durability: Data won't be loss upon crashes / power loss
+
 ========================================================================
 ## HTML: hyper text transfer protocol
 ========================================================================
@@ -93,7 +120,6 @@
 
 - button: 
   - type
-
         ```html
         <!-- use email and password as types, so 1password would know -->
         <input type="email" name="email/"> 
@@ -147,6 +173,7 @@
         - If it were text only return, it will be easier
         - So, it's tricky to just update the page
 
+- iframe here refers to the `<iframe>` tag that embeds one webpage into another
 
 ### css
 
@@ -267,8 +294,26 @@
         ```
 
 ========================================================================
-## NestJS 
+## Web Frameworks
 ========================================================================
+### Fast API
+Introduction. It's pretty fast (like NodeJs), and can generate Swagger UI Documentation. 
+    - Also built on top of type hints. 
+    - And supports async programming with async/await
+
+Min Example:
+    ```python
+    # app.py
+    from fastapi import FastAPI
+    app = FastAPI()
+    @app.get("/items/{item_id}")
+    def read_item(item_id: int, q: str=None):
+        return {"item_id": item_id, "q": q}
+    ```
+    - To run: `uvicorn app:app --reload`
+    - `http://127.0.0.1:8000/docs` will have the API documentation
+
+### Nest JS
 1. how to initialize class member variabes?
     ```
     export class Foo{
@@ -289,6 +334,10 @@
     - What is `jest.fn()`: it's a mock function. in `getLastUpdateTime: () => jest.fn(),` We can mock return value on this.: 
     - In nest, how to return an optional object
     - sleep: `await new Promise((resolve)=> setTimeout(resolve, 1000))`
+10. Model, Controller, View
+    - Model: business logic
+    - View: HTML code
+    - Controller: intermediary between view and controller
 
 ========================================================================
 ## Kubernetes
@@ -332,49 +381,39 @@ We have three more layers
     4. Kubernetes (pod): in front it, they may return HTML. So, do not believe the response is the one you intentionally want get. Have a header check.
     5. On the robot -> remote access point -> AT&T hospital network -(Bi-directional VPN authorization)-> AWS
 
-
-
 ========================================================================
-## Syllabus
+## Basics
 ========================================================================
-### stage 1: Recipe Website (Done):
-- Flask
-- HTML
-- CSS
-- JavaScript
-### Stage 2
-- Web Crawler
-    - People's linked in updates
-    - React front end, node backend
-- Regular courses 
-    - Node backend? Swagger? Curl API in node?
-    - React front end?
-    - SQL? Deploy the service on server?
-    - JS up & going, JavaScript Good Parts
-### Stage 3
-- JERJ Robotics 
+1. Motivation: component tree 2. make your own element (like paragraphs?)
+    - each component has its own css and html
+    - diffing: what's changed. Much more interactive
+2. File Structure
+    index.js -> App.JS (App, App could be an extended module, or component) -> if App() is a component, provide render()
+3. [Airbnb coding guide](https://airbnb.io/javascript/react/)
+    1. One component per file, called ```component.jsx```
+        - `App.js` also in `components/`
+    2. states:
+        - For stateless components, use functions``` function foo{return HTML}; ```
+        - For stateful components, use classes ``` class Component extends React.Components{} ```
+
+1. Env vars:
+    1. `env.example`
+    2. `npm run setup` generates `.env`, which copies the env example there
+    3. put env vars there.
 
 ========================================================================
-## Web Scapper
+## Video Widget
 ========================================================================
-1. Setup
-    - nvmrc
-    - Cheerio
-    - node-fetch
-    - typescript
-    - ts-node
-1. Test set (the dom)
-1. Send search request to linkedin
-1. Fetch website
-    - fetch
-    - async vs await
-1. Get elements
-1. Crawl the links (linked in search page)
-1. Ignore seen link
-1. Stay on the same page
-    1. urlParser.parse
-1. absolute vs relative links
-1. download content
+### Theory
+- MJPEG: basically a series of jpeg images, easy to set up
+- RTMP
+- HLS: (HTTP Live Stream), developed by apple.
+    - Break down a video into a few second segments
+- WebRTC
+    - gRPC uses protobuf, which is a compact binary data format for structured data (with types). But gRPC is not optimized for videos
+
+### Implmentation
+1. MJPEG videos are easier to display in React
 
 ========================================================================
 ## Postgress
@@ -384,19 +423,14 @@ We have three more layers
     2. do "migrate:create". 
     3. Append description to the end of the migration file
 
-========================================================================
-## Common Practices
-========================================================================
-1. Env vars:
-    1. `env.example`
-    2. `npm run setup` generates `.env`, which copies the env example there
-    3. put env vars there.
-
 
 ========================================================================
-## Front end Testing 
+##  Misc Tools
 ========================================================================
-1. Use selenium to simulate button clicks? 
+1. iperf to measure bandwidth between two nodes:
+    - If I have a Python Flask "MyServer", I would launch "iperf" separately, on a differnet port
+    - Then, run an iperf client, to the port. The client will consume all TCP packet bandwidth 
+2. Use selenium to simulate button clicks? 
     - However, if you need to perform automated tests without launching a visible browser window, you can use Selenium with a "headless" browser. 
     - For an automated test, how does it launch mbot?  (use the ECR docker)
     - Behavior-Driven Development (BDD) basics
@@ -406,8 +440,7 @@ We have three more layers
 
     - QA bart? test env. Server: EC2. Mbot needs ui-sim
 
-
-2. Steps:
+3. Front end Testing - Steps:
     1. Create an instance of Mbot container - pull ui-sim dependencies
     2. Create a Behave Testing Container through docker-compose
     3. run the instance everyday in a QA-BART server, if gitlab doesn't play well?

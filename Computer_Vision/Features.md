@@ -511,3 +511,7 @@ There's a chance kmeans could alternate. In that case, need to initialize differ
         <img src="https://github.com/RicoJia/The-Dream-Robot/assets/39393023/00d0f1a9-1d17-4267-b0f9-ea4064443480" height="400" width="width"/>
         <figcaption align="center">Go down the tree, can find each region's best possible distance</figcaption>
         </p>
+
+========================================================================
+## Eight Point Algorithm (Longuet-Higgin, 1981)
+========================================================================

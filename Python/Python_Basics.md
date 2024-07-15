@@ -15,7 +15,7 @@
     - test if scope
     - create_global, read_global
 
-3. For loop 
+3. For loop:
     - enumeration: to access element and index at the same time
       ```python
       list = ["a","b","c"]
