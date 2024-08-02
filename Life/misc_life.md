@@ -330,3 +330,26 @@ https://yixuanhan.com/about/
 - $4800, cash, FSA, HSA; medication is $79
     - Vision insurance is the only source of discount
     - No discount for further
+
+========================================================================
+## Unemployment
+========================================================================
+- Are we qualified?
+    - Request payment for weeks of unemployment, when scheduled
+        - Register for work in the state where you reside
+        - Search for work
+        - Document your work search activities
+            - Keep good, verifiable records of those activities on a work search log
+            - Provide the work search log to TWC upon request at any time during the benefit year
+        - Apply for and accept suitable full-time work
+    - Be available for full-time work
+        - After you apply for benefits, we send you a letter with the minimum number of work search activities you must complete each week. See the section below for information on acceptable work search activities. We also remind you of your weekly minimum work search requirement each time you request payment.
+            - what is qualified, screenshots of sending applications, interviews
+                - Making in-person visits, completing a job application, or interviewing with employers who may reasonably be expected to have openings for suitable work. The job application can be submitted in person, online, by fax, or in any other manner directed by the employer and appropriate for the type of work being sought
+                - Creating or uploading a résumé to online job boards 
+                - Participating in work-related networking events such as job clubs or job fairs, or employment-related workshops that offer instruction in improving the job seeker’s skills for obtaining employment
+    - Respond to requests from TWC or a Workforce Solutions office as instructed
+
+- What if we miss requesting? Nothing will happen, the account will remain dormant.
+
+

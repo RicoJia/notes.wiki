@@ -327,12 +327,9 @@ The role is between product manager and engineers. Planning -> Dependency Manage
         - Hardware reliability can shift a site's readiness greatly
     - To mitigate cash burn, we introduced project blackberry (establish remote ROC station at hospitals). CRT (Clinical Robot Technician). I think this is a smart move: providing more incentive for people, while reducing our cash burn.
 
-
-
 ### Coffee Chats
 - Peter: Too young for the job; interview for job in columbus. Book Loft: bookstore
 - Marcel: amazon robotics; 11 month contract; massachutes; grilling at amazon, warehouse robots at work walkways AMR. Robot arm;
-- Senthil: AR, computer vision.
 - Alex: chilli's; alex: recycle old system76
     - Drive by wire
     - https://en.wikipedia.org/wiki/Drive_by_wire
@@ -387,3 +384,29 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - Goal: see if this business case is valid.
     - Michaels' Startup spent > $100000 in first year, just because they didn't talk to customers.
 
+### Senthil Chat (2024-07-19)
+- How's life coming along? He didn't like the company, a super early startup. The founder Eason was a far colleague who wanted talents, but senthil didn't know him while he was there. Senthil had 40 interviews, They all had some caltech connections. The company founded by Eason's PhD student. They are familiar with deep learning, foundamental skills. Short interview process.
+- Why switching to LLM? He was not passionate about LLM, but he's a founding member, and have more machine learningexperience. He had interviews with metropol, fulfil (josh, James) were working there, and agricultural robotics; Mujin: 
+    - Nuro: Deep learning object detector
+    - Leetcode: almost all every company. Should solve a medium one without big struggle.
+- What do you think would be the future of SLAM? Or a relevant money making area?
+    - Tractor, lawn mowers are "On/off road autonomy"
+    - Early companies don't do a lot of that.
+    - SLAM built by ARKit by google; SLAM is tied to sensor calibration: where they are positioned, their properties. As companies mature. Brenna wanted auto-calibration in SLAM (intrinsics, distortion params). 
+- Now the market has high demand and low demand due to layoffs. 700 within 24 hours for a front end role.
+- It's a good idea to take more time, 1 month, see where you want to grow
+- Industry findings
+    - Tesla asks you to drive 15 mile. It's autocalibration, they already have good camera position estimates, orientation poses. Autocalibration
+- Let's start something, or a curriculum.
+    - Built visual odometry for Ghost.
+
+========================================================================
+## LinkedIn Materials
+========================================================================
+
+- Jack Quinn's LinkedIn
+I am an algorithm scientist/engineer with nine years of industry experience applying machine learning, computer vision, and deep learning methods to a wide range of real-world problems. During this time I broadened and deepened my technical skills by constantly thinking about what needs to be done to advance the project or company, and then doing it (and quickly learning along the way if needed). Aside from my main focus on algorithm development, this often means: creating software tools, collecting data sets, doing experiments, building prototypes, troubleshooting electronics, optimizing code, debugging, etc. Other times it means keeping up to date on the latest developments in AI and adapting them if it leads to improved performance on a relevant real-life problem. Sometimes it means inventing new methods – I am a co-author on 17 patents (10 granted, 7 pending). 
+
+I was one of the key contributors in building autonomous store technology at Accel Robotics. I was one of the first few employees and was involved in all stages from early prototypes all the way to publicly-deployed stores. I also led a collaboration across several teams (hardware, electronics, firmware, cloud, algorithms) to successfully build a product onboarding box. 
+
+In addition to my practical experience, I also have a solid foundation from my time working on a PhD in computational physics. Because of this background, I am not afraid to dive deep into the math when needed. I have published 7 papers in academic journals.I am an algorithm scientist/engineer with nine years of industry experience applying machine learning, computer vision, and deep learning methods to a wide range of real-world problems. During this time I broadened and deepened my technical skills by constantly thinking about what needs to be done to advance the project or company, and then doing it (and quickly learning along the way if needed). Aside from my main focus on algorithm development, this often means: creating software tools, collecting data sets, doing experiments, building prototypes, troubleshooting electronics, optimizing code, debugging, etc. Other times it means keeping up to date on the latest developments in AI and adapting them if it leads to improved performance on a relevant real-life problem. Sometimes it means inventing new methods – I am a co-author on 17 patents (10 granted, 7 pending). I was one of the key contributors in building autonomous store technology at Accel Robotics. I was one of the first few employees and was involved in all stages from early prototypes all the way to publicly-deployed stores. I also led a collaboration across several teams (hardware, electronics, firmware, cloud, algorithms) to successfully build a product onboarding box. In addition to my practical experience, I also have a solid foundation from my time working on a PhD in computational physics. Because of this background, I am not afraid to dive deep into the math when needed. I have published 7 papers in academic journals.
