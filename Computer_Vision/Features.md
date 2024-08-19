@@ -12,107 +12,11 @@
 
 3. Most feature descriptors are based on edge, corner formation. Colors are rarely used.
     - Generally, image gradient on RGB planes are quite correlated to each other. So doing on one plane might be enough
+
 ========================================================================
 ## Harris Corner Detection
 ========================================================================
 
-1. When you have a **window, a region that may lie the corner**, if there's truly a corner, **the "Summed Square Error" of an image should be large, along all 8 directions of shifting.** 
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/130305721-4fdf6fdc-a2c8-4939-b37c-129ba7254dfa.png" height="300" width="width"/>
-    </p>
-
-    - window function ```w(x,y)```: in real life we may want to weigh each pixel, (like Gaussian, the further the pixel, the lesser weight), since simple wondow doesn't work too well.
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/130270585-d68f36d9-c1bc-47bb-923b-9541428576ee.JPEG" height="300" width="width"/>
-        <figcaption align="center"></figcaption>
-        </p>
-
-    - **Note:** For corner detection, need smoothing prior to taking derivative to reduce noise 
-
-2. Since we're doing small shifts (like by one pixel), we can approximate the SSD difference in this small window. The Summed Square Error in Taylor Expansion
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/130270589-996e4a3a-b822-4ae7-8fd3-c3ae31fcb016.JPEG" height="200" width="width"/>
-    </p>
-
-
-3. In 2D, it can be written in Matrix form
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/130270591-a31978ac-5d4c-40c9-b2f3-d63c641ab78c.JPEG" height="200" width="width"/>
-    </p>
-
-4. Derivation of each term - note ```u, v``` are the same directions as ```x,y```
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/130270593-31d5bed4-785f-4588-b36c-3ceff97fae09.JPEG" height="500" width="width"/>
-    </p>
-
-5. Then finally, we find that it's an ellipse!
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/131084880-bae8ba6e-c77e-4b2c-a7a9-0d30ca598778.jpeg" height="400" width="width"/>
-    </p>
-
-    - recap, a generic ellipse centered at origin: 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/131084935-468bcabd-b9c8-4ef3-8dd7-ba988d617b26.jpeg" height="150" width="width"/>
-        </p>
-
-6. What does this mean? This is ```E(u,v)``` of a pixel, i.e., the summed squared error of the pixel along one of the 8 directions. **In 1, we argued that if all 8 of them are high, then this is a corner**. 
-    1. So, after the Taylor Expansion approximation, we find that M with large eigen-values will yield large ```E(u,v)``` for all directions. If one eigen value is small, then its ```E(u,v)``` along the corresponsing eigenvector of M will be small. 
-        - M really is the summation of each invididual pixel's Squared Error, ```e(u,v)```, after second order taylor expansion. And ```e(u,v)``` turns out to be in this ellipsoid shape
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/131152407-d01721e2-d83f-4546-983f-f70eb5965b8f.png" height="200" width="width"/>
-        </p>
-
-
-    2. For edges, moving the window along the direction perpendicular to the edge will yield large ```E(u,v)```, but moving along the other direction doesn't. So one eigen-values should be smaller. 
-    3. For "flat" regions, both eigen-values should be small
-    4. Explanation: 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/131086019-7da976ef-8414-49d4-acf4-496c32259514.jpeg" height="600" width="width"/>
-        <figcaption align="center">caption</figcaption>
-        </p>
-
-        - For all the summed terms of ```M```, if you plot ```(Ix, Iy)``` distribution of pixels in the window, find an enclosing ellipse around it, you may find it ROUGHLY (I haven't found its relationship with the summed error term yet) the same ellipse as well
-
-7. So, the "Harris Corner Response Function", or R, measures if both eigen values are large: 
-    <p align="center">
-    <img src="https://user-images.githubusercontent.com/39393023/131086384-5695ad54-a693-46f7-bd16-5cf01d92e8ac.png" height="50" width="width"/>
-    </p>
-
-    - recall ```det(M) = lambda1 * lambda2```
-    - ```alpha = (0.04, 0.06)``
-    - R is small for flat region, R is negative for an edge (one lambda is large, the other is small)
-
-8. Harris Detector Algorithm: 
-    1. Compute Gaussian Derivative at each pixel (Sobel)
-    2. **For each pixel**, compute M matrix, for a small window
-    3. Compute R for each pixel
-    4. Threshold R
-    5. Find local maxima of response function (nonmaximum-suppression)
-
-10. Other corners: shi-tomasi, 1994, basically using the same M matrix, but cornerness is to find min(lambda1, lambda2), find local maximums. called **Good Features to Track**
-
-11. Properties
-    1. Invariant to rotation: 
-
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/131229240-8aea8978-70c6-438b-b360-46c095605c87.JPEG" height="200" width="width"/>
-        </p>
-
-    2. Invariant to additive intensity changes, but not multiplicative changes: 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/131229243-280c198a-35e2-4f17-b882-8710a147c173.JPEG" height="300" width="width"/>
-        </p>
-
-    3. Not Invariant to scale changes!
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/131229244-2cc542fa-1d6a-4695-8de5-7dbed5bc936d.JPEG" height="300" width="width"/>
-        </p>
-
-13. Lambda Expression: function without name. The real value is calling an anonymous function inside another function.
-    ```python
-    b = lambda x:x+1	#input is x, return x+1
-    print b(1)
-    ```
 ### Non-Maximal-Suppression
 1. non-maximal-suppresion: **select non-overloapping objects**. Algorithm:
     1. Come up with a bunch of windows and evaluate score
@@ -125,31 +29,11 @@
 2. YOLO (You Only Look Once) also uses this
 
 ### CV2
-1. CV2 Harris Corner: ```R=det(M)−k(trace(M))2```, when R<0, one lambda is much larger than the other. when R>0 and R is large, that's a corner.
-    - ksize means the size of sobel operator kernel
-    - If you need gaussian kernel, use
-        ```python
-        def get_gaussian_kernel(size:int): 
-            """
-            size needs to be odd
-            We're not sure the padding rule of cv2.GaussianBlur - Technically applying the identity image with 
-            the same kernel size should yield the Kernel, But it doesn't
-            """
-            #identity image here
-            image = np.zeros((size+2, size+2))
-            image[int(size/2) + 1, int(size/2) + 1] = 1
-            kernel = cv2.GaussianBlur(image, (size, size), 0)[1:1+size, 1:1+size]
-            return kernel
-          ```
-    - copy an image: ```output_img = cv2.cvtColor(input_img.copy(), cv2.COLOR_GRAY2RGB)```
-    - reverse an array on a single dimension: 
-        ```python
-        arr = np.array([1,2,3,4])
-        arr[::-1]
-        ```
-2. Error: 
-    - ```Unsupported combination of source format (=4), and buffer format (=5) in function 'getLinearRowFilter'``` means the input type needs to be changed (e.g., int -> float)
-
+- reverse an array on a single dimension: 
+    ```python
+    arr = np.array([1,2,3,4])
+    arr[::-1]
+    ```
 
 ========================================================================
 ## Edge Detectors
@@ -347,65 +231,6 @@
         <img src="https://user-images.githubusercontent.com/39393023/136710137-6cd0cc69-97fb-4756-a966-917c42d1631a.png" height="200" width="width"/>
         </p>
 
-========================================================================
-## ORB Features (Oriented FAST and Rotated BRIEF)
-
-### Principle
-[Paper - ORB: an efficient alternative to SIFT or SURF](https://gaoyichao.com/Xiaotu//papers/2011%20-%20ORB%20an%20efficient%20alternative%20to%20SIFT%20or%20SURF%20-%20Rublee%20et%20al.pdf)
-    - By Rublee, Gary Bradski, et al. Willow Garage
-
-<p align="center">
-<img src="https://github.com/RicoJia/The-Dream-Robot/assets/39393023/90f44985-6c87-4a1d-8663-462b74e4b651" height="300" width="width"/>
-</p>
-
-
-1. Fast Feature Identification
-    1. Find a pixel. Draw a circle with a radius of 3 pixels (16 pixels)
-    2. If you can find more than N consecutive pixels with an intensity greater than T, then this pixel is a keypoint.
-        - N=12 is FAST-12. For that, you can check pixel 1,5,9,13 to rule out.
-    3. Repeat this on other pixels
-    4. Apply non-maximal suppresion to avoid keypoint clustering
-
-2. Orientation Identification (Not in Fast)
-    - Compute the image moments, then the intensity centroid. Using the center of the 3x3 patch as the origin $O$
-        $$
-        m_{pq} = \sum_{x,y} x^{p} y^{q} I(x,y)
-        \\
-        C = [\frac{m_{10}}{m_{00}}, \frac{m_{01}}{m_{00}}]
-        $$
-        - So, $x, y \in [-3, 3]$ for the entire image patch. $p, q \in [0,1]$ for the zeroth and first order image moments.
-    - Calculate orientation of $\vec{OC}$ using **the quadrant-aware** atan2
-        $$
-        \theta = atan2 (m_{01}, m_{10})
-        $$
-3. Represent the descriptor in steered BRIEF
-    - Pre-select 256 pairs of pixels. 
-    - Steer the descriptor. From the "normalized image" to the rotated one (the patch we have):
-        $$
-        S = R(\theta)[x_1,y_1; ... x_n, y_n]
-        $$
-    - Compare their intensities. If $I(p1) > I(p2)$ then you get a 1, else 0. Put it in a 256-bit array
-4. Repeat the same process in an image pyramid for scale invariance. This is needed because some features are not ORB features anymore if you zoom in/out.
-
-- Example C++ Application (OpenCV)
-
-### Fast Library For Approximate Nearest Neighbor (FLANN)
-
-There are two potentially parallel ways to find an approximate nearest neighbor, when **number of dimensions is high**. The traditional KD Tree search will degrade largerly in that situation. This is an alternative is called LSH (Locality Sensitive Hashing), also a probablility datastructure for finding an approximate nearest neighbor
-    - Need to specify a precision. 
-
-1. Randomized KD Tree. 
-    - Find D number of dimensions with the highest variances. 
-    - Each randomized KD tree has a randomly selected number of dimensions among these D dimensions, or split points. 
-    - One can instantiate multiple randomized KD tree so each tree has a suboptimal tree. You can search them in parallel, too. 
-    - Termination condition: if a pre-determined number of nodes are visited. (Precision?)
-
-2. K means trees:
-    - There are multiple levels. Each level has K clusters. 
-    - Search: have a priority queue. Everytime you go to a level, add other branches to this priority queue.
-    - If a pre-determined number of nodes are visited
-
-3. Use Lowe's ratio to filter out good matches, if `(first_neighbor_hamming_dist)/(second_neighbor_hamming_dist) < 0.7`
 
 ========================================================================
 ## RANSAC - random sample consensus
@@ -511,7 +336,3 @@ There's a chance kmeans could alternate. In that case, need to initialize differ
         <img src="https://github.com/RicoJia/The-Dream-Robot/assets/39393023/00d0f1a9-1d17-4267-b0f9-ea4064443480" height="400" width="width"/>
         <figcaption align="center">Go down the tree, can find each region's best possible distance</figcaption>
         </p>
-
-========================================================================
-## Eight Point Algorithm (Longuet-Higgin, 1981)
-========================================================================

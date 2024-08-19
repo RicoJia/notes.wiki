@@ -1,12 +1,3 @@
-========================================================================
-## Motivation:
-========================================================================
-- so many operating systems to update. 
-  - docker is a process that runs separately on your system, it has its own file system, network. If you don't set a port to connect to it, you won;t get it. 
-- Container has been around since 2010, but docker is the most popular one
-  - Kubernetes is a ochestrator of docker, i.e, managing multiple containers at a time
-- Technology: emulates CPU usage, RAM of an operating system, by taking slices of the existing operating system. Then, you install software in designated places. 
-  - The area of the docker is called **"sandbox"**. 
 - Docker vs Virtualization: 
     1. Docker is a parent process that spans child processes, with cache loaders, cache manager, etc. the kernel space is the same for Linux containers. So the docker will just contain the required User space files to a specific distro. Also, you can run Linux dockers on windows, but currently not windows dockers on Linux. 
     2. virtualization fakes the entire operating system, which needs the a lot of disk space and processing power.   

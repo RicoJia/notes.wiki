@@ -1,10 +1,18 @@
 ## Career Thoughts
-1. Keep Learning, Keep Asking. Some big companies don’t like spending time sharing knowledge. Ask to transfer to a different team. 
-	- Company expects loyalty but gives none in return. Get ready to be laid off. 
+Have an honest assessment of yourself w.r.t your peers
+    - Your nav and ML are relatively junior.
+    - Companies could hire junior to cut costs
+    - The job markets have fears about hyperinflation, but if these concerns are unfounded, tech companies will do better than expected. 
+        - Then jobs would come back. 70% people could land a job within 3 months after lay-off. So the "high turn over rate" is "kind of" a hoax
+    - AI/ML is booming. AI Data Scientist, Software Engineer with an AI skillset, Machine learning engineer are all in demand.
+    - The working from home trend in general is shrinking. Don't expect too much from it
+
+1. Keep Learning, Keep Asking. **Some big companies don’t like spending time sharing knowledge**. Ask to transfer to a different team. 
+	- Company expects loyalty but **gives none in return**. Get ready to be laid off. 
 	- The learning curve is logarithmic, the first 5 yrs is good, then you plateau 
-- Learning what jobs you don’t want is also cool
-- Perception of your work gives true value to your work! 
-	- Company exec: so much money, your job is to be in meetings. 
+    - Learning what jobs you don’t want is also cool
+    - Perception of your work gives true value to your work! 
+        - Company exec: so much money, your job is to be in meetings. 
 
 2. Long Term Items
 	- **Write a letter to your future self, what do you want to be?**
@@ -15,7 +23,7 @@
 	- **Incrementally working on things you're not familiar with**
 		- Personal Finances
 		- HR
-	- On a company level, see the storms of the business, not drawn in complacency.
+	- On a company level, see **the storms of the business**, not drawn in complacency.
 
 3. What a good documentation should have
     - minimal example. (short and sweet)
@@ -37,14 +45,6 @@
 
         Goal: Phase 1: graph optimization. G2O, GTSAM; Front end visual slam, NDT, ICP; Phase 2: 在工作中寻找机会应用深度神经网络技术，逐步积累经验。之后，一定会有更多行人识别等深度学习的项目
 
-- Method
-    necessary to switch? Ideal.
-    Can you switch? Company?
-        - Encorporate into the company goal?
-
-- Find representative methods to work on:
-    - Nav team?
-    - Task Execution?
 
 ### First 90 days by Michael Watkins
 1. Big Principles
@@ -399,6 +399,37 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - Tesla asks you to drive 15 mile. It's autocalibration, they already have good camera position estimates, orientation poses. Autocalibration
 - Let's start something, or a curriculum.
     - Built visual odometry for Ghost.
+
+## Senthil (Aug 01 2024)
+- Building Connections.
+    - Senthil Network:
+        - Interviews; went to CVPR; SLAM pipelines, within the two companies.
+- Math:
+    - https://github.com/senthilpalanisamy/Visual_SLAM_from_scratch
+- Moving forward what to do?
+    - Next projects:
+        - Breadth vs Depth
+            - Stereo Cameras
+            - Monocular SLAM
+        - ICP vs PnP
+            - Backend
+            - Different sending modalities
+        - G2O: Analytical Gradients
+    - Deep Learning
+        - Front End: feature matching: matching networking
+        - FEature Detection production
+        - End 2 End frameworks: how well it works: https://arxiv.org/pdf/2108.10869
+        - Fuse Multiple views
+            - How to eliminate people (HD mapping, they need to remove.)
+        - Waymo: 3D Lidar;
+            - can fuse with radars, acoustic devices.
+        - Iphone has lidar enabled dip?
+        - RGBD:
+    - Senthil doesn't work with hardware:
+    - Math:
+        - Eventually you have to go through them.
+        - 1h 40 days a day. It doesn't click immediately;
+
 
 ========================================================================
 ## LinkedIn Materials

@@ -20,54 +20,6 @@
 3. ```something&``` cannot be a class member? yes,but you have to declare and initialize them at the same time. 
     - about ```std::function``` as a member variable: **Just use std::function, & or const std::function& are error prone**
 
-### Static Member functions, variables
-1. Access Specifiers: 
-    1. **static members can be accessed without any objects** 
-    2. non-static functions can access static members. **no need for class name!** 
-    3. static member function:
-        - 用作整个class 的通用function， 这个function 只和class 相关，和object 无关。 他的目的仅仅是access static member variable， 无法access 其他variables
-        - **他是 class::static_func, 所以他可以避免overloading， 进而可以拿class:static_func来作为template argument** 
-    4. static member variable: static members must be defined outside of the class, in the same namescope using ::
-        ```cpp 
-        class Foo{
-            public: 
-                // This is declaration, see below for definition
-                static int i; 
-                // can declare static func inside class
-                static void foo_static(){
-                    cout<<__FUNCTION__<<endl;
-                }
-                // calls static, if in the same class, no need to add class name
-                void foo(){
-                    foo_static();
-                    Foo::foo_static();
-                }
-        };
-
-        class Child:public Foo{
-            public:
-                void foo(){
-                    // even child class can call the base class static func
-                    foo_static();
-                }
-        }; 
-
-        // This is how to initialize static member func, this is definition
-        // If in hpp, then every instance will get the same value. Else, should be in the source file.
-        int Foo::i(1); 
-
-        int main()
-        {
-            Foo f;
-            f.foo(); 
-            cout<<Foo::i<<endl; 
-            Foo::foo_static();
-
-            Child c; 
-            c.foo();
-            return 0;
-        }
-        ```
 
 ========================================================================
 ## Accessibility
