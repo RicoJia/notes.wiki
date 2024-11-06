@@ -154,4 +154,4 @@
 12. Inflict injury
     - Seminal (influential to later implementations)
     - Edification (intellectual improvement)
-    
+    - regurgitate: fan chu

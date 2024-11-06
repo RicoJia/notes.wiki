@@ -1,20 +1,45 @@
-## Career Thoughts
-Have an honest assessment of yourself w.r.t your peers
-    - Your nav and ML are relatively junior.
-    - Companies could hire junior to cut costs
-    - The job markets have fears about hyperinflation, but if these concerns are unfounded, tech companies will do better than expected. 
-        - Then jobs would come back. 70% people could land a job within 3 months after lay-off. So the "high turn over rate" is "kind of" a hoax
-    - AI/ML is booming. AI Data Scientist, Software Engineer with an AI skillset, Machine learning engineer are all in demand.
-    - The working from home trend in general is shrinking. Don't expect too much from it
+### WHAT IS YOU?
+Necessary Skills (from BrainCorp Job Search)
 
-1. Keep Learning, Keep Asking. **Some big companies don’t like spending time sharing knowledge**. Ask to transfer to a different team. 
-	- Company expects loyalty but **gives none in return**. Get ready to be laid off. 
-	- The learning curve is logarithmic, the first 5 yrs is good, then you plateau 
-    - Learning what jobs you don’t want is also cool
-    - Perception of your work gives true value to your work! 
-        - Company exec: so much money, your job is to be in meetings. 
+- Machine Learning Expertise
+    - Techniques: Proficient in supervised, unsupervised, reinforcement learning, and learning from demonstrations.
+    - Frameworks: Experience with deep neural network packages such as TensorFlow and PyTorch.
+    - Optimization: Strong understanding of optimization algorithms.
 
-2. Long Term Items
+- Robotics and Perception
+    - SLAM and Motion Planning: In-depth experience with SLAM (Simultaneous Localization and Mapping), perception, and motion planning algorithms.
+    - Robotic Middleware: Skilled in designing and developing robotic systems using middleware like ROS (Robot Operating System).
+- Programming
+    - Python and C++.
+    - CI/CD tools and release management.
+Experiences
+    - Successful implementation of research findings.
+    - Demonstrated ability to bring machine learning-driven products to market.
+Work 
+- Developing adaptive algorithms for robotic learning from human demonstrations.
+- Creating algorithms for supervised, unsupervised, and reinforcement learning for data analysis.
+- Enhancing robotic perception, mapping, and motion planning across various hardware platforms.
+
+
+## How To Get There
+1. Have an honest assessment of yourself w.r.t your peers
+
+- Your nav and ML are relatively junior.
+- Companies could hire junior to cut costs
+- The job markets have fears about hyperinflation, but if these concerns are unfounded, tech companies will do better than expected. 
+    - Then jobs would come back. 70% people could land a job within 3 months after lay-off. So the "high turn over rate" is "kind of" a hoax
+- AI/ML is booming. AI Data Scientist, Software Engineer with an AI skillset, Machine learning engineer are all in demand.
+- The working from home trend in general is shrinking. Don't expect too much from it
+
+2. Keep Learning, Keep Asking. **Some big companies don’t like spending time sharing knowledge**. Ask to transfer to a different team. 
+
+- Company expects loyalty but **gives none in return**. Get ready to be laid off. 
+- The learning curve is logarithmic, the first 5 yrs is good, then you plateau 
+- Learning what jobs you don’t want is also cool
+- Perception of your work gives true value to your work! 
+    - Company exec: so much money, your job is to be in meetings. 
+
+3. Long Term Items
 	- **Write a letter to your future self, what do you want to be?**
 	- Stand on a strategic level sometimes, don't drown yourself in day-to-day operations
 		- **Use weedends to think about what you can do differently to get closer to your goal**
@@ -25,25 +50,25 @@ Have an honest assessment of yourself w.r.t your peers
 		- HR
 	- On a company level, see **the storms of the business**, not drawn in complacency.
 
-3. What a good documentation should have
-    - minimal example. (short and sweet)
-    - illustrative description that documents its purpose
+4. What a good documentation should have
 
-### Goals
-- 最后是职业发展。我们对导航感兴趣，并打算往那个方向深耕。
-    - 过去:
-        1. AGV. AGV uses electro-magnetic tracks to navigate. (1953)
-    - 现在
-        1. Multi-view geometry needs clear theoretical background. Deeplearning Blackboxes are not so successful yet. Deep learning does not require a very high bar - no need for computer vision basic knowledge. But SLAM does: needs: Bundle Adjustment, Camera Model, Epipolar Geometry, and Feature Extraction.
-        2. 在国内，有indemind 做视觉导航
-    - 我不知道做导航的未来怎么样？
-        1. 机器人必将更加广泛化。大多数机器人都需要导航。自动拖拉机等非传统机器人也将会有应用
-        2. 未来可能前景：- FSD 端到端; language LLM + localization + planning。Multimodality (image, text, face)
-            - Method 1:
-                - Use lots of synthetic data
-            - Method 2: VinT from UCB, visual-nav-transformer. (Goal observation --network-->embedding, observations --network-->embedding) --> attention
+- minimal example. (short and sweet)
+- illustrative description that documents its purpose
 
-        Goal: Phase 1: graph optimization. G2O, GTSAM; Front end visual slam, NDT, ICP; Phase 2: 在工作中寻找机会应用深度神经网络技术，逐步积累经验。之后，一定会有更多行人识别等深度学习的项目
+5. 最后是职业发展。我们对导航感兴趣，并打算往那个方向深耕。
+- 过去:
+    1. AGV. AGV uses electro-magnetic tracks to navigate. (1953)
+- 现在
+    1. Multi-view geometry needs clear theoretical background. Deeplearning Blackboxes are not so successful yet. Deep learning does not require a very high bar - no need for computer vision basic knowledge. But SLAM does: needs: Bundle Adjustment, Camera Model, Epipolar Geometry, and Feature Extraction.
+    2. 在国内，有indemind 做视觉导航
+- 我不知道做导航的未来怎么样？
+    1. 机器人必将更加广泛化。大多数机器人都需要导航。自动拖拉机等非传统机器人也将会有应用
+    2. 未来可能前景：- FSD 端到端; language LLM + localization + planning。Multimodality (image, text, face)
+        - Method 1:
+            - Use lots of synthetic data
+        - Method 2: VinT from UCB, visual-nav-transformer. (Goal observation --network-->embedding, observations --network-->embedding) --> attention
+
+    Goal: Phase 1: graph optimization. G2O, GTSAM; Front end visual slam, NDT, ICP; Phase 2: 在工作中寻找机会应用深度神经网络技术，逐步积累经验。之后，一定会有更多行人识别等深度学习的项目
 
 
 ### First 90 days by Michael Watkins
