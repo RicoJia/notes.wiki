@@ -132,3 +132,17 @@
     - Alexander Yuen: staff controls engineer
     - **By the end of 2021, we were already running unmanned tests with no person on site.** 
 
+========================================================================
+## Management Ideas
+========================================================================
+For management:
+- Karl Runge
+- Shakespear
+- Machiavili
+
+- Keller
+You have to become "the loud and best" engineer. Worst is you lead 20 guys from the previous company and try to replicate what you did in the last company. Trust is most import. It's more efficient than contracts, negotiations. 
+If you see someone trying to manipulate the env for their own benefit, that person must leave. They will make everybody stressed.
+He doesn't think he's the smartest, because they don't need to work too hard. For him, the best is consistency. Because in chip design, there are lots of details to adjust. Do things that excite you, and help others get excited. Because that way, you will become better, too.
+
+

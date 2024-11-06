@@ -150,3 +150,8 @@
 11. Strike iron while it's hot
     - earmark: like marking cattles to show ownership. Earmarking money for a project is usually done in political projects.
     - strip mall: most common malls you'd see in the states
+
+12. Inflict injury
+    - Seminal (influential to later implementations)
+    - Edification (intellectual improvement)
+    
