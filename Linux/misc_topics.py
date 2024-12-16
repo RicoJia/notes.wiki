@@ -10,12 +10,14 @@ def test_math():
     7. int.from_bytes(byte_string)
     """
     import math
+
     print(math.log(2.7183))
     print(math.log(10, 10))
     print(math.floor(0.4))
 
     # 2
     from decimal import Decimal, localcontext
+
     with localcontext() as ctx:
         ctx.prec = 3
         a = Decimal(3)
@@ -23,7 +25,7 @@ def test_math():
         print("3 digits: ", b / a, "while without context: ")
 
     # 3
-    ls = [1.2e+18, 1, -1.2e+18]
+    ls = [1.2e18, 1, -1.2e18]
     print("sum of ls: ", sum(ls), ", while using math.fsum: ", math.fsum(ls))
 
     # 4
@@ -56,12 +58,18 @@ def test_more_math():
         - nan + - / 1 = nan, literally anything
     """
     from math import isinf, isnan
+
     inf = float("inf")
     print("isinf: ", isinf(inf))
     nan = float("nan")
     print("isnan: ", isnan(nan))
     nan2 = float("nan")
-    print("nan CANNOT be compared to nan (no errors tho): ", nan == nan2, "neither by using is: ", nan is nan2)
+    print(
+        "nan CANNOT be compared to nan (no errors tho): ",
+        nan == nan2,
+        "neither by using is: ",
+        nan is nan2,
+    )
 
 
 def test_div():
@@ -77,6 +85,7 @@ def test_div():
     print("", divmod(a, b))
 
     import math
+
     # fmod for negative number, find the closest larger number
     print(math.fmod(-10, 3))  # 3*-3-1 = -10
     print(math.fmod(-5, 3))  # 1*-3 - 2 = -5
@@ -90,6 +99,7 @@ def test_random():
     """
     import random
     import time
+
     random.seed(time.time())
     ls = [1, 2, 3, 4, 5, 6]
     print("random.choice chooses 1 element: ", random.choice(ls))
@@ -110,6 +120,7 @@ def test_datetime():
     """
     # 1
     from datetime import timedelta
+
     a = timedelta(weeks=1, days=2, hours=3)
     b = timedelta(weeks=1, days=2, hours=3)
     print(
@@ -120,10 +131,12 @@ def test_datetime():
         " # of seconds, on top of # of days: ",
         (a + b).seconds,
         " # of total seconds: ",
-     (a + b).total_seconds())
+        (a + b).total_seconds(),
+    )
 
     # 2
     from datetime import datetime
+
     a = datetime(2020, 2, 28)
     b = datetime(2020, 3, 1)
     print("a-b in 2020: ", a - b)  # see -2 days
@@ -133,14 +146,16 @@ def test_datetime():
 
     # 3
     from dateutil.relativedelta import relativedelta
+
     print("relative delta: ", a + relativedelta(months=2))
 
-    text = '2012-09-20'
+    text = "2012-09-20"
     yr, mon, day = text.split("-")
     print("yr, mon, day: ", int(yr), int(mon), int(day))
 
     # 4 If you want to reformat time, datetime.datetime.strptime() is the way to go.
     import datetime
+
     date_string = "21 June, 2018"
     # in datetime, lower case means number, upper case means alphabetitcal
     date_obj = datetime.datetime.strptime(date_string, "%d %B, %Y")
@@ -152,11 +167,16 @@ def test_fractions():
     1. fractions.Fraction() can allow: fraction, and closest approximate
     """
     from fractions import Fraction
+
     a = Fraction(35)
     b = Fraction(64)
     c = a / b
     print("a/b: ", c, "numerator: ", c.numerator, ", to float: ", float(c))
-    print("a float number to fraction: ", Fraction(0.4), ", you see a crazy fraction, right")
+    print(
+        "a float number to fraction: ",
+        Fraction(0.4),
+        ", you see a crazy fraction, right",
+    )
     print("Now it should be a lot better: ", Fraction(0.4).limit_denominator(10))
 
 
@@ -176,6 +196,7 @@ def test_reference():
 
     def try_to_modofy_list_element(element):
         element = 1000
+
     # not modifying, since we're passing in alias to ls[0]. Variable names in
     # Python are aliases to memory locations. Assigning an alias A to another
     # will not modify the content of the previous A itself
@@ -193,12 +214,13 @@ def test_or():
     name2 = "sdf"
     print(name or name2)
 
+
 def test_lru_cache_optimization():
     """
     1. LRU (Least-recently-used cache) caches the input and output of function calls (memoization)
     """
-    from functools import lru_cache
     import time
+    from functools import lru_cache
 
     # Function that computes Fibonacci
     # numbers without lru_cache
@@ -214,8 +236,11 @@ def test_lru_cache_optimization():
     # Execution end time
     end = time.time()
 
-    print("Time taken to execute the\
-    function without lru_cache is", end - begin)
+    print(
+        "Time taken to execute the\
+    function without lru_cache is",
+        end - begin,
+    )
 
     # Function that computes Fibonacci
     # numbers with lru_cache
@@ -229,21 +254,26 @@ def test_lru_cache_optimization():
     fib_with_cache(30)
     end = time.time()
 
-    print("Time taken to execute the \
-    function with lru_cache is", end - begin)
+    print(
+        "Time taken to execute the \
+    function with lru_cache is",
+        end - begin,
+    )
 
 
 def test_memory_leak():
     import tracemalloc
+
     import numpy as np
+
     tracemalloc.start()
 
     length = 10000
     test_array = np.random.randn(length)  # 分配一个定长随机数组
     snapshot = tracemalloc.take_snapshot()  # 内存摄像
-    top_stats = snapshot.statistics('lineno')  # 内存占用数据获取
+    top_stats = snapshot.statistics("lineno")  # 内存占用数据获取
 
-    print('[Top 10]')
+    print("[Top 10]")
     for stat in top_stats[:20]:  # 打印占用内存最大的10个子进程
         print(stat)
 
@@ -270,8 +300,10 @@ def test_pathlib2():
     """
     1. pathlib2 is nice for managing parent, etc.
     """
-    from pathlib2 import Path
     import os
+
+    from pathlib2 import Path
+
     print(Path.cwd().parent.parent)
     slab_path = Path.cwd() / "slab"
     print(slab_path)
@@ -280,6 +312,7 @@ def test_pathlib2():
 
 def test_uuid():
     import uuid
+
     print(uuid.uuid4())
 
 
@@ -289,21 +322,22 @@ def test_bytecode():
     def func():
         di = {1: 1, 2: 2}
         di_c = di.copy()
+
     dis.dis(func)
 
 
 def test_argparse():
     # 1 reading raw args
-    import sys
     # print("The first arg is the file itself", sys.argv[0], "second arg: ", sys.argv[1])
-
     # 2. But argparse will disable sys
     import argparse
+    import sys
+
     parser = argparse.ArgumentParser()
     # required is default false. -- is optional, without -- is positional
     parser.add_argument("--bool", action="store_false")
     parser.add_argument("nums", nargs=2)
-    parser.add_argument("variable_nums", nargs='*')
+    parser.add_argument("variable_nums", nargs="*")
     # by specifying type, this could fail
     parser.add_argument("--some_int", type=int)
     # + means one or more
@@ -314,42 +348,56 @@ def test_argparse():
 
 
 def test_enum():
-    from enum import Enum, unique, IntEnum, auto
+    from enum import Enum, IntEnum, auto, unique
+
     # Regular Enum
     class Animal(Enum):
         dog = 1
         cat = 1
         horse = 3
-    print(f'dog: name: {Animal.dog.name}, value: {Animal.dog.value}, cat: {Animal.cat}, if they are equal: {Animal.dog == Animal.cat}')
+
+    print(
+        f"dog: name: {Animal.dog.name}, value: {Animal.dog.value}, cat: {Animal.cat}, if they are equal: {Animal.dog == Animal.cat}"
+    )
 
     # auto
     class Foo(Enum):
         Mon = auto()
         Tue = auto()
+
     print(f"auto's values: {Foo.Mon.name}")
 
     # Unique Enum
     try:
+
         @unique
         class AnimalUnque(Enum):
             dog = 1
             cat = 1
             horse = 3
+
     except ValueError:
-        print(f'So two enums can be the same, so one is another ones alias. Using Enum.unique can avoid that')
+        print(
+            f"So two enums can be the same, so one is another ones alias. Using Enum.unique can avoid that"
+        )
 
     # 3: IntEnum
     try:
+
         class AnimalInt(IntEnum):
-            dog = 'a'
+            dog = "a"
+
     except ValueError:
         print("Int Enum advantage 1: prevents strings in enum values")
 
     class AnimalInt(IntEnum):
         dog = 1
         cat = 2
-    print(f"IntEnum advantage 2: AnimalInt.dog == 1: {AnimalInt.dog == 1}, because IntEnum is a subclass of int {isinstance(AnimalInt.dog, int)}"
-          "whereas Animal.dog == 1: {Animal.dog == 1}.")
+
+    print(
+        f"IntEnum advantage 2: AnimalInt.dog == 1: {AnimalInt.dog == 1}, because IntEnum is a subclass of int {isinstance(AnimalInt.dog, int)}"
+        "whereas Animal.dog == 1: {Animal.dog == 1}."
+    )
 
 
 def test_cpu_limit():
@@ -363,34 +411,35 @@ def test_cpu_limit():
     # 1. Check resource limits, and change them
     print("desc, name, soft, hard")
     for name, desc in [
-        ('RLIMIT_CORE', 'core file size'),
-        ('RLIMIT_CPU', 'CPU time'),
-        ('RLIMIT_FSIZE', 'file size'),
-        ('RLIMIT_DATA', 'heap size'),
-        ('RLIMIT_STACK', 'stack size'),
-        ('RLIMIT_RSS', 'resident set size'),
-        ('RLIMIT_NPROC', 'number of processes'),
-        ('RLIMIT_NOFILE', 'number of open files'),
-        ('RLIMIT_MEMLOCK', 'lockable memory address'),
-        ]:
+        ("RLIMIT_CORE", "core file size"),
+        ("RLIMIT_CPU", "CPU time"),
+        ("RLIMIT_FSIZE", "file size"),
+        ("RLIMIT_DATA", "heap size"),
+        ("RLIMIT_STACK", "stack size"),
+        ("RLIMIT_RSS", "resident set size"),
+        ("RLIMIT_NPROC", "number of processes"),
+        ("RLIMIT_NOFILE", "number of open files"),
+        ("RLIMIT_MEMLOCK", "lockable memory address"),
+    ]:
         limit_num = getattr(resource, name)
         soft, hard = resource.getrlimit(limit_num)
-        print('Maximum %-25s (%-15s) : %20s %20s' % (desc, name, soft, hard))
+        print("Maximum %-25s (%-15s) : %20s %20s" % (desc, name, soft, hard))
 
     # 2. check the current process's usage
     import time
+
     usage = resource.getrusage(resource.RUSAGE_SELF)
     for name, desc in [
-        ('ru_utime', 'User time'),
-        ('ru_stime', 'System time'),
-        ('ru_maxrss', 'Max. Resident Set Size'),
-        ('ru_ixrss', 'Shared Memory Size'),
-        ('ru_idrss', 'Unshared Memory Size'),
-        ('ru_isrss', 'Stack Size'),
-        ('ru_inblock', 'Block inputs'),
-        ('ru_oublock', 'Block outputs'),
-        ]:
-        print('%-25s (%-10s) = %s' % (desc, name, getattr(usage, name)))
+        ("ru_utime", "User time"),
+        ("ru_stime", "System time"),
+        ("ru_maxrss", "Max. Resident Set Size"),
+        ("ru_ixrss", "Shared Memory Size"),
+        ("ru_idrss", "Unshared Memory Size"),
+        ("ru_isrss", "Stack Size"),
+        ("ru_inblock", "Block inputs"),
+        ("ru_oublock", "Block outputs"),
+    ]:
+        print("%-25s (%-10s) = %s" % (desc, name, getattr(usage, name)))
 
     # 3. set resource limit:
 
@@ -405,14 +454,16 @@ def test_exception():
 
     """
     # 1. Can see Method Resolution Order of an Exception
-    print(f'Rico: an error\'s mro (pass in a class, not the exception itself): {FileExistsError.__mro__}')
+    print(
+        f"Rico: an error's mro (pass in a class, not the exception itself): {FileExistsError.__mro__}"
+    )
     exception = FileExistsError("hehe")
-    print(f'An exceptions mro: {type(exception).__mro__}')
+    print(f"An exceptions mro: {type(exception).__mro__}")
 
     # 2. Exceptions take in any number of args; and store them in a tuple
     exception = FileExistsError("ERROR_NUM", "Part Before :", "Part after :")
     # TODO Remember to remove
-    print(f'args an exception takes: {exception}')
+    print(f"args an exception takes: {exception}")
 
     # 3. This wil show The above exception was the direct cause of the following exception:
 
@@ -426,27 +477,27 @@ def test_exception():
     try:
         throw_chained_exceptions()
     except ValueError as e:
-        print(f'Chained errors caught')
+        print(f"Chained errors caught")
         if e.__cause__:
-            print(f'Cause: {e.__cause__}')
+            print(f"Cause: {e.__cause__}")
         if e.__context__:
-            print(f'Context: {e.__context__}')
+            print(f"Context: {e.__context__}")
 
     def throw_corrupted_exception():
         try:
             raise RuntimeError("First Error")
         except RuntimeError:
-            print(f'Rico: this call is failing: {err}')
+            print(f"Rico: this call is failing: {err}")
 
     try:
         throw_corrupted_exception()
     except Exception as e:
         # TODO Remember to remove
-        print(f'exception: {e}')
+        print(f"exception: {e}")
         if e.__cause__:
-            print(f'Cause: {e.__cause__}')
+            print(f"Cause: {e.__cause__}")
         if e.__context__:
-            print(f'Context: {e.__context__}')
+            print(f"Context: {e.__context__}")
 
     # 5. stop chained exceptions, and raise the last error;
     # 6. You can also relay it, by using raise
@@ -456,6 +507,7 @@ def test_exception():
         # Here you can see "second error"
         # raise e from None
         raise
+
 
 def multiple_lines():
     """
@@ -468,14 +520,15 @@ def multiple_lines():
     """
     pass
 
+
 def escape_ansi(text: str):
     """remove ansi escape characters from a string, including color codes"""
-    ansi_escape = re.compile(r'(?:\x1B[@-_]|[\x80-\x9F])[0-?]*[ -/]*[@-~]')
-    return ansi_escape.sub('', text)
+    ansi_escape = re.compile(r"(?:\x1B[@-_]|[\x80-\x9F])[0-?]*[ -/]*[@-~]")
+    return ansi_escape.sub("", text)
 
 
 def test_sequence():
-    # and is higher than or: False and True or True: 
+    # and is higher than or: False and True or True:
     # first, False and True = False. Then False or True = True
     print(False and True or True)
 

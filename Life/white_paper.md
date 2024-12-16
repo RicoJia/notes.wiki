@@ -1,4 +1,4 @@
-### White Paper
+# Overall Life Goals
 
 There is no right or wrong for what to do. It's ok if we don't have the same level of achievements as others, just do what you enjoy doing, man. Some are working in restaurants, some just want to chill. **I like building robots**. Nav and computer vision is a goal of the current phase. Building robots is also very simple: you run your programs on the robot and see what comes out of it. So relax, **nothing will really impact it.**
 
@@ -60,7 +60,7 @@ Learn CNN on coursera. (week 1)
 - Write about t-SNE
 - Look at Autograd, how it works. <https://pytorch.org/docs/stable/notes/autograd.html> (1 day)
 
-## Goals for Nov 12 - Dec 3
+## Job Search Project
 
 - Set up Deblurring network. (1 week)
   - Rerun 3D model with the deblurring network. (week 2)
@@ -74,18 +74,22 @@ Learn CNN on coursera. (week 1)
 - More: Face recognition
 - Gradient clipping
 
-Try 3D SLAM with Handwritten Math. (Week 3)
-Try 3D SLAM with stereo camera and build a 3D model of the place (Week 3)
+## Project - SLAM Course
 
-Test Motors on robot, so we can drive it with odom (Week 4)
-Build a costmap of this place with the 3D Model. Then, use SBPL with TEB as the local planner. (Week 4)
+## Project - 3D RGBD SLAM
 
-(This should give you a quick result on the robot side of things)
-Then, develop an online local 3D Model on the robot? (Other methods, like ORB-SLAM2)
 Play around with Isaac Sim would be nice.
-Then, explore ROS2 navigation. ROS Navigation, OpenVSLAM
+Try 3D SLAM with Handwritten Math. (Week 3)
+Try 3D SLAM with stereo camera and build a 3D model of the place (Currently it's shitty)
 
-For second iteration of deep learning, we should try implementing: LeNet-5, AlexNet, VGG-16, etc.
+## Deep Lab V3+ Project
+
+- Try DeepLab V3+ network, make a wrapper for it. ✅
+- Try SAM  (1 week, 🔭)
+
+## Image Deblurring Project (Unstarted)
+
+## Computer Vision Techniques Project (Unstarted)
 
 ## Computer Vision Techniques
 

@@ -15,11 +15,11 @@ for line in lines:
     actual_angles = np.append(actual_angles, int(actual_angle))
     analog_fbs = np.append(analog_fbs, int(analog_fb))
 
-analog_fbs = analog_fbs.reshape((-1,1))
+analog_fbs = analog_fbs.reshape((-1, 1))
 model = LinearRegression()
 model.fit(analog_fbs, actual_angles)
-print('intercept:', model.intercept_)
-print('slope:', model.coef_)
+print("intercept:", model.intercept_)
+print("slope:", model.coef_)
 
 model_angles = []
 for analog_fb in analog_fbs.flatten():
@@ -27,8 +27,7 @@ for analog_fb in analog_fbs.flatten():
 #
 
 import matplotlib.pyplot as plt
+
 plt.plot(analog_fbs, actual_angles, "bo")
 plt.plot(analog_fbs, model_angles, "go")
 plt.show()
-
-
