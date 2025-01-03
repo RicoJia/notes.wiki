@@ -1,10 +1,44 @@
-# Overall Life Goals
-
 There is no right or wrong for what to do. It's ok if we don't have the same level of achievements as others, just do what you enjoy doing, man. Some are working in restaurants, some just want to chill. **I like building robots**. Nav and computer vision is a goal of the current phase. Building robots is also very simple: you run your programs on the robot and see what comes out of it. So relax, **nothing will really impact it.**
 
 When we talk about work, We are living a life now. A life should have balance. Have a bi-focus for the week, each day, work on two things alternatively. Focus for 8 hours, no more. This period we have two difficulties: "aloneness" (because we need to find a team env), and  "parallelism" (we need to balance the time between finding work and projects).
 
-Along the way, you might be distracted by various things: people's new job postings, new job opportunities that attract you... But don't forget WHO YOU ARE - what you are interested in,
+Along the way, you might be distracted by various things: people's new job postings, new job opportunities that attract you... But don't forget WHO YOU ARE and what you are interested in
+
+## Overall Projects
+
+1. Mumble Rover: a ROS 2 rover, with 3D SLAM, 3D Localization, and 3D Navigation. This should be on a simulator first, then on a real robot (with at least a new microSD card, or even SSD), Rpi5 (oct.2023)
+    - ROS 2 Notes
+    - ROS 2 is a high priority:
+        - Create an image for navigation.
+            - Gazebo, or IsaacSim?
+        - Create an image + byobu
+    - Physical Robot:
+        - Test program TODO (HIGH)
+            - between rpi and rover IMU
+            - Between nvidia nano and the IMU
+        - Burning Question: is the IMU on the waveshare good enough? IMU Calibration.
+2. The slam class: 2D SLAM, 3D SLAM
+3. Coursera Study: All the way to transformer (Nov 26 - Jan 2, D)
+    - The transformer project (Training has taken: 397h). Need 580h (24 days) to reach 0.054. 6 more hours. Then release the weights
+4. Deep Learning Hands-On: train MobileNet V2, DeepLab V3+, ViT, YOLO, SSD.
+    - Train on Pascal VOC for single-label classification (D)
+    - Train on coco dataset for multi-label classification (D)
+    - Assemble and train the MobileNet V2 framework (On-hold, Can unblock on Jan 3 - Jan 6, 8h input)
+    - Try ViT model (2 work week project, can be on-hold until slam class finishes IMU, Integration, and 2D SLAM)
+        - Try the exisitng ViT model and weights on object detection. (5h)
+        - Try an existing backbone while putting together a transformer (25h)
+        - Train another backbone (e.g., VGG) (optional, 5h + 20h training hours)
+7. Udacity Machine Learning
+
+## Time Budgets
+
+During work days, 2h for personal growth (8am - 10 am) during weekends, work hours 5-8h. 15h is safe bet, 20h is a good goal.
+Friday:
+- Grocery Shopping (1.5h)
+Saturday: 
+- Houston Robotics Events (1:00pm - 5:00pm)
+- Cooking (1.5h)
+Sunday will be an off day for me. 
 
 ### Below, I Have Some Trivial Goals For Setting Things Up
 
@@ -12,55 +46,23 @@ Along the way, you might be distracted by various things: people's new job posti
 - Start a setup.sh for setting up a new laptop (D)
 - Find a soccer team
 - Document progress, and questions along the way (D)
-- Need to find a co-working space, get to know some like-minded people.
-- voice command in computer?
+- Need to find a co-working space, get to know some like-minded people (D)
 
-### Projects I want to do
 
-Learn CNN on coursera. (week 1)
-    Day 1: Set up Nvidia Jetson Nano (D), Sept 15
-    Day 2: CNN basics (D) - Quiz - Jupyter Notebook from the ground up - Notes From Before (convolutional neural network)
-    Day 3: CNN Classic Models (Week 2 stuff) - Review Resnet, inception network - Jupyter Notebook for resnet - Mini-Batches.
-    Day 4: - Review Mobile net - Quiz - Jupyter Notebook 2
-    Day 5-7: - Set up Docker - Try training a resnet from scratch on nvidia orin - Try training google net?
-    Day 10 Sept 25: CNN Object Detection Algos - Half Of Videos. Notes - Yolo V1 Paper Reading
-    Day 11 Sept 26: CNN Object Detection - Half Of Videos, notes - Quiz - ResNet From Scratch Jupyter Notebook: Put together the model
-    Day 12 Setp 27 - ResNet From Scratch Jupyter Notebook, training part 2; - data loading, try on orin - Half Of Videos, notes: UNET （D） - Quiz (D)
-    Day 13, 14, transpose conv, what it means (D) Quiz (D) Example of Transpose with padding (D) Logistic Unit (D) Receptive Field (D) FCN (D)
-    Day 15 Train A model for pixel-wise Image Segmentation. So I can filter out people in images. (week 1) - Set up sage maker (IP) - Try CARLA self-driving car dataset, (D) UNet Homework (D)
-    Day 16 (Oct 1) ResNet Training Analysis: dataloading, verification on training loss, re-training YOLO Homework Smaller topics: - op determinism - Unet enhancement
-    Day 17 (Oct 2, YOLO) YOLO Hw
-    Day 18 (Oct 3,) Training Result Verification - Check the dataset. Make sure it has class_dir -> image structure.  - Load data, see the images (0.5h) - Put the images in batches, then feed thru the model
-    Day 19 (Oct 4) Separate Dataset and Data Loader Article (D) Face recognition vids (0.15 * 4 = 1h) Train A model for pixel-wise Image Segmentation. So I can filter out people in images. (week 1) - Understand the model, determine what data to use.
-    Day 20 (Oct 6) Face Recognition Vids Unet Model Building, Data selection
-    - Day 21
-    - Day 22: UNet model training.  Adding tensorboard; run_lab, have option for jupyter turned off; create a .py version of the notebook (D) Pattern Vids (D)
-    - Day 23: - Notes about neural transfer learning (D) - Quiz(D)
-    - Day 24 (Oct 10, Thursday): - UNet Modifications - Programming Assignments1 - Notes for 4 structured learning vids
-    - Day 25 (Oct 10, Thursday): - Programming Assignments1 - UNet notes - Read Conv Learning Paper
+### Goals for Oct 22 - Nov 12
 
-## Goals for Oct 22 - Nov 12
-
-- UNet Finish up (1 week, D)
-- RNN Back prop (3 days, D)
-- 3 weeks for RNN coursera
-- Train DEEP LAB (2 weeks)
-- Buy and set up new computer, Lidar, new base
+- Lidar, new base
 - Google what below does:
   - TensorFlow Serving / TorchServe: Serving models in production.
   - TensorBoard: For monitoring training processes and visualizing metrics.
   - Seaborn: For creating detailed plots and charts.
-  - Plotly: For interactive visualizations.
   - DVC (Data Version Control): Managing datasets and model versions.
   - Experience with transfer learning, fine-tuning models.
 
-- Impl batch norm, drop out. Classification setup
 - Olah's LSTM article (0.5 day)
 - Student T Distribution (0.5 day)
 - Write about t-SNE
 - Look at Autograd, how it works. <https://pytorch.org/docs/stable/notes/autograd.html> (1 day)
-
-## Job Search Project
 
 - Set up Deblurring network. (1 week)
   - Rerun 3D model with the deblurring network. (week 2)
@@ -73,6 +75,7 @@ Learn CNN on coursera. (week 1)
 
 - More: Face recognition
 - Gradient clipping
+- TODO: Try backward prop for layer norm. See Karpathy's tutorial.
 
 ## Project - SLAM Course
 
@@ -88,8 +91,6 @@ Try 3D SLAM with stereo camera and build a 3D model of the place (Currently it's
 - Try SAM  (1 week, 🔭)
 
 ## Image Deblurring Project (Unstarted)
-
-## Computer Vision Techniques Project (Unstarted)
 
 ## Computer Vision Techniques
 
@@ -174,3 +175,7 @@ GANs, VAEs for tasks like image synthesis.
   - Might need to do resnet first
   - Watch radeontop and nvidia smi
   - Create your own folder, share trained weights on google.
+
+## Done Projects
+
+- RGBD Slam: Being able to see rgbd slam integration, with hand-written optimization.

@@ -155,3 +155,4 @@
     - Seminal (influential to later implementations)
     - Edification (intellectual improvement)
     - regurgitate: fan chu
+    - penultimate: second to last item
