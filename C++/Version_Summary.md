@@ -328,7 +328,7 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
       }
     int main(){
         auto [x,y] = f(); 
-      }
+    }
   ```
 3. keep the keyword "register", but with no actual meaning
   - **If something is obsolete, it may still be kept**
@@ -339,28 +339,8 @@ Reference: https://changkun.de/modern-cpp/zh-cn/00-preface/index.html
       template< class T >
       inline constexpr bool is_signed_v = is_signed<T>::value
     ```
-4. optional
-    ```cpp
-      #include <iostream>
-      #include <optional>
-      using namespace std;
-      int main()
-      {
-          std::optional <int> o{2};
-          cout<<o.value()<<endl;      // return a value here
-          
-          std::optional <int> j; 
-          cout<<j.value_or(3)<<endl;  // if j doesn't have a value, return 3
-          
-          j.emplace(100);             // emplace helps avoid copy/move construction!
-          cout<<j.value_or(3)<<endl;  // if j doesn't have a value, return 3
-          
-          return 0;
-      }
-    ```
-    - optional: no std::optional for reference
 
-5. cpp 17: structural binding: 
+5. cpp 17: structural binding:
     ```cpp
     int arr[] = {1,2,3}; 
     auto [x,y,z] = {1,2,3}; 

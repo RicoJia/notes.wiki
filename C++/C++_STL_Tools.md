@@ -57,75 +57,7 @@
 ========================================================================
 ## Algorithm
 ========================================================================
-1. ```std::accumulate``` acceptable forms: 
-    1. simple summing
-        ```cpp
-        #include <numeric>
-        sum = std::accumulate(vec.begin(), vec.end(), 0.0); 
-        ```
-        - Note: sum will be casted to int, even if ```std::vector<double> vec``` : 
-        ```cpp
-        sum = std::accumulate(vec.begin(), vec.end(), 0); 
-        ```
-    2. Other accumulative tasks: 
-        ```cpp
-        T accumulate(Iterator first, Iterator Last, T init, Binary_Operation op){
-          for(; first != last; ++first){
-            init = op(std::move(init), *first); 
-          }
-        }
-        ```
-        - E.g, 
-        ```cpp
-        std::accumulate(vec.begin(), vec.end(), 1, [](int product, int b){return product*b}); 
-        ```
-
-
-========================================================================
-## Algorithm
-========================================================================
-2. max_element
-  ```cpp
-  #include <algorithm>
-  std::max_element(begin_itr, end_itr, policy)
-  **注意， 如果vector 自己是空的话，max_element 本身只是返回vec.end(), 但是你要dereference 的话，那么你就会有error！**
-  ```
-
-3. std::min() 
-    ```cpp
-    // find min between 2 nums
-    #include <algorithm>
-    std::min(a,b, [](A& a, B&b){return a.something \<\ b.something}; ); 
-    // find min in a list
-    std::min({a,b,c...} compare)  // returns the smallest in the initializer list!
-    ```
-    - std::min(unsigned int, int) is not allowed!
-
 4. **在用partition, transform 等时，你的predicate 的argument是 *(itr), 而不是iterator 本身**
-
-5. Transform
-    1. unary operations
-      ```cpp
-      // Definition
-      transform(Iterator inputBegin, Iterator inputEnd, 
-               Iterator OutputBegin, unary_operation) 
-      // example: increment a number in an array
-      int arr[] = {1,2,3,4}; 
-      n = sizeof(arr)/sizeof(int); 
-      std::transform(arr, arr+n, arr, [](int x){return x+1;})
-      ```
-    2. binary operation
-      ```cpp
-      // Definition
-      transform(Iterator inputBegin1, Iterator inputEnd1, Iterator inputBegin2, 
-                Iterator outputBegin, binary_operation)
-      // Example: arr_1 - arr 2 
-      int arr_1[] = {1,2,3,4}; 
-      int arr_2[] = {1,2,3,4}; 
-      int result[5]; 
-      std::transform(arr_1, arr_1+4, arr_2, result, [](int i1, i2){return i1 - i2; }); 
-      ```
-      - ```std::transform(It1 it1_begin, It1, it1_end, It2 it2_end, It3 out_begin, [](const Type1& a, const Type2&b){return something})```
 
 6. ```std::swap()``` in algorithm
 

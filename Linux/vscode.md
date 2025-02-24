@@ -113,16 +113,6 @@ Sync
 4. Configure `c_cpp_properties.json`
     - And to start using parameter clicking, put vim in insert mode
 
-5. Graveyard
-    - for moxi_dev
-    ```
-    catkin profile add compile_commands
-    catkin profile set compile_commands
-    catkin config --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=1
-    catkin config -x suffix
-    # run this command at diligent_ws.
-    python collect_compile_commands.py buildcompile_commands(The build dir)
-    ```
 ========================================================================
 ## Quirks
 ========================================================================

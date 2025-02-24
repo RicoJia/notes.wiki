@@ -1,27 +1,4 @@
 ========================================================================
-## Functor 
-========================================================================
-1. A functor is an object that acts like a function, using the overloaded operator().
-    ``` cpp
-    struct greaters{
-        greaters(){}
-        operator()(int a, int b){return a > b;}
-    }
-
-    struct increment{
-    private:
-    int a
-    public:
-        increment(int a){a = a;}
-        operator()(int b){return b+a}
-    }
-
-    std::transform(arr, arr+n, arr, increment(a));      //equivalent to calling increment(a) first.
-    std::make_heap(arr, arr+n, greaters());         //calls constructor first, then inside the function, it will call the overloaded().
-    ```
-    - **Above is a cool use of functor, too** 
-
-========================================================================
 ## Lambda Expression 
 ========================================================================
 0. An anonymous function object (or functor).
