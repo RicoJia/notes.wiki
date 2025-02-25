@@ -2,7 +2,12 @@ There is no right or wrong for what to do. It's ok if we don't have the same lev
 
 When we talk about work, We are living a life now. A life should have balance. Have a bi-focus for the week, each day, work on two things alternatively. Focus for 8 hours, no more. This period we have two difficulties: "aloneness" (because we need to find a team env), and  "parallelism" (we need to balance the time between finding work and projects).
 
-Along the way, you might be distracted by various things: people's new job postings, new job opportunities that attract you... But don't forget WHO YOU ARE and what you are interested in
+Along the way, you might be distracted by various things: people's new job postings, new job opportunities that attract you... But don't forget WHO YOU ARE and what you are interested in.
+
+## Methodologies
+
+预习数学， 关注头尾
+
 
 ## Overall Projects
 
