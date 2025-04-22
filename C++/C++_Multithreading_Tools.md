@@ -420,51 +420,6 @@
 ========================================================================
 0. **IMPORTANT:** std::atomic with ```std::memory_order_seq_cst``` does ensure order, even though change may not become immediately visible. [Great answer](https://stackoverflow.com/questions/8819095/concurrency-atomic-and-volatile-in-c11-memory-model/8833218#8833218)
 
-1. Motivation: 
-    1. Before C++11, primarily everything is on single-threaded apps.
-    2. Pthreads lib assume no data race. Also, it's faster because **it has more relaxed rules**. However, pthreads are **not** guraranteed to work on every single compiler in the same way. Therefore, ```std::thread``` should be implemented as a non-third-party lib
-        - C++ 11 added memory model, threading, atomics,mutexes Before, it could be only done in POSIX, BOOST, or Windows Thread API
-    3. reordering of operations can happen during compilation stage. Or, because writing to memory takes longer than reading from shared memory, there's a store buffer for writing which writes to memory altogether. This is due to **optimization**
-        - Memory Ordering: "Thou shalt not modify the behavior of a single-threaded program.", so as long as the behavior of a single threaded program is not broken, the compiler achieves its goal. 
-        <p align="center">
-        <img src="https://user-images.githubusercontent.com/39393023/122623940-eacaff80-d052-11eb-9cae-e71d56cb5101.png" height="400" width="width"/>
-        <figcaption align="center">Simplified Modern Chip Architecture</figcaption>
-        </p>
-    - Memory Ordering by compiler, [source](https://preshing.com/20120625/memory-ordering-at-compile-time/)
-        - cpp code
-            ```cpp
-            int A, B;
-            void foo()
-            {
-                A = B + 1;
-                B = 0;
-            }
-            ```
-        - without optimization: 
-            ```assembly
-            $ gcc -S -masm=intel foo.c
-            $ cat foo.s
-            ...
-            mov     eax, DWORD PTR _B  (redo this at home...)
-            add     eax, 1
-            mov     DWORD PTR _A, eax
-            mov     DWORD PTR _B, 0
-            ...
-            ```
-        - With Optimization: 
-            ```cpp
-            $ gcc -O2 -S -masm=intel foo.c
-            $ cat foo.s
-            ...
-            mov     eax, DWORD PTR B
-            mov     DWORD PTR B, 0
-            add     eax, 1
-            mov     DWORD PTR A, eax
-            ...
-            ```
-        - Therefore, it's possible that B (which may be atomic) can be ready before A (which may/may not be atomic)
-        - To prevent, ```std::atomic``` or functions are automatically compiler fences.
-
 1. ensuring sequential consistency across multiple threads are costly. (or just on one thread?)
     1. code optimization by compiler
     2. instruction reordering 

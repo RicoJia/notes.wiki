@@ -24,55 +24,12 @@
 ========================================================================
 ## Accessibility
 ========================================================================
-### Basic 
+
+### Basic
+
 <p align="center">
-<img src="https://flylib.com/books/2/937/1/html/2/images/f1303.jpg""" height="300" width="width"/>
+    <img src="https://flylib.com/books/2/937/1/html/2/images/f1303.jpg" height="300" width="width"/>
 </p>
-
-### Who can access what? 
-1. friend functions: can access private members 
-	- 【习惯】friend function 不需要Public 或private。 所以你可以把所有friend function 放到class definition 最上面，接近public位置。 
-		```cpp
-		class foo{
-			friend std::istream& operator>>(std::istream&, Str&)
-			public:
-			...
-		}
-		```
-		- **这个friend function 和member function 是同等privilege**		
-		- 有时，你不用friend function: 
-			- Can I add  ```std::istream & operator>>(std::istream & is, Transform2D & tf); as a friend function to the Transform2D? This way I can modify private member Matrix's values?``` A: you don't need this
-
-2. Friend Class - can access friend funcs too
-    - e.g, student_handle 列为core 的friend class， 这样all member functions in student_handle will have access to core's private, protected, and public members (program verified). 
-        ```cpp
-        class Core{
-                friend class Student_Handle; 
-            }
-        ```
-    - friend class 无法传递： 即parent 的friend 不是child friend (所以data member 你都获得不了， 不过你可以根据parent 的virtual function 来接触child class); friend 的friend 不可以传递哦。 
-    - Friend class is not mutual. 
-
-3. Inner class: enclosed class is actually a friend class, so it can access private members as well
-    ```cpp
-    class Enclosing {
-        private:
-           int x = 30;
-        public:
-           class Nested {
-               public:
-                  void nested_func(Enclosing *e) {
-                    cout<<e->x;  // works fine: nested class can access
-                                 // private members of Enclosing class, if placed in
-                                 // either private or public
-                  }
-           }; 
-           Nested n_;   // Nested must have been declared
-           void func(){
-               n_.nested_func(this); 
-           }
-    }; // declaration Enclosing class ends here
-    ```
 
 ========================================================================
 ## Constructors

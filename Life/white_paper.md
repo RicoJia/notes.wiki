@@ -1,6 +1,6 @@
 There is no right or wrong for what to do. It's ok if we don't have the same level of achievements as others, just do what you enjoy doing, man. Some are working in restaurants, some just want to chill. **I like building robots**. Nav and computer vision is a goal of the current phase. Building robots is also very simple: you run your programs on the robot and see what comes out of it. So relax, **nothing will really impact it.**
 
-When we talk about work, We are living a life now. A life should have balance. Have a bi-focus for the week, each day, work on two things alternatively. Focus for 8 hours, no more. This period we have two difficulties: "aloneness" (because we need to find a team env), and  "parallelism" (we need to balance the time between finding work and projects).
+When we talk about work, We are living a life now. **A life should have balance**. Have a bi-focus for the week, each day, work on two things alternatively. Focus for 8 hours, no more. This period we have two difficulties: "aloneness" (because we need to find a team env), and  "parallelism" (we need to balance the time between finding work and projects).
 
 Along the way, you might be distracted by various things: people's new job postings, new job opportunities that attract you... But don't forget WHO YOU ARE and what you are interested in.
 
@@ -11,7 +11,36 @@ Along the way, you might be distracted by various things: people's new job posti
 
 ## Overall Projects
 
-1. Mumble Rover: a ROS 2 rover, with 3D SLAM, 3D Localization, and 3D Navigation. This should be on a simulator first, then on a real robot (with at least a new microSD card, or even SSD), Rpi5 (oct.2023)
+- The slam class: 2D SLAM, 3D SLAM: Finish the first pass of the slam course in 9 weeks. (54 days), Try to aim for 5 weeks (30 days)
+    - 1 days for NDT ✅
+    - 1 day for Motion Planning Interview Prep ✅
+    - 2 days for NDT odometer ✅
+    - 2/2 days for Inc NDT ✅
+    - 3 days for in-direct method
+    - 4 days for loosly coupled LIO
+    - 1 day for profiling direct, incremental NDT
+    - 4 days, loosely coupled LIOChap 
+    - 4 days for chap 8, IEKF
+    - 4 days for Pre-integrator
+    - 5 days for Tightly Coupled LIO
+    - 3 days for Homework
+    - 4 days for chap 9
+    - 2 days for homework
+    - 3 days for chap 10
+    - 2 days for homework
+- ESKF
+    - IMU calibration
+    - ESKF model
+- Then, we need to think about SLAM advanced. Checking out the papers.
+    - Unfinished Textbook questions
+    - LOAM
+    - LeGo-LOAM
+    - LIO-SAM
+- Job: 2-4 months, land a remote / houston Job
+
+- Delays: + 1
+
+2. Mumble Rover: a ROS 2 rover, with 3D SLAM, 3D Localization, and 3D Navigation. This should be on a simulator first, then on a real robot (with at least a new microSD card, or even SSD), Rpi5 (oct.2023)
     - ROS 2 Notes
     - ROS 2 is a high priority:
         - Create an image for navigation.
@@ -22,9 +51,6 @@ Along the way, you might be distracted by various things: people's new job posti
             - between rpi and rover IMU
             - Between nvidia nano and the IMU
         - Burning Question: is the IMU on the waveshare good enough? IMU Calibration.
-2. The slam class: 2D SLAM, 3D SLAM
-3. Coursera Study: All the way to transformer (Nov 26 - Jan 2, D)
-    - The transformer project (Training has taken: 397h). Need 580h (24 days) to reach 0.054. 6 more hours. Then release the weights
 4. Deep Learning Hands-On: train MobileNet V2, DeepLab V3+, ViT, YOLO, SSD.
     - Train on Pascal VOC for single-label classification (D)
     - Train on coco dataset for multi-label classification (D)
@@ -35,23 +61,29 @@ Along the way, you might be distracted by various things: people's new job posti
         - Train another backbone (e.g., VGG) (optional, 5h + 20h training hours)
 7. Udacity Machine Learning
 
+8. - Future ideas for Robots
+    - Other motion planning methods
+    - MPC motion planner
+    - Deep Reinforcement Learning Methods?
+
+9. - Long term project: 2D slam book, check out included variants.
+
 ## Time Budgets
 
 During work days, 2h for personal growth (8am - 10 am) during weekends, work hours 5-8h. 15h is safe bet, 20h is a good goal.
 Friday:
 - Grocery Shopping (1.5h)
 Saturday: 
-- Houston Robotics Events (1:00pm - 5:00pm)
 - Cooking (1.5h)
-Sunday will be an off day for me. 
+Saturday will be an off day for me. 
 
 ### Below, I Have Some Trivial Goals For Setting Things Up
 
-- Find a chinese immigrant community. Is there a group chat?
 - Start a setup.sh for setting up a new laptop (D)
 - Find a soccer team
 - Document progress, and questions along the way (D)
 - Need to find a co-working space, get to know some like-minded people (D)
+- Find a chinese immigrant community. Is there a group chat?
 
 
 ### Goals for Oct 22 - Nov 12
@@ -184,3 +216,5 @@ GANs, VAEs for tasks like image synthesis.
 ## Done Projects
 
 - RGBD Slam: Being able to see rgbd slam integration, with hand-written optimization.
+- Coursera Study: All the way to transformer (Nov 26 - Jan 2, D)
+    - The transformer project (Training has taken: 397h). Need 580h (24 days) to reach 0.054. 6 more hours. Then release the weights
