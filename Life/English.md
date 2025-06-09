@@ -18,6 +18,7 @@
     - spit-balling: quickly suggest things without thinking much about it.
     - Laissez-Faire: allow to do
     - tried and true: time-tested
+    - "no data, no dice" means that data is essential—without it, a proposal, argument, or decision is dismissed outright.
 
 3. "I don't think I quite understand the problem well enough yet"
     - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
