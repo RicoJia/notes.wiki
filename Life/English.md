@@ -20,6 +20,11 @@
     - tried and true: time-tested
     - "no data, no dice" means that data is essential—without it, a proposal, argument, or decision is dismissed outright.
     - brain dump
+    - stow: packed
+    - ballast: heavy metal
+    - we are at the top of the hour (right on time)
+    - spitballing: throw out suggestions for discussions
+    - craptastic: crappy
 
 
 3. "I don't think I quite understand the problem well enough yet"
