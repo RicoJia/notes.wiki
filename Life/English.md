@@ -1,4 +1,5 @@
 ## Phrases
+
 1. at your leisure : at your convenience.
 2. Can I nuke it?
     - quantum leap
@@ -25,7 +26,8 @@
     - we are at the top of the hour (right on time)
     - spitballing: throw out suggestions for discussions
     - craptastic: crappy
-
+    - Nimble
+    - introspect
 
 3. "I don't think I quite understand the problem well enough yet"
     - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
@@ -87,25 +89,25 @@
     - clobber
     - I need to slip out a little early
     - small pang (sharp pain), sympathetic pain
-    - I can't really speak much to those issues, if I'm honest. 
+    - I can't really speak much to those issues, if I'm honest.
     - amenable: willing to be compliant
     - fly-on-the-wall: unnoticed observer.
-    - surreptitiously: 
+    - surreptitiously:
     - NLT: no later than
     - antithesis: the direct opposite
-    - epilog: at the end of a book 
+    - epilog: at the end of a book
     - ad nauseaum: to sickness
     - I'm mystified that ... it looks like
 
-7. punt 
-    - I'm a little unexcited by ... 
+7. punt
+    - I'm a little unexcited by ...
     - Put in the leg work 跑腿
     - there's no expectation that this is true
     - I'd chalk it up to inexperience (attribute)
     - Pin down the tech debt so that interest doesn't grow
     - I'd like call that one done
     - Have diminished capacity
-    - I'm making developer faces. Can you continue? 
+    - I'm making developer faces. Can you continue?
     - a primer?
         - expedient: fast.
         - set a bad precedent
@@ -165,3 +167,4 @@
     - Edification (intellectual improvement)
     - regurgitate: fan chu
     - penultimate: second to last item
+    - "Hot off the press" means freshly printed, or recently created or released, with an emphasis on the idea of it being new and current
