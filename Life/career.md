@@ -27,15 +27,16 @@ Experiences
   - Company exec: so much money, your job is to be in meetings.
 
 3. Long Term Items
- - **Write a letter to your future self, what do you want to be?**
- - Stand on a strategic level sometimes, don't drown yourself in day-to-day operations
-  - **Use weedends to think about what you can do differently to get closer to your goal**
-  - **Touch base with your cohorts, and profs**
- - Shut off some old thoughts
- - **Incrementally working on things you're not familiar with**
-  - Personal Finances
-  - HR
- - On a company level, see **the storms of the business**, not drawn in complacency.
+
+- **Write a letter to your future self, what do you want to be?**
+- Stand on a strategic level sometimes, don't drown yourself in day-to-day operations
+- **Use weedends to think about what you can do differently to get closer to your goal**
+- **Touch base with your cohorts, and profs**
+- Shut off some old thoughts
+- **Incrementally working on things you're not familiar with**
+- Personal Finances
+- HR
+- On a company level, see **the storms of the business**, not drawn in complacency.
 
 4. What a good documentation should have
 
@@ -61,28 +62,30 @@ Experiences
 ### First 90 days by Michael Watkins
 
 1. Big Principles
- - Don't get into a vicious cycle, you need to build a **virtuous cycle**. In a vicious cycle, you get attacked by other workers, and finally get expelled
- - New ppl are unknown, so they have less credibility as ppl from within. Win their credibility!
+
+- Don't get into a vicious cycle, you need to build a **virtuous cycle**. In a vicious cycle, you get attacked by other workers, and finally get expelled
+- New ppl are unknown, so they have less credibility as ppl from within. Win their credibility!
 
 2. Immediate Things to do
- - Get familiar with the organization structure, informal way of communication, Corporate Culture
-  - Observe how ppl respond, who points fingers, who has a broader view of business, who answers directly, Who are rly competent and who are new as well?  
-        - Be alert about: the channels info will flow to ur boss
- - **Talk to them about what you're trying to accomplish, not proving what you've achieved**
-  - Think about solutions, and what you need.  
-  - Be early about bad news.
- - Signal that things are changing, small victories, your early actions will determine how you're perceived.
 
- - Find out what's required for your new role, **What you did previously may not work here!**
-  - Expectations?
-  - Learn fast!
-  - Make a learning plan, prioritize
-  - **Focus on a couple areas first**.
- - **Have a mental transition for the new role**
-  - **Don't be afraid, you can nail these new skills!**
- - Soft Items
-  - Ask salespeople: **what are customers getting from competitors, not us?**
-  - Style: work early? Form of communication
+- Get familiar with the organization structure, informal way of communication, Corporate Culture
+- Observe how ppl respond, who points fingers, who has a broader view of business, who answers directly, Who are rly competent and who are new as well?  
+        - Be alert about: the channels info will flow to ur boss
+- **Talk to them about what you're trying to accomplish, not proving what you've achieved**
+- Think about solutions, and what you need.  
+- Be early about bad news.
+- Signal that things are changing, small victories, your early actions will determine how you're perceived.
+
+- Find out what's required for your new role, **What you did previously may not work here!**
+- Expectations?
+- Learn fast!
+- Make a learning plan, prioritize
+- **Focus on a couple areas first**.
+- **Have a mental transition for the new role**
+- **Don't be afraid, you can nail these new skills!**
+- Soft Items
+- Ask salespeople: **what are customers getting from competitors, not us?**
+- Style: work early? Form of communication
 
 ### Joel's 12 tests
 
@@ -213,6 +216,23 @@ Experiences
     - Ask clarifying questions, make sure you understand the questions and scope of the problem you are trying to solve.
     - Be collaborative. Use the other resources in the room (interviewers).
     - Humble, Hungry & People Smart. We are not looking for perfection. Focus on what you can solve, be transparent on what you can’t.
+
+- BotCrew (2025/08/26)
+  - Solar field. What are the applications? Protect IP; Cable pulling; 100lb cable run, back breaking. Solar company contacted the founder, this robot can pull 5x a human does
+  - Utility bill solar; Trump bill affects residential bill; Paid all the way to 2030;
+    - Maintain the field is more money making. Cutting grass; lawn mowing;
+    - Existing panels;
+      - People detection model
+      - Founder was in UVC, in Ukraine
+    - Swath robotics stole the patent.
+  - Semi-Autonomous Vehicle.
+  - First guy working on it.
+  - Austin TX, eng hub;
+  - 2022 3 years; 8 months ago. sold 30 units;
+    - How much per unit; RAAS
+  - Want to do Ibeam driller. Trade show
+    - 10 ibeams
+  - Autonomous path planning
 
 ========================================================================
 
