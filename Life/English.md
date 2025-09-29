@@ -28,6 +28,9 @@
     - craptastic: crappy
     - Nimble
     - introspect
+    - Moar is an interesting misspelling for "more"
+    - hotness: We'll let you know when the new hotness arrives. :fire:
+    - "Good deal": okay, alright, cool
 
 3. "I don't think I quite understand the problem well enough yet"
     - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
