@@ -1,12 +1,3 @@
-### WHAT IS YOU?
-
-Necessary Skills (from BrainCorp Job Search)
-Experiences
-    - Successful implementation of research findings.
-    - Demonstrated ability to bring machine learning-driven products to market.
-
-- Enhancing robotic perception, mapping, and motion planning across various hardware platforms.
-
 ## How To Get There
 
 1. Have an honest assessment of yourself w.r.t your peers
@@ -539,25 +530,3 @@ I am an algorithm scientist/engineer with nine years of industry experience appl
 I was one of the key contributors in building autonomous store technology at Accel Robotics. I was one of the first few employees and was involved in all stages from early prototypes all the way to publicly-deployed stores. I also led a collaboration across several teams (hardware, electronics, firmware, cloud, algorithms) to successfully build a product onboarding box.
 
 In addition to my practical experience, I also have a solid foundation from my time working on a PhD in computational physics. Because of this background, I am not afraid to dive deep into the math when needed. I have published 7 papers in academic journals.I am an algorithm scientist/engineer with nine years of industry experience applying machine learning, computer vision, and deep learning methods to a wide range of real-world problems. During this time I broadened and deepened my technical skills by constantly thinking about what needs to be done to advance the project or company, and then doing it (and quickly learning along the way if needed). Aside from my main focus on algorithm development, this often means: creating software tools, collecting data sets, doing experiments, building prototypes, troubleshooting electronics, optimizing code, debugging, etc. Other times it means keeping up to date on the latest developments in AI and adapting them if it leads to improved performance on a relevant real-life problem. Sometimes it means inventing new methods – I am a co-author on 17 patents (10 granted, 7 pending). I was one of the key contributors in building autonomous store technology at Accel Robotics. I was one of the first few employees and was involved in all stages from early prototypes all the way to publicly-deployed stores. I also led a collaboration across several teams (hardware, electronics, firmware, cloud, algorithms) to successfully build a product onboarding box. In addition to my practical experience, I also have a solid foundation from my time working on a PhD in computational physics. Because of this background, I am not afraid to dive deep into the math when needed. I have published 7 papers in academic journals.
-
-## Unsent Messages
-
-- Mason Markee
-
-```
-Hi Mason,
-
-My name is Ruotong and I was previously working at Diligent Robotics as an autonomy engineer. I recently left previous job and moved to Houston to reunite with my family after a few years of separation. I saw that you guys are doing some interesting work in construction robotics, so I'm wondering if you guys are looking to get some addition help with autonomy? (I didn't see such postings on your website, just confirming)
-
-
-My specialty is in robot navigation related technologies. In the past I've worked on 2D and 3D SLAM and navigation systems, camera calibration, as well as other infrastructure work such as behavior trees and task arrangement. Please check out my resume for more about my experiences.
-
-
-
-If there is such an opportunity recently, I'd be very happy to know more!
-
-
-Thanks,
-
-Ruotong
-```
