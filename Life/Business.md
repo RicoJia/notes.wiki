@@ -18,13 +18,13 @@
     - Found good beans in Ethiopia, took 2 years to come back into it.
 
 5. Start up ideas
- 1. Conventional industries. Hotels, restaurants, social media marketing, event planning lol.
- 2. Web development is conventional.
+1. Conventional industries. Hotels, restaurants, social media marketing, event planning lol.
+2. Web development is conventional.
         - Strength?  Side cash and test the waters
- 3. Maybe not a good idea to create a pure web project. Lots of Competition, and large companies can easily eat you up
- 4. New tech: AI-related.  Largest potential markets?  
- 5. Robotics: Sim2Real farm? Large language model? Developer tools, or interfacing with customers? Hotel robots? Elevator panel detection?
- 6. A good business model should be simple and clear.
+3. Maybe not a good idea to create a pure web project. Lots of Competition, and large companies can easily eat you up
+4. New tech: AI-related.  Largest potential markets?  
+5. Robotics: Sim2Real farm? Large language model? Developer tools, or interfacing with customers? Hotel robots? Elevator panel detection?
+6. A good business model should be simple and clear.
   a. Tons of good engineers, but not entrepreneurs
 
 6. Some Concepts:
@@ -100,6 +100,17 @@
 - Somewhere around every seven years make a significant, if not complete, shift in your field. Because you will use up your ideas. Elsewhere, you can start off as a baby
 - I think it's very valuable to have first-class people around. When the best ppl at the chemistry table left, I left too.
 - luck favors a prepared person
+
+## OBN
+
+OBN: ocean bottom node. It has a handle / two handles on it. We need to know where the handle is. We need to know where that is.
+
+- place nodes
+- survey node localtion, lat/lon.
+- Then induce minisesmeic shock waves? (earth quakes)  to figure out if there's oil under bed rock.
+- Then later pick the node up and download data.
+
+Cathodes and anodes to look for from inspection.
 
 ### Christopher Olah
 

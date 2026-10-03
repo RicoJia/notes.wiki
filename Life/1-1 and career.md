@@ -29,26 +29,14 @@
 - HR
 - On a company level, see **the storms of the business**, not drawn in complacency.
 
-4. What a good documentation should have
+- Some soft skills about business
+	- Talk to your trusted friends about your idea, your idea could sink the entire thing
+	- It's common to feel that you don't belong. if you have an incident, blameless postmortems are the way to go. 
+	- Time box your research. You can't recover lost time, this is the most serious thing
+	- Delibrately celebrate small wins like fixing a bug, a refactor, or unblocking a teammate
+	- Keep documenting inline comments, about design decisions
+	- Keep being curious, keep building relationships, keep trying things outside your comfort zones, and keep moving despite fear
 
-- minimal example. (short and sweet)
-- illustrative description that documents its purpose
-
-5. 最后是职业发展。我们对导航感兴趣，并打算往那个方向深耕。
-
-- 过去:
-    1. AGV. AGV uses electro-magnetic tracks to navigate. (1953)
-- 现在
-    1. Multi-view geometry needs clear theoretical background. Deeplearning Blackboxes are not so successful yet. Deep learning does not require a very high bar - no need for computer vision basic knowledge. But SLAM does: needs: Bundle Adjustment, Camera Model, Epipolar Geometry, and Feature Extraction.
-    2. 在国内，有indemind 做视觉导航
-- 我不知道做导航的未来怎么样？
-    1. 机器人必将更加广泛化。大多数机器人都需要导航。自动拖拉机等非传统机器人也将会有应用
-    2. 未来可能前景：- FSD 端到端; language LLM + localization + planning。Multimodality (image, text, face)
-        - Method 1:
-            - Use lots of synthetic data
-        - Method 2: VinT from UCB, visual-nav-transformer. (Goal observation --network-->embedding, observations --network-->embedding) --> attention
-
-    Goal: Phase 1: graph optimization. G2O, GTSAM; Front end visual slam, NDT, ICP; Phase 2: 在工作中寻找机会应用深度神经网络技术，逐步积累经验。之后，一定会有更多行人识别等深度学习的项目
 
 ### First 90 days by Michael Watkins
 
@@ -470,6 +458,17 @@ The role is between product manager and engineers. Planning -> Dependency Manage
     - Goal: see if this business case is valid.
     - Michaels' Startup spent > $100000 in first year, just because they didn't talk to customers.
 
+### Senthil Chat (2026-04-28)
+
+Senthil is working on: 
+
+- open ego centric slam. Head camera - first person view. mask out the hand. user gets close to a wall. IMU. understudied. 
+	- IMU: bias
+	- gravity is tightly tracked. Acceleration 
+	- motion blur
+- Better feature imptovements.
+
+
 ### Senthil Chat (2024-07-19)
 
 - How's life coming along? He didn't like the company, a super early startup. The founder Eason was a far colleague who wanted talents, but senthil didn't know him while he was there. Senthil had 40 interviews, They all had some caltech connections. The company founded by Eason's PhD student. They are familiar with deep learning, foundamental skills. Short interview process.
@@ -517,6 +516,37 @@ The role is between product manager and engineers. Planning -> Dependency Manage
   - Math:
     - Eventually you have to go through them.
     - 1h 40 days a day. It doesn't click immediately;
+
+## KJ 1-1
+- commanche 28 channel 
+	- Which customers are you visiting?
+	- INS  + precise the control. 
+	- marketing points: rough seas, inexperience/exhaustion. station keeping is disabled?? 
+	- look at the divers. what's on the camera
+- Customer: 
+	- fleet of rov (observation and work class ROV)
+		- retrofit some part of their fleet. sell them the license
+	- manufacturer, not in software business (ROV)
+	- tech enabled services (some aquanaut, most lucrative)
+	- leidos, security contracts. How much is an argonaut
+		- depends on the customer: is this going to be operated solely by the company or contract them out? what's their software plan?
+			- one-off, (more expensive) we have to support: 
+			- package deal will be cheaper. 
+			- one pain point is: operations
+
+###  KJ 1-1, 2026/08/11
+To figure out sensor layout for fiber optic acoustic sensing. This is for "distributed sensing",  a Buzzy area. Basically build a look at look up table, deployed at edge: simulating sensors, tractable. distillation. they have a lot of data. 
+- StrangeWorks: convex optimization. post process optimization problem.  Xlab, bird proposed as well. 
+- Explore: new sensor simulation techniques, higher fidelity. Strategic relationships with their customers. We could collect data for them. Deep expertise: on a wide variety of modelling approaches, computational chemistry. 
+- More deeply modelling areas - wide variety of compute. GPU clusters, traditional HPC, quantum boxes, they are deep into quantum inspired algorithms 
+
+con-ops: concept of operations
+fysa: for your situational awareness, action implied. 
+encord, weight and biases
+
+- risk register (business planning device). Potential risks: not finding market for toolkitt. Here Prioritization of business can help priotization of dev.
+- tetherless surveying: the UI for that. a map view, a time view, an image view. 
+
 
 ========================================================================
 

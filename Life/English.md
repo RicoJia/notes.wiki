@@ -32,6 +32,9 @@
     - hotness: We'll let you know when the new hotness arrives. :fire:
     - "Good deal": okay, alright, cool
     - Steal your thunder: take away one's attention
+    - in that same vein
+    - out-of-whack: not working properly
+    - **Attritable** is a military term that describes ==a reusable unmanned system—such as a drone—that is cheap enough to lose in combat without hurting the military's budget or operational capability==.
 
 3. "I don't think I quite understand the problem well enough yet"
     - Is there someone who knows ... well enough to talk me through which parts I can hackaway at and which parts will break if I mess with them?
@@ -69,6 +72,8 @@
     - hunch: 直觉
     - barter: 物物交换
     - strobe: flashing
+    - off-nominal: a system that's not functioning as expected
+    - frivolous: shallow, trivial.
 
 5. I can't get enough of this view
     - 73 questions with Vogue

@@ -65,7 +65,7 @@
 
 ## Electronics
 
-- [[Arduino_Notes]] | [[Basic Setup|Arduino_Notes#basic-setup]] | [[Sensors|Arduino_Notes#sensors]] | [[ROS|Arduino_Notes#ros]]
+- [[Arduino_Notes]] | [[Basic Setup|Arduino_Notes#basic-setup]] | [[Sensors & Simulation|Arduino_Notes#sensors]] | [[ROS|Arduino_Notes#ros]]
 - [[Micro_Controllers]] | [[STM32|Micro_Controllers#stm32]] | [[555 Timer|Micro_Controllers#555-timer]] | [[Keystudio CH340|Micro_Controllers#keystudio-ch340]] | [[Communication Protocols|Micro_Controllers#communication-protocols]]
 - [[Components]] | [[Rectifiers|Components#rectifiers]] | [[Diodes|Components#diodes]] | [[Regulators|Components#regulators]] | [[Small Components|Components#small-components]] | [[Circuit Theory|Components#circuit-theory]] | [[Motors|Components#motors]]
 - arduino_files
@@ -87,7 +87,7 @@
 - [[misc_life]] | [[Immigration|misc_life#immigration]] | [[Food|misc_life#food]] | [[Non-Vegeterian|misc_life#non-vegeterian]] | [[Singing|misc_life#singing]] | [[Lifestyle|misc_life#lifestyle]] | [[Fitness|misc_life#fitness]] | [[Small Purchases|misc_life#small-purchases]] | [[Insurance|misc_life#insurance]] | [[LASIK|misc_life#lasik]] | [[Unemployment|misc_life#unemployment]]
 - [[English]] | [[Phrases|English#phrases]]
 - [[Stock_Market]] | [[Basics|Stock_Market#basics]] | [[Trading|Stock_Market#trading]] | [[401 k |Stock_Market#401-k-]] | [[Fund |Stock_Market#fund-]] | [[ Accounts|Stock_Market#-accounts]] | [[Roth IRA|Stock_Market#roth-ira]] | [[CD|Stock_Market#cd]]
-- [[career]] | [[Career Thoughts|career#career-thoughts]] | [[Staff Engineer |career#staff-engineer-]] | [[Interview Experiences|career#interview-experiences]] | [[Career|career#career]] | [[Career Paths |career#career-paths-]] | [[Senthil (Aug 01 2024)|career#senthil-aug-01-2024]] | [[LinkedIn Materials|career#linkedin-materials]]
+- [[1-1 and career]] | [[Career Thoughts|career#career-thoughts]] | [[Staff Engineer |career#staff-engineer-]] | [[Interview Experiences|career#interview-experiences]] | [[1-1 and career|career#career]] | [[Career Paths |career#career-paths-]] | [[Senthil (Aug 01 2024)|career#senthil-aug-01-2024]] | [[LinkedIn Materials|career#linkedin-materials]]
 - [[recipes]] | [[Driver’s license - 04/29/2022|recipes#driver’s-license---04292022]] | [[Recipes |recipes#recipes-]] | [[Non-Vegeterian|recipes#non-vegeterian]]
 - [[Spanish]] | [[Trabajo |Spanish#trabajo-]] | [[Medico |Spanish#medico-]] | [[Cocina |Spanish#cocina-]] | [[Historia y filosofia|Spanish#historia-y-filosofia]] | [[Amor  |Spanish#amor--]] | [[Social |Spanish#social-]] | [[Mascota |Spanish#mascota-]]
 - [[Business]] | [[Business Case Studies|Business#business-case-studies]] | [[Product Ideas |Business#product-ideas-]] | [[Team Management |Business#team-management-]]
@@ -111,7 +111,7 @@
 
 ## Machine_Learning
 
-- [[Deep_Learning]] | [[Important Methods|Deep_Learning#important-methods]] | [[Convolutional Neural Network|Deep_Learning#convolutional-neural-network]] | [[Alex Net|Deep_Learning#alex-net]]
+- [[Deep_Learning]] | [[Important Methods|Deep_Learning#important-methods]] | [[tmp-bag-labelling|Deep_Learning#convolutional-neural-network]] | [[Alex Net|Deep_Learning#alex-net]]
 - [[Classical_Ml]] | [[Curriculum |Classical_Ml#curriculum-]] | [[SVM|Classical_Ml#svm]] | [[Recommendation System |Classical_Ml#recommendation-system-]]
 - [[ML_Project_Notes]] | [[Machine Learning Kickoff |ML_Project_Notes#machine-learning-kickoff-]] | [[Other's Stories |ML_Project_Notes#others-stories-]] | [[Curriculum |ML_Project_Notes#curriculum-]]
 
@@ -121,7 +121,7 @@
 - [[Networking]] | [[Learning Path|Networking#learning-path]] | [[Basics|Networking#basics]] | [[Networking Workflows|Networking#networking-workflows]] | [[Building a Server |Networking#building-a-server-]] | [[AWS VPC, EC2|Networking#aws-vpc-ec2]] | [[Edge Server, K8S |Networking#edge-server-k8s-]] | [[OSI model (Open System Interconnect)|Networking#osi-model-open-system-interconnect]] | [[Commandline tools|Networking#commandline-tools]] | [[HTML Basics |Networking#html-basics-]] | [[MQTT |Networking#mqtt-]] | [[MODBUS |Networking#modbus-]]
 - [[elk]] | [[ Theory|elk#-theory]] | [[Hands-on |elk#hands-on-]] | [[Logstash |elk#logstash-]] | [[Whole System|elk#whole-system]]
 - protoc3
-- [[protobuf]] | [[Proto Basics|protobuf#proto-basics]] | [[Installation and compilation |protobuf#installation-and-compilation-]] | [[Encoding, Decoding |protobuf#encoding-decoding-]] | [[Sample Msgs |protobuf#sample-msgs-]] | [[Protobuf CPP |protobuf#protobuf-cpp-]] | [[Protobuf Python|protobuf#protobuf-python]] | [[Nanopb |protobuf#nanopb-]] | [[Protocol Buffer Services and gRPC |protobuf#protocol-buffer-services-and-grpc-]] | [[Theory|protobuf#theory]] | [[gRPC basics |protobuf#grpc-basics-]]
+- [[protobuf]] | [[Rust Learning|protobuf#proto-basics]] | [[Installation and compilation |protobuf#installation-and-compilation-]] | [[Encoding, Decoding |protobuf#encoding-decoding-]] | [[Sample Msgs |protobuf#sample-msgs-]] | [[Protobuf CPP |protobuf#protobuf-cpp-]] | [[Protobuf Python|protobuf#protobuf-python]] | [[Nanopb |protobuf#nanopb-]] | [[Protocol Buffer Services and gRPC |protobuf#protocol-buffer-services-and-grpc-]] | [[Theory|protobuf#theory]] | [[gRPC basics |protobuf#grpc-basics-]]
 - img
 
 ## Python
@@ -134,7 +134,7 @@
 
 ## ROS
 
-- [[scratch]]
+- [[Week 3]]
 - [[ROS_Basics]] | [[Basics of the Basics |ROS_Basics#basics-of-the-basics-]] | [[Navigation|ROS_Basics#navigation]] | [[Moveit  |ROS_Basics#moveit--]] | [[Gazebo |ROS_Basics#gazebo-]] | [[Object Detection |ROS_Basics#object-detection-]] | [[Docker |ROS_Basics#docker-]]
 - [[ROS_Test]] | [[ROS unit testing|ROS_Test#ros-unit-testing]] | [[GDB|ROS_Test#gdb]] | [[Python ROS Test - unittest|ROS_Test#python-ros-test---unittest]]
 - [[ROS_Projects]] | [[Project Tools|ROS_Projects#project-tools]] | [[Image Processing |ROS_Projects#image-processing-]] | [[Turtlebot3 (navigation)|ROS_Projects#turtlebot3-navigation]] | [[Raspberry Pi|ROS_Projects#raspberry-pi]] | [[Point Cloud |ROS_Projects#point-cloud-]] | [[Closed Chain Robots|ROS_Projects#closed-chain-robots]] | [[Motors|ROS_Projects#motors]] | [[Project Experience|ROS_Projects#project-experience]] | [[Project Ideas|ROS_Projects#project-ideas]]
@@ -154,10 +154,9 @@
 - [[Onshape]] | [[Basic Operations|Onshape#basic-operations]]
 - [[Motion_Planning]] | [[Basic Flow (Acadmecism, old school)|Motion_Planning#basic-flow-acadmecism-old-school]] | [[Search Based Methods |Motion_Planning#search-based-methods-]] | [[Sampling Based Methods|Motion_Planning#sampling-based-methods]] | [[Trajectory Optimization|Motion_Planning#trajectory-optimization]] | [[Kinodynamic Planning |Motion_Planning#kinodynamic-planning-]] | [[Trajectory Optimization|Motion_Planning#trajectory-optimization]] | [[MDP based Planning|Motion_Planning#mdp-based-planning]] | [[Model Predictive Control |Motion_Planning#model-predictive-control-]] | [[Maps |Motion_Planning#maps-]]
 - [[Point_Cloud]] | [[Basic Concepts |Point_Cloud#basic-concepts-]] | [[Programming |Point_Cloud#programming-]]
-- [[General_Robotics]] | [[Forward Kinodynamics|General_Robotics#forward-kinodynamics]] | [[Behvaviors |General_Robotics#behvaviors-]] | [[Motor|General_Robotics#motor]] | [[Sensors  |General_Robotics#sensors--]] | [[3D Printing |General_Robotics#3d-printing-]] | [[Misc |General_Robotics#misc-]]
+- [[General_Robotics]] | [[Forward Kinodynamics|General_Robotics#forward-kinodynamics]] | [[Behvaviors |General_Robotics#behvaviors-]] | [[Motor|General_Robotics#motor]] | [[Sensors & Simulation|General_Robotics#sensors--]] | [[3D Printing |General_Robotics#3d-printing-]] | [[Misc |General_Robotics#misc-]]
 - [[matlab]] | [[Basics|matlab#basics]] | [[Operations|matlab#operations]] | [[Los que faltan en MATLAB|matlab#los-que-faltan-en-matlab]]
 
 ## misc
 
 - [[excel]] | [[commands|excel#commands]]
-
